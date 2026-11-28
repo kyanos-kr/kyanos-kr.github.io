@@ -213,11 +213,11 @@
 
       <div class="omni-chat-body" id="omniChatBody">
         <div class="omni-msg bot">
-          <div class="omni-avatar">👑</div>
+          <div class="omni-avatar">🏛️</div>
           <div class="omni-bubble">
             안녕하십니까, 파이튼 님과 키아노스 시민 여러분.<br>
-            저는 왕국 초지능 안내관 <strong>메티</strong>입니다.<br><br>
-            법률·의료·금융·뉴스·음악 및 <strong>키아노스 보이스</strong> 등 찾으시는 내용을 말씀해 주시면, 최적의 왕국 솔루션과 지식으로 즉시 안내해 드립니다.
+            저는 옴니 다이얼로그 전담 안내관입니다.<br><br>
+            법률·의료·금융·뉴스·음악 및 <strong>키아노스 보이스</strong> 등 찾으시는 내용을 말씀해 주시면, 최적의 왕국 솔루션과 지식으로 신속히 안내해 드리겠습니다.
           </div>
         </div>
       </div>
@@ -602,7 +602,7 @@
 
     const avatar = document.createElement('div');
     avatar.className = 'omni-avatar';
-    avatar.textContent = isUser ? '👤' : '👑';
+    avatar.textContent = isUser ? '👤' : '🏛️';
 
     const bubble = document.createElement('div');
     bubble.className = 'omni-bubble';
@@ -662,7 +662,7 @@
 
     // 2. 키아노스 국가 철학 및 인사말 지능 응답
     if (lowerQ.includes('안녕') || lowerQ.includes('누구') || lowerQ.includes('키아노스')) {
-      appendMessage(`키아노스는 <strong>파이튼 통치자</strong>의 덕치 철학과 초지능(SI)이 융합된 품격 있는 주권 국가입니다. 법률 나침반, 생명케어 가이드, 마켓 펄스 등 원하시는 업무를 말씀해 주시면 즉시 연결해 드립니다.`);
+      appendMessage(`안녕하십니까! 저는 키아노스 옴니 다이얼로그 안내전담관입니다. 키아노스는 <strong>파이튼 통치자</strong>의 덕치 철학과 초지능(SI)이 융합된 품격 있는 주권 국가입니다. 법률 나침반, 생명케어 가이드, 마켓 펄스 등 원하시는 업무나 지식을 말씀해 주시면 신속히 연결해 드리겠습니다.`);
       return;
     }
 
