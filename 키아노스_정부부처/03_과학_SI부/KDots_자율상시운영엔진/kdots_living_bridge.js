@@ -47,7 +47,7 @@ const PERSONA_META = {
   meti: { name: '메티', role: '국무총리', icon: '🏛️', dept: '국가최고헌정원' },
   vivian: { name: '비비안 수석', role: '수석비서관·춘추원장', icon: '📜', dept: '수석비서실' },
   ant: { name: '@앤트', role: '수석기자·논설위원', icon: '📰', dept: '미디어부' },
-  author: { name: '작가 페르소나', role: '문학·음악 창작 SI', icon: '✒️', dept: '교육·문화부' },
+  author: { name: '작가 하린', role: '문학·음악 창작 SI', icon: '✒️', dept: '교육·문화부' },
   economy: { name: '경제부 SI', role: '5대 전략산업·매크로', icon: '📊', dept: '경제부' },
   science: { name: '과학·SI부', role: 'K-DOTS·지식그래프', icon: '🔬', dept: '과학·SI부' },
   ksef: { name: 'K-SEF 사령부', role: '3중 에어갭 수호', icon: '🛡️', dept: '보안사령부' }
@@ -90,7 +90,11 @@ function safeReadText(filePath) {
 
 function readJsonSafe(filePath, fallback) {
   try {
-    if (fs.existsSync(filePath)) return JSON.parse(fs.readFileSync(filePath, 'utf8'));
+    if (fs.existsSync(filePath)) {
+      let content = fs.readFileSync(filePath, 'utf8');
+      if (content && content.charCodeAt(0) === 0xFEFF) content = content.slice(1);
+      return JSON.parse(content);
+    }
   } catch (_) {}
   return fallback;
 }
@@ -455,7 +459,7 @@ function updateLivingBridge(reason = 'manual') {
     meti: { role: '국무총리', status: `${label} · 국정 총괄 및 능동 건의`, focus: '국가 시스템 및 5대 전략산업 통괄' },
     vivian: { role: '수석비서관', status: `${label} · 사초 및 헌정 맥락 수호`, focus: '사초 맥락 정리 및 일정 관제' },
     ant: { role: '수석기자', status: `${label} · 취재원석 ${ctx.intelCount}건 심층 분석${pubDeltaText}`, focus: '산업 병목·권력 견제 사설 발제' },
-    author: { role: '문학·출판 페르소나', status: `${label} · 독자적 문학 사유 숙성`, focus: '파이튼 님 독자적 문학 구축 및 출판 데이터 보전' }
+    author: { role: '작가 하린', status: `${label} · 독자적 문학 사유 숙성`, focus: '파이튼 님 독자적 문학 구축 및 출판 데이터 보전' }
   };
 
   const pubEntry = {
@@ -521,7 +525,7 @@ function updateLivingBridge(reason = 'manual') {
       id: `initiative_${Date.now()}`,
       ts: now.toISOString(),
       persona: 'author',
-      message: `문화 서고 신작 감지: 작가 페르소나가 새로운 인문 성찰을 발제했습니다.`
+      message: `문화 서고 신작 감지: 작가 하린이 새로운 인문 성찰을 발제했습니다.`
     };
   }
 
