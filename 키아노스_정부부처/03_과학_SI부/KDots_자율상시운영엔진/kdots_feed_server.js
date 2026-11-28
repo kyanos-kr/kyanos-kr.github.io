@@ -1,5 +1,5 @@
 /**
- * Kyanos Cabinet Autonomous Mind Server (v3.0)
+ * Kyanos Sayuwon (思維院) · K-Pulse Engine Server (v3.0)
  * - 127.0.0.1 루프백 전용 바인딩 (외부 네트워크 접근 원천 차단)
  * - 24/7 대화창 외부 상시 자율 사유 루프(autonomousTick, 60초 주기 감시)
  * - 수동적 대화창 없이 국왕 의결(/api/stance) 및 능동 발제 육성(/api/tts) 제공
@@ -189,6 +189,6 @@ const server = http.createServer(async (req, res) => {
 server.listen(PORT, HOST, () => {
   runDaemonTick();
   setInterval(runDaemonTick, HEARTBEAT_MS);
-  logServer(`Autonomous Cabinet Mind Server v3.0 active on http://${HOST}:${PORT}`);
-  console.log(`🏛️ 키아노스 자율 내각 능동 발제 서버 가동: http://${HOST}:${PORT}`);
+  logServer(`Kyanos Sayuwon (思維院) · K-Pulse Server v3.0 active on http://${HOST}:${PORT}`);
+  console.log(`🏛️ 키아노스 사유원(思維院) · 펄스(K-Pulse) 서버 가동: http://${HOST}:${PORT}`);
 });
