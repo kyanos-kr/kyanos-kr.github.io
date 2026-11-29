@@ -930,7 +930,8 @@
                 <div class="engine-bar">
                     <select id="engineSelect" class="select-input">
                         <option value="kyanos_local_comfy" selected>🚀 키아노스 로컬 ComfyUI (FLUX.1-schnell GGUF · RTX 3050 무제한)</option>
-                        <option value="hf_flux_schnell">⚡ FLUX.1-schnell (공용 HuggingFace 클러스터 · 할당량 제한)</option>
+                        <option value="pollinations_flux">⚡ Pollinations FLUX (무료·무제한 초고속 클라우드)</option>
+                        <option value="hf_flux_schnell">🌐 FLUX.1-schnell (공용 HuggingFace 클러스터 · 할당량 제한)</option>
                         <option value="puter_flux_pro">💎 Puter FLUX.1-pro (초고화질·무료계정)</option>
                         <option value="puter_gpt_image">🎨 Puter GPT-Image-1 (문맥·텍스트 최강)</option>
                         <option value="gemini_multimodal">✨ Google Gemini 멀티모달 (참조 사진 합성·편집 · API 키)</option>
@@ -1752,27 +1753,55 @@
             return URL.createObjectURL(blob);
         }
 
-        // FLUX.1-schnell 공용 HuggingFace GPU 클러스터 생성 함수 (무설정 직통)
+        // Pollinations FLUX 무료 무제한 초고속 생성 함수 (최후 안전망)
+        async function generateWithPollinations(finalPrompt, seedToUse) {
+            loadingSubText.innerText = "Pollinations FLUX 초고속 클라우드 엔진으로 렌더링 중 (약 4~10초)...";
+            metaEngine.innerHTML = `<i class="fa-solid fa-server"></i> 엔진: ⚡ Pollinations FLUX (고속 클라우드)`;
+            const url = `https://image.pollinations.ai/prompt/${encodeURIComponent(finalPrompt)}?width=${currentWidth}&height=${currentHeight}&seed=${seedToUse}&model=flux&nologo=true`;
+            const ctrl = new AbortController();
+            const timer = setTimeout(() => ctrl.abort(), 35000);
+            try {
+                const resp = await fetch(url, { signal: ctrl.signal });
+                if (!resp.ok) throw new Error(`Pollinations 서버 오류 (HTTP ${resp.status})`);
+                const blob = await resp.blob();
+                if (!blob.type.startsWith('image/') || blob.size < 5000) {
+                    throw new Error('Pollinations 응답 이미지가 유효하지 않습니다.');
+                }
+                return { blobUrl: URL.createObjectURL(blob), usedSeed: seedToUse };
+            } finally {
+                clearTimeout(timer);
+            }
+        }
+
+        // FLUX.1-schnell 공용 HuggingFace GPU 클러스터 생성 함수 (22초 초과/오류 시 Pollinations 자동 폴백)
         async function generateWithHFSchnell(finalPrompt, seedToUse, randomizeSeed) {
             loadingSubText.innerText = "HuggingFace FLUX.1-schnell GPU 클러스터에 연결 중...";
-            const client = await getGradioClient();
-            loadingSubText.innerText = "프롬프트를 정밀 계산하여 고화질 이미지를 렌더링 중 (약 3~8초)...";
-
             let result;
             try {
-                result = await client.predict("/infer", {
-                    prompt: finalPrompt,
-                    seed: seedToUse,
-                    randomize_seed: randomizeSeed,
-                    width: currentWidth,
-                    height: currentHeight,
-                    num_inference_steps: 4
-                });
+                const timeoutPromise = new Promise((_, reject) =>
+                    setTimeout(() => reject(new Error('HF_TIMEOUT')), 22000)
+                );
+                const predictPromise = (async () => {
+                    const client = await getGradioClient();
+                    loadingSubText.innerText = "프롬프트를 정밀 계산하여 고화질 이미지를 렌더링 중 (약 3~8초)...";
+                    return await client.predict("/infer", {
+                        prompt: finalPrompt,
+                        seed: seedToUse,
+                        randomize_seed: randomizeSeed,
+                        width: currentWidth,
+                        height: currentHeight,
+                        num_inference_steps: 4
+                    });
+                })();
+                result = await Promise.race([predictPromise, timeoutPromise]);
             } catch (err) {
                 const msg = err?.message || String(err);
                 if (msg.includes('quota') || msg.includes('ZeroGPU')) {
                     try {
-                        const check = await fetch('http://127.0.0.1:8188/system_stats');
+                        const checkCtrl = new AbortController();
+                        const checkTimer = setTimeout(() => checkCtrl.abort(), 1500);
+                        const check = await fetch('http://127.0.0.1:8188/system_stats', { signal: checkCtrl.signal });
+                        clearTimeout(checkTimer);
                         if (check.ok) {
                             console.info('HuggingFace 할당량 초과 감지 -> 로컬 ComfyUI로 자동 전환');
                             showBanner('공용 GPU 할당량이 소진되어, 가동 중인 로컬 RTX 3050 ComfyUI로 자동 전환하여 창작합니다.', 'info');
@@ -1782,13 +1811,15 @@
                         }
                     } catch (e) {}
                 }
-                throw err;
+                console.warn('HuggingFace 클러스터 지연/오류로 Pollinations FLUX로 자동 전환:', msg);
+                showBanner('공용 HuggingFace 클러스터가 혼잡하여 초고속 Pollinations FLUX 엔진으로 자동 전환합니다.', 'info');
+                return await generateWithPollinations(finalPrompt, seedToUse);
             }
 
             const imgData = result?.data?.[0];
             const usedSeed = result?.data?.[1] ?? seedToUse;
             if (!imgData || !imgData.url) {
-                throw new Error('FLUX.1-schnell 서버에서 이미지를 반환하지 않았습니다.');
+                return await generateWithPollinations(finalPrompt, seedToUse);
             }
             const blobUrl = await fetchVerifiedImageBlob(imgData.url);
             return { blobUrl, usedSeed };
@@ -1831,7 +1862,7 @@
                 let promptResp = null;
                 try {
                     const controller = new AbortController();
-                    const timer = setTimeout(() => controller.abort(), 8000);
+                    const timer = setTimeout(() => controller.abort(), 2000);
                     promptResp = await fetch(`${comfyBase}/prompt`, {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
@@ -1881,6 +1912,10 @@
                 const viewUrl = `${comfyBase}/view?filename=${encodeURIComponent(outputImage.filename)}&subfolder=${encodeURIComponent(outputImage.subfolder || '')}&type=${encodeURIComponent(outputImage.type || 'output')}`;
                 const blobUrl = await fetchVerifiedImageBlob(viewUrl);
                 return { blobUrl, usedSeed: seedToUse };
+            }
+
+            if (engine === 'pollinations_flux') {
+                return await generateWithPollinations(finalPrompt, seedToUse);
             }
 
             if (engine === 'hf_flux_schnell') {
