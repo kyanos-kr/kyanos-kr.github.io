@@ -735,7 +735,7 @@
               파이튼 님의 Gemini API 키를 아래에 한 번만 저장해 두시면, 메티가 문맥을 기억하며 모든 질문에 실시간 초지능 음성으로 대답합니다. (키는 파이튼 님 PC 브라우저 내부에만 안전하게 저장되며 외부로 유출되지 않습니다.)
             </p>
             <div class="api-input-row">
-              <input type="text" class="api-input" id="geminiApiKeyInput" placeholder="Gemini API 키 입력 (AIza... 또는 AQ....) [v2.3]">
+              <input type="text" class="api-input" id="geminiApiKeyInput" placeholder="Gemini API 키 입력 (AIza... 또는 AQ....) [v2.4]">
               <button class="mini-ctrl-btn" id="toggleApiKeyVisBtn" type="button" title="키 보기/숨기기">가리기</button>
               <button class="mini-ctrl-btn" id="saveApiKeyBtn" type="button" style="background: #2563eb; color: #fff; border-color: #3b82f6;">저장</button>
               <button class="mini-ctrl-btn" id="clearApiKeyBtn" type="button">해제</button>
@@ -1114,31 +1114,25 @@
         saveApiKeyBtn.textContent = '검증 중...';
         setApiTestMsg('⏳ Gemini 서버와 연결을 확인하고 있습니다...', false);
         try {
-          // Discover available models dynamically for this key, prioritizing latest flash models
-          let candidateModels = ['gemini-3.5-flash-lite', 'gemini-3.5-flash', 'gemini-3.0-flash', 'gemini-2.5-flash'];
-          try {
-            const listRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(raw)}`);
-            const listResOk = listRes.ok ? listRes : await fetch('https://generativelanguage.googleapis.com/v1beta/models', { headers: { 'x-goog-api-key': raw } });
-            if (listResOk.ok) {
-              const listJson = await listResOk.json();
-              const available = (listJson.models || [])
-                .filter(m => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
-                .map(m => m.name.replace(/^models\//, ''))
-                .filter(name => /flash/i.test(name) && !/tts|image|audio|thinking/i.test(name));
-              if (available.length > 0) {
-                candidateModels = [...available.reverse(), ...candidateModels].filter((v, i, a) => a.indexOf(v) === i);
-              }
+          async function fetchWithTimeout(url, opts, ms = 7000) {
+            const ctrl = new AbortController();
+            const timer = setTimeout(() => ctrl.abort(), ms);
+            try {
+              return await fetch(url, { ...opts, signal: ctrl.signal });
+            } finally {
+              clearTimeout(timer);
             }
-          } catch (e) {}
+          }
 
+          let candidateModels = ['gemini-3.5-flash-lite', 'gemini-3.5-flash', 'gemini-2.5-flash'];
           let validModel = null;
           let authMode = 'query';
           let lastErr = '';
 
-          for (const m of candidateModels.slice(0, 6)) {
-            // 1) Query param auth
+          for (const m of candidateModels) {
+            setApiTestMsg(`⏳ ${m} 모델 연결 확인 중...`, false);
             const urlQuery = `https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${encodeURIComponent(raw)}`;
-            let res = await fetch(urlQuery, {
+            let res = await fetchWithTimeout(urlQuery, {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: '안녕' }] }] })
@@ -1148,20 +1142,24 @@
               authMode = 'query';
               break;
             }
-            // 2) Header auth fallback (useful for new AQ. keys)
-            const urlHeader = `https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`;
-            let resH = await fetch(urlHeader, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json', 'x-goog-api-key': raw },
-              body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: '안녕' }] }] })
-            });
-            if (resH.ok) {
-              validModel = m;
-              authMode = 'header';
-              break;
+            const errJson = await res.json().catch(() => ({}));
+            lastErr = errJson.error?.message || `HTTP ${res.status}`;
+
+            if (res.status === 400 || res.status === 401 || res.status === 403) {
+              const urlHeader = `https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`;
+              let resH = await fetchWithTimeout(urlHeader, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'x-goog-api-key': raw },
+                body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: '안녕' }] }] })
+              });
+              if (resH.ok) {
+                validModel = m;
+                authMode = 'header';
+                break;
+              }
+              const errJsonH = await resH.json().catch(() => ({}));
+              lastErr = errJsonH.error?.message || `HTTP ${resH.status}`;
             }
-            const errJson = await resH.json().catch(() => res.json().catch(() => ({})));
-            lastErr = errJson.error?.message || `HTTP ${resH.status}`;
           }
 
           if (!validModel) {
