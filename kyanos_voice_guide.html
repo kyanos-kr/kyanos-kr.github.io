@@ -1132,6 +1132,7 @@
               Array.isArray(m.supportedGenerationMethods) &&
               m.supportedGenerationMethods.includes('generateContent') &&
               /^models\/gemini-/.test(m.name) &&
+              !/^models\/gemini-(1\.|2\.0|2\.5-flash$)/.test(m.name) &&
               !/(embedding|tts|audio|image|veo|aqa|robotics|computer-use|omni|deep-research|nano|live)/i.test(m.name)
             )
             .map(m => m.name.replace(/^models\//, ''));
@@ -1415,8 +1416,11 @@
           const preferred = localStorage.getItem('kyanos_gemini_model') || '';
           const authMode = localStorage.getItem('kyanos_gemini_auth') || 'query';
           const isLegacyModel = !preferred || /^gemini-(1\.|2\.|3\.0|3\.5)/.test(preferred);
+          if (isLegacyModel && preferred) {
+            localStorage.removeItem('kyanos_gemini_model');
+          }
           const models = (isLegacyModel
-            ? [...DEFAULT_GEMINI_MODELS, preferred]
+            ? [...DEFAULT_GEMINI_MODELS]
             : [preferred, ...DEFAULT_GEMINI_MODELS]
           ).filter((m, idx, arr) => m && arr.indexOf(m) === idx);
 
@@ -1468,8 +1472,9 @@
                 return reply;
               }
               const errData = await res.json().catch(() => ({}));
-              lastErrMsg = errData.error?.message || `API 오류 (${res.status})`;
-              if (res.status === 400 && /API key not valid/i.test(lastErrMsg)) {
+              const curErr = errData.error?.message || `API 오류 (${res.status})`;
+              if (!lastErrMsg) lastErrMsg = `[${modelName}] ${curErr}`;
+              if (res.status === 400 && /API key not valid/i.test(curErr)) {
                 throw new Error('유효하지 않은 API 키입니다. AI Studio에서 우측 복사 아이콘으로 전체 키를 다시 복사해 주십시오.');
               }
             }
