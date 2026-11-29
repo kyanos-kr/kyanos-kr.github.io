@@ -740,6 +740,7 @@
               <button class="mini-ctrl-btn" id="saveApiKeyBtn" type="button" style="background: #2563eb; color: #fff; border-color: #3b82f6;">저장</button>
               <button class="mini-ctrl-btn" id="clearApiKeyBtn" type="button">해제</button>
             </div>
+            <div id="apiTestResult" style="margin-top: 8px; font-size: 0.8rem; font-weight: 600; color: #cbd5e1;"></div>
           </div>
         </div>
       </div>
@@ -1057,13 +1058,20 @@
       const geminiApiKeyInput = document.getElementById('geminiApiKeyInput');
       const toggleApiKeyVisBtn = document.getElementById('toggleApiKeyVisBtn');
       const saveApiKeyBtn = document.getElementById('saveApiKeyBtn');
+      const clearApiKeyBtn = document.getElementById('clearApiKeyBtn');
+      const apiTestResult = document.getElementById('apiTestResult');
+
+      function setApiTestMsg(msg, isError) {
+        if (!apiTestResult) return;
+        apiTestResult.textContent = msg;
+        apiTestResult.style.color = isError ? '#f87171' : '#34d399';
+      }
 
       toggleApiKeyVisBtn.addEventListener('click', () => {
         const isPwd = geminiApiKeyInput.type === 'password';
         geminiApiKeyInput.type = isPwd ? 'text' : 'password';
         toggleApiKeyVisBtn.textContent = isPwd ? '🙈' : '👁️';
       });
-      const clearApiKeyBtn = document.getElementById('clearApiKeyBtn');
 
       const API_KEY_STORAGE = 'kyanos_gemini_api_key';
       let isCallActive = false;
@@ -1091,48 +1099,72 @@
       saveApiKeyBtn.addEventListener('click', async () => {
         const raw = geminiApiKeyInput.value.replace(/[\s"']/g, '');
         if (!raw) {
+          setApiTestMsg('⚠️ API 키를 입력해 주십시오.', true);
           showToast('API 키를 입력해 주십시오.');
           return;
         }
         if (raw.includes('...') || raw.includes('…')) {
           const preview = raw.length > 16 ? `${raw.slice(0, 8)}…(${raw.length}자)` : raw;
-          showToast(`⚠️ 마스킹된 키(${preview})가 붙여넣어졌습니다. AI Studio에서 키 이름을 눌러 전체 키를 복사해 주십시오.`);
+          const msg = `⚠️ 마스킹된 키(${preview})가 붙여넣어졌습니다. AI Studio에서 전체 키를 복사해 주십시오.`;
+          setApiTestMsg(msg, true);
+          showToast(msg);
           return;
         }
         saveApiKeyBtn.disabled = true;
         saveApiKeyBtn.textContent = '검증 중...';
+        setApiTestMsg('⏳ Gemini 서버와 연결을 확인하고 있습니다...', false);
         try {
-          const testModels = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-1.5-flash'];
+          const testModels = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-2.5-flash-lite'];
           let validModel = null;
+          let authMode = 'query';
           let lastErr = '';
+
           for (const m of testModels) {
-            const url = `https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${encodeURIComponent(raw)}`;
-            const res = await fetch(url, {
+            // 1) Query param auth
+            const urlQuery = `https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${encodeURIComponent(raw)}`;
+            let res = await fetch(urlQuery, {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: '안녕' }] }] })
             });
             if (res.ok) {
               validModel = m;
+              authMode = 'query';
               break;
             }
-            const errJson = await res.json().catch(() => ({}));
-            lastErr = errJson.error?.message || `HTTP ${res.status}`;
-            if (res.status === 400 && /API key not valid/i.test(lastErr)) {
+            // 2) Header auth fallback (useful for new AQ. keys)
+            const urlHeader = `https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`;
+            let resH = await fetch(urlHeader, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', 'x-goog-api-key': raw },
+              body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: '안녕' }] }] })
+            });
+            if (resH.ok) {
+              validModel = m;
+              authMode = 'header';
               break;
             }
+            const errJson = await resH.json().catch(() => res.json().catch(() => ({})));
+            lastErr = errJson.error?.message || `HTTP ${resH.status}`;
           }
+
           if (!validModel) {
-            showToast(`⚠️ 키 검증 실패: ${lastErr}`);
+            const failMsg = `❌ 연결 실패 (${raw.slice(0, 6)}... / ${raw.length}자): ${lastErr}`;
+            setApiTestMsg(failMsg, true);
+            showToast(failMsg);
             return;
           }
           localStorage.setItem(API_KEY_STORAGE, raw);
           localStorage.setItem('kyanos_gemini_model', validModel);
+          localStorage.setItem('kyanos_gemini_auth', authMode);
           refreshApiStatus();
+          setApiTestMsg(`✅ 연결 성공! (${validModel}) 이제 통화 버튼을 눌러 말씀하십시오.`, false);
           apiConfigBody.classList.remove('open');
           showToast(`🔑 연결 성공! (${validModel}) 이제 통화 버튼을 눌러 말씀하십시오.`);
         } catch (err) {
-          showToast(`⚠️ 네트워크 오류: ${err.message}`);
+          const netMsg = `❌ 네트워크 오류: ${err.message}`;
+          setApiTestMsg(netMsg, true);
+          showToast(netMsg);
         } finally {
           saveApiKeyBtn.disabled = false;
           saveApiKeyBtn.textContent = '저장';
@@ -1240,15 +1272,21 @@
           if (callHistory.length > 12) callHistory = callHistory.slice(-12);
 
           const preferred = localStorage.getItem('kyanos_gemini_model') || 'gemini-2.5-flash';
-          const models = [preferred, 'gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-1.5-flash']
+          const authMode = localStorage.getItem('kyanos_gemini_auth') || 'query';
+          const models = [preferred, 'gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-2.5-flash-lite']
             .filter((m, idx, arr) => arr.indexOf(m) === idx);
 
           let lastErrMsg = '';
           for (const modelName of models) {
-            const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(apiKey)}`;
+            const endpoint = authMode === 'header'
+              ? `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent`
+              : `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(apiKey)}`;
+            const headers = authMode === 'header'
+              ? { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey }
+              : { 'Content-Type': 'application/json' };
             const res = await fetch(endpoint, {
               method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
+              headers,
               body: JSON.stringify({
                 systemInstruction: {
                   parts: [{
