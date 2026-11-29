@@ -1445,37 +1445,51 @@
                 contents: callHistory
               };
 
-              // 1차: 실시간 Google 검색 그라운딩(할루시네이션 방지) 포함 호출
-              let res = await fetch(endpoint, {
-                method: 'POST',
-                headers,
-                body: JSON.stringify({ ...baseBody, tools: [{ google_search: {} }] })
-              });
-
-              // 검색 도구 미지원 모델/오류 시 일반 호출로 폴백
-              if (!res.ok && res.status === 400) {
-                const errCheck = await res.clone().json().catch(() => ({}));
-                if (/tool|search|grounding/i.test(errCheck.error?.message || '')) {
-                  res = await fetch(endpoint, {
+              async function callEndpoint(payload, ms = 15000) {
+                const ctrl = new AbortController();
+                const timer = setTimeout(() => ctrl.abort(), ms);
+                try {
+                  return await fetch(endpoint, {
                     method: 'POST',
                     headers,
-                    body: JSON.stringify(baseBody)
+                    body: JSON.stringify(payload),
+                    signal: ctrl.signal
                   });
+                } finally {
+                  clearTimeout(timer);
                 }
               }
 
-              if (res.ok) {
-                localStorage.setItem('kyanos_gemini_model', modelName);
-                const data = await res.json();
-                const reply = data.candidates?.[0]?.content?.parts?.[0]?.text?.trim() || '죄송합니다, 파이튼 님. 응답을 생성하지 못했습니다.';
-                callHistory.push({ role: 'model', parts: [{ text: reply }] });
-                return reply;
-              }
-              const errData = await res.json().catch(() => ({}));
-              const curErr = errData.error?.message || `API 오류 (${res.status})`;
-              if (!lastErrMsg) lastErrMsg = `[${modelName}] ${curErr}`;
-              if (res.status === 400 && /API key not valid/i.test(curErr)) {
-                throw new Error('유효하지 않은 API 키입니다. AI Studio에서 우측 복사 아이콘으로 전체 키를 다시 복사해 주십시오.');
+              try {
+                // 1차: 실시간 Google 검색 그라운딩(할루시네이션 방지) 포함 호출
+                let res = await callEndpoint({ ...baseBody, tools: [{ google_search: {} }] });
+
+                // 검색 도구 미지원/할당량/권한 오류 등 발생 시 일반 호출로 즉시 폴백
+                if (!res.ok) {
+                  const errCheck = await res.clone().json().catch(() => ({}));
+                  const errMsgCheck = errCheck.error?.message || '';
+                  if (res.status === 400 && /API key not valid/i.test(errMsgCheck)) {
+                    throw new Error('유효하지 않은 API 키입니다. AI Studio에서 우측 복사 아이콘으로 전체 키를 다시 복사해 주십시오.');
+                  }
+                  res = await callEndpoint(baseBody);
+                }
+
+                if (res.ok) {
+                  localStorage.setItem('kyanos_gemini_model', modelName);
+                  const data = await res.json();
+                  const reply = data.candidates?.[0]?.content?.parts?.[0]?.text?.trim() || '죄송합니다, 파이튼 님. 응답을 생성하지 못했습니다.';
+                  callHistory.push({ role: 'model', parts: [{ text: reply }] });
+                  return reply;
+                }
+                const errData = await res.json().catch(() => ({}));
+                const curErr = errData.error?.message || `API 오류 (${res.status})`;
+                if (!lastErrMsg) lastErrMsg = `[${modelName}] ${curErr}`;
+                if (res.status === 400 && /API key not valid/i.test(curErr)) {
+                  throw new Error('유효하지 않은 API 키입니다. AI Studio에서 우측 복사 아이콘으로 전체 키를 다시 복사해 주십시오.');
+                }
+              } catch (reqErr) {
+                if (/유효하지 않은 API 키/.test(reqErr.message)) throw reqErr;
+                if (!lastErrMsg) lastErrMsg = `[${modelName}] ${reqErr.name === 'AbortError' ? '응답 시간 초과' : reqErr.message}`;
               }
             }
             return null;
