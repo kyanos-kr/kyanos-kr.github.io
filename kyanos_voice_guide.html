@@ -1108,6 +1108,41 @@
       });
 
       const API_KEY_STORAGE = 'kyanos_gemini_api_key';
+      const DEFAULT_GEMINI_MODELS = [
+        'gemini-3.8-flash',
+        'gemini-3.8-flash-lite',
+        'gemini-3.5-flash',
+        'gemini-3.5-flash-lite'
+      ];
+
+      async function discoverGeminiFlashModels(apiKey, authMode = 'query') {
+        try {
+          const url = authMode === 'header'
+            ? 'https://generativelanguage.googleapis.com/v1beta/models?pageSize=100'
+            : `https://generativelanguage.googleapis.com/v1beta/models?pageSize=100&key=${encodeURIComponent(apiKey)}`;
+          const headers = authMode === 'header' ? { 'x-goog-api-key': apiKey } : {};
+          const res = await fetch(url, { headers });
+          if (!res.ok) return [];
+          const data = await res.json();
+          const list = (data.models || [])
+            .filter(m =>
+              Array.isArray(m.supportedGenerationMethods) &&
+              m.supportedGenerationMethods.includes('generateContent') &&
+              /^models\/gemini-/.test(m.name) &&
+              !/(embedding|tts|audio|image|veo|aqa|robotics|computer-use)/i.test(m.name)
+            )
+            .map(m => m.name.replace(/^models\//, ''));
+          list.sort((a, b) => {
+            const aFlash = /flash/i.test(a) ? 1 : 0;
+            const bFlash = /flash/i.test(b) ? 1 : 0;
+            if (aFlash !== bFlash) return bFlash - aFlash;
+            return b.localeCompare(a, undefined, { numeric: true });
+          });
+          return list.slice(0, 5);
+        } catch {
+          return [];
+        }
+      }
       let isCallActive = false;
       let isSpeaking = false;
       let callHistory = [];
@@ -1158,42 +1193,52 @@
             }
           }
 
-          let candidateModels = ['gemini-3.5-flash-lite', 'gemini-3.5-flash', 'gemini-2.5-flash'];
           let validModel = null;
           let authMode = 'query';
           let lastErr = '';
 
-          for (const m of candidateModels) {
-            setApiTestMsg(`⏳ ${m} 모델 연결 확인 중...`, false);
-            const urlQuery = `https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${encodeURIComponent(raw)}`;
-            let res = await fetchWithTimeout(urlQuery, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: '안녕' }] }] })
-            });
-            if (res.ok) {
-              validModel = m;
-              authMode = 'query';
-              break;
-            }
-            const errJson = await res.json().catch(() => ({}));
-            lastErr = errJson.error?.message || `HTTP ${res.status}`;
-
-            if (res.status === 400 || res.status === 401 || res.status === 403) {
-              const urlHeader = `https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`;
-              let resH = await fetchWithTimeout(urlHeader, {
+          async function tryModels(modelList) {
+            for (const m of modelList) {
+              setApiTestMsg(`⏳ ${m} 모델 연결 확인 중...`, false);
+              const urlQuery = `https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${encodeURIComponent(raw)}`;
+              let res = await fetchWithTimeout(urlQuery, {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json', 'x-goog-api-key': raw },
+                headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: '안녕' }] }] })
               });
-              if (resH.ok) {
+              if (res.ok) {
                 validModel = m;
-                authMode = 'header';
-                break;
+                authMode = 'query';
+                return true;
               }
-              const errJsonH = await resH.json().catch(() => ({}));
-              lastErr = errJsonH.error?.message || `HTTP ${resH.status}`;
+              const errJson = await res.json().catch(() => ({}));
+              lastErr = errJson.error?.message || `HTTP ${res.status}`;
+
+              if (res.status === 400 || res.status === 401 || res.status === 403) {
+                const urlHeader = `https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`;
+                let resH = await fetchWithTimeout(urlHeader, {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json', 'x-goog-api-key': raw },
+                  body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: '안녕' }] }] })
+                });
+                if (resH.ok) {
+                  validModel = m;
+                  authMode = 'header';
+                  return true;
+                }
+                const errJsonH = await resH.json().catch(() => ({}));
+                lastErr = errJsonH.error?.message || `HTTP ${resH.status}`;
+              }
             }
+            return false;
+          }
+
+          if (!(await tryModels(DEFAULT_GEMINI_MODELS))) {
+            setApiTestMsg('⏳ 사용 가능한 최신 Gemini 모델을 자동 탐색 중...', false);
+            let discovered = await discoverGeminiFlashModels(raw, 'query');
+            if (!discovered.length) discovered = await discoverGeminiFlashModels(raw, 'header');
+            const extra = discovered.filter(m => !DEFAULT_GEMINI_MODELS.includes(m));
+            if (extra.length) await tryModels(extra);
           }
 
           if (!validModel) {
@@ -1354,10 +1399,13 @@
           callHistory.push({ role: 'user', parts: [{ text: userText }] });
           if (callHistory.length > 12) callHistory = callHistory.slice(-12);
 
-          const preferred = localStorage.getItem('kyanos_gemini_model') || 'gemini-3.5-flash-lite';
+          const preferred = localStorage.getItem('kyanos_gemini_model') || '';
           const authMode = localStorage.getItem('kyanos_gemini_auth') || 'query';
-          const models = [preferred, 'gemini-3.5-flash-lite', 'gemini-3.5-flash', 'gemini-2.5-flash']
-            .filter((m, idx, arr) => arr.indexOf(m) === idx);
+          const isLegacyModel = !preferred || /^gemini-(1\.|2\.|3\.0|3\.5)/.test(preferred);
+          const models = (isLegacyModel
+            ? [...DEFAULT_GEMINI_MODELS, preferred]
+            : [preferred, ...DEFAULT_GEMINI_MODELS]
+          ).filter((m, idx, arr) => m && arr.indexOf(m) === idx);
 
           const todayStr = new Date().toLocaleDateString('ko-KR', { year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' });
           const roleIntro = currentPersona === 'vivian'
@@ -1366,51 +1414,64 @@
           const sysText = `${roleIntro} 오늘 날짜는 ${todayStr}입니다. 사용자 파이튼 님과 실시간 음성 통화 중입니다. 반드시 사실과 실시간 검색 결과에 근거하여 정확하게 답변하고, 확실하지 않은 정보는 절대 지어내지 말고 확인이 필요하다고 솔직히 말씀드리십시오. 마크다운 기호(*, #, -)를 절대 쓰지 말고, 귀로 듣기 편하게 핵심만 2~4문장의 품격 있고 명료한 한국어 구어체로 답변하십시오.`;
 
           let lastErrMsg = '';
-          for (const modelName of models) {
-            const endpoint = authMode === 'header'
-              ? `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent`
-              : `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(apiKey)}`;
-            const headers = authMode === 'header'
-              ? { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey }
-              : { 'Content-Type': 'application/json' };
+          async function invokeModelList(modelList) {
+            for (const modelName of modelList) {
+              const endpoint = authMode === 'header'
+                ? `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent`
+                : `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(apiKey)}`;
+              const headers = authMode === 'header'
+                ? { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey }
+                : { 'Content-Type': 'application/json' };
 
-            const baseBody = {
-              systemInstruction: { parts: [{ text: sysText }] },
-              contents: callHistory
-            };
+              const baseBody = {
+                systemInstruction: { parts: [{ text: sysText }] },
+                contents: callHistory
+              };
 
-            // 1차: 실시간 Google 검색 그라운딩(할루시네이션 방지) 포함 호출
-            let res = await fetch(endpoint, {
-              method: 'POST',
-              headers,
-              body: JSON.stringify({ ...baseBody, tools: [{ google_search: {} }] })
-            });
+              // 1차: 실시간 Google 검색 그라운딩(할루시네이션 방지) 포함 호출
+              let res = await fetch(endpoint, {
+                method: 'POST',
+                headers,
+                body: JSON.stringify({ ...baseBody, tools: [{ google_search: {} }] })
+              });
 
-            // 검색 도구 미지원 모델/오류 시 일반 호출로 폴백
-            if (!res.ok && res.status === 400) {
-              const errCheck = await res.clone().json().catch(() => ({}));
-              if (/tool|search|grounding/i.test(errCheck.error?.message || '')) {
-                res = await fetch(endpoint, {
-                  method: 'POST',
-                  headers,
-                  body: JSON.stringify(baseBody)
-                });
+              // 검색 도구 미지원 모델/오류 시 일반 호출로 폴백
+              if (!res.ok && res.status === 400) {
+                const errCheck = await res.clone().json().catch(() => ({}));
+                if (/tool|search|grounding/i.test(errCheck.error?.message || '')) {
+                  res = await fetch(endpoint, {
+                    method: 'POST',
+                    headers,
+                    body: JSON.stringify(baseBody)
+                  });
+                }
+              }
+
+              if (res.ok) {
+                localStorage.setItem('kyanos_gemini_model', modelName);
+                const data = await res.json();
+                const reply = data.candidates?.[0]?.content?.parts?.[0]?.text?.trim() || '죄송합니다, 파이튼 님. 응답을 생성하지 못했습니다.';
+                callHistory.push({ role: 'model', parts: [{ text: reply }] });
+                return reply;
+              }
+              const errData = await res.json().catch(() => ({}));
+              lastErrMsg = errData.error?.message || `API 오류 (${res.status})`;
+              if (res.status === 400 && /API key not valid/i.test(lastErrMsg)) {
+                throw new Error('유효하지 않은 API 키입니다. AI Studio에서 우측 복사 아이콘으로 전체 키를 다시 복사해 주십시오.');
               }
             }
+            return null;
+          }
 
-            if (res.ok) {
-              localStorage.setItem('kyanos_gemini_model', modelName);
-              const data = await res.json();
-              const reply = data.candidates?.[0]?.content?.parts?.[0]?.text?.trim() || '죄송합니다, 파이튼 님. 응답을 생성하지 못했습니다.';
-              callHistory.push({ role: 'model', parts: [{ text: reply }] });
-              return reply;
-            }
-            const errData = await res.json().catch(() => ({}));
-            lastErrMsg = errData.error?.message || `API 오류 (${res.status})`;
-            if (res.status === 400 && /API key not valid/i.test(lastErrMsg)) {
-              throw new Error('유효하지 않은 API 키입니다. AI Studio에서 우측 복사 아이콘으로 전체 키를 다시 복사해 주십시오.');
+          let replyText = await invokeModelList(models);
+          if (!replyText) {
+            const discovered = await discoverGeminiFlashModels(apiKey, authMode);
+            const extraModels = discovered.filter(m => !models.includes(m)).slice(0, 3);
+            if (extraModels.length) {
+              replyText = await invokeModelList(extraModels);
             }
           }
+          if (replyText) return replyText;
           throw new Error(lastErrMsg);
         }
 
