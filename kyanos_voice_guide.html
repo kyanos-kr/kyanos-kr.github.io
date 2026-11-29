@@ -335,6 +335,222 @@
       color: #fca5a5;
       border-color: rgba(239, 68, 68, 0.4);
     }
+
+    /* Mode Tabs */
+    .mode-tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 24px;
+      background: rgba(10, 14, 26, 0.65);
+      padding: 6px;
+      border-radius: 12px;
+      border: 1px solid rgba(212, 175, 55, 0.25);
+    }
+    .mode-tab-btn {
+      flex: 1;
+      padding: 12px 16px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: #94a3b8;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.25s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .mode-tab-btn:hover {
+      color: #f8fafc;
+      background: rgba(255, 255, 255, 0.05);
+    }
+    .mode-tab-btn.active {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.25), rgba(37, 99, 235, 0.25));
+      color: var(--gold-bright);
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    }
+    .mode-pane {
+      display: none;
+    }
+    .mode-pane.active {
+      display: block;
+    }
+
+    /* Two-Way Call Mode */
+    .call-zone {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px 0 22px;
+    }
+    .call-main-btn {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      border: 3px solid #6ee7b7;
+      color: #fff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.4rem;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5), 0 0 25px rgba(16, 185, 129, 0.45);
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      outline: none;
+    }
+    .call-main-btn:hover {
+      transform: scale(1.07);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.6), 0 0 35px rgba(16, 185, 129, 0.7);
+    }
+    .call-main-btn.active-call {
+      background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+      border-color: #fca5a5;
+      box-shadow: 0 0 35px rgba(239, 68, 68, 0.75);
+      animation: mic-pulse 1.6s infinite;
+    }
+    .call-state-pill {
+      margin-top: 14px;
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      color: #cbd5e1;
+    }
+    .call-state-pill.listening {
+      background: rgba(16, 185, 129, 0.18);
+      border-color: #34d399;
+      color: #6ee7b7;
+    }
+    .call-state-pill.thinking {
+      background: rgba(234, 179, 8, 0.18);
+      border-color: #facc15;
+      color: #fde047;
+    }
+    .call-state-pill.speaking {
+      background: rgba(56, 189, 248, 0.2);
+      border-color: #38bdf8;
+      color: #7dd3fc;
+    }
+    .call-controls-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 12px;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .mini-ctrl-btn {
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.08);
+      color: #e2e8f0;
+      transition: all 0.2s;
+    }
+    .mini-ctrl-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+    .mini-ctrl-btn.stop-tts {
+      background: rgba(239, 68, 68, 0.2);
+      border-color: rgba(239, 68, 68, 0.5);
+      color: #fca5a5;
+      display: none;
+    }
+    .mini-ctrl-btn.stop-tts.visible {
+      display: inline-flex;
+    }
+
+    /* Call Chat Log */
+    .call-log-box {
+      background: rgba(10, 14, 26, 0.85);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      border-radius: 12px;
+      padding: 16px;
+      height: 260px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .call-msg {
+      max-width: 85%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.94rem;
+      line-height: 1.55;
+      word-break: keep-all;
+    }
+    .call-msg.user {
+      align-self: flex-end;
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.25), rgba(180, 138, 28, 0.2));
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      color: #fef9c3;
+    }
+    .call-msg.meti {
+      align-self: flex-start;
+      background: rgba(30, 41, 59, 0.9);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #f1f5f9;
+    }
+    .call-msg-sender {
+      font-size: 0.72rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+      opacity: 0.85;
+    }
+    .call-msg.user .call-msg-sender { color: #fde047; }
+    .call-msg.meti .call-msg-sender { color: #38bdf8; }
+
+    /* API Key Settings Bar */
+    .api-config-box {
+      margin-top: 14px;
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 10px;
+      padding: 12px 16px;
+    }
+    .api-config-summary {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #94a3b8;
+    }
+    .api-config-body {
+      display: none;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(148, 163, 184, 0.2);
+    }
+    .api-config-body.open {
+      display: block;
+    }
+    .api-input-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .api-input {
+      flex: 1;
+      padding: 8px 12px;
+      border-radius: 6px;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      background: rgba(10, 14, 26, 0.9);
+      color: #f8fafc;
+      font-size: 0.85rem;
+      outline: none;
+    }
     .toast-msg {
       text-align: center;
       font-size: 0.85rem;
@@ -471,65 +687,118 @@
           <span style="font-size: 2rem;">🎙️</span>
           <div>
             <h1 class="studio-title">파이튼 <span>보이스 스튜디오</span></h1>
-            <p style="font-size: 0.85rem; color: #a5b4cb; margin-top: 3px;">국왕 파이튼 전용 초정밀 실시간 음성 구술·집필 엔진 (KyanosFlow v1.0)</p>
+            <p style="font-size: 0.85rem; color: #a5b4cb; margin-top: 3px;">국왕 파이튼 전용 양방향 초지능 통화 · 구술 집필 엔진</p>
           </div>
         </div>
         <span class="badge-sovereign">👑 파이튼 국왕 직속</span>
       </div>
 
-      <!-- Mic Area -->
-      <div class="mic-zone">
-        <button class="mic-main-btn" id="micMainBtn" title="마이크 클릭하여 구술 시작" type="button">
-          🎙️
+      <!-- Mode Switcher Tabs -->
+      <div class="mode-tabs">
+        <button class="mode-tab-btn active" data-tab="callPane" type="button">
+          📞 양방향 음성 통화 (메티 핫라인)
         </button>
-        <div class="mic-status-text" id="micStatusText">마이크를 누르고 편히 구술하십시오</div>
-        <div class="mic-sub-text" id="micSubText">한국어 음성을 실시간으로 정확하게 텍스트로 완성해 올립니다.</div>
+        <button class="mode-tab-btn" data-tab="dictationPane" type="button">
+          📝 구술 집필 · 웹 검색
+        </button>
       </div>
 
-      <!-- Text Editor Area -->
-      <div class="editor-box">
-        <div class="editor-header">
-          <span>📝 실시간 구술 원고 작성창</span>
-          <span class="char-badge" id="charCountBadge">0자</span>
+      <!-- Pane 1: Two-Way Voice Call Mode -->
+      <div class="mode-pane active" id="callPane">
+        <div class="call-zone">
+          <button class="call-main-btn" id="callToggleBtn" title="클릭하여 메티와 양방향 음성 통화 시작" type="button">
+            📞
+          </button>
+          <div class="call-state-pill" id="callStatePill">대기 중 — 통화 버튼을 눌러 말씀하십시오</div>
+          <div class="call-controls-row">
+            <button class="mini-ctrl-btn stop-tts" id="stopTtsBtn" type="button">⏹ 메티 말 멈추기</button>
+            <button class="mini-ctrl-btn" id="copyCallLogBtn" type="button">📋 대화록 복사</button>
+            <button class="mini-ctrl-btn" id="clearCallLogBtn" type="button">🧹 대화 비우기</button>
+          </div>
         </div>
-        <textarea class="voice-textarea" id="voiceTextarea" placeholder="마이크 버튼을 누르고 말씀하시면 여기에 실시간으로 글이 작성됩니다. 작성이 끝난 후 [📋 전체 복사]를 눌러 한글 2024나 블로그에 바로 붙여넣으십시오..."></textarea>
-      </div>
 
-      <!-- Action Toolbar -->
-      <div class="toolbar-actions">
-        <button class="tool-btn copy" id="copyBtn" type="button">
-          📋 전체 복사 (한글 2024 / 메모장 Ctrl+V)
-        </button>
-        <button class="tool-btn save" id="saveTxtBtn" type="button">
-          💾 TXT 저장
-        </button>
-        <button class="tool-btn clear" id="clearBtn" type="button">
-          🧹 비우기
-        </button>
-      </div>
-
-      <!-- Search & AI Answer Panel -->
-      <div class="search-panel">
-        <div class="search-panel-header">
-          <span>🔎 구술 내용으로 즉시 검색 &amp; AI 답변 받기</span>
-          <span class="search-panel-tip">글 일부를 드래그하면 선택 부분만 검색합니다</span>
+        <div class="call-log-box" id="callLogBox">
+          <div class="call-msg meti">
+            <div class="call-msg-sender">메티 (Meti) · 국무총리</div>
+            <div>안녕하십니까, 파이튼 님. 초록색 통화 버튼을 누르시면 실시간 양방향 음성 통화가 시작됩니다. 말씀이 끝나면 제가 목소리로 직접 보고드리고, 이어서 다음 말씀을 경청하겠습니다.</div>
+          </div>
         </div>
-        <div class="search-grid">
-          <button class="search-btn ai-perplexity" data-engine="perplexity" type="button">
-            ✨ AI 답변 (Perplexity)
+
+        <!-- Optional Gemini API Key Connection (Stored locally in browser only) -->
+        <div class="api-config-box">
+          <div class="api-config-summary" id="apiConfigToggle">
+            <span>⚙️ 초지능 두뇌 연결 상태: <strong id="apiStatusLabel" style="color: #fde047;">기본 비서 모드 (API 키 미연결)</strong></span>
+            <span style="color: #38bdf8;">설정 열기 ▾</span>
+          </div>
+          <div class="api-config-body" id="apiConfigBody">
+            <p style="font-size: 0.78rem; color: #94a3b8; line-height: 1.5;">
+              파이튼 님의 Gemini API 키를 아래에 한 번만 저장해 두시면, 메티가 문맥을 기억하며 모든 질문에 실시간 초지능 음성으로 대답합니다. (키는 파이튼 님 PC 브라우저 내부에만 안전하게 저장되며 외부로 유출되지 않습니다.)
+            </p>
+            <div class="api-input-row">
+              <input type="password" class="api-input" id="geminiApiKeyInput" placeholder="Gemini API 키 입력 (AIza...)">
+              <button class="mini-ctrl-btn" id="saveApiKeyBtn" type="button" style="background: #2563eb; color: #fff; border-color: #3b82f6;">저장</button>
+              <button class="mini-ctrl-btn" id="clearApiKeyBtn" type="button">해제</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pane 2: Dictation & Web Search Mode -->
+      <div class="mode-pane" id="dictationPane">
+        <!-- Mic Area -->
+        <div class="mic-zone">
+          <button class="mic-main-btn" id="micMainBtn" title="마이크 클릭하여 구술 시작" type="button">
+            🎙️
           </button>
-          <button class="search-btn ai-chatgpt" data-engine="chatgpt" type="button">
-            🤖 ChatGPT 질문
+          <div class="mic-status-text" id="micStatusText">마이크를 누르고 편히 구술하십시오</div>
+          <div class="mic-sub-text" id="micSubText">한국어 음성을 실시간으로 정확하게 텍스트로 완성해 올립니다.</div>
+        </div>
+
+        <!-- Text Editor Area -->
+        <div class="editor-box">
+          <div class="editor-header">
+            <span>📝 실시간 구술 원고 작성창</span>
+            <span class="char-badge" id="charCountBadge">0자</span>
+          </div>
+          <textarea class="voice-textarea" id="voiceTextarea" placeholder="마이크 버튼을 누르고 말씀하시면 여기에 실시간으로 글이 작성됩니다. 작성이 끝난 후 [📋 전체 복사]를 눌러 한글 2024나 블로그에 바로 붙여넣으십시오..."></textarea>
+        </div>
+
+        <!-- Action Toolbar -->
+        <div class="toolbar-actions">
+          <button class="tool-btn copy" id="copyBtn" type="button">
+            📋 전체 복사 (한글 2024 / 메모장 Ctrl+V)
           </button>
-          <button class="search-btn google" data-engine="google" type="button">
-            🔍 구글 검색
+          <button class="tool-btn save" id="saveTxtBtn" type="button">
+            💾 TXT 저장
           </button>
-          <button class="search-btn naver" data-engine="naver" type="button">
-            🟢 네이버 검색
+          <button class="tool-btn clear" id="clearBtn" type="button">
+            🧹 비우기
           </button>
-          <button class="search-btn youtube" data-engine="youtube" type="button">
-            🎬 유튜브 검색
-          </button>
+        </div>
+
+        <!-- Search & AI Answer Panel -->
+        <div class="search-panel">
+          <div class="search-panel-header">
+            <span>🔎 구술 내용으로 즉시 검색 &amp; AI 답변 받기</span>
+            <span class="search-panel-tip">글 일부를 드래그하면 선택 부분만 검색합니다</span>
+          </div>
+          <div class="search-grid">
+            <button class="search-btn ai-perplexity" data-engine="perplexity" type="button">
+              ✨ AI 답변 (Perplexity)
+            </button>
+            <button class="search-btn ai-chatgpt" data-engine="chatgpt" type="button">
+              🤖 ChatGPT 질문
+            </button>
+            <button class="search-btn google" data-engine="google" type="button">
+              🔍 구글 검색
+            </button>
+            <button class="search-btn naver" data-engine="naver" type="button">
+              🟢 네이버 검색
+            </button>
+            <button class="search-btn youtube" data-engine="youtube" type="button">
+              🎬 유튜브 검색
+            </button>
+          </div>
         </div>
       </div>
 
@@ -768,6 +1037,293 @@
         micStatus.style.color = '#fde047';
         micSub.textContent = '구술하신 원고가 완성되었습니다. [전체 복사]로 활용하십시오.';
       };
+
+      // ========================================================
+      // Mode Switcher & Two-Way Voice Call (Meti Hotline)
+      // ========================================================
+      const tabBtns = document.querySelectorAll('.mode-tab-btn');
+      const modePanes = document.querySelectorAll('.mode-pane');
+      const callToggleBtn = document.getElementById('callToggleBtn');
+      const callStatePill = document.getElementById('callStatePill');
+      const stopTtsBtn = document.getElementById('stopTtsBtn');
+      const copyCallLogBtn = document.getElementById('copyCallLogBtn');
+      const clearCallLogBtn = document.getElementById('clearCallLogBtn');
+      const callLogBox = document.getElementById('callLogBox');
+
+      const apiConfigToggle = document.getElementById('apiConfigToggle');
+      const apiConfigBody = document.getElementById('apiConfigBody');
+      const apiStatusLabel = document.getElementById('apiStatusLabel');
+      const geminiApiKeyInput = document.getElementById('geminiApiKeyInput');
+      const saveApiKeyBtn = document.getElementById('saveApiKeyBtn');
+      const clearApiKeyBtn = document.getElementById('clearApiKeyBtn');
+
+      const API_KEY_STORAGE = 'kyanos_gemini_api_key';
+      let isCallActive = false;
+      let isSpeaking = false;
+      let callHistory = [];
+
+      function refreshApiStatus() {
+        const key = localStorage.getItem(API_KEY_STORAGE) || '';
+        if (key) {
+          apiStatusLabel.textContent = '초지능 연결 완료 (Gemini)';
+          apiStatusLabel.style.color = '#34d399';
+          geminiApiKeyInput.value = key;
+        } else {
+          apiStatusLabel.textContent = '기본 비서 모드 (API 키 미연결)';
+          apiStatusLabel.style.color = '#fde047';
+          geminiApiKeyInput.value = '';
+        }
+      }
+      refreshApiStatus();
+
+      apiConfigToggle.addEventListener('click', () => {
+        apiConfigBody.classList.toggle('open');
+      });
+
+      saveApiKeyBtn.addEventListener('click', () => {
+        const val = geminiApiKeyInput.value.trim();
+        if (!val) {
+          showToast('API 키를 입력해 주십시오.');
+          return;
+        }
+        localStorage.setItem(API_KEY_STORAGE, val);
+        refreshApiStatus();
+        apiConfigBody.classList.remove('open');
+        showToast('🔑 Gemini API 키가 브라우저에 안전하게 저장되었습니다.');
+      });
+
+      clearApiKeyBtn.addEventListener('click', () => {
+        localStorage.removeItem(API_KEY_STORAGE);
+        refreshApiStatus();
+        showToast('API 키 연결이 해제되었습니다.');
+      });
+
+      function setCallState(mode, text) {
+        callStatePill.className = 'call-state-pill' + (mode ? ' ' + mode : '');
+        callStatePill.textContent = text;
+      }
+
+      function appendCallMessage(role, text) {
+        const msgDiv = document.createElement('div');
+        msgDiv.className = `call-msg ${role === 'user' ? 'user' : 'meti'}`;
+        const sender = document.createElement('div');
+        sender.className = 'call-msg-sender';
+        sender.textContent = role === 'user' ? '👑 파이튼 님' : '메티 (Meti) · 국무총리';
+        const body = document.createElement('div');
+        body.textContent = text;
+        msgDiv.appendChild(sender);
+        msgDiv.appendChild(body);
+        callLogBox.appendChild(msgDiv);
+        callLogBox.scrollTop = callLogBox.scrollHeight;
+      }
+
+      function getKoreanVoice() {
+        const voices = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
+        const koVoices = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith('ko'));
+        return koVoices.find(v => /sunhi|heami|google/i.test(v.name)) || koVoices[0] || null;
+      }
+      if (window.speechSynthesis && window.speechSynthesis.onvoiceschanged !== undefined) {
+        window.speechSynthesis.onvoiceschanged = getKoreanVoice;
+      }
+
+      const callRecog = new SpeechRecognition();
+      callRecog.lang = 'ko-KR';
+      callRecog.interimResults = false;
+      callRecog.continuous = false;
+
+      function startCallListening() {
+        if (!isCallActive || isSpeaking) return;
+        setCallState('listening', '🟢 경청 중... 편히 말씀하십시오');
+        try {
+          callRecog.start();
+        } catch (e) {
+          // ignore already-started errors
+        }
+      }
+
+      function endCall(announce) {
+        isCallActive = false;
+        isSpeaking = false;
+        callToggleBtn.classList.remove('active-call');
+        callToggleBtn.textContent = '📞';
+        stopTtsBtn.classList.remove('visible');
+        try { callRecog.abort(); } catch (e) {}
+        if (window.speechSynthesis) window.speechSynthesis.cancel();
+        setCallState('', announce || '통화 종료 — 다시 누르시면 통화가 시작됩니다');
+      }
+
+      function speakReply(text, shouldResumeAfter = true) {
+        const cleanText = text.replace(/[*#_`~]/g, '').trim();
+        if (!window.speechSynthesis) {
+          if (shouldResumeAfter && isCallActive) startCallListening();
+          return;
+        }
+        window.speechSynthesis.cancel();
+        isSpeaking = true;
+        stopTtsBtn.classList.add('visible');
+        setCallState('speaking', '🔊 메티가 음성으로 보고 중...');
+
+        const utter = new SpeechSynthesisUtterance(cleanText);
+        utter.lang = 'ko-KR';
+        utter.rate = 1.05;
+        const koVoice = getKoreanVoice();
+        if (koVoice) utter.voice = koVoice;
+
+        utter.onend = () => {
+          isSpeaking = false;
+          stopTtsBtn.classList.remove('visible');
+          if (shouldResumeAfter && isCallActive) {
+            setTimeout(startCallListening, 250);
+          }
+        };
+        utter.onerror = () => {
+          isSpeaking = false;
+          stopTtsBtn.classList.remove('visible');
+          if (shouldResumeAfter && isCallActive) {
+            setTimeout(startCallListening, 300);
+          }
+        };
+        window.speechSynthesis.speak(utter);
+      }
+
+      async function generateMetiReply(userText) {
+        const apiKey = localStorage.getItem(API_KEY_STORAGE);
+        if (apiKey) {
+          callHistory.push({ role: 'user', parts: [{ text: userText }] });
+          if (callHistory.length > 12) callHistory = callHistory.slice(-12);
+
+          const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+          const res = await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              systemInstruction: {
+                parts: [{
+                  text: '당신은 키아노스 정부의 국무총리 메티(Meti)입니다. 사용자 파이튼 님과 실시간 음성 통화 중입니다. 마크다운 기호(*, #, -)를 절대 쓰지 말고, 귀로 듣기 편하게 핵심만 2~4문장의 품격 있고 명료한 한국어 구어체로 답변하십시오.'
+                }]
+              },
+              contents: callHistory
+            })
+          });
+
+          if (!res.ok) {
+            const errData = await res.json().catch(() => ({}));
+            throw new Error(errData.error?.message || `API 오류 (${res.status})`);
+          }
+          const data = await res.json();
+          const reply = data.candidates?.[0]?.content?.parts?.[0]?.text?.trim() || '죄송합니다, 파이튼 님. 응답을 생성하지 못했습니다.';
+          callHistory.push({ role: 'model', parts: [{ text: reply }] });
+          return reply;
+        }
+
+        // Fallback Built-in Assistant Mode (No API Key)
+        const now = new Date();
+        if (/몇\s*시|시간/.test(userText)) {
+          return `파이튼 님, 현재 시각은 ${now.getHours()}시 ${now.getMinutes()}분입니다.`;
+        }
+        if (/오늘|날짜|며칠|요일/.test(userText)) {
+          const days = ['일', '월', '화', '수', '목', '금', '토'];
+          return `오늘은 ${now.getFullYear()}년 ${now.getMonth() + 1}월 ${now.getDate()}일 ${days[now.getDay()]}요일입니다.`;
+        }
+        if (/안녕|반가|메티/.test(userText) && userText.length < 15) {
+          return '네, 파이튼 님! 메티가 경청하고 있습니다. 무엇을 도와드릴까요?';
+        }
+        return `파이튼 님, 말씀하신 "${userText}" 내용을 잘 들었습니다. 현재 기본 비서 모드여서 심층 답변을 위해 아래 설정에서 Gemini API 키를 연결해 주시면 모든 질문에 즉각 음성으로 대답해 올리겠습니다.`;
+      }
+
+      callRecog.onresult = async (event) => {
+        const transcript = event.results?.[0]?.[0]?.transcript?.trim();
+        if (!transcript) {
+          if (isCallActive) startCallListening();
+          return;
+        }
+        appendCallMessage('user', transcript);
+
+        if (/^(통화\s*종료|전화\s*끊어|종료해|그만할게|수고했어)$/.test(transcript.replace(/[.!?]/g, '').trim())) {
+          const bye = '알겠습니다, 파이튼 님. 통화를 종료하겠습니다. 언제든 다시 불러주십시오.';
+          appendCallMessage('meti', bye);
+          isCallActive = false;
+          callToggleBtn.classList.remove('active-call');
+          callToggleBtn.textContent = '📞';
+          setCallState('', '통화 종료');
+          speakReply(bye, false);
+          return;
+        }
+
+        setCallState('thinking', '🟡 메티가 답변을 정리하고 있습니다...');
+        try {
+          const reply = await generateMetiReply(transcript);
+          appendCallMessage('meti', reply);
+          if (isCallActive) speakReply(reply, true);
+        } catch (err) {
+          const errMsg = `연결에 문제가 발생했습니다: ${err.message}. API 키를 확인해 주십시오.`;
+          appendCallMessage('meti', errMsg);
+          if (isCallActive) speakReply(errMsg, true);
+        }
+      };
+
+      callRecog.onerror = (e) => {
+        if (!isCallActive || isSpeaking) return;
+        if (e.error === 'no-speech' || e.error === 'aborted') {
+          setTimeout(startCallListening, 250);
+          return;
+        }
+        setCallState('', `마이크 일시 오류 (${e.error}) — 통화 버튼을 다시 눌러주십시오`);
+        endCall();
+      };
+
+      callRecog.onend = () => {
+        if (isCallActive && !isSpeaking && callStatePill.classList.contains('listening')) {
+          setTimeout(startCallListening, 250);
+        }
+      };
+
+      callToggleBtn.addEventListener('click', () => {
+        if (isCallActive) {
+          endCall();
+        } else {
+          if (isRecording) recognition.stop();
+          isCallActive = true;
+          callToggleBtn.classList.add('active-call');
+          callToggleBtn.textContent = '📵';
+          startCallListening();
+        }
+      });
+
+      stopTtsBtn.addEventListener('click', () => {
+        if (window.speechSynthesis) window.speechSynthesis.cancel();
+        isSpeaking = false;
+        stopTtsBtn.classList.remove('visible');
+        if (isCallActive) startCallListening();
+      });
+
+      copyCallLogBtn.addEventListener('click', () => {
+        const lines = Array.from(callLogBox.querySelectorAll('.call-msg')).map(el => el.innerText.replace(/\n+/g, ': '));
+        if (!lines.length) return;
+        navigator.clipboard.writeText(lines.join('\n\n')).then(() => {
+          showToast('📋 통화 대화록이 클립보드에 복사되었습니다.');
+        });
+      });
+
+      clearCallLogBtn.addEventListener('click', () => {
+        callHistory = [];
+        callLogBox.innerHTML = '';
+        appendCallMessage('meti', '대화록이 초기화되었습니다. 편히 말씀해 주십시오.');
+        showToast('🧹 통화 대화록이 비워졌습니다.');
+      });
+
+      tabBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const targetId = btn.getAttribute('data-tab');
+          tabBtns.forEach(b => b.classList.remove('active'));
+          modePanes.forEach(p => p.classList.remove('active'));
+          btn.classList.add('active');
+          document.getElementById(targetId).classList.add('active');
+
+          if (targetId !== 'callPane' && isCallActive) endCall();
+          if (targetId !== 'dictationPane' && isRecording) recognition.stop();
+        });
+      });
     })();
   </script>
 
