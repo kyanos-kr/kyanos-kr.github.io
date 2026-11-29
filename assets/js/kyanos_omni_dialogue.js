@@ -520,8 +520,8 @@
       actionCard.innerHTML = `
         <div class="omni-action-title">${topMatch.title}</div>
         <div class="omni-action-desc">${topMatch.desc}</div>
-        <a href="${topMatch.url}" class="omni-action-btn" target="${topMatch.url.startsWith('http') ? '_blank' : '_self'}">
-          해당 서비스로 이동 ➔
+        <a href="${topMatch.url}" class="omni-action-btn" target="_blank" rel="noopener noreferrer">
+          해당 서비스로 이동 ↗
         </a>
       `;
 
