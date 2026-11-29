@@ -1213,7 +1213,10 @@
       function getKoreanVoice() {
         const voices = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
         const koVoices = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith('ko'));
-        return koVoices.find(v => /sunhi|heami|google/i.test(v.name)) || koVoices[0] || null;
+        // 1순위: 중후한 한국어 남성 보이스 (Edge InJoon, Hyunsu, BongJin, Gookmin 등)
+        const maleVoice = koVoices.find(v => /injoon|hyunsu|bongjin|gookmin|male|남성/i.test(v.name));
+        if (maleVoice) return maleVoice;
+        return koVoices[0] || null;
       }
       if (window.speechSynthesis && window.speechSynthesis.onvoiceschanged !== undefined) {
         window.speechSynthesis.onvoiceschanged = getKoreanVoice;
@@ -1258,9 +1261,15 @@
 
         const utter = new SpeechSynthesisUtterance(cleanText);
         utter.lang = 'ko-KR';
-        utter.rate = 1.05;
+        utter.rate = 1.03;
         const koVoice = getKoreanVoice();
-        if (koVoice) utter.voice = koVoice;
+        if (koVoice) {
+          utter.voice = koVoice;
+          const isFemaleFallback = /sunhi|heami|seoyeon|yuna|female/i.test(koVoice.name);
+          utter.pitch = isFemaleFallback ? 0.82 : 0.96;
+        } else {
+          utter.pitch = 0.9;
+        }
 
         utter.onend = () => {
           isSpeaking = false;
