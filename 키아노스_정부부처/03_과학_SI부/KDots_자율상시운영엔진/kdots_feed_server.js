@@ -39,6 +39,8 @@ function logServer(msg) {
 function buildCorsHeaders(req) {
   const origin = req && req.headers ? req.headers.origin : '';
   const allowed =
+    origin === 'https://kyanos.kr' ||
+    origin === 'https://www.kyanos.kr' ||
     origin === 'https://kyanos-kr.github.io' ||
     origin === 'null' ||
     /^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/.test(origin || '');
