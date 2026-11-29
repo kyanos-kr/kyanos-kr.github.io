@@ -448,10 +448,15 @@
       </div>
     </a>
 
-    <!-- 일일 1곡 한계 보호 뱃지 -->
-    <div class="quota-badge" id="quotaBadge">
-      <div class="dot"></div>
-      <span id="quotaText">오늘의 국정 창작: <strong>1곡 생성 가능</strong> (시스템 자원 보호 모드)</span>
+    <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+      <a href="music_player.html" class="quota-badge" style="text-decoration:none; color:#fde68a; font-weight:600; background:rgba(245,158,11,0.18);">
+        🎸 전곡 코드·시 악보 음악실 (23곡) ↗
+      </a>
+      <!-- 일일 1곡 한계 보호 뱃지 -->
+      <div class="quota-badge" id="quotaBadge">
+        <div class="dot"></div>
+        <span id="quotaText">오늘의 국정 창작: <strong>1곡 생성 가능</strong> (시스템 자원 보호 모드)</span>
+      </div>
     </div>
   </header>
 
@@ -894,7 +899,10 @@
       </div>
     </div>
 
-    <div style="width: 280px; display: flex; justify-content: flex-end; align-items: center; gap: 12px;">
+    <div style="width: 340px; display: flex; justify-content: flex-end; align-items: center; gap: 10px;">
+      <a id="chordViewBtn" href="music_player.html?track=autumn" class="style-chip" style="color: #fde68a; text-decoration: none; border-color: var(--accent); background: rgba(245, 158, 11, 0.18); font-weight: 600;">
+        🎸 코드·악보 보기
+      </a>
       <a id="downloadBtn" href="assets/music/autumn_and_cup_of_tea.mp3" download class="style-chip" style="color: var(--accent); text-decoration: none; border-color: var(--accent);">
         💾 음원 다운로드
       </a>
@@ -1050,6 +1058,8 @@
       document.getElementById("currArtist").innerText = t.artist;
       document.getElementById("currCover").innerText = t.icon;
       document.getElementById("downloadBtn").href = t.src;
+      const chordBtn = document.getElementById("chordViewBtn");
+      if (chordBtn) chordBtn.href = `music_player.html?track=${key}`;
 
       document.querySelectorAll(".track-card").forEach(c => c.classList.remove("active"));
       const targetCard = document.querySelector(`.track-card[data-key="${key}"]`);

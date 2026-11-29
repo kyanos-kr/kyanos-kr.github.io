@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>가을 그리고 차 한잔 | 키아노스 국립음악창작원</title>
+  <title>키아노스 국립음악창작원 | 전곡 기타 코드 & 시 원문 음악실</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Montserrat:wght@300;400;500;600;700&family=Noto+Serif+KR:wght@300;400;600;700;900&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
@@ -37,18 +37,20 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 2rem 1rem;
+      padding: 2rem 1rem 3.5rem;
     }
 
     header {
       width: 100%;
-      max-width: 1100px;
+      max-width: 1180px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
       padding-bottom: 1.5rem;
       border-bottom: 1px solid var(--border-color);
-      margin-bottom: 2.5rem;
+      margin-bottom: 1.8rem;
     }
 
     .brand-group {
@@ -103,9 +105,122 @@
       border-color: var(--gold);
     }
 
+    /* 전곡 선택 네비게이션 바 */
+    .track-selector-bar {
+      width: 100%;
+      max-width: 1180px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      padding: 1rem 1.4rem;
+      margin-bottom: 2rem;
+      backdrop-filter: blur(14px);
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .selector-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .selector-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .selector-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      max-width: 680px;
+    }
+
+    .nav-step-btn {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid var(--border-color);
+      color: var(--gold-light);
+      padding: 8px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      font-family: inherit;
+    }
+
+    .nav-step-btn:hover {
+      background: var(--gold);
+      color: #070b14;
+    }
+
+    .track-dropdown {
+      flex: 1;
+      background: rgba(7, 13, 25, 0.9);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 9px 14px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-family: inherit;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .track-dropdown:focus {
+      border-color: var(--gold);
+    }
+
+    .track-chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      padding-top: 0.7rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .track-chip {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #cbd5e1;
+      padding: 5px 12px;
+      border-radius: 16px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .track-chip:hover {
+      border-color: var(--gold);
+      color: var(--gold-light);
+      background: rgba(245, 158, 11, 0.12);
+    }
+
+    .track-chip.active {
+      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 100%);
+      color: #070b14;
+      font-weight: 700;
+      border-color: var(--gold);
+      box-shadow: 0 2px 10px rgba(245, 158, 11, 0.35);
+    }
+
     .player-container {
       width: 100%;
-      max-width: 1100px;
+      max-width: 1180px;
       display: grid;
       grid-template-columns: 420px 1fr;
       gap: 2.5rem;
@@ -125,7 +240,7 @@
       align-items: center;
       text-align: center;
       position: sticky;
-      top: 2rem;
+      top: 1.5rem;
     }
 
     .cover-art-wrap {
@@ -138,6 +253,9 @@
       margin-bottom: 1.8rem;
       position: relative;
       transition: transform 0.5s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .cover-art-img {
@@ -148,13 +266,20 @@
       transition: transform 0.8s ease;
     }
 
-    .playing .cover-art-img {
-      transform: scale(1.04);
+    .cover-art-icon {
+      font-size: 5.5rem;
+      filter: drop-shadow(0 8px 20px rgba(0,0,0,0.6));
+      transition: transform 0.6s ease;
+    }
+
+    .playing .cover-art-img,
+    .playing .cover-art-icon {
+      transform: scale(1.06);
     }
 
     .song-title {
       font-family: 'Noto Serif KR', serif;
-      font-size: 1.6rem;
+      font-size: 1.5rem;
       font-weight: 700;
       color: #fff;
       margin-bottom: 0.35rem;
@@ -163,7 +288,7 @@
 
     .song-subtitle {
       font-family: 'Cinzel', serif;
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       color: var(--gold-light);
       letter-spacing: 0.1em;
       margin-bottom: 0.8rem;
@@ -177,7 +302,47 @@
       border: 1px solid rgba(245, 158, 11, 0.3);
       padding: 4px 12px;
       border-radius: 12px;
-      margin-bottom: 1.6rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .track-switcher {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 1.2rem;
+      width: 100%;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .switcher-btn {
+      background: rgba(255,255,255,0.1);
+      color: #cbd5e1;
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 6px 14px;
+      border-radius: 16px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.2s ease;
+    }
+
+    .switcher-btn.active {
+      background: linear-gradient(135deg, #f59e0b, #d4af37);
+      color: #070b14;
+      border: none;
+      font-weight: 700;
+    }
+
+    .no-audio-notice {
+      width: 100%;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px dashed rgba(56, 189, 248, 0.4);
+      color: #bae6fd;
+      padding: 12px 16px;
+      border-radius: 14px;
+      font-size: 0.84rem;
+      line-height: 1.6;
+      margin-bottom: 1rem;
     }
 
     /* Audio Timeline */
@@ -285,7 +450,7 @@
       padding: 2.2rem;
       backdrop-filter: blur(16px);
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
-      min-height: 600px;
+      min-height: 620px;
     }
 
     .tab-header {
@@ -294,6 +459,7 @@
       border-bottom: 1px solid rgba(255, 255, 255, 0.1);
       padding-bottom: 1rem;
       margin-bottom: 1.8rem;
+      flex-wrap: wrap;
     }
 
     .tab-btn {
@@ -334,19 +500,6 @@
       margin-bottom: 1.8rem;
     }
 
-    .section-tag {
-      display: inline-block;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      color: var(--amber);
-      background: rgba(245, 158, 11, 0.12);
-      padding: 3px 10px;
-      border-radius: 6px;
-      margin-bottom: 0.6rem;
-      font-family: 'Cinzel', serif;
-    }
-
     .lyrics-lines {
       font-family: 'Noto Serif KR', serif;
       font-size: 1.05rem;
@@ -363,8 +516,8 @@
       border-radius: 12px;
       margin-bottom: 1.4rem;
       font-family: 'Consolas', 'Courier New', monospace;
-      font-size: 1.05rem;
-      line-height: 2.0;
+      font-size: 1.02rem;
+      line-height: 1.95;
       white-space: pre-wrap;
       word-break: break-word;
       overflow-x: auto;
@@ -378,15 +531,15 @@
     .info-box {
       background: rgba(10, 75, 140, 0.15);
       border: 1px solid rgba(0, 210, 255, 0.25);
-      padding: 1.2rem;
+      padding: 1.1rem 1.3rem;
       border-radius: 12px;
-      margin-bottom: 1.8rem;
+      margin-bottom: 1.6rem;
       font-size: 0.88rem;
       line-height: 1.7;
       color: #cbd5e1;
     }
 
-    @media (max-width: 900px) {
+    @media (max-width: 940px) {
       .player-container {
         grid-template-columns: 1fr;
       }
@@ -405,60 +558,80 @@
       <div class="emblem-badge">🎶</div>
       <div>
         <div class="brand-title">KYANOS SOUND PAVILION</div>
-        <div class="brand-sub">교육·문화부 산하 블루로즈 국립음악창작원</div>
+        <div class="brand-sub">교육·문화부 산하 블루로즈 국립음악창작원 · 전곡 악보 &amp; 원작 시 음악실</div>
       </div>
     </a>
-    <div style="display:flex; gap:10px; align-items:center;">
-      <a href="music_studio.html" class="back-btn" style="background:linear-gradient(135deg, rgba(245, 158, 11, 0.25), rgba(212, 175, 55, 0.15)); border-color:var(--gold); color:var(--gold-light); font-weight:600;">🎶 전곡 라이브러리 (21곡 감상실) ↗</a>
-      <a href="main.html#gov-edu" class="back-btn">← 메인 포털로 복귀</a>
+    <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+      <a href="music_studio.html" class="back-btn" style="background:linear-gradient(135deg, rgba(245, 158, 11, 0.25), rgba(212, 175, 55, 0.15)); border-color:var(--gold); color:var(--gold-light); font-weight:600;">🎛️ AI 스튜디오 감상실 ↗</a>
+      <a href="gov_culture.html" class="back-btn">🏛️ 교육·문화부로 복귀</a>
+      <a href="main.html#gov-edu" class="back-btn">← 메인 포털</a>
     </div>
   </header>
+
+  <!-- 전곡 네비게이션 바 -->
+  <section class="track-selector-bar">
+    <div class="selector-top-row">
+      <div class="selector-label">
+        <span>🎼 국립음악창작원 전곡 아카이브</span>
+        <span id="trackCounterBadge" style="background:rgba(245,158,11,0.18); border:1px solid rgba(245,158,11,0.4); padding:2px 10px; border-radius:12px; font-size:0.75rem; color:var(--amber);">1 / 23</span>
+      </div>
+      <div class="selector-controls">
+        <button class="nav-step-btn" onclick="prevSong()">⏮ 이전 곡</button>
+        <select id="trackDropdown" class="track-dropdown" onchange="selectSong(this.value)"></select>
+        <button class="nav-step-btn" onclick="nextSong()">다음 곡 ⏭</button>
+      </div>
+    </div>
+    <div class="track-chips-wrap" id="trackChipsWrap"></div>
+  </section>
 
   <!-- Main Container -->
   <div class="player-container">
 
     <!-- Left: Player Column -->
     <div class="disc-card" id="discCard">
-      <div class="cover-art-wrap">
-        <img src="assets/music/autumn_tea_cover.jpg" alt="가을 그리고 차 한잔 앨범 커버" class="cover-art-img" id="coverImg">
+      <div class="cover-art-wrap" id="coverWrap">
+        <img src="assets/music/autumn_tea_cover.jpg" alt="앨범 커버" class="cover-art-img" id="coverImg">
       </div>
 
-      <h1 class="song-title">가을 그리고 차 한잔</h1>
-      <div class="song-subtitle">AUTUMN AND A CUP OF TEA</div>
-      <div class="credit-badge">작사: 파이튼 | 내레이션 믹싱 & 편곡: 앤트</div>
+      <h1 class="song-title" id="songTitle">가을 그리고 차 한잔</h1>
+      <div class="song-subtitle" id="songSubtitle">AUTUMN AND A CUP OF TEA</div>
+      <div class="credit-badge" id="creditBadge">작사: 파이튼 | 내레이션 믹싱 &amp; 편곡: 앤트</div>
 
-      <!-- Track Switcher -->
-      <div style="display:flex; gap:8px; margin-bottom:1.2rem; width:100%; justify-content:center;">
-        <button id="trackKoreanBtn" style="background:linear-gradient(135deg, #f59e0b, #d4af37); color:#070b14; border:none; padding:6px 14px; border-radius:16px; font-size:0.78rem; font-weight:700; cursor:pointer;" onclick="changeTrack('assets/music/autumn_tea_korean_poem.mp3', '가을 그리고 차 한잔 (한국어 시 낭송 Ver.)', this)">🎙️ 한국어 낭송 & BGM</button>
-        <button id="trackOrigBtn" style="background:rgba(255,255,255,0.1); color:#cbd5e1; border:1px solid rgba(255,255,255,0.2); padding:6px 14px; border-radius:16px; font-size:0.78rem; cursor:pointer;" onclick="changeTrack('assets/music/autumn_and_cup_of_tea.mp3', '가을 그리고 차 한잔 (원곡 Suno Ver.)', this)">🎵 원곡 (영어 보컬)</button>
+      <!-- Track Switcher (다중 버전 보유 곡용) -->
+      <div class="track-switcher" id="trackSwitcher"></div>
+
+      <!-- 음원 미보유 곡 안내 -->
+      <div class="no-audio-notice" id="noAudioNotice" style="display:none;">
+        🎼 <strong>악보 및 파이튼 원작 시 완비</strong><br>
+        현재 기타 코드 악보·가사·원작 시를 열람하실 수 있으며, 음원은 제작 대기 중입니다.
       </div>
 
       <!-- Native Audio Element -->
-      <audio id="audioPlayer" src="assets/music/autumn_tea_korean_poem.mp3" preload="metadata"></audio>
+      <audio id="audioPlayer" preload="metadata"></audio>
 
-      <!-- Timeline -->
-      <div class="timeline-wrap">
-        <div class="progress-bar-bg" id="progressBarBg">
-          <div class="progress-bar-fill" id="progressBarFill"></div>
+      <!-- Timeline & Controls -->
+      <div id="audioControlsWrap" style="width:100%; display:flex; flex-direction:column; align-items:center;">
+        <div class="timeline-wrap">
+          <div class="progress-bar-bg" id="progressBarBg">
+            <div class="progress-bar-fill" id="progressBarFill"></div>
+          </div>
+          <div class="time-display">
+            <span id="currentTime">0:00</span>
+            <span id="totalDuration">--:--</span>
+          </div>
         </div>
-        <div class="time-display">
-          <span id="currentTime">0:00</span>
-          <span id="totalDuration">--:--</span>
+
+        <div class="controls">
+          <button class="control-btn" id="rwBtn" title="10초 뒤로">⏪</button>
+          <button class="play-btn" id="playBtn" title="재생">▶</button>
+          <button class="control-btn" id="ffBtn" title="10초 앞으로">⏩</button>
         </div>
-      </div>
 
-      <!-- Controls -->
-      <div class="controls">
-        <button class="control-btn" id="rwBtn" title="10초 뒤로">⏪</button>
-        <button class="play-btn" id="playBtn" title="재생">▶</button>
-        <button class="control-btn" id="ffBtn" title="10초 앞으로">⏩</button>
-      </div>
-
-      <!-- Volume -->
-      <div class="volume-wrap">
-        <span>🔈</span>
-        <input type="range" class="volume-slider" id="volumeSlider" min="0" max="1" step="0.05" value="0.85">
-        <span>🔊</span>
+        <div class="volume-wrap">
+          <span>🔈</span>
+          <input type="range" class="volume-slider" id="volumeSlider" min="0" max="1" step="0.05" value="0.85">
+          <span>🔊</span>
+        </div>
       </div>
     </div>
 
@@ -472,103 +645,19 @@
 
       <!-- Tab 1: Chords (Default Active) -->
       <div class="tab-pane active" id="chordsTab">
-        <div class="info-box">
+        <div class="info-box" id="chordGuideBox">
           🎸 <strong>주법 가이드</strong>: <strong>Key of G</strong> | <strong>70 BPM</strong> | 가사 윗줄에 배치된 정통 코드 진행 악보입니다.
         </div>
-
-        <div class="chord-block">
-<span class="chord-name">[전주 - Intro]</span>
-<span class="chord-name">G    D/F#    Em7    Bm7    Cadd9    G/B    Am7    Dsus4  D</span>
-
-<span class="chord-name">[1연]</span>
-<span class="chord-name">G             D/F#       Em7      Bm7</span>
-가을이 어김없이   가슴으로 스며들어온다.
-
-<span class="chord-name">Cadd9         G/B        Am7      Dsus4  D</span>
-거대한 용광로의   분노가,
-
-<span class="chord-name">G             D/F#       Em7      Bm7</span>
-붉은 황혼의   숙명이,
-
-<span class="chord-name">Cadd9         D          G</span>
-차디찬 불꽃을   온 대지위에 토해낸다.
-
-<span class="chord-name">[간주 - Interlude 1]</span>
-<span class="chord-name">Em7    Bm7    Cadd9    Dsus4  D</span>
-
-<span class="chord-name">[2연]</span>
-<span class="chord-name">Em7          Bm7        Cadd9    G</span>
-온기 사라진   이 대지위에
-
-<span class="chord-name">Am7          Em7        Cadd9    Dsus4  D</span>
-흐르는 강물위로   내 뿜는 숨소리가
-
-<span class="chord-name">G            D/F#       Em7      Bm7</span>
-차갑게 온 몸으로전율해   다가올 때,
-
-<span class="chord-name">Cadd9        D          G</span>
-나는 카페의   차 한잔으로 여유롭다.
-
-<span class="chord-name">[간주 - Interlude 2]</span>
-<span class="chord-name">Cadd9    D    Bm7    Em7    Am7    D    G</span>
-
-<span class="chord-name">[3연]</span>
-<span class="chord-name">G            D/F#       Em7      Bm7</span>
-살랑이는 갈대 숲   사이로
-
-<span class="chord-name">Cadd9        G/B        Am7      Dsus4  D</span>
-두팔 벌려   안겨본다.
-
-<span class="chord-name">G            D/F#       Em7      Bm7</span>
-스치는 두 뺨위로   그녀의 향긋한 내음이
-
-<span class="chord-name">Cadd9        D          G</span>
-가을의 유혹을   부벼댄다.
-
-<span class="chord-name">[4연]</span>
-<span class="chord-name">Em           Bm7        Cadd9    G</span>
-사랑도,
-
-<span class="chord-name">Am7          Em         Dsus4    D</span>
-미움도
-
-<span class="chord-name">Em           Bm7        Cadd9    G/B</span>
-한 때 활활 타 오르던   푸른 청춘이어늘
-
-<span class="chord-name">Am7          G/B        C        D        G</span>
-이제 대지위에 갈잎되어버린   잿빛 노객이 된다.
-
-<span class="chord-name">[후주 - Outro]</span>
-<span class="chord-name">Cadd9        G/B        Am7      D        G</span>
-        </div>
+        <div class="chord-block" id="chordBlock"></div>
       </div>
 
       <!-- Tab 2: Lyrics -->
       <div class="tab-pane" id="lyricsTab">
         <div class="info-box">
-          ✨ <strong>가사 안내</strong>: 파이튼 님의 시 원본 그대로 구성된 가사입니다.
+          ✨ <strong>가사 안내</strong>: 파이튼 님의 시 원문 및 공식 가사 전문입니다.
         </div>
-
         <div class="lyrics-section">
-          <div class="lyrics-lines">가을이 어김없이 가슴으로 스며들어온다.
-거대한 용광로의 분노가,
-붉은 황혼의 숙명이,
-차디찬 불꽃을 온 대지위에 토해낸다.
-
-온기 사라진 이 대지위에
-흐르는 강물위로 내 뿜는 숨소리가
-차갑게 온 몸으로전율해 다가올 때,
-나는 카페의 차 한잔으로 여유롭다.
-
-살랑이는 갈대 숲 사이로
-두팔 벌려 안겨본다.
-스치는 두 뺨위로 그녀의 향긋한 내음이
-가을의 유혹을 부벼댄다.
-
-사랑도,
-미움도
-한 때 활활 타 오르던 푸른 청춘이어늘
-이제 대지위에 갈잎되어버린 잿빛 노객이 된다.</div>
+          <div class="lyrics-lines" id="lyricsLines"></div>
         </div>
       </div>
 
@@ -579,63 +668,25 @@
         </div>
 
         <div style="font-family:'Noto Serif KR', serif; font-size:1.1rem; line-height:2.2; color:#f1f5f9; margin-bottom:2.5rem;">
-          <h3 style="color:var(--gold-light); margin-bottom:1rem;">가을 그리고 차 한잔</h3>
-          <p>
-가을이 어김없이 가슴으로 스며들어온다.<br>
-거대한 용광로의 분노가,<br>
-붉은 황혼의 숙명이,<br>
-차디찬 불꽃을 온 대지위에 토해낸다.<br><br>
-
-온기 사라진 이 대지위에<br>
-흐르는 강물위로 내 뿜는 숨소리가<br>
-차갑게 온 몸으로전율해 다가올 때,<br>
-나는 카페의 차 한잔으로 여유롭다.<br><br>
-
-살랑이는 갈대 숲 사이로<br>
-두팔 벌려 안겨본다.<br>
-스치는 두 뺨위로 그녀의 향긋한 내음이<br>
-가을의 유혹을 부벼댄다.<br><br>
-
-사랑도,<br>
-미움도<br>
-한 때 활활 타 오르던 푸른 청춘이어늘<br>
-이제 대지위에 갈잎되어버린 잿빛 노객이 된다.
-          </p>
+          <h3 id="poemTitleKo" style="color:var(--gold-light); margin-bottom:1rem;"></h3>
+          <p id="poemBodyKo" style="white-space:pre-line;"></p>
         </div>
 
         <hr style="border:none; border-top:1px solid rgba(255,255,255,0.1); margin:2rem 0;">
 
         <div style="font-family:'Montserrat', serif; font-size:0.95rem; line-height:2.0; color:#94a3b8;">
-          <h4 style="color:var(--gold); margin-bottom:1rem; font-family:'Cinzel', serif;">Autumn and a Cup of Tea</h4>
-          <p>
-Autumn seeps into my heart once again.<br>
-The fury of a colossal furnace,<br>
-The fate of the crimson twilight,<br>
-Spills its icy flames upon the earth.<br><br>
-
-As my breath drifts over the river<br>
-On this land where warmth has vanished,<br>
-The cold air sends shivers through my body,<br>
-Yet, I find solace in a cup of tea at a café.<br><br>
-
-Stretching my arms wide in the swaying reed fields,<br>
-I embrace the season.<br>
-The gentle breeze brushes against my cheeks,<br>
-Carrying her fragrant scent,<br>
-Whispering autumn’s sweet temptation.<br><br>
-
-Love and hatred alike,<br>
-Once burned fiercely in the fire of youth,<br>
-Now turn to ashen leaves,<br>
-Falling as a weary traveler upon the earth.
-          </p>
+          <h4 id="poemTitleEn" style="color:var(--gold); margin-bottom:1rem; font-family:'Cinzel', serif;"></h4>
+          <p id="poemBodyEn" style="white-space:pre-line;"></p>
         </div>
       </div>
-
     </div>
   </div>
 
+  <script src="assets/js/kyanos_music_catalog.js"></script>
   <script>
+    const catalog = window.KYANOS_MUSIC_CATALOG || [];
+    let currentIndex = 0;
+
     const audio = document.getElementById('audioPlayer');
     const playBtn = document.getElementById('playBtn');
     const rwBtn = document.getElementById('rwBtn');
@@ -647,6 +698,140 @@ Falling as a weary traveler upon the earth.
     const volumeSlider = document.getElementById('volumeSlider');
     const discCard = document.getElementById('discCard');
 
+    function initNavigation() {
+      const dropdown = document.getElementById('trackDropdown');
+      const chipsWrap = document.getElementById('trackChipsWrap');
+      dropdown.innerHTML = '';
+      chipsWrap.innerHTML = '';
+
+      catalog.forEach((song, idx) => {
+        const opt = document.createElement('option');
+        opt.value = song.id;
+        opt.textContent = `${idx + 1}. ${song.icon} ${song.title} (${song.key})`;
+        dropdown.appendChild(opt);
+
+        const chip = document.createElement('button');
+        chip.className = 'track-chip';
+        chip.dataset.id = song.id;
+        chip.innerHTML = `<span>${song.icon}</span><span>${song.title}</span>`;
+        chip.onclick = () => selectSong(song.id, true);
+        chipsWrap.appendChild(chip);
+      });
+
+      const params = new URLSearchParams(window.location.search);
+      const requestedId = params.get('track');
+      const startIdx = requestedId ? catalog.findIndex(s => s.id === requestedId) : 0;
+      loadSong(startIdx >= 0 ? startIdx : 0, false);
+    }
+
+    function selectSong(songId, autoPlay = false) {
+      const idx = catalog.findIndex(s => s.id === songId);
+      if (idx >= 0) {
+        loadSong(idx, autoPlay);
+      }
+    }
+
+    function prevSong() {
+      const nextIdx = (currentIndex - 1 + catalog.length) % catalog.length;
+      loadSong(nextIdx, true);
+    }
+
+    function nextSong() {
+      const nextIdx = (currentIndex + 1) % catalog.length;
+      loadSong(nextIdx, true);
+    }
+
+    function loadSong(idx, autoPlay = false) {
+      currentIndex = idx;
+      const song = catalog[idx];
+      if (!song) return;
+
+      // URL 파라미터 업데이트 (새로고침/공유 지원)
+      try {
+        const url = new URL(window.location.href);
+        url.searchParams.set('track', song.id);
+        window.history.replaceState({}, '', url);
+      } catch (e) {}
+
+      document.title = `${song.title} | 키아노스 국립음악창작원`;
+      document.getElementById('trackCounterBadge').textContent = `${idx + 1} / ${catalog.length}`;
+      document.getElementById('trackDropdown').value = song.id;
+
+      document.querySelectorAll('.track-chip').forEach(c => {
+        c.classList.toggle('active', c.dataset.id === song.id);
+      });
+
+      // 커버 아트 렌더링
+      const coverWrap = document.getElementById('coverWrap');
+      if (song.cover) {
+        coverWrap.style.background = 'none';
+        coverWrap.innerHTML = `<img src="${song.cover}" alt="${song.title} 앨범 커버" class="cover-art-img">`;
+      } else {
+        coverWrap.style.background = song.gradient || 'linear-gradient(135deg, #1e293b, #0f172a)';
+        coverWrap.innerHTML = `<div class="cover-art-icon">${song.icon}</div>`;
+      }
+
+      document.getElementById('songTitle').textContent = song.title;
+      document.getElementById('songSubtitle').textContent = song.en_title;
+      document.getElementById('creditBadge').textContent = song.credit;
+
+      // 오디오 & 트랙 스위처
+      const switcher = document.getElementById('trackSwitcher');
+      const noAudioNotice = document.getElementById('noAudioNotice');
+      const audioControlsWrap = document.getElementById('audioControlsWrap');
+      switcher.innerHTML = '';
+
+      audio.pause();
+      playBtn.textContent = '▶';
+      discCard.classList.remove('playing');
+      progressBarFill.style.width = '0%';
+      currentTimeEl.textContent = '0:00';
+      totalDurationEl.textContent = song.duration || '--:--';
+
+      if (song.tracks && song.tracks.length > 0) {
+        noAudioNotice.style.display = 'none';
+        audioControlsWrap.style.display = 'flex';
+        song.tracks.forEach((tr, tIdx) => {
+          const btn = document.createElement('button');
+          btn.className = 'switcher-btn' + (tIdx === 0 ? ' active' : '');
+          btn.textContent = tr.label;
+          btn.onclick = () => changeTrack(tr.src, btn);
+          switcher.appendChild(btn);
+        });
+        audio.src = song.tracks[0].src;
+        if (autoPlay) {
+          audio.play().then(() => {
+            playBtn.textContent = '❚❚';
+            discCard.classList.add('playing');
+          }).catch(() => {});
+        }
+      } else {
+        audio.removeAttribute('src');
+        noAudioNotice.style.display = 'block';
+        audioControlsWrap.style.display = 'none';
+      }
+
+      // 우측 3단 탭 콘텐츠 업데이트
+      document.getElementById('chordGuideBox').innerHTML =
+        `🎸 <strong>주법 가이드</strong>: <strong>${song.key}</strong> | <strong>${song.bpm}</strong> | ${song.playStyle} · 가사 윗줄에 배치된 정통 코드 진행 악보입니다.`;
+      document.getElementById('chordBlock').innerHTML = song.chordsHtml;
+      document.getElementById('lyricsLines').textContent = song.lyrics;
+      document.getElementById('poemTitleKo').textContent = song.title;
+      document.getElementById('poemBodyKo').textContent = song.poemKo;
+      document.getElementById('poemTitleEn').textContent = song.en_title;
+      document.getElementById('poemBodyEn').textContent = song.poemEn;
+    }
+
+    function changeTrack(src, btn) {
+      document.querySelectorAll('#trackSwitcher .switcher-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      audio.src = src;
+      audio.play().then(() => {
+        playBtn.textContent = '❚❚';
+        discCard.classList.add('playing');
+      }).catch(() => {});
+    }
+
     function formatTime(seconds) {
       if (isNaN(seconds)) return '0:00';
       const mins = Math.floor(seconds / 60);
@@ -655,6 +840,7 @@ Falling as a weary traveler upon the earth.
     }
 
     playBtn.addEventListener('click', () => {
+      if (!audio.src) return;
       if (audio.paused) {
         audio.play();
         playBtn.textContent = '❚❚';
@@ -671,7 +857,7 @@ Falling as a weary traveler upon the earth.
     });
 
     audio.addEventListener('timeupdate', () => {
-      const progress = (audio.currentTime / audio.duration) * 100;
+      const progress = (audio.currentTime / (audio.duration || 1)) * 100;
       progressBarFill.style.width = `${progress}%`;
       currentTimeEl.textContent = formatTime(audio.currentTime);
     });
@@ -682,11 +868,10 @@ Falling as a weary traveler upon the earth.
     });
 
     progressBarBg.addEventListener('click', (e) => {
+      if (!audio.duration) return;
       const rect = progressBarBg.getBoundingClientRect();
       const clickX = e.clientX - rect.left;
-      const width = rect.width;
-      const seekTime = (clickX / width) * audio.duration;
-      audio.currentTime = seekTime;
+      audio.currentTime = (clickX / rect.width) * audio.duration;
     });
 
     rwBtn.addEventListener('click', () => {
@@ -694,39 +879,21 @@ Falling as a weary traveler upon the earth.
     });
 
     ffBtn.addEventListener('click', () => {
-      audio.currentTime = Math.min(audio.duration, audio.currentTime + 10);
+      audio.currentTime = Math.min(audio.duration || 0, audio.currentTime + 10);
     });
 
     volumeSlider.addEventListener('input', (e) => {
       audio.volume = e.target.value;
     });
 
-    function changeTrack(src, title, btn) {
-      document.getElementById('trackKoreanBtn').style.background = 'rgba(255,255,255,0.1)';
-      document.getElementById('trackKoreanBtn').style.color = '#cbd5e1';
-      document.getElementById('trackOrigBtn').style.background = 'rgba(255,255,255,0.1)';
-      document.getElementById('trackOrigBtn').style.color = '#cbd5e1';
-
-      btn.style.background = 'linear-gradient(135deg, #f59e0b, #d4af37)';
-      btn.style.color = '#070b14';
-
-      audio.src = src;
-      audio.play();
-      playBtn.textContent = '❚❚';
-      discCard.classList.add('playing');
-    }
-
     function switchTab(tabId, btn) {
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
       document.querySelectorAll('.tab-pane').forEach(pane => pane.classList.remove('active'));
-
-      if (btn) {
-        btn.classList.add('active');
-      } else if (window.event && window.event.currentTarget) {
-        window.event.currentTarget.classList.add('active');
-      }
+      if (btn) btn.classList.add('active');
       document.getElementById(tabId).classList.add('active');
     }
+
+    initNavigation();
   </script>
   <script src="assets/js/kyanos_omni_dialogue.js?v=20261129_0905" defer></script>
 </body>
