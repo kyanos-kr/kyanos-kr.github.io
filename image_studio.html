@@ -929,7 +929,8 @@
                 </div>
                 <div class="engine-bar">
                     <select id="engineSelect" class="select-input">
-                        <option value="kyanos_local_comfy" selected>🚀 키아노스 로컬 ComfyUI (FLUX.1-schnell GGUF · RTX 3050 무제한)</option>
+                        <option value="kyanos_local_comfy" selected>🚀 키아노스 로컬 ComfyUI 초고속 (DreamShaper XL Turbo · RTX 3050 무제한)</option>
+                        <option value="kyanos_local_comfy_flux">💎 키아노스 로컬 ComfyUI 정밀 (FLUX.1-schnell GGUF · 고화질/저속)</option>
                         <option value="pollinations_flux">⚡ Pollinations FLUX (무료·무제한 초고속 클라우드)</option>
                         <option value="hf_flux_schnell">🌐 FLUX.1-schnell (공용 HuggingFace 클러스터 · 할당량 제한)</option>
                         <option value="puter_flux_pro">💎 Puter FLUX.1-pro (초고화질·무료계정)</option>
@@ -1838,35 +1839,60 @@
         async function runGeneration(finalPrompt, seedToUse, randomizeSeed) {
             const engine = engineSelect.value;
 
-            if (engine === 'kyanos_local_comfy') {
+            if (engine === 'kyanos_local_comfy' || engine === 'kyanos_local_comfy_flux') {
                 const comfyBase = 'http://127.0.0.1:8188';
+                const isFluxLocal = engine === 'kyanos_local_comfy_flux';
                 loadingSubText.innerText = "키아노스 로컬 ComfyUI (RTX 3050) 연결 상태 확인 중...";
 
-                const workflow = {
-                    "1": { "class_type": "UnetLoaderGGUF", "inputs": { "unet_name": "flux1-schnell-Q4_K_S.gguf" } },
-                    "2": { "class_type": "DualCLIPLoader", "inputs": { "clip_name1": "clip_l.safetensors", "clip_name2": "t5xxl_fp8_e4m3fn.safetensors", "type": "flux" } },
-                    "3": { "class_type": "VAELoader", "inputs": { "vae_name": "ae.safetensors" } },
-                    "4": { "class_type": "CLIPTextEncode", "inputs": { "text": finalPrompt, "clip": ["2", 0] } },
-                    "5": { "class_type": "CLIPTextEncode", "inputs": { "text": "", "clip": ["2", 0] } },
-                    "6": { "class_type": "EmptySD3LatentImage", "inputs": { "width": currentWidth, "height": currentHeight, "batch_size": 1 } },
-                    "7": {
-                        "class_type": "KSampler",
-                        "inputs": {
-                            "model": ["1", 0],
-                            "positive": ["4", 0],
-                            "negative": ["5", 0],
-                            "latent_image": ["6", 0],
-                            "seed": seedToUse,
-                            "steps": 6,
-                            "cfg": 1.0,
-                            "sampler_name": "euler",
-                            "scheduler": "simple",
-                            "denoise": 1.0
-                        }
-                    },
-                    "8": { "class_type": "VAEDecode", "inputs": { "samples": ["7", 0], "vae": ["3", 0] } },
-                    "9": { "class_type": "SaveImage", "inputs": { "images": ["8", 0], "filename_prefix": "kyanos_studio" } }
-                };
+                const workflow = isFluxLocal
+                    ? {
+                        "1": { "class_type": "UnetLoaderGGUF", "inputs": { "unet_name": "flux1-schnell-Q4_K_S.gguf" } },
+                        "2": { "class_type": "DualCLIPLoader", "inputs": { "clip_name1": "clip_l.safetensors", "clip_name2": "t5xxl_fp8_e4m3fn.safetensors", "type": "flux" } },
+                        "3": { "class_type": "VAELoader", "inputs": { "vae_name": "ae.safetensors" } },
+                        "4": { "class_type": "CLIPTextEncode", "inputs": { "text": finalPrompt, "clip": ["2", 0] } },
+                        "5": { "class_type": "CLIPTextEncode", "inputs": { "text": "", "clip": ["2", 0] } },
+                        "6": { "class_type": "EmptySD3LatentImage", "inputs": { "width": currentWidth, "height": currentHeight, "batch_size": 1 } },
+                        "7": {
+                            "class_type": "KSampler",
+                            "inputs": {
+                                "model": ["1", 0],
+                                "positive": ["4", 0],
+                                "negative": ["5", 0],
+                                "latent_image": ["6", 0],
+                                "seed": seedToUse,
+                                "steps": 6,
+                                "cfg": 1.0,
+                                "sampler_name": "euler",
+                                "scheduler": "simple",
+                                "denoise": 1.0
+                            }
+                        },
+                        "8": { "class_type": "VAEDecode", "inputs": { "samples": ["7", 0], "vae": ["3", 0] } },
+                        "9": { "class_type": "SaveImage", "inputs": { "images": ["8", 0], "filename_prefix": "kyanos_studio" } }
+                    }
+                    : {
+                        "1": { "class_type": "CheckpointLoaderSimple", "inputs": { "ckpt_name": "DreamShaperXL_Turbo_v2_1.safetensors" } },
+                        "2": { "class_type": "CLIPTextEncode", "inputs": { "text": finalPrompt, "clip": ["1", 1] } },
+                        "3": { "class_type": "CLIPTextEncode", "inputs": { "text": "blurry, low quality, distorted, watermark, text, deformed", "clip": ["1", 1] } },
+                        "4": { "class_type": "EmptyLatentImage", "inputs": { "width": currentWidth, "height": currentHeight, "batch_size": 1 } },
+                        "5": {
+                            "class_type": "KSampler",
+                            "inputs": {
+                                "model": ["1", 0],
+                                "positive": ["2", 0],
+                                "negative": ["3", 0],
+                                "latent_image": ["4", 0],
+                                "seed": seedToUse,
+                                "steps": 6,
+                                "cfg": 2.0,
+                                "sampler_name": "dpmpp_sde",
+                                "scheduler": "karras",
+                                "denoise": 1.0
+                            }
+                        },
+                        "6": { "class_type": "VAEDecode", "inputs": { "samples": ["5", 0], "vae": ["1", 2] } },
+                        "9": { "class_type": "SaveImage", "inputs": { "images": ["6", 0], "filename_prefix": "kyanos_studio" } }
+                    };
 
                 let promptResp = null;
                 try {
@@ -1880,21 +1906,21 @@
                     });
                     clearTimeout(timer);
                 } catch (e) {
-                    console.warn('로컬 ComfyUI 연결 불가, FLUX.1-schnell 클러스터로 자동 전환:', e);
-                    showBanner('로컬 ComfyUI(127.0.0.1:8188)가 가동 중이지 않아, 공용 FLUX.1-schnell 클러스터로 자동 전환하여 창작합니다.', 'info');
-                    metaEngine.innerHTML = `<i class="fa-solid fa-server"></i> 엔진: ⚡ FLUX.1-schnell (클라우드 전환)`;
+                    console.warn('로컬 ComfyUI 연결 불가, 클라우드로 자동 전환:', e);
+                    showBanner('로컬 ComfyUI(127.0.0.1:8188)가 가동 중이지 않아, 클라우드 엔진으로 자동 전환하여 창작합니다.', 'info');
                     return await generateWithHFSchnell(finalPrompt, seedToUse, randomizeSeed);
                 }
 
                 if (!promptResp || !promptResp.ok) {
-                    console.warn('로컬 ComfyUI 오류 응답, FLUX.1-schnell 클러스터로 자동 전환');
-                    showBanner('로컬 ComfyUI 응답 이상으로 공용 FLUX.1-schnell 클러스터로 안전하게 자동 전환합니다.', 'info');
-                    metaEngine.innerHTML = `<i class="fa-solid fa-server"></i> 엔진: ⚡ FLUX.1-schnell (클라우드 전환)`;
+                    console.warn('로컬 ComfyUI 오류 응답, 클라우드로 자동 전환');
+                    showBanner('로컬 ComfyUI 응답 이상으로 클라우드 엔진으로 안전하게 자동 전환합니다.', 'info');
                     return await generateWithHFSchnell(finalPrompt, seedToUse, randomizeSeed);
                 }
 
                 const { prompt_id } = await promptResp.json();
-                loadingSubText.innerText = "로컬 RTX 3050에서 FLUX.1-schnell 이미지 렌더링 중...";
+                loadingSubText.innerText = isFluxLocal
+                    ? "로컬 RTX 3050에서 FLUX.1-schnell 정밀 렌더링 중 (약 2~3분)..."
+                    : "로컬 RTX 3050에서 DreamShaper XL Turbo 초고속 렌더링 중 (약 5~15초)...";
 
                 let outputImage = null;
                 for (let attempt = 0; attempt < 180; attempt++) {
