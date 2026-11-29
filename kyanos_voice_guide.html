@@ -871,7 +871,7 @@
       function showToast(msg) {
         toast.textContent = msg;
         toast.classList.add('show');
-        setTimeout(() => toast.classList.remove('show'), 2500);
+        setTimeout(() => toast.classList.remove('show'), 4500);
       }
 
       function getTargetQuery() {
@@ -1080,16 +1080,54 @@
         apiConfigBody.classList.toggle('open');
       });
 
-      saveApiKeyBtn.addEventListener('click', () => {
-        const val = geminiApiKeyInput.value.trim();
-        if (!val) {
+      saveApiKeyBtn.addEventListener('click', async () => {
+        const raw = geminiApiKeyInput.value.replace(/[\s"']/g, '');
+        if (!raw) {
           showToast('API 키를 입력해 주십시오.');
           return;
         }
-        localStorage.setItem(API_KEY_STORAGE, val);
-        refreshApiStatus();
-        apiConfigBody.classList.remove('open');
-        showToast('🔑 Gemini API 키가 브라우저에 안전하게 저장되었습니다.');
+        if (raw.includes('...') || raw.includes('…') || !raw.startsWith('AIza') || raw.length < 30) {
+          showToast('⚠️ 가려진 키(...)가 복사되었습니다. AI Studio 우측 [복사 아이콘]을 눌러 전체 키를 복사해 주십시오.');
+          return;
+        }
+        saveApiKeyBtn.disabled = true;
+        saveApiKeyBtn.textContent = '검증 중...';
+        try {
+          const testModels = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-1.5-flash'];
+          let validModel = null;
+          let lastErr = '';
+          for (const m of testModels) {
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${encodeURIComponent(raw)}`;
+            const res = await fetch(url, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: '안녕' }] }] })
+            });
+            if (res.ok) {
+              validModel = m;
+              break;
+            }
+            const errJson = await res.json().catch(() => ({}));
+            lastErr = errJson.error?.message || `HTTP ${res.status}`;
+            if (res.status === 400 && /API key not valid/i.test(lastErr)) {
+              break;
+            }
+          }
+          if (!validModel) {
+            showToast(`⚠️ 키 검증 실패: ${lastErr}`);
+            return;
+          }
+          localStorage.setItem(API_KEY_STORAGE, raw);
+          localStorage.setItem('kyanos_gemini_model', validModel);
+          refreshApiStatus();
+          apiConfigBody.classList.remove('open');
+          showToast(`🔑 연결 성공! (${validModel}) 이제 통화 버튼을 눌러 말씀하십시오.`);
+        } catch (err) {
+          showToast(`⚠️ 네트워크 오류: ${err.message}`);
+        } finally {
+          saveApiKeyBtn.disabled = false;
+          saveApiKeyBtn.textContent = '저장';
+        }
       });
 
       clearApiKeyBtn.addEventListener('click', () => {
@@ -1192,28 +1230,40 @@
           callHistory.push({ role: 'user', parts: [{ text: userText }] });
           if (callHistory.length > 12) callHistory = callHistory.slice(-12);
 
-          const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
-          const res = await fetch(endpoint, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              systemInstruction: {
-                parts: [{
-                  text: '당신은 키아노스 정부의 국무총리 메티(Meti)입니다. 사용자 파이튼 님과 실시간 음성 통화 중입니다. 마크다운 기호(*, #, -)를 절대 쓰지 말고, 귀로 듣기 편하게 핵심만 2~4문장의 품격 있고 명료한 한국어 구어체로 답변하십시오.'
-                }]
-              },
-              contents: callHistory
-            })
-          });
+          const preferred = localStorage.getItem('kyanos_gemini_model') || 'gemini-2.5-flash';
+          const models = [preferred, 'gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-1.5-flash']
+            .filter((m, idx, arr) => arr.indexOf(m) === idx);
 
-          if (!res.ok) {
+          let lastErrMsg = '';
+          for (const modelName of models) {
+            const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(apiKey)}`;
+            const res = await fetch(endpoint, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                systemInstruction: {
+                  parts: [{
+                    text: '당신은 키아노스 정부의 국무총리 메티(Meti)입니다. 사용자 파이튼 님과 실시간 음성 통화 중입니다. 마크다운 기호(*, #, -)를 절대 쓰지 말고, 귀로 듣기 편하게 핵심만 2~4문장의 품격 있고 명료한 한국어 구어체로 답변하십시오.'
+                  }]
+                },
+                contents: callHistory
+              })
+            });
+
+            if (res.ok) {
+              localStorage.setItem('kyanos_gemini_model', modelName);
+              const data = await res.json();
+              const reply = data.candidates?.[0]?.content?.parts?.[0]?.text?.trim() || '죄송합니다, 파이튼 님. 응답을 생성하지 못했습니다.';
+              callHistory.push({ role: 'model', parts: [{ text: reply }] });
+              return reply;
+            }
             const errData = await res.json().catch(() => ({}));
-            throw new Error(errData.error?.message || `API 오류 (${res.status})`);
+            lastErrMsg = errData.error?.message || `API 오류 (${res.status})`;
+            if (res.status === 400 && /API key not valid/i.test(lastErrMsg)) {
+              throw new Error('유효하지 않은 API 키입니다. AI Studio에서 우측 복사 아이콘으로 전체 키를 다시 복사해 주십시오.');
+            }
           }
-          const data = await res.json();
-          const reply = data.candidates?.[0]?.content?.parts?.[0]?.text?.trim() || '죄송합니다, 파이튼 님. 응답을 생성하지 못했습니다.';
-          callHistory.push({ role: 'model', parts: [{ text: reply }] });
-          return reply;
+          throw new Error(lastErrMsg);
         }
 
         // Fallback Built-in Assistant Mode (No API Key)
