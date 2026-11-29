@@ -1425,14 +1425,23 @@
         const geminiKeyInput = document.getElementById('geminiKeyInput');
         const hfTokenInput = document.getElementById('hfTokenInput');
 
-        // 저장된 API 키 로드
-        geminiKeyInput.value = localStorage.getItem('kyanos_gemini_key') || '';
+        function getSharedGeminiKey() {
+            return (localStorage.getItem('kyanos_gemini_key') || localStorage.getItem('kyanos_gemini_api_key') || '').trim();
+        }
+
+        // 저장된 API 키 로드 (보이스 스튜디오 키 자동 공유)
+        geminiKeyInput.value = getSharedGeminiKey();
         hfTokenInput.value = localStorage.getItem('kyanos_hf_token') || '';
 
-        openSettingsBtn.addEventListener('click', () => settingsModal.style.display = 'flex');
+        openSettingsBtn.addEventListener('click', () => {
+            geminiKeyInput.value = getSharedGeminiKey();
+            settingsModal.style.display = 'flex';
+        });
         closeSettingsBtn.addEventListener('click', () => settingsModal.style.display = 'none');
         saveSettingsBtn.addEventListener('click', () => {
-            localStorage.setItem('kyanos_gemini_key', geminiKeyInput.value.trim());
+            const gKey = geminiKeyInput.value.trim();
+            localStorage.setItem('kyanos_gemini_key', gKey);
+            if (gKey) localStorage.setItem('kyanos_gemini_api_key', gKey);
             localStorage.setItem('kyanos_hf_token', hfTokenInput.value.trim());
             settingsModal.style.display = 'none';
             showBanner('API 키 설정이 브라우저에 안전하게 저장되었습니다.', 'info');
@@ -1964,7 +1973,7 @@
             }
 
             if (engine === 'gemini_multimodal') {
-                const apiKey = localStorage.getItem('kyanos_gemini_key');
+                const apiKey = getSharedGeminiKey();
                 if (!apiKey) throw new Error('우측 상단 [엔진 설정]에서 Google Gemini API Key를 먼저 입력해 주세요.');
 
                 const parts = [];
@@ -2034,7 +2043,7 @@
             }
 
             if (engine === 'gemini_imagen') {
-                const apiKey = localStorage.getItem('kyanos_gemini_key');
+                const apiKey = getSharedGeminiKey();
                 if (!apiKey) throw new Error('우측 상단 [엔진 설정]에서 Google Gemini API Key를 먼저 입력해 주세요.');
 
                 const defaultImagen = ['imagen-4.0-generate-001', 'imagen-3.0-generate-002'];
