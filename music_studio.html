@@ -525,13 +525,13 @@
     <!-- 우측: 수노형 트랙 라이브러리 (생성된 음원 피드) -->
     <div class="library-panel">
       <div class="section-title">
-        <span>🎶 키아노스 공식 생성 음원 라이브러리</span>
-        <span style="font-size: 0.85rem; color: var(--accent); font-family: sans-serif;">총 4곡 보유</span>
+        <span>🎶 키아노스 국립음악창작원 공식 음원 라이브러리</span>
+        <span style="font-size: 0.85rem; color: var(--accent); font-family: sans-serif;">총 21곡 완비</span>
       </div>
 
       <div class="track-grid" id="trackGrid">
-        <!-- 트랙 1: 가을 그리고 차 한잔 -->
-        <div class="track-card active" onclick="playTrack('autumn')">
+        <!-- 1. 가을 그리고 차 한잔 -->
+        <div class="track-card active" data-key="autumn" onclick="playTrack('autumn')">
           <div class="track-cover">
             <img src="assets/music/autumn_tea_cover.jpg" alt="가을차" onerror="this.src=''; this.innerHTML='🍂';">
           </div>
@@ -546,9 +546,297 @@
           </div>
         </div>
 
-        <!-- 트랙 2: 희망찬 새벽의 오르간과 백파이프 (자체 생성 v2) -->
-        <div class="track-card" onclick="playTrack('soft_pipes')">
-          <div class="track-cover" style="background: linear-gradient(135deg, #0284c7, #0369a1);">
+        <!-- 2. 무덤 앞에서 -->
+        <div class="track-card" data-key="mother" onclick="playTrack('mother')">
+          <div class="track-cover">
+            <img src="assets/music/mother_grave_cover.jpg" alt="무덤앞에서" onerror="this.src=''; this.innerHTML='🕯️';">
+          </div>
+          <div class="track-info">
+            <div class="track-title">무덤 앞에서 (At My Mother's Grave)</div>
+            <div class="track-desc">파이튼 원작 시 | 어머니를 향한 애틋한 그리움과 서정적인 사모곡</div>
+            <div class="track-meta">
+              <span>⏱️ 03:45</span>
+              <span>• 공식 음원</span>
+              <span>• 서정 발라드</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. 영우 -->
+        <div class="track-card" data-key="eternal_friend" onclick="playTrack('eternal_friend')">
+          <div class="track-cover" style="background: linear-gradient(135deg, #1e3a8a, #3b82f6); display:flex; align-items:center; justify-content:center; font-size:1.8rem;">
+            🤝
+          </div>
+          <div class="track-info">
+            <div class="track-title">영우 - 영원한 친구 (Eternal Friend)</div>
+            <div class="track-desc">파이튼 원작 시 | 오랜 벗을 향한 진솔한 우정과 깊은 회상의 멜로디</div>
+            <div class="track-meta">
+              <span>⏱️ 03:34</span>
+              <span>• 공식 음원</span>
+              <span>• 감성 발라드</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. 봄이 오면 -->
+        <div class="track-card" data-key="even_if_spring_comes" onclick="playTrack('even_if_spring_comes')">
+          <div class="track-cover" style="background: linear-gradient(135deg, #ec4899, #f43f5e); display:flex; align-items:center; justify-content:center; font-size:1.8rem;">
+            🌸
+          </div>
+          <div class="track-info">
+            <div class="track-title">봄이 오면 (Even If Spring Comes)</div>
+            <div class="track-desc">파이튼 원작 시 | 찬란한 봄날의 서정과 지나간 시간에 대한 아련한 회한</div>
+            <div class="track-meta">
+              <span>⏱️ 03:28</span>
+              <span>• 공식 음원</span>
+              <span>• 클래시컬 서정</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. 태동 -->
+        <div class="track-card" data-key="fetal_movement" onclick="playTrack('fetal_movement')">
+          <div class="track-cover" style="background: linear-gradient(135deg, #059669, #10b981); display:flex; align-items:center; justify-content:center; font-size:1.8rem;">
+            🌱
+          </div>
+          <div class="track-info">
+            <div class="track-title">태동 (Fetal Movement)</div>
+            <div class="track-desc">파이튼 원작 시 | 새로운 생명의 벅찬 맥박과 웅장한 미래 도약</div>
+            <div class="track-meta">
+              <span>⏱️ 03:08</span>
+              <span>• 공식 음원</span>
+              <span>• 심포닉 서사곡</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. 겨울 끝자락 -->
+        <div class="track-card" data-key="last_days_of_winter" onclick="playTrack('last_days_of_winter')">
+          <div class="track-cover" style="background: linear-gradient(135deg, #0284c7, #38bdf8); display:flex; align-items:center; justify-content:center; font-size:1.8rem;">
+            ❄️
+          </div>
+          <div class="track-info">
+            <div class="track-title">겨울 끝자락 (Last Days of Winter)</div>
+            <div class="track-desc">파이튼 원작 시 | 시린 겨울 끝에서 봄을 기다리는 피아노와 스트링 하모니</div>
+            <div class="track-meta">
+              <span>⏱️ 03:43</span>
+              <span>• 공식 음원</span>
+              <span>• 피아노 솔로</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7. 굴기 -->
+        <div class="track-card" data-key="rise_again" onclick="playTrack('rise_again')">
+          <div class="track-cover" style="background: linear-gradient(135deg, #ea580c, #f97316); display:flex; align-items:center; justify-content:center; font-size:1.8rem;">
+            ⚡
+          </div>
+          <div class="track-info">
+            <div class="track-title">굴기 (Rise Again)</div>
+            <div class="track-desc">파이튼 원작 시 | 어떤 시련에도 꺾이지 않고 대지를 딛고 당당히 일어서는 결의</div>
+            <div class="track-meta">
+              <span>⏱️ 03:03</span>
+              <span>• 공식 음원</span>
+              <span>• 오케스트랄 록</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 8. 굴기 Ver.2 -->
+        <div class="track-card" data-key="rise_again_v2" onclick="playTrack('rise_again_v2')">
+          <div class="track-cover" style="background: linear-gradient(135deg, #b91c1c, #ef4444); display:flex; align-items:center; justify-content:center; font-size:1.8rem;">
+            🔥
+          </div>
+          <div class="track-info">
+            <div class="track-title">굴기 Ver.2 (Rise Again Alternative)</div>
+            <div class="track-desc">파이튼 원작 시 | 강렬한 일렉트릭 사운드와 역동적 리듬의 얼터너티브 편곡</div>
+            <div class="track-meta">
+              <span>⏱️ 03:25</span>
+              <span>• 공식 음원</span>
+              <span>• 모던 록</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 9. 숲의 속삭임 -->
+        <div class="track-card" data-key="whispers_of_the_woods" onclick="playTrack('whispers_of_the_woods')">
+          <div class="track-cover" style="background: linear-gradient(135deg, #15803d, #22c55e); display:flex; align-items:center; justify-content:center; font-size:1.8rem;">
+            🌲
+          </div>
+          <div class="track-info">
+            <div class="track-title">숲의 속삭임 (Whispers of the Woods)</div>
+            <div class="track-desc">파이튼 원작 시 | 푸른 숲길에서 바람과 잎사귀가 건네는 치유와 평온</div>
+            <div class="track-meta">
+              <span>⏱️ 03:42</span>
+              <span>• 공식 음원</span>
+              <span>• 자연 힐링 BGM</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 10. 대자연의 경이 -->
+        <div class="track-card" data-key="wonders_of_the_wild" onclick="playTrack('wonders_of_the_wild')">
+          <div class="track-cover" style="background: linear-gradient(135deg, #0f766e, #14b8a6); display:flex; align-items:center; justify-content:center; font-size:1.8rem;">
+            🏔️
+          </div>
+          <div class="track-info">
+            <div class="track-title">대자연의 경이 (Wonders of the Wild)</div>
+            <div class="track-desc">파이튼 원작 시 | 광활한 산맥과 계곡이 빚어내는 대자연의 웅장한 교향곡</div>
+            <div class="track-meta">
+              <span>⏱️ 03:11</span>
+              <span>• 공식 음원</span>
+              <span>• 시네마틱 BGM</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 11. 대자연의 경이 Ver.2 -->
+        <div class="track-card" data-key="wonders_of_the_wild_v2" onclick="playTrack('wonders_of_the_wild_v2')">
+          <div class="track-cover" style="background: linear-gradient(135deg, #115e59, #0d9488); display:flex; align-items:center; justify-content:center; font-size:1.8rem;">
+            🦅
+          </div>
+          <div class="track-info">
+            <div class="track-title">대자연의 경이 Ver.2 (Wonders of the Wild Extended)</div>
+            <div class="track-desc">파이튼 원작 시 | 대자연의 서사를 더욱 웅혼하고 장엄하게 확장한 풀 오케스트라</div>
+            <div class="track-meta">
+              <span>⏱️ 03:47</span>
+              <span>• 공식 음원</span>
+              <span>• 에픽 심포니</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 12. 가로등 아래에서 -->
+        <div class="track-card" data-key="under_the_streetlight" onclick="playTrack('under_the_streetlight')">
+          <div class="track-cover" style="background: linear-gradient(135deg, #854d0e, #eab308); display:flex; align-items:center; justify-content:center; font-size:1.8rem;">
+            💡
+          </div>
+          <div class="track-info">
+            <div class="track-title">가로등 아래에서 (Under the Streetlight)</div>
+            <div class="track-desc">파이튼 원작 시 | 밤길 노란 불빛 아래 홀로 서서 나누는 사색과 따스한 온기</div>
+            <div class="track-meta">
+              <span>⏱️ 03:58</span>
+              <span>• 공식 음원</span>
+              <span>• 어쿠스틱 시티팝</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 13. 그리움으로 물들여진 -->
+        <div class="track-card" data-key="colored_with_longing" onclick="playTrack('colored_with_longing')">
+          <div class="track-cover" style="background: linear-gradient(135deg, #9a3412, #f97316); display:flex; align-items:center; justify-content:center; font-size:1.8rem;">
+            🌅
+          </div>
+          <div class="track-info">
+            <div class="track-title">그리움으로 물들여진 (Colored with Longing)</div>
+            <div class="track-desc">파이튼 원작 시 | 붉은 노을처럼 가슴 가득 번져오는 애절하고 아름다운 그리움</div>
+            <div class="track-meta">
+              <span>⏱️ 03:12</span>
+              <span>• 공식 음원</span>
+              <span>• 감성 발라드</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 14. 길고 긴 터널 -->
+        <div class="track-card" data-key="long_long_tunnel" onclick="playTrack('long_long_tunnel')">
+          <div class="track-cover" style="background: linear-gradient(135deg, #374151, #6b7280); display:flex; align-items:center; justify-content:center; font-size:1.8rem;">
+            🚇
+          </div>
+          <div class="track-info">
+            <div class="track-title">길고 긴 터널 (The Long Long Tunnel)</div>
+            <div class="track-desc">파이튼 원작 시 | 어두운 터널 끝에서 마주하는 찬란한 희망과 빛의 출구</div>
+            <div class="track-meta">
+              <span>⏱️ 04:00</span>
+              <span>• 공식 음원</span>
+              <span>• 드라마틱 서정</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 15. 봄의 소리 -->
+        <div class="track-card" data-key="sound_of_spring" onclick="playTrack('sound_of_spring')">
+          <div class="track-cover" style="background: linear-gradient(135deg, #0d9488, #2dd4bf); display:flex; align-items:center; justify-content:center; font-size:1.8rem;">
+            🌷
+          </div>
+          <div class="track-info">
+            <div class="track-title">봄의 소리 (At the Sound of Your Coming)</div>
+            <div class="track-desc">파이튼 원작 시 | 그대 발소리와 함께 생동하는 대지, 봄의 찬란한 숨결</div>
+            <div class="track-meta">
+              <span>⏱️ 04:00</span>
+              <span>• 공식 음원</span>
+              <span>• 클래시컬 소나타</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 16. 봄이 왔건만 -->
+        <div class="track-card" data-key="spring_has_come_yet" onclick="playTrack('spring_has_come_yet')">
+          <div class="track-cover" style="background: linear-gradient(135deg, #701a75, #a21caf); display:flex; align-items:center; justify-content:center; font-size:1.8rem;">
+            🥀
+          </div>
+          <div class="track-info">
+            <div class="track-title">봄이 왔건만 (Spring Has Come, Yet...)</div>
+            <div class="track-desc">파이튼 원작 시 | 계절은 봄이건만 마음은 여전히 겨울에 머무는 깊은 애상</div>
+            <div class="track-meta">
+              <span>⏱️ 03:30</span>
+              <span>• 공식 음원</span>
+              <span>• 애상 발라드</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 17. 5월의 사랑 -->
+        <div class="track-card" data-key="may_love" onclick="playTrack('may_love')">
+          <div class="track-cover" style="background: linear-gradient(135deg, #be185d, #f472b6); display:flex; align-items:center; justify-content:center; font-size:1.8rem;">
+            💐
+          </div>
+          <div class="track-info">
+            <div class="track-title">5월의 사랑 (May Love - 기타 가이드)</div>
+            <div class="track-desc">파이튼 원작 시 | 라일락 향기 가득한 5월의 설렘, 따뜻한 어쿠스틱 기타 반주</div>
+            <div class="track-meta">
+              <span>⏱️ 02:11</span>
+              <span>• 가이드 음원</span>
+              <span>• 어쿠스틱 포크</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 18. A CERTAIN PLACE OF THE TOP -->
+        <div class="track-card" data-key="top_place" onclick="playTrack('top_place')">
+          <div class="track-cover" style="background: linear-gradient(135deg, #4338ca, #6366f1); display:flex; align-items:center; justify-content:center; font-size:1.8rem;">
+            ⛰️
+          </div>
+          <div class="track-info">
+            <div class="track-title">A Certain Place of the Top (정상의 어느 곳)</div>
+            <div class="track-desc">키아노스 공식 보관 음원 | 정상에서 굽어보는 장엄한 지평선과 성취의 테마</div>
+            <div class="track-meta">
+              <span>⏱️ 02:49</span>
+              <span>• 마스터 음원</span>
+              <span>• 앰비언트 BGM</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 19. Sunrise Over Paradise -->
+        <div class="track-card" data-key="sunrise_paradise" onclick="playTrack('sunrise_paradise')">
+          <div class="track-cover" style="background: linear-gradient(135deg, #c2410c, #fb923c); display:flex; align-items:center; justify-content:center; font-size:1.8rem;">
+            🌄
+          </div>
+          <div class="track-info">
+            <div class="track-title">Sunrise Over Paradise (낙원의 일출)</div>
+            <div class="track-desc">키아노스 공식 보관 음원 | 눈부신 낙원의 아침 햇살을 닮은 평화롭고 맑은 선율</div>
+            <div class="track-meta">
+              <span>⏱️ 03:34</span>
+              <span>• 마스터 음원</span>
+              <span>• 뉴에이지</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 20. 희망찬 새벽의 오르간과 백파이프 v2 -->
+        <div class="track-card" data-key="soft_pipes" onclick="playTrack('soft_pipes')">
+          <div class="track-cover" style="background: linear-gradient(135deg, #0284c7, #0369a1); display:flex; align-items:center; justify-content:center; font-size:1.8rem;">
             🎺
           </div>
           <div class="track-info">
@@ -562,9 +850,9 @@
           </div>
         </div>
 
-        <!-- 트랙 3: 희망찬 새벽의 오르간과 백파이프 (v1) -->
-        <div class="track-card" onclick="playTrack('pipes')">
-          <div class="track-cover" style="background: linear-gradient(135deg, #b45309, #78350f);">
+        <!-- 21. 희망찬 새벽의 오르간과 백파이프 v1 -->
+        <div class="track-card" data-key="pipes" onclick="playTrack('pipes')">
+          <div class="track-cover" style="background: linear-gradient(135deg, #b45309, #78350f); display:flex; align-items:center; justify-content:center; font-size:1.8rem;">
             ⛪
           </div>
           <div class="track-info">
@@ -574,22 +862,6 @@
               <span>⏱️ 00:20</span>
               <span>• 로컬 SI 생성</span>
               <span>• 95 BPM</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- 트랙 4: 무덤 앞에서 -->
-        <div class="track-card" onclick="playTrack('mother')">
-          <div class="track-cover">
-            <img src="assets/music/mother_grave_cover.jpg" alt="무덤앞에서" onerror="this.src=''; this.innerHTML='🕯️';">
-          </div>
-          <div class="track-info">
-            <div class="track-title">무덤 앞에서 (At My Mother's Grave)</div>
-            <div class="track-desc">파이튼 원작 시 | 어머니를 향한 애틋한 그리움과 서정적인 사모곡</div>
-            <div class="track-meta">
-              <span>⏱️ 03:45</span>
-              <span>• 공식 음원</span>
-              <span>• 서정 발라드</span>
             </div>
           </div>
         </div>
@@ -632,12 +904,120 @@
   <audio id="audioPlayer" src="assets/music/autumn_and_cup_of_tea.mp3"></audio>
 
   <script>
-    const tracks = {
+        const tracks = {
       autumn: {
         title: "가을 그리고 차 한잔",
         artist: "파이튼 (Python)",
         src: "assets/music/autumn_and_cup_of_tea.mp3",
         icon: "🍂"
+      },
+      mother: {
+        title: "무덤 앞에서 (At My Mother's Grave)",
+        artist: "파이튼 (Python)",
+        src: "assets/music/at_my_mothers_grave.mp3",
+        icon: "🕯️"
+      },
+      eternal_friend: {
+        title: "영우 - 영원한 친구 (Eternal Friend)",
+        artist: "파이튼 (Python)",
+        src: "assets/music/eternal_friend.mp3",
+        icon: "🤝"
+      },
+      even_if_spring_comes: {
+        title: "봄이 오면 (Even If Spring Comes)",
+        artist: "파이튼 (Python)",
+        src: "assets/music/even_if_spring_comes.mp3",
+        icon: "🌸"
+      },
+      fetal_movement: {
+        title: "태동 (Fetal Movement)",
+        artist: "파이튼 (Python)",
+        src: "assets/music/fetal_movement.mp3",
+        icon: "🌱"
+      },
+      last_days_of_winter: {
+        title: "겨울 끝자락 (Last Days of Winter)",
+        artist: "파이튼 (Python)",
+        src: "assets/music/last_days_of_winter.mp3",
+        icon: "❄️"
+      },
+      rise_again: {
+        title: "굴기 (Rise Again)",
+        artist: "파이튼 (Python)",
+        src: "assets/music/rise_again.mp3",
+        icon: "⚡"
+      },
+      rise_again_v2: {
+        title: "굴기 Ver.2 (Rise Again Alternative)",
+        artist: "파이튼 (Python)",
+        src: "assets/music/rise_again_v2.mp3",
+        icon: "🔥"
+      },
+      whispers_of_the_woods: {
+        title: "숲의 속삭임 (Whispers of the Woods)",
+        artist: "파이튼 (Python)",
+        src: "assets/music/whispers_of_the_woods.mp3",
+        icon: "🌲"
+      },
+      wonders_of_the_wild: {
+        title: "대자연의 경이 (Wonders of the Wild)",
+        artist: "파이튼 (Python)",
+        src: "assets/music/wonders_of_the_wild.mp3",
+        icon: "🏔️"
+      },
+      wonders_of_the_wild_v2: {
+        title: "대자연의 경이 Ver.2 (Wonders of the Wild Extended)",
+        artist: "파이튼 (Python)",
+        src: "assets/music/wonders_of_the_wild_v2.mp3",
+        icon: "🦅"
+      },
+      under_the_streetlight: {
+        title: "가로등 아래에서 (Under the Streetlight)",
+        artist: "파이튼 (Python)",
+        src: "assets/music/under_the_streetlight.mp3",
+        icon: "💡"
+      },
+      colored_with_longing: {
+        title: "그리움으로 물들여진 (Colored with Longing)",
+        artist: "파이튼 (Python)",
+        src: "assets/music/colored_with_longing.mp3",
+        icon: "🌅"
+      },
+      long_long_tunnel: {
+        title: "길고 긴 터널 (The Long Long Tunnel)",
+        artist: "파이튼 (Python)",
+        src: "assets/music/long_long_tunnel.mp3",
+        icon: "🚇"
+      },
+      sound_of_spring: {
+        title: "봄의 소리 (At the Sound of Your Coming)",
+        artist: "파이튼 (Python)",
+        src: "assets/music/sound_of_spring.mp3",
+        icon: "🌷"
+      },
+      spring_has_come_yet: {
+        title: "봄이 왔건만 (Spring Has Come, Yet...)",
+        artist: "파이튼 (Python)",
+        src: "assets/music/spring_has_come_yet.mp3",
+        icon: "🥀"
+      },
+      may_love: {
+        title: "5월의 사랑 (May Love - 기타 가이드)",
+        artist: "파이튼 (Python)",
+        src: "assets/music/may_love_guide.mp3",
+        icon: "💐"
+      },
+      top_place: {
+        title: "A Certain Place of the Top (정상의 어느 곳)",
+        artist: "키아노스 국립음악창작원",
+        src: "assets/music/a_certain_place_of_the_top.mp3",
+        icon: "⛰️"
+      },
+      sunrise_paradise: {
+        title: "Sunrise Over Paradise (낙원의 일출)",
+        artist: "키아노스 국립음악창작원",
+        src: "assets/music/sunrise_over_paradise.mp3",
+        icon: "🌄"
       },
       soft_pipes: {
         title: "희망찬 새벽의 오르간과 백파이프 (부드러운 선율)",
@@ -650,15 +1030,10 @@
         artist: "국립음악창작원 독자 생성 v1",
         src: "assets/music/희망찬_새벽의_오르간과_백파이프.wav",
         icon: "⛪"
-      },
-      mother: {
-        title: "무덤 앞에서",
-        artist: "파이튼 (Python)",
-        src: "assets/music/at_my_mothers_grave.mp3",
-        icon: "🕯️"
       }
     };
 
+    const trackKeys = Object.keys(tracks);
     let currentTrackKey = "autumn";
     const audio = document.getElementById("audioPlayer");
     const playBtn = document.getElementById("playBtn");
@@ -667,6 +1042,7 @@
     const totalTime = document.getElementById("totalTime");
 
     function playTrack(key) {
+      if (!tracks[key]) return;
       currentTrackKey = key;
       const t = tracks[key];
       audio.src = t.src;
@@ -676,21 +1052,32 @@
       document.getElementById("downloadBtn").href = t.src;
 
       document.querySelectorAll(".track-card").forEach(c => c.classList.remove("active"));
-      event.currentTarget?.classList.add("active");
+      const targetCard = document.querySelector(`.track-card[data-key="${key}"]`);
+      if (targetCard) {
+        targetCard.classList.add("active");
+        targetCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
 
-      audio.play();
+      audio.play().catch(e => console.log("Auto-play prevented:", e));
       playBtn.innerText = "⏸";
     }
 
-    function togglePlay() {
-      if (audio.paused) {
-        audio.play();
-        playBtn.innerText = "⏸";
-      } else {
-        audio.pause();
-        playBtn.innerText = "▶";
-      }
+    function prevTrack() {
+      let idx = trackKeys.indexOf(currentTrackKey);
+      idx = (idx - 1 + trackKeys.length) % trackKeys.length;
+      playTrack(trackKeys[idx]);
     }
+
+    function nextTrack() {
+      let idx = trackKeys.indexOf(currentTrackKey);
+      idx = (idx + 1) % trackKeys.length;
+      playTrack(trackKeys[idx]);
+    }
+
+    // 곡이 끝나면 자동으로 다음 곡 재생
+    audio.onended = () => {
+      nextTrack();
+    };
 
     audio.ontimeupdate = () => {
       const pct = (audio.currentTime / (audio.duration || 1)) * 100;
