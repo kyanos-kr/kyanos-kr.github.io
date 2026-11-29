@@ -735,8 +735,8 @@
               파이튼 님의 Gemini API 키를 아래에 한 번만 저장해 두시면, 메티가 문맥을 기억하며 모든 질문에 실시간 초지능 음성으로 대답합니다. (키는 파이튼 님 PC 브라우저 내부에만 안전하게 저장되며 외부로 유출되지 않습니다.)
             </p>
             <div class="api-input-row">
-              <input type="password" class="api-input" id="geminiApiKeyInput" placeholder="Gemini API 키 입력 (AIza... 또는 AQ....)">
-              <button class="mini-ctrl-btn" id="toggleApiKeyVisBtn" type="button" title="키 보기/숨기기">👁️</button>
+              <input type="text" class="api-input" id="geminiApiKeyInput" placeholder="Gemini API 키 입력 (AIza... 또는 AQ....) [v2.2]">
+              <button class="mini-ctrl-btn" id="toggleApiKeyVisBtn" type="button" title="키 보기/숨기기">가리기</button>
               <button class="mini-ctrl-btn" id="saveApiKeyBtn" type="button" style="background: #2563eb; color: #fff; border-color: #3b82f6;">저장</button>
               <button class="mini-ctrl-btn" id="clearApiKeyBtn" type="button">해제</button>
             </div>
@@ -1070,7 +1070,7 @@
       toggleApiKeyVisBtn.addEventListener('click', () => {
         const isPwd = geminiApiKeyInput.type === 'password';
         geminiApiKeyInput.type = isPwd ? 'text' : 'password';
-        toggleApiKeyVisBtn.textContent = isPwd ? '🙈' : '👁️';
+        toggleApiKeyVisBtn.textContent = isPwd ? '가리기' : '보이기';
       });
 
       const API_KEY_STORAGE = 'kyanos_gemini_api_key';
