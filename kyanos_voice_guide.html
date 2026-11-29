@@ -735,7 +735,7 @@
               파이튼 님의 Gemini API 키를 아래에 한 번만 저장해 두시면, 메티가 문맥을 기억하며 모든 질문에 실시간 초지능 음성으로 대답합니다. (키는 파이튼 님 PC 브라우저 내부에만 안전하게 저장되며 외부로 유출되지 않습니다.)
             </p>
             <div class="api-input-row">
-              <input type="text" class="api-input" id="geminiApiKeyInput" placeholder="Gemini API 키 입력 (AIza... 또는 AQ....) [v2.2]">
+              <input type="text" class="api-input" id="geminiApiKeyInput" placeholder="Gemini API 키 입력 (AIza... 또는 AQ....) [v2.3]">
               <button class="mini-ctrl-btn" id="toggleApiKeyVisBtn" type="button" title="키 보기/숨기기">가리기</button>
               <button class="mini-ctrl-btn" id="saveApiKeyBtn" type="button" style="background: #2563eb; color: #fff; border-color: #3b82f6;">저장</button>
               <button class="mini-ctrl-btn" id="clearApiKeyBtn" type="button">해제</button>
@@ -1114,12 +1114,28 @@
         saveApiKeyBtn.textContent = '검증 중...';
         setApiTestMsg('⏳ Gemini 서버와 연결을 확인하고 있습니다...', false);
         try {
-          const testModels = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-2.5-flash-lite'];
+          // Discover available models dynamically for this key, prioritizing latest flash models
+          let candidateModels = ['gemini-3.5-flash-lite', 'gemini-3.5-flash', 'gemini-3.0-flash', 'gemini-2.5-flash'];
+          try {
+            const listRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(raw)}`);
+            const listResOk = listRes.ok ? listRes : await fetch('https://generativelanguage.googleapis.com/v1beta/models', { headers: { 'x-goog-api-key': raw } });
+            if (listResOk.ok) {
+              const listJson = await listResOk.json();
+              const available = (listJson.models || [])
+                .filter(m => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
+                .map(m => m.name.replace(/^models\//, ''))
+                .filter(name => /flash/i.test(name) && !/tts|image|audio|thinking/i.test(name));
+              if (available.length > 0) {
+                candidateModels = [...available.reverse(), ...candidateModels].filter((v, i, a) => a.indexOf(v) === i);
+              }
+            }
+          } catch (e) {}
+
           let validModel = null;
           let authMode = 'query';
           let lastErr = '';
 
-          for (const m of testModels) {
+          for (const m of candidateModels.slice(0, 6)) {
             // 1) Query param auth
             const urlQuery = `https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${encodeURIComponent(raw)}`;
             let res = await fetch(urlQuery, {
@@ -1271,9 +1287,9 @@
           callHistory.push({ role: 'user', parts: [{ text: userText }] });
           if (callHistory.length > 12) callHistory = callHistory.slice(-12);
 
-          const preferred = localStorage.getItem('kyanos_gemini_model') || 'gemini-2.5-flash';
+          const preferred = localStorage.getItem('kyanos_gemini_model') || 'gemini-3.5-flash-lite';
           const authMode = localStorage.getItem('kyanos_gemini_auth') || 'query';
-          const models = [preferred, 'gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-2.5-flash-lite']
+          const models = [preferred, 'gemini-3.5-flash-lite', 'gemini-3.5-flash', 'gemini-2.5-flash']
             .filter((m, idx, arr) => arr.indexOf(m) === idx);
 
           let lastErrMsg = '';
