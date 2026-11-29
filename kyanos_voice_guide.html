@@ -3,277 +3,365 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>키아노스 보이스 (Kyanos Voice) — 초간편 사용 가이드</title>
+  <title>파이튼 보이스 스튜디오 (Python Voice Studio) — 국왕 전용 구술 집필관</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Noto+Serif+KR:wght@400;600;700&family=Pretendard:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-dark: #0f172a;
-      --card-yellow: #fef08a;
-      --card-yellow-border: #facc15;
+      --bg-dark: #0b0d17;
+      --card-bg: rgba(20, 24, 38, 0.85);
+      --gold: #d4af37;
+      --gold-bright: #fde047;
+      --gold-deep: #78350f;
       --accent-blue: #2563eb;
-      --accent-red: #ef4444;
-      --accent-amber: #f59e0b;
-      --text-main: #0f172a;
-      --text-sub: #334155;
+      --accent-red: #dc2626;
+      --text-main: #f8fafc;
+      --text-sub: #94a3b8;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     }
 
     body {
-      background: radial-gradient(circle at top, #1e293b 0%, #0a0f1d 100%);
-      color: #f8fafc;
+      background: radial-gradient(circle at top, #1e1b4b 0%, #0b0d17 70%);
+      color: var(--text-main);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      padding: 24px;
+      padding: 30px 20px 80px;
     }
 
     .container {
-      max-width: 680px;
+      max-width: 860px;
       width: 100%;
     }
 
-    /* 포스트잇 카드 스타일 */
-    .postit-card {
-      background: linear-gradient(135deg, #fffbeb 0%, #fef08a 100%);
-      color: var(--text-main);
-      border-radius: 16px;
-      padding: 36px 32px;
-      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(250, 204, 21, 0.4);
-      position: relative;
-      transform: rotate(-0.5deg);
-      transition: transform 0.2s ease;
-    }
-
-    .postit-card:hover {
-      transform: rotate(0deg);
-    }
-
-    /* 상단 핀 장식 */
-    .pin {
-      position: absolute;
-      top: -14px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 28px;
-      height: 28px;
-      background: radial-gradient(circle at 35% 35%, #ef4444, #991b1b);
-      border-radius: 50%;
-      box-shadow: 0 4px 8px rgba(0,0,0,0.4);
-    }
-
-    .header {
+    /* Top Nav */
+    .top-nav {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      border-bottom: 2px dashed #e2e8f0;
+      align-items: center;
+      margin-bottom: 24px;
+      padding: 12px 20px;
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      border-radius: 12px;
+      backdrop-filter: blur(8px);
+    }
+    .top-nav-title {
+      font-family: 'Cinzel', serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+      letter-spacing: 0.05em;
+    }
+    .top-nav-links {
+      display: flex;
+      gap: 12px;
+    }
+    .nav-btn {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: all 0.2s;
+    }
+    .nav-btn:hover {
+      background: rgba(212, 175, 55, 0.2);
+      border-color: var(--gold);
+      color: var(--gold-bright);
+    }
+
+    /* Main Studio Card */
+    .studio-card {
+      background: linear-gradient(145deg, rgba(26, 32, 53, 0.95), rgba(15, 20, 35, 0.98));
+      border: 1.5px solid rgba(212, 175, 55, 0.4);
+      border-radius: 20px;
+      padding: 36px 32px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), 0 0 30px rgba(212, 175, 55, 0.15);
+      margin-bottom: 30px;
+      position: relative;
+    }
+
+    .studio-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.2);
       padding-bottom: 18px;
       margin-bottom: 24px;
     }
+    .studio-title-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .studio-title {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+    .studio-title span {
+      color: var(--gold-bright);
+    }
+    .badge-sovereign {
+      background: linear-gradient(135deg, #d4af37, #92400e);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 20px;
+      letter-spacing: 0.05em;
+    }
 
-    .header-title {
-      font-size: 24px;
+    /* Mic Control Area */
+    .mic-zone {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 0 28px;
+    }
+    .mic-main-btn {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #fef08a 0%, #eab308 100%);
+      border: 3px solid #fde047;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.3rem;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5), 0 0 25px rgba(234, 179, 8, 0.5);
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      outline: none;
+    }
+    .mic-main-btn:hover {
+      transform: scale(1.08);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.6), 0 0 35px rgba(234, 179, 8, 0.8);
+    }
+    .mic-main-btn.recording {
+      background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+      border-color: #f87171;
+      animation: mic-pulse 1.4s infinite;
+      box-shadow: 0 0 35px rgba(239, 68, 68, 0.8);
+    }
+    @keyframes mic-pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+
+    .mic-status-text {
+      margin-top: 16px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+    }
+    .mic-sub-text {
+      margin-top: 4px;
+      font-size: 0.85rem;
+      color: var(--text-sub);
+    }
+
+    /* Text Area & Actions */
+    .editor-box {
+      margin-top: 10px;
+    }
+    .editor-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      font-weight: 600;
+    }
+    .char-badge {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 2px 8px;
+      border-radius: 12px;
+      font-size: 0.78rem;
+      color: var(--gold-bright);
+    }
+    .voice-textarea {
+      width: 100%;
+      height: 220px;
+      background: rgba(10, 14, 26, 0.85);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      border-radius: 12px;
+      padding: 18px;
+      color: #f8fafc;
+      font-size: 1.05rem;
+      line-height: 1.7;
+      resize: vertical;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .voice-textarea:focus {
+      border-color: var(--gold-bright);
+      box-shadow: 0 0 15px rgba(212, 175, 55, 0.2);
+    }
+
+    .toolbar-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .tool-btn {
+      flex: 1;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.2s;
+      border: none;
+    }
+    .tool-btn.copy {
+      background: linear-gradient(135deg, #d4af37, #b48a1c);
+      color: #0b0d17;
+      box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+    }
+    .tool-btn.copy:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(212, 175, 55, 0.5);
+    }
+    .tool-btn.clear {
+      background: rgba(255, 255, 255, 0.08);
+      color: #94a3b8;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+    .tool-btn.clear:hover {
+      background: rgba(239, 68, 68, 0.15);
+      color: #f87171;
+      border-color: #ef4444;
+    }
+    .toast-msg {
+      text-align: center;
+      font-size: 0.85rem;
+      color: #38bdf8;
+      min-height: 22px;
+      margin-top: 10px;
+      font-weight: 600;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .toast-msg.show {
+      opacity: 1;
+    }
+
+    /* F9 Guide Section (Postit Style) */
+    .f9-card {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef08a 100%);
+      color: #0f172a;
+      border-radius: 16px;
+      padding: 30px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+      border: 1.5px solid #facc15;
+    }
+    .f9-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px dashed #cbd5e1;
+      padding-bottom: 12px;
+      margin-bottom: 20px;
+    }
+    .f9-title {
+      font-size: 1.25rem;
       font-weight: 800;
       color: #78350f;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
-
-    .badge-live {
-      background: #10b981;
+    .key-badge {
+      background: #1e293b;
       color: #ffffff;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 20px;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 3px 8px;
+      border-radius: 6px;
       letter-spacing: 0.5px;
     }
 
-    /* 3단계 다이렉트 가이드 */
     .direct-steps {
       display: flex;
       flex-direction: column;
-      gap: 16px;
-      margin-bottom: 28px;
+      gap: 12px;
+      margin-bottom: 20px;
     }
-
     .step-item {
       display: flex;
-      align-items: flex-start;
-      gap: 16px;
-      background: rgba(255, 255, 255, 0.75);
-      border: 1px solid rgba(253, 224, 71, 0.8);
-      padding: 16px 20px;
-      border-radius: 12px;
-      backdrop-filter: blur(4px);
+      align-items: center;
+      gap: 14px;
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid rgba(250, 204, 21, 0.8);
+      padding: 12px 16px;
+      border-radius: 10px;
     }
-
     .step-num {
-      width: 32px;
-      height: 32px;
-      min-width: 32px;
+      width: 28px;
+      height: 28px;
+      min-width: 28px;
       background: #1e3a8a;
-      color: #ffffff;
-      font-size: 16px;
+      color: #fff;
+      font-size: 14px;
       font-weight: 800;
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 2px 4px rgba(30, 58, 138, 0.3);
     }
-
-    .step-content {
-      flex: 1;
-    }
-
-    .step-title {
-      font-size: 17px;
+    .step-text {
+      font-size: 0.95rem;
       font-weight: 700;
-      color: #0f172a;
-      margin-bottom: 4px;
+      color: #1e293b;
     }
 
-    .step-desc {
-      font-size: 14px;
-      color: var(--text-sub);
-      line-height: 1.5;
-    }
-
-    .key-badge {
-      display: inline-block;
-      background: #1e293b;
-      color: #ffffff;
-      font-weight: 800;
-      font-size: 13px;
-      padding: 3px 9px;
-      border-radius: 6px;
-      box-shadow: 0 2px 0 #000000;
-      letter-spacing: 0.5px;
-      margin: 0 2px;
-    }
-
-    /* 신호등 상태 안내 */
     .status-section {
       background: #ffffff;
-      border-radius: 12px;
-      padding: 18px 20px;
+      border-radius: 10px;
+      padding: 14px 16px;
       border: 1px solid #e2e8f0;
-      margin-bottom: 24px;
+      margin-bottom: 16px;
     }
-
-    .section-title {
-      font-size: 14px;
-      font-weight: 800;
-      color: #475569;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      margin-bottom: 12px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
     .status-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
+      gap: 10px;
+      margin-top: 8px;
     }
-
     .status-card {
-      padding: 10px;
-      border-radius: 8px;
+      padding: 8px;
+      border-radius: 6px;
       text-align: center;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
     }
-
-    .status-card.blue {
-      background: #eff6ff;
-      color: #1d4ed8;
-      border: 1px solid #bfdbfe;
-    }
-
-    .status-card.red {
-      background: #fef2f2;
-      color: #dc2626;
-      border: 1px solid #fecaca;
-    }
-
-    .status-card.amber {
-      background: #fffbeb;
-      color: #d97706;
-      border: 1px solid #fde68a;
-    }
-
-    /* 하단 꿀팁 */
-    .tips-box {
-      font-size: 13px;
-      color: #64748b;
-      line-height: 1.6;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .tip-line {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    /* 브라우저 마이크 체험 테스트 */
-    .test-zone {
-      margin-top: 28px;
-      background: #0f172a;
-      border-radius: 16px;
-      padding: 24px;
-      border: 1px solid #334155;
-      text-align: center;
-    }
-
-    .test-btn {
-      background: linear-gradient(135deg, #2563eb, #1d4ed8);
-      color: #ffffff;
-      border: none;
-      padding: 14px 28px;
-      font-size: 15px;
-      font-weight: 700;
-      border-radius: 10px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      transition: all 0.2s ease;
-      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4);
-    }
-
-    .test-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.6);
-    }
-
-    .test-result {
-      margin-top: 14px;
-      font-size: 14px;
-      color: #94a3b8;
-      min-height: 24px;
-    }
+    .status-card.blue { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+    .status-card.red { background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; }
+    .status-card.amber { background: #fffbeb; color: #d97706; border: 1px solid #fde68a; }
 
     .footer-note {
       text-align: center;
-      margin-top: 24px;
-      font-size: 12px;
+      margin-top: 30px;
+      font-size: 0.8rem;
       color: #64748b;
     }
   </style>
@@ -281,81 +369,225 @@
 <body>
 
   <div class="container">
-    <!-- 포스트잇 카드 -->
-    <div class="postit-card">
-      <div class="pin"></div>
-      
-      <div class="header">
-        <div class="header-title">
-          <span>🎙️ 키아노스 보이스</span>
-          <span style="font-size: 16px; font-weight: 600; color: #92400e;">(KyanosFlow)</span>
+    
+    <!-- Top Navigation -->
+    <nav class="top-nav">
+      <div class="top-nav-title">SOVEREIGN REALM OF KYANOS · PYTHON VOICE</div>
+      <div class="top-nav-links">
+        <a href="키아노스_정부부처/04_교육_문화부/파이튼_문학_출판연계시스템/파이튼_문학_출판관제실.html" class="nav-btn">🏛️ 문학·출판 관제실</a>
+        <a href="키아노스_정부부처/04_교육_문화부/3대_블로그_네트워크/키아노스_블로그_관제실.html" class="nav-btn">📝 블로그 관제실</a>
+        <a href="index.html" class="nav-btn">🌐 키아노스 포털</a>
+      </div>
+    </nav>
+
+    <!-- Main Studio Card -->
+    <div class="studio-card">
+      <div class="studio-header">
+        <div class="studio-title-box">
+          <span style="font-size: 2rem;">🎙️</span>
+          <div>
+            <h1 class="studio-title">파이튼 <span>보이스 스튜디오</span></h1>
+            <p style="font-size: 0.85rem; color: #a5b4cb; margin-top: 3px;">국왕 파이튼 전용 초정밀 실시간 음성 구술·집필 엔진 (KyanosFlow v1.0)</p>
+          </div>
         </div>
-        <div class="badge-live">무제한 · 로컬 전용</div>
+        <span class="badge-sovereign">👑 파이튼 국왕 직속</span>
       </div>
 
-      <!-- 다이렉트 3단계 -->
+      <!-- Mic Area -->
+      <div class="mic-zone">
+        <button class="mic-main-btn" id="micMainBtn" title="마이크 클릭하여 구술 시작" type="button">
+          🎙️
+        </button>
+        <div class="mic-status-text" id="micStatusText">마이크를 누르고 편히 구술하십시오</div>
+        <div class="mic-sub-text" id="micSubText">한국어 음성을 실시간으로 정확하게 텍스트로 완성해 올립니다.</div>
+      </div>
+
+      <!-- Text Editor Area -->
+      <div class="editor-box">
+        <div class="editor-header">
+          <span>📝 실시간 구술 원고 작성창</span>
+          <span class="char-badge" id="charCountBadge">0자</span>
+        </div>
+        <textarea class="voice-textarea" id="voiceTextarea" placeholder="마이크 버튼을 누르고 말씀하시면 여기에 실시간으로 글이 작성됩니다. 작성이 끝난 후 [📋 전체 복사]를 눌러 한글 2024나 블로그에 바로 붙여넣으십시오..."></textarea>
+      </div>
+
+      <!-- Action Toolbar -->
+      <div class="toolbar-actions">
+        <button class="tool-btn copy" id="copyBtn" type="button">
+          📋 전체 복사 (한글 2024 / 메모장 Ctrl+V)
+        </button>
+        <button class="tool-btn clear" id="clearBtn" type="button">
+          🧹 비우기
+        </button>
+      </div>
+      <div class="toast-msg" id="toastMsg"></div>
+    </div>
+
+    <!-- PC 전체 F9 시스템 안내 -->
+    <div class="f9-card">
+      <div class="f9-header">
+        <div class="f9-title">
+          <span>💻 윈도우 전역 F9 단축키 시스템 안내</span>
+        </div>
+        <span class="key-badge">KyanosFlow v1.0 Engine</span>
+      </div>
+
       <div class="direct-steps">
         <div class="step-item">
           <div class="step-num">1</div>
-          <div class="step-content">
-            <div class="step-title">글 쓸 곳 커서 클릭</div>
-            <div class="step-desc">한글2024, 메모장, 카카오톡, 인터넷 검색창 등 글을 입력하고 싶은 곳을 마우스로 클릭합니다.</div>
-          </div>
+          <div class="step-text">글 쓸 곳 커서 클릭 (한글2024, 메모장, 카톡 등)</div>
         </div>
-
         <div class="step-item" style="background: rgba(254, 240, 138, 0.9); border: 2px solid #eab308;">
           <div class="step-num" style="background: #2563eb;">2</div>
-          <div class="step-content">
-            <div class="step-title" style="color: #1d4ed8; font-size: 18px;">
-              <span class="key-badge">F9</span> 키를 누른 채로 말씀하세요
-            </div>
-            <div class="step-desc" style="font-weight: 600; color: #1e293b;">
-              키보드의 <strong>[F9]</strong> 키를 꾹 누르고 있는 동안 말씀하시면 마이크가 실시간으로 음성을 듣습니다.
-            </div>
+          <div class="step-text" style="color: #1d4ed8;">
+            <span class="key-badge">F9</span> 키를 <strong>누른 채로</strong> 말씀하세요
           </div>
         </div>
-
         <div class="step-item">
           <div class="step-num">3</div>
-          <div class="step-content">
-            <div class="step-title"><span class="key-badge">F9</span> 키를 떼면 자동 입력!</div>
-            <div class="step-desc">말씀이 끝나고 손을 떼는 순간, 1초 만에 깔끔한 문장으로 정제되어 커서 위치에 바로 타이핑됩니다.</div>
+          <div class="step-text">
+            말씀 후 <span class="key-badge">F9</span> 키를 떼면 <strong>자동 타이핑!</strong>
           </div>
         </div>
       </div>
 
-      <!-- 트레이 아이콘 색상 신호등 -->
       <div class="status-section">
-        <div class="section-title">🚦 화면 우측 하단 트레이 아이콘 색상</div>
+        <div style="font-size: 0.8rem; font-weight: 800; color: #475569;">🚦 트레이 아이콘 색상 신호등</div>
         <div class="status-grid">
-          <div class="status-card blue">
-            🔵 파랑<br><span style="font-size: 11px; font-weight: 500;">준비 완료 (대기)</span>
-          </div>
-          <div class="status-card red">
-            🔴 빨강<br><span style="font-size: 11px; font-weight: 500;">듣는 중 (녹음)</span>
-          </div>
-          <div class="status-card amber">
-            🟠 주황<br><span style="font-size: 11px; font-weight: 500;">변환 & 자동 입력 중</span>
-          </div>
+          <div class="status-card blue">🔵 파랑: 대기 준비</div>
+          <div class="status-card red">🔴 빨강: 음성 녹음 중</div>
+          <div class="status-card amber">🟠 주황: 자동 변환·입력</div>
         </div>
       </div>
 
-      <!-- 핵심 팁 -->
-      <div class="tips-box">
-        <div class="tip-line">
-          <strong>❌ 말하던 중 취소:</strong> 말씀 도중 <strong>[Esc]</strong> 키를 누르면 즉시 취소됩니다.
-        </div>
-        <div class="tip-line">
-          <strong>⚙️ 설정 변경:</strong> 트레이의 마이크 아이콘을 <strong>우클릭</strong>하면 입력 방식(누르고 있기 vs 한 번 눌러 켜기)을 바꿀 수 있습니다.
-        </div>
+      <div style="font-size: 0.82rem; color: #78350f; line-height: 1.5;">
+        • <strong>말하던 중 취소:</strong> 말씀 도중 <strong>[Esc]</strong> 키를 누르면 즉시 취소됩니다.<br>
+        • <strong>설정 변경:</strong> 화면 우측 하단 트레이의 마이크 아이콘을 <strong>우클릭</strong>하면 상세 옵션을 조정하실 수 있습니다.
       </div>
     </div>
 
-    <!-- 푸터 -->
     <div class="footer-note">
-      키아노스 정부 소프트웨어 연구개발원 · Super Intelligence Voice Flow v1.0
+      The Sovereign Realm of Kyanos · Office of the Head of State &amp; Software Research Institute
     </div>
+
   </div>
+
+  <script>
+    (function() {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const micBtn = document.getElementById('micMainBtn');
+      const micStatus = document.getElementById('micStatusText');
+      const micSub = document.getElementById('micSubText');
+      const textarea = document.getElementById('voiceTextarea');
+      const charCount = document.getElementById('charCountBadge');
+      const copyBtn = document.getElementById('copyBtn');
+      const clearBtn = document.getElementById('clearBtn');
+      const toast = document.getElementById('toastMsg');
+
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 2500);
+      }
+
+      function updateCount() {
+        charCount.textContent = `${textarea.value.length}자`;
+      }
+      textarea.addEventListener('input', updateCount);
+
+      clearBtn.addEventListener('click', () => {
+        textarea.value = '';
+        updateCount();
+        showToast('내용이 지워졌습니다.');
+      });
+
+      copyBtn.addEventListener('click', () => {
+        if (!textarea.value.trim()) {
+          showToast('복사할 내용이 없습니다.');
+          return;
+        }
+        navigator.clipboard.writeText(textarea.value).then(() => {
+          showToast('📋 복사 완료! 한글 2024 또는 메모장에 Ctrl+V 하십시오.');
+        }).catch(() => {
+          textarea.select();
+          document.execCommand('copy');
+          showToast('📋 복사 완료! 한글 2024 또는 메모장에 Ctrl+V 하십시오.');
+        });
+      });
+
+      if (!SpeechRecognition) {
+        micStatus.textContent = '브라우저 음성 인식을 지원하지 않습니다.';
+        micSub.textContent = 'Edge 또는 Chrome 브라우저에서 이용해 주십시오.';
+        micBtn.disabled = true;
+        micBtn.style.opacity = '0.5';
+        return;
+      }
+
+      const recognition = new SpeechRecognition();
+      recognition.lang = 'ko-KR';
+      recognition.interimResults = true;
+      recognition.continuous = true;
+
+      let isRecording = false;
+      let baseText = '';
+
+      micBtn.addEventListener('click', () => {
+        if (isRecording) {
+          recognition.stop();
+        } else {
+          baseText = textarea.value ? textarea.value + (textarea.value.endsWith(' ') || textarea.value.endsWith('\n') ? '' : ' ') : '';
+          try {
+            recognition.start();
+          } catch(e) {
+            console.warn(e);
+          }
+        }
+      });
+
+      recognition.onstart = () => {
+        isRecording = true;
+        micBtn.classList.add('recording');
+        micStatus.textContent = '🔴 경청하고 있습니다... 편히 구술하십시오.';
+        micStatus.style.color = '#f87171';
+        micSub.textContent = '구술이 끝나면 마이크 버튼을 다시 눌러 완료하십시오.';
+      };
+
+      recognition.onresult = (event) => {
+        let interim = '';
+        let final = '';
+        for (let i = event.resultIndex; i < event.results.length; ++i) {
+          if (event.results[i].isFinal) {
+            final += event.results[i][0].transcript;
+          } else {
+            interim += event.results[i][0].transcript;
+          }
+        }
+        if (final) {
+          baseText += final + ' ';
+        }
+        textarea.value = baseText + interim;
+        textarea.scrollTop = textarea.scrollHeight;
+        updateCount();
+      };
+
+      recognition.onerror = (e) => {
+        console.warn('Recognition error:', e.error);
+        isRecording = false;
+        micBtn.classList.remove('recording');
+        micStatus.textContent = '음성 인식 일시 중지 (' + e.error + ')';
+        micStatus.style.color = '#f87171';
+        micSub.textContent = '마이크 연결 상태를 확인하신 후 다시 눌러주십시오.';
+      };
+
+      recognition.onend = () => {
+        isRecording = false;
+        micBtn.classList.remove('recording');
+        micStatus.textContent = '마이크를 누르고 편히 구술하십시오';
+        micStatus.style.color = '#fde047';
+        micSub.textContent = '구술하신 원고가 완성되었습니다. [전체 복사]로 활용하십시오.';
+      };
+    })();
+  </script>
 
 </body>
 </html>

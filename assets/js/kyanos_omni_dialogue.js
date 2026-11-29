@@ -20,9 +20,9 @@
     {
       keywords: ['보이스', 'voice', '음성', '받아쓰기', '입력', 'f9', '마이크', '위스퍼'],
       title: '🎙️ 키아노스 보이스 (KyanosFlow v1.0)',
-      desc: 'PC 전용 무제한 로컬 음성 받아쓰기 (F9 누르고 말하기 → 손 떼면 자동 입력)',
+      desc: '국왕 파이튼 전용 무제한 로컬 음성 구술·집필 엔진 및 사용 안내',
       url: 'kyanos_voice_guide.html',
-      badge: '소프트웨어연구원'
+      badge: '파이튼 전용관'
     },
     {
       keywords: ['법률', '소송', '내용증명', '고소', '판결', '재판', '변호사', '덕치사법원', '법'],
@@ -77,22 +77,11 @@
 
   // 2. DOM 주입 (플로팅 런처 + 대화창 모달)
   function initOmniUI() {
-    // 런처 그룹 컨테이너
+    // 런처 그룹 컨테이너 (SI 지능창 단일 허브)
     const hub = document.createElement('div');
     hub.className = 'kyanos-floating-hub';
 
-    // 1) 키아노스 보이스 런처 버튼
-    const voiceLauncher = document.createElement('div');
-    voiceLauncher.id = 'kyanos-voice-launcher';
-    voiceLauncher.setAttribute('role', 'button');
-    voiceLauncher.setAttribute('aria-label', '키아노스 보이스 대화창 열기');
-    voiceLauncher.innerHTML = `
-      <span class="voice-launcher-icon">🎙️</span>
-      <span class="voice-launcher-text">키아노스 보이스</span>
-      <span class="voice-launcher-badge">실시간 음성</span>
-    `;
-
-    // 2) 키아노스 SI 지능창 런처 버튼
+    // 키아노스 SI 지능창 단독 런처 버튼 (대외 포털 공식 안내관)
     const omniLauncher = document.createElement('div');
     omniLauncher.id = 'kyanos-omni-launcher';
     omniLauncher.setAttribute('role', 'button');
@@ -103,98 +92,7 @@
       <span class="omni-launcher-badge">통합검색</span>
     `;
 
-    hub.appendChild(voiceLauncher);
     hub.appendChild(omniLauncher);
-
-    // 키아노스 보이스 인터랙티브 창 모달
-    const voiceModal = document.createElement('div');
-    voiceModal.id = 'kyanos-voice-modal';
-    voiceModal.innerHTML = `
-      <div class="voice-modal-header">
-        <div class="voice-modal-title">
-          <span>🎙️ 키아노스 보이스 창</span>
-          <span style="font-size:0.75rem; color:#92400e; font-weight:600;">(Kyanos Voice)</span>
-        </div>
-        <button class="voice-close-btn" id="voiceCloseBtn" aria-label="닫기">✕</button>
-      </div>
-
-      <!-- 상단 모드 전환 탭 -->
-      <div class="voice-nav-tabs">
-        <button class="voice-nav-tab active" id="tabVoiceLive">🎙️ 실시간 보이스 말하기</button>
-        <button class="voice-nav-tab" id="tabVoiceGuide">💡 PC 전체 F9 사용법</button>
-      </div>
-
-      <div class="voice-modal-body">
-        <!-- 1) 실시간 보이스 말하기 뷰 -->
-        <div class="voice-view-panel active" id="panelVoiceLive">
-          <div class="voice-live-mic-box">
-            <button class="voice-mic-main-btn" id="voiceMicMainBtn" title="마이크 클릭하여 말하기 시작" type="button">
-              <span class="mic-icon">🎙️</span>
-              <span class="mic-wave"></span>
-            </button>
-            <div class="voice-mic-status" id="voiceMicStatus">
-              마이크를 누르고 말씀해 보세요
-            </div>
-            <div class="voice-mic-substatus" id="voiceMicSubstatus">
-              (한국어 음성을 실시간으로 정확하게 글자로 적어드립니다)
-            </div>
-          </div>
-
-          <div class="voice-result-box">
-            <div class="voice-result-header">
-              <span>📝 실시간 인식 텍스트</span>
-              <span class="voice-char-count" id="voiceCharCount">0자</span>
-            </div>
-            <textarea class="voice-result-textarea" id="voiceResultArea" placeholder="마이크를 누르고 말씀하시면 여기에 실시간으로 글자가 작성됩니다..."></textarea>
-          </div>
-
-          <div class="voice-action-toolbar">
-            <button class="voice-action-btn copy" id="voiceCopyBtn" type="button" title="클립보드에 복사">
-              📋 전체 복사
-            </button>
-            <button class="voice-action-btn send-omni" id="voiceSendOmniBtn" type="button" title="키아노스 SI 지능창으로 전송">
-              🏛️ SI 지능창에 질문
-            </button>
-            <button class="voice-action-btn clear" id="voiceClearBtn" type="button" title="지우기">
-              🧹 지우기
-            </button>
-          </div>
-          <div class="voice-toast-msg" id="voiceToastMsg"></div>
-        </div>
-
-        <!-- 2) PC 전체 F9 사용법 뷰 -->
-        <div class="voice-view-panel" id="panelVoiceGuide">
-          <div class="voice-step-card">
-            <div class="voice-step-num">STEP 1</div>
-            <div class="voice-step-text">글 쓸 곳 커서 클릭 (한글, 메모장, 카톡 등)</div>
-          </div>
-          <div class="voice-step-card highlight">
-            <div class="voice-step-num" style="color:#1d4ed8;">STEP 2 (핵심)</div>
-            <div class="voice-step-text">
-              <span class="voice-key-badge">F9</span> 키를 <strong>누른 채로</strong> 말씀하세요
-            </div>
-          </div>
-          <div class="voice-step-card">
-            <div class="voice-step-num">STEP 3</div>
-            <div class="voice-step-text">
-              말씀 후 <span class="voice-key-badge">F9</span> 키에서 손 떼면 <strong>자동 타이핑!</strong>
-            </div>
-          </div>
-          <div class="voice-traffic-lights">
-            <span>🔵 파랑: 대기</span>
-            <span>🔴 빨강: 녹음 중</span>
-            <span>🟠 주황: 입력 중</span>
-          </div>
-          <div style="font-size:0.76rem; color:#78350f; line-height:1.4;">
-            • 말하던 중 취소: <strong>[Esc]</strong> 키<br>
-            • 단축키 변경/설정: 우측 하단 마이크 트레이 <strong>우클릭</strong>
-          </div>
-          <a href="kyanos_voice_guide.html" target="_blank" class="voice-full-link-btn">
-            공식 전체 가이드 열기 ↗
-          </a>
-        </div>
-      </div>
-    `;
 
     // 대화창 모달
     const modal = document.createElement('div');
@@ -217,14 +115,14 @@
           <div class="omni-bubble">
             안녕하십니까, 파이튼 님과 키아노스 시민 여러분.<br>
             저는 옴니 다이얼로그 전담 안내관입니다.<br><br>
-            법률·의료·금융·뉴스·음악 및 <strong>키아노스 보이스</strong> 등 찾으시는 내용을 말씀해 주시면, 최적의 왕국 솔루션과 지식으로 신속히 안내해 드리겠습니다.
+            법률·의료·금융·뉴스·음악 및 왕국 각 부처 서비스 등 찾으시는 내용을 말씀해 주시면, 최적의 왕국 솔루션과 지식으로 신속히 안내해 드리겠습니다.
           </div>
         </div>
       </div>
 
       <!-- 추천 칩 -->
       <div class="omni-chips-row">
-        <button class="omni-chip" style="background:rgba(254,240,138,0.25); border-color:#eab308; color:#fde047; font-weight:700;" data-query="키아노스 보이스 사용법">🎙️ 키아노스 보이스</button>
+        <button class="omni-chip" style="background:rgba(254,240,138,0.25); border-color:#eab308; color:#fde047; font-weight:700;" data-query="키아노스 보이스 안내">🎙️ 키아노스 보이스</button>
         <button class="omni-chip" data-query="법률 나침반 소송">⚖️ 법률 검색</button>
         <button class="omni-chip" data-query="혈압 건강 상담">🩺 의료·건강</button>
         <button class="omni-chip" data-query="주식 XRP 시세">📊 금융·마켓</button>
@@ -241,41 +139,13 @@
     `;
 
     document.body.appendChild(hub);
-    document.body.appendChild(voiceModal);
     document.body.appendChild(modal);
 
     // 이벤트 리스너 바인딩
-    voiceLauncher.addEventListener('click', () => {
-      toggleModal(false);
-      toggleVoiceModal(true);
-    });
-    document.getElementById('voiceCloseBtn').addEventListener('click', () => toggleVoiceModal(false));
-
     omniLauncher.addEventListener('click', () => {
-      toggleVoiceModal(false);
       toggleModal(true);
     });
     document.getElementById('omniCloseBtn').addEventListener('click', () => toggleModal(false));
-
-    // 보이스 모달 탭 전환 이벤트
-    const tabVoiceLive = document.getElementById('tabVoiceLive');
-    const tabVoiceGuide = document.getElementById('tabVoiceGuide');
-    const panelVoiceLive = document.getElementById('panelVoiceLive');
-    const panelVoiceGuide = document.getElementById('panelVoiceGuide');
-
-    tabVoiceLive.addEventListener('click', () => {
-      tabVoiceLive.classList.add('active');
-      tabVoiceGuide.classList.remove('active');
-      panelVoiceLive.classList.add('active');
-      panelVoiceGuide.classList.remove('active');
-    });
-
-    tabVoiceGuide.addEventListener('click', () => {
-      tabVoiceGuide.classList.add('active');
-      tabVoiceLive.classList.remove('active');
-      panelVoiceGuide.classList.add('active');
-      panelVoiceLive.classList.remove('active');
-    });
 
     // 실시간 음성인식(Web Speech API) 초기화
     setupSpeechRecognition();
