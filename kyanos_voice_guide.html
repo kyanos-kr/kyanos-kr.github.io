@@ -1111,8 +1111,11 @@
       const DEFAULT_GEMINI_MODELS = [
         'gemini-3.8-flash',
         'gemini-3.8-flash-lite',
+        'gemini-flash-latest',
+        'gemini-flash-lite-latest',
         'gemini-3.5-flash',
-        'gemini-3.5-flash-lite'
+        'gemini-3.5-flash-lite',
+        'gemini-2.5-flash-lite'
       ];
 
       async function discoverGeminiFlashModels(apiKey, authMode = 'query') {
@@ -1129,16 +1132,19 @@
               Array.isArray(m.supportedGenerationMethods) &&
               m.supportedGenerationMethods.includes('generateContent') &&
               /^models\/gemini-/.test(m.name) &&
-              !/(embedding|tts|audio|image|veo|aqa|robotics|computer-use)/i.test(m.name)
+              !/(embedding|tts|audio|image|veo|aqa|robotics|computer-use|omni|deep-research|nano|live)/i.test(m.name)
             )
             .map(m => m.name.replace(/^models\//, ''));
           list.sort((a, b) => {
             const aFlash = /flash/i.test(a) ? 1 : 0;
             const bFlash = /flash/i.test(b) ? 1 : 0;
             if (aFlash !== bFlash) return bFlash - aFlash;
+            const aStable = /(exp|preview|customtools)/i.test(a) ? 0 : 1;
+            const bStable = /(exp|preview|customtools)/i.test(b) ? 0 : 1;
+            if (aStable !== bStable) return bStable - aStable;
             return b.localeCompare(a, undefined, { numeric: true });
           });
-          return list.slice(0, 5);
+          return list.slice(0, 10);
         } catch {
           return [];
         }
@@ -1466,12 +1472,15 @@
           let replyText = await invokeModelList(models);
           if (!replyText) {
             const discovered = await discoverGeminiFlashModels(apiKey, authMode);
-            const extraModels = discovered.filter(m => !models.includes(m)).slice(0, 3);
+            const extraModels = discovered.filter(m => !models.includes(m)).slice(0, 6);
             if (extraModels.length) {
               replyText = await invokeModelList(extraModels);
             }
           }
           if (replyText) return replyText;
+          if (/quota|rate-limits|limit:\s*0/i.test(lastErrMsg)) {
+            throw new Error('현재 Gemini API 무료(Free Tier) 할당량이 초과되었거나 해당 키에서 모델 호출이 제한되어 있습니다. Google AI Studio 사용량/결제 상태를 확인해 주십시오.');
+          }
           throw new Error(lastErrMsg);
         }
 
