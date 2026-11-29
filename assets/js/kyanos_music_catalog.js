@@ -1,9 +1,18 @@
-// 키아노스 국립음악창작원 공식 전곡 카탈로그 (총 23곡)
+﻿// 키아노스 국립음악창작원 공식 전곡 카탈로그 (총 23곡)
 // 견본 '가을 그리고 차 한잔' 표준 규격: 기타 코드 악보(가사 윗줄 배치) + 시 원문 가사 + 파이튼 원작 시(한/영)
+
+window.KYANOS_MUSIC_GENRES = [
+  { id: "all", label: "전체 보기", icon: "📜" },
+  { id: "acoustic", label: "어쿠스틱 · 포크", icon: "🎸" },
+  { id: "ballad", label: "서정 · 감성 발라드", icon: "🕯️" },
+  { id: "rock_epic", label: "록 · 오케스트라 서사", icon: "⚡" },
+  { id: "classic_si", label: "클래식 · 연주 · SI 창작", icon: "🎹" }
+];
 
 window.KYANOS_MUSIC_CATALOG = [
   {
     id: "autumn",
+    genreGroup: "acoustic",
     title: "가을 그리고 차 한잔",
     en_title: "AUTUMN AND A CUP OF TEA",
     credit: "작사: 파이튼 | 내레이션 믹싱 & 편곡: 앤트",
@@ -141,6 +150,7 @@ Falling as a weary traveler upon the earth.`
   },
   {
     id: "mother",
+    genreGroup: "ballad",
     title: "무덤 앞에서",
     en_title: "AT MY MOTHER'S GRAVE",
     credit: "작사: 파이튼 | 편곡: 국립음악창작원 (파이프 오르간 & 어쿠스틱 기타)",
@@ -288,6 +298,7 @@ A memory that forever calls.`
   },
   {
     id: "eternal_friend",
+    genreGroup: "ballad",
     title: "영우 - 영원한 친구",
     en_title: "ETERNAL FRIEND",
     credit: "작사: 파이튼 | 편곡: 국립음악창작원 (팝 록 발라드)",
@@ -408,6 +419,7 @@ The world means more with you in every place.`
   },
   {
     id: "even_if_spring_comes",
+    genreGroup: "ballad",
     title: "봄이 오면 (영문 원곡)",
     en_title: "EVEN IF SPRING COMES",
     credit: "작사: 파이튼 | 편곡: 국립음악창작원 (슬로우 록 발라드)",
@@ -522,6 +534,7 @@ I just hope this winter fades, and spring will hold me close`
   },
   {
     id: "fetal_movement",
+    genreGroup: "classic_si",
     title: "태동",
     en_title: "FETAL MOVEMENT",
     credit: "작사: 파이튼 | 편곡: 국립음악창작원 (심포닉 네오클래식)",
@@ -630,6 +643,7 @@ With excitement.`
   },
   {
     id: "last_days_of_winter",
+    genreGroup: "classic_si",
     title: "겨울 끝자락",
     en_title: "LAST DAYS OF WINTER",
     credit: "작사: 파이튼 | 편곡: 국립음악창작원 (피아노 & 첼로 서정)",
@@ -755,6 +769,7 @@ Becomes a cheerful song of the night breeze.`
   },
   {
     id: "rise_again",
+    genreGroup: "rock_epic",
     title: "굴기",
     en_title: "RISE AGAIN",
     credit: "작사: 파이튼 | 편곡: 국립음악창작원 (오케스트랄 록)",
@@ -893,6 +908,7 @@ As it always has.`
   },
   {
     id: "rise_again_v2",
+    genreGroup: "rock_epic",
     title: "굴기 Ver.2",
     en_title: "RISE AGAIN (ALTERNATIVE)",
     credit: "작사: 파이튼 | 편곡: 국립음악창작원 (모던 록 얼터너티브)",
@@ -1001,6 +1017,7 @@ It rises again and ascends.`
   },
   {
     id: "whispers_of_the_woods",
+    genreGroup: "acoustic",
     title: "숲의 속삭임",
     en_title: "WHISPERS OF THE WOODS",
     credit: "작사: 파이튼 | 편곡: 국립음악창작원 (어쿠스틱 네이처 앰비언트)",
@@ -1107,6 +1124,7 @@ Stories cast upon every leaf in sight.`
   },
   {
     id: "wonders_of_the_wild",
+    genreGroup: "rock_epic",
     title: "대자연의 경이",
     en_title: "WONDERS OF THE WILD",
     credit: "작사: 파이튼 | 편곡: 국립음악창작원 (로맨틱 미스틱 팝)",
@@ -1236,6 +1254,7 @@ A timeless love calling me to you.`
   },
   {
     id: "wonders_of_the_wild_v2",
+    genreGroup: "rock_epic",
     title: "대자연의 경이 Ver.2",
     en_title: "WONDERS OF THE WILD (EXTENDED)",
     credit: "작사: 파이튼 | 편곡: 국립음악창작원 (풀 오케스트라 확장판)",
@@ -1322,6 +1341,7 @@ Nature’s song runs through and through.`
   },
   {
     id: "under_the_streetlight",
+    genreGroup: "ballad",
     title: "가로등 아래에서",
     en_title: "UNDER THE STREETLIGHT",
     credit: "작사: 파이튼 | 편곡: 국립음악창작원 (모던 록 발라드 · 일렉 기타 & 오르간)",
@@ -1455,6 +1475,7 @@ Wishing this night would pass.`
   },
   {
     id: "colored_with_longing",
+    genreGroup: "ballad",
     title: "그리움으로 물들여진",
     en_title: "DYED WITH LONGING",
     credit: "작사: 파이튼 | 편곡: 국립음악창작원 (감성 발라드)",
@@ -1567,6 +1588,7 @@ For the softly glowing scent of you.`
   },
   {
     id: "long_long_tunnel",
+    genreGroup: "rock_epic",
     title: "길고 긴 터널",
     en_title: "LONG, LONG TUNNEL",
     credit: "작사: 파이튼 | 편곡: 국립음악창작원 (드라마틱 모던 록 발라드)",
@@ -1699,6 +1721,7 @@ I turn back and softly call out,
   },
   {
     id: "sound_of_spring",
+    genreGroup: "classic_si",
     title: "봄의 소리",
     en_title: "AT THE SOUND OF YOUR COMING",
     credit: "작사: 파이튼 | 편곡: 국립음악창작원 (클래시컬 파스토랄 왈츠)",
@@ -1807,6 +1830,7 @@ The scent of spring, filling me up`
   },
   {
     id: "spring_has_come_yet",
+    genreGroup: "ballad",
     title: "봄이 왔건만",
     en_title: "SPRING HAS COME, YET...",
     credit: "작사: 파이튼 | 편곡: 국립음악창작원 (애상 피아노 발라드)",
@@ -1913,6 +1937,7 @@ This season without you is still so lonely.`
   },
   {
     id: "may_love",
+    genreGroup: "acoustic",
     title: "5월의 사랑",
     en_title: "MAY LOVE (GUITAR GUIDE)",
     credit: "작사: 파이튼 | 편곡: 국립음악창작원 (어쿠스틱 기타 가이드)",
@@ -2020,6 +2045,7 @@ Remember this beautiful season forever`
   },
   {
     id: "spring_avenue",
+    genreGroup: "ballad",
     title: "꽃피어난 봄의 가로수",
     en_title: "BLOSSOMING SPRING AVENUE",
     credit: "작사: 파이튼 | 편곡: 국립음악창작원 (드리미 팝 록 · 악보 완비)",
@@ -2151,6 +2177,7 @@ Fragments of memories envelop me`
   },
   {
     id: "white_dream",
+    genreGroup: "ballad",
     title: "하얀 꿈",
     en_title: "WHITE DREAM",
     credit: "작사: 파이튼 | 편곡: 국립음악창작원 (드림 팝 앰비언트 · 악보 완비)",
@@ -2252,6 +2279,7 @@ Forever dreaming... a white dream.`
   },
   {
     id: "top_place",
+    genreGroup: "classic_si",
     title: "정상의 어느 곳",
     en_title: "A CERTAIN PLACE OF THE TOP",
     credit: "키아노스 공식 보관 마스터 음원 | 국립음악창작원",
@@ -2307,6 +2335,7 @@ A clear, cool breeze washes over the soul.`
   },
   {
     id: "sunrise_paradise",
+    genreGroup: "classic_si",
     title: "낙원의 일출",
     en_title: "SUNRISE OVER PARADISE",
     credit: "키아노스 공식 보관 마스터 음원 | 국립음악창작원",
@@ -2359,6 +2388,7 @@ Scattering golden ripples across the tranquil sea.`
   },
   {
     id: "soft_pipes",
+    genreGroup: "classic_si",
     title: "희망찬 새벽의 오르간과 백파이프 (부드러운 선율)",
     en_title: "DAWN ORGAN & BAGPIPES (MELLOW VER.2)",
     credit: "국립음악창작원 독자 SI 생성 v2 | 리마스터 멜로우 톤",
@@ -2406,6 +2436,7 @@ A hymn of hope opening Kyanos's new morning.`
   },
   {
     id: "pipes",
+    genreGroup: "classic_si",
     title: "희망찬 새벽의 오르간과 백파이프 (오리지널)",
     en_title: "DAWN ORGAN & BAGPIPES (ORIGINAL VER.1)",
     credit: "국립음악창작원 독자 SI 생성 v1 | 제1호 자체 합성 음원",

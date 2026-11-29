@@ -182,26 +182,125 @@
     }
 
     .track-chips-wrap {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+      gap: 8px;
+      padding-top: 0.85rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      max-height: 195px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .track-chips-wrap.collapsed {
+      display: none;
+    }
+
+    .track-chips-wrap::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .track-chips-wrap::-webkit-scrollbar-thumb {
+      background: rgba(245, 158, 11, 0.35);
+      border-radius: 4px;
+    }
+
+    .genre-tabs-bar {
       display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
       flex-wrap: wrap;
-      gap: 7px;
       padding-top: 0.7rem;
       border-top: 1px solid rgba(255, 255, 255, 0.08);
     }
 
-    .track-chip {
-      background: rgba(255, 255, 255, 0.05);
+    .genre-tabs-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .genre-tab-btn {
+      background: rgba(255, 255, 255, 0.04);
       border: 1px solid rgba(255, 255, 255, 0.12);
-      color: #cbd5e1;
-      padding: 5px 12px;
-      border-radius: 16px;
-      font-size: 0.78rem;
+      color: var(--text-muted);
+      padding: 6px 13px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
       cursor: pointer;
       transition: all 0.2s ease;
       font-family: inherit;
       display: inline-flex;
       align-items: center;
       gap: 5px;
+    }
+
+    .genre-tab-btn:hover {
+      color: var(--gold-light);
+      border-color: var(--border-color);
+      background: rgba(245, 158, 11, 0.1);
+    }
+
+    .genre-tab-btn.active {
+      background: rgba(245, 158, 11, 0.2);
+      border-color: var(--gold);
+      color: var(--gold-light);
+      box-shadow: 0 2px 10px rgba(245, 158, 11, 0.2);
+    }
+
+    .genre-search-input {
+      background: rgba(7, 13, 25, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: var(--text-main);
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-family: inherit;
+      width: 190px;
+      outline: none;
+    }
+
+    .genre-search-input:focus {
+      border-color: var(--gold);
+    }
+
+    .track-chip {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #cbd5e1;
+      padding: 7px 11px;
+      border-radius: 10px;
+      font-size: 0.79rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      text-align: left;
+      overflow: hidden;
+    }
+
+    .track-chip-num {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--amber);
+      opacity: 0.85;
+      min-width: 18px;
+    }
+
+    .track-chip.active .track-chip-num {
+      color: #070b14;
+      opacity: 1;
+    }
+
+    .track-chip-title {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .track-chip:hover {
@@ -568,19 +667,26 @@
     </div>
   </header>
 
-  <!-- 전곡 네비게이션 바 -->
+  <!-- 전곡 네비게이션 바 (유튜브 채널식 장르별 창 전환) -->
   <section class="track-selector-bar">
     <div class="selector-top-row">
       <div class="selector-label">
-        <span>🎼 국립음악창작원 전곡 아카이브</span>
+        <span>🎼 국립음악창작원 아카이브</span>
         <span id="trackCounterBadge" style="background:rgba(245,158,11,0.18); border:1px solid rgba(245,158,11,0.4); padding:2px 10px; border-radius:12px; font-size:0.75rem; color:var(--amber);">1 / 23</span>
       </div>
       <div class="selector-controls">
         <button class="nav-step-btn" onclick="prevSong()">⏮ 이전 곡</button>
         <select id="trackDropdown" class="track-dropdown" onchange="selectSong(this.value)"></select>
         <button class="nav-step-btn" onclick="nextSong()">다음 곡 ⏭</button>
+        <button class="nav-step-btn" id="toggleListBtn" onclick="toggleTrackList()" title="장르 목록 접기/펼치기">▾ 목록 접기</button>
       </div>
     </div>
+
+    <div class="genre-tabs-bar" id="genreTabsBar">
+      <div class="genre-tabs-group" id="genreTabsGroup"></div>
+      <input type="text" id="genreSearchInput" class="genre-search-input" placeholder="🔎 곡 제목 검색..." oninput="renderGenreTracks()">
+    </div>
+
     <div class="track-chips-wrap" id="trackChipsWrap"></div>
   </section>
 
@@ -685,7 +791,10 @@
   <script src="assets/js/kyanos_music_catalog.js"></script>
   <script>
     const catalog = window.KYANOS_MUSIC_CATALOG || [];
+    const genres = window.KYANOS_MUSIC_GENRES || [{ id: "all", label: "전체 보기", icon: "📜" }];
+    let currentGenre = "all";
     let currentIndex = 0;
+    let isListCollapsed = false;
 
     const audio = document.getElementById('audioPlayer');
     const playBtn = document.getElementById('playBtn');
@@ -698,30 +807,102 @@
     const volumeSlider = document.getElementById('volumeSlider');
     const discCard = document.getElementById('discCard');
 
-    function initNavigation() {
+    function getFilteredSongs() {
+      const q = (document.getElementById('genreSearchInput')?.value || '').trim().toLowerCase();
+      return catalog.filter(song => {
+        const matchGenre = currentGenre === 'all' || song.genreGroup === currentGenre;
+        const matchQuery = !q || song.title.toLowerCase().includes(q) || song.en_title.toLowerCase().includes(q);
+        return matchGenre && matchQuery;
+      });
+    }
+
+    function renderGenreTabs() {
+      const group = document.getElementById('genreTabsGroup');
+      group.innerHTML = '';
+      genres.forEach(g => {
+        const count = g.id === 'all'
+          ? catalog.length
+          : catalog.filter(s => s.genreGroup === g.id).length;
+        const btn = document.createElement('button');
+        btn.className = 'genre-tab-btn' + (currentGenre === g.id ? ' active' : '');
+        btn.innerHTML = `<span>${g.icon}</span><span>${g.label} (${count})</span>`;
+        btn.onclick = () => switchGenreTab(g.id);
+        group.appendChild(btn);
+      });
+    }
+
+    function switchGenreTab(genreId) {
+      currentGenre = genreId;
+      if (isListCollapsed) toggleTrackList();
+      renderGenreTabs();
+      renderGenreTracks();
+    }
+
+    function renderGenreTracks() {
+      const filtered = getFilteredSongs();
       const dropdown = document.getElementById('trackDropdown');
       const chipsWrap = document.getElementById('trackChipsWrap');
       dropdown.innerHTML = '';
       chipsWrap.innerHTML = '';
 
-      catalog.forEach((song, idx) => {
+      const currentSong = catalog[currentIndex];
+
+      filtered.forEach((song, idx) => {
+        const numStr = String(idx + 1).padStart(2, '0');
         const opt = document.createElement('option');
         opt.value = song.id;
-        opt.textContent = `${idx + 1}. ${song.icon} ${song.title} (${song.key})`;
+        opt.textContent = `${numStr}. ${song.icon} ${song.title} (${song.key})`;
         dropdown.appendChild(opt);
 
         const chip = document.createElement('button');
-        chip.className = 'track-chip';
+        chip.className = 'track-chip' + (currentSong && currentSong.id === song.id ? ' active' : '');
         chip.dataset.id = song.id;
-        chip.innerHTML = `<span>${song.icon}</span><span>${song.title}</span>`;
+        chip.innerHTML = `<span class="track-chip-num">${numStr}</span><span>${song.icon}</span><span class="track-chip-title">${song.title}</span>`;
         chip.onclick = () => selectSong(song.id, true);
         chipsWrap.appendChild(chip);
       });
 
+      if (currentSong && filtered.some(s => s.id === currentSong.id)) {
+        dropdown.value = currentSong.id;
+      }
+      updateCounterBadge(filtered);
+    }
+
+    function updateCounterBadge(filteredList) {
+      const filtered = filteredList || getFilteredSongs();
+      const currentSong = catalog[currentIndex];
+      const pos = currentSong ? filtered.findIndex(s => s.id === currentSong.id) : -1;
+      const badge = document.getElementById('trackCounterBadge');
+      if (pos >= 0) {
+        badge.textContent = `${pos + 1} / ${filtered.length}`;
+      } else {
+        badge.textContent = `${filtered.length}곡`;
+      }
+    }
+
+    function toggleTrackList() {
+      isListCollapsed = !isListCollapsed;
+      const chipsWrap = document.getElementById('trackChipsWrap');
+      const tabsBar = document.getElementById('genreTabsBar');
+      const btn = document.getElementById('toggleListBtn');
+      chipsWrap.classList.toggle('collapsed', isListCollapsed);
+      tabsBar.style.display = isListCollapsed ? 'none' : 'flex';
+      btn.textContent = isListCollapsed ? '▸ 장르 목록 펼치기' : '▾ 목록 접기';
+    }
+
+    function initNavigation() {
       const params = new URLSearchParams(window.location.search);
       const requestedId = params.get('track');
       const startIdx = requestedId ? catalog.findIndex(s => s.id === requestedId) : 0;
-      loadSong(startIdx >= 0 ? startIdx : 0, false);
+      const validIdx = startIdx >= 0 ? startIdx : 0;
+
+      if (requestedId && catalog[validIdx] && catalog[validIdx].genreGroup) {
+        currentGenre = catalog[validIdx].genreGroup;
+      }
+
+      renderGenreTabs();
+      renderGenreTracks();
+      loadSong(validIdx, false);
     }
 
     function selectSong(songId, autoPlay = false) {
@@ -732,13 +913,21 @@
     }
 
     function prevSong() {
-      const nextIdx = (currentIndex - 1 + catalog.length) % catalog.length;
-      loadSong(nextIdx, true);
+      const filtered = getFilteredSongs();
+      if (filtered.length === 0) return;
+      const currentSong = catalog[currentIndex];
+      let pos = currentSong ? filtered.findIndex(s => s.id === currentSong.id) : 0;
+      pos = (pos - 1 + filtered.length) % filtered.length;
+      selectSong(filtered[pos].id, true);
     }
 
     function nextSong() {
-      const nextIdx = (currentIndex + 1) % catalog.length;
-      loadSong(nextIdx, true);
+      const filtered = getFilteredSongs();
+      if (filtered.length === 0) return;
+      const currentSong = catalog[currentIndex];
+      let pos = currentSong ? filtered.findIndex(s => s.id === currentSong.id) : -1;
+      pos = (pos + 1) % filtered.length;
+      selectSong(filtered[pos].id, true);
     }
 
     function loadSong(idx, autoPlay = false) {
@@ -754,8 +943,11 @@
       } catch (e) {}
 
       document.title = `${song.title} | 키아노스 국립음악창작원`;
-      document.getElementById('trackCounterBadge').textContent = `${idx + 1} / ${catalog.length}`;
-      document.getElementById('trackDropdown').value = song.id;
+      const dropdown = document.getElementById('trackDropdown');
+      if ([...dropdown.options].some(o => o.value === song.id)) {
+        dropdown.value = song.id;
+      }
+      updateCounterBadge();
 
       document.querySelectorAll('.track-chip').forEach(c => {
         c.classList.toggle('active', c.dataset.id === song.id);
