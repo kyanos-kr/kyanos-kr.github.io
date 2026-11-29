@@ -736,6 +736,7 @@
             </p>
             <div class="api-input-row">
               <input type="password" class="api-input" id="geminiApiKeyInput" placeholder="Gemini API 키 입력 (AIza... 또는 AQ....)">
+              <button class="mini-ctrl-btn" id="toggleApiKeyVisBtn" type="button" title="키 보기/숨기기">👁️</button>
               <button class="mini-ctrl-btn" id="saveApiKeyBtn" type="button" style="background: #2563eb; color: #fff; border-color: #3b82f6;">저장</button>
               <button class="mini-ctrl-btn" id="clearApiKeyBtn" type="button">해제</button>
             </div>
@@ -1054,7 +1055,14 @@
       const apiConfigBody = document.getElementById('apiConfigBody');
       const apiStatusLabel = document.getElementById('apiStatusLabel');
       const geminiApiKeyInput = document.getElementById('geminiApiKeyInput');
+      const toggleApiKeyVisBtn = document.getElementById('toggleApiKeyVisBtn');
       const saveApiKeyBtn = document.getElementById('saveApiKeyBtn');
+
+      toggleApiKeyVisBtn.addEventListener('click', () => {
+        const isPwd = geminiApiKeyInput.type === 'password';
+        geminiApiKeyInput.type = isPwd ? 'text' : 'password';
+        toggleApiKeyVisBtn.textContent = isPwd ? '🙈' : '👁️';
+      });
       const clearApiKeyBtn = document.getElementById('clearApiKeyBtn');
 
       const API_KEY_STORAGE = 'kyanos_gemini_api_key';
@@ -1086,8 +1094,9 @@
           showToast('API 키를 입력해 주십시오.');
           return;
         }
-        if (raw.includes('...') || raw.includes('…') || raw.length < 20) {
-          showToast('⚠️ 가려진 키(...)가 복사되었습니다. AI Studio에서 복사 아이콘을 눌러 전체 키를 복사해 주십시오.');
+        if (raw.includes('...') || raw.includes('…')) {
+          const preview = raw.length > 16 ? `${raw.slice(0, 8)}…(${raw.length}자)` : raw;
+          showToast(`⚠️ 마스킹된 키(${preview})가 붙여넣어졌습니다. AI Studio에서 키 이름을 눌러 전체 키를 복사해 주십시오.`);
           return;
         }
         saveApiKeyBtn.disabled = true;
