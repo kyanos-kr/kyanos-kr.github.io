@@ -36,11 +36,30 @@ function logServer(msg) {
   } catch (_) {}
 }
 
-function sendJson(res, statusCode, payload) {
+function buildCorsHeaders(req) {
+  const origin = req && req.headers ? req.headers.origin : '';
+  const allowed =
+    origin === 'https://kyanos-kr.github.io' ||
+    origin === 'null' ||
+    /^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/.test(origin || '');
+  const headers = {
+    'Vary': 'Origin',
+    'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+    'Access-Control-Allow-Headers': 'Content-Type',
+    'Access-Control-Allow-Private-Network': 'true'
+  };
+  if (allowed && origin) {
+    headers['Access-Control-Allow-Origin'] = origin;
+  }
+  return headers;
+}
+
+function sendJson(res, statusCode, payload, req) {
   const body = JSON.stringify(payload);
   res.writeHead(statusCode, {
     'Content-Type': 'application/json; charset=utf-8',
-    'Cache-Control': 'no-store'
+    'Cache-Control': 'no-store',
+    ...buildCorsHeaders(req)
   });
   res.end(body);
 }
@@ -120,6 +139,12 @@ function runDaemonTick() {
 const server = http.createServer(async (req, res) => {
   const reqPath = (req.url || '/').split('?')[0];
 
+  if (req.method === 'OPTIONS') {
+    res.writeHead(204, { ...buildCorsHeaders(req), 'Cache-Control': 'no-store' });
+    res.end();
+    return;
+  }
+
   try {
     if (req.method === 'GET' && (reqPath === '/' || reqPath === '/index.html')) {
       const html = fs.readFileSync(UI_FILE, 'utf8');
@@ -137,33 +162,33 @@ const server = http.createServer(async (req, res) => {
         heartbeat_ms: HEARTBEAT_MS,
         host: HOST,
         port: PORT
-      });
+      }, req);
       return;
     }
 
     if (req.method === 'GET' && reqPath === '/api/feed') {
       if (!fs.existsSync(CABINET_FEED_FILE)) updateLivingBridge('autonomous');
-      sendJson(res, 200, { ok: true, feed: loadCabinetFeed(), memory: loadCabinetMemory() });
+      sendJson(res, 200, { ok: true, feed: loadCabinetFeed(), memory: loadCabinetMemory() }, req);
       return;
     }
 
     if (req.method === 'POST' && reqPath === '/api/pulse') {
       const result = updateLivingBridge('manual');
-      sendJson(res, 200, { ok: true, result, feed: loadCabinetFeed(), memory: loadCabinetMemory() });
+      sendJson(res, 200, { ok: true, result, feed: loadCabinetFeed(), memory: loadCabinetMemory() }, req);
       return;
     }
 
     if (req.method === 'POST' && reqPath === '/api/seed') {
       const body = await readJsonBody(req);
       const result = addPublicationSeed(body.genre, body.seed);
-      sendJson(res, 200, { ok: true, result, feed: loadCabinetFeed(), memory: loadCabinetMemory() });
+      sendJson(res, 200, { ok: true, result, feed: loadCabinetFeed(), memory: loadCabinetMemory() }, req);
       return;
     }
 
     if (req.method === 'POST' && reqPath === '/api/stance') {
       const body = await readJsonBody(req);
       const result = recordRoyalStance(body.itemId, body.stance, body.note || '');
-      sendJson(res, 200, result);
+      sendJson(res, 200, result, req);
       return;
     }
 
@@ -173,16 +198,17 @@ const server = http.createServer(async (req, res) => {
       res.writeHead(200, {
         'Content-Type': 'audio/mpeg',
         'Content-Length': mp3Buffer.length,
-        'Cache-Control': 'no-store'
+        'Cache-Control': 'no-store',
+        ...buildCorsHeaders(req)
       });
       res.end(mp3Buffer);
       return;
     }
 
-    sendJson(res, 404, { ok: false, error: 'Not Found' });
+    sendJson(res, 404, { ok: false, error: 'Not Found' }, req);
   } catch (err) {
     logServer(`ERROR ${req.method} ${reqPath}: ${err.message}`);
-    sendJson(res, 400, { ok: false, error: err.message });
+    sendJson(res, 400, { ok: false, error: err.message }, req);
   }
 });
 
