@@ -251,6 +251,90 @@
       color: #f87171;
       border-color: #ef4444;
     }
+    .tool-btn.save {
+      background: rgba(56, 189, 248, 0.12);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      flex: 0.6;
+    }
+    .tool-btn.save:hover {
+      background: rgba(56, 189, 248, 0.25);
+      color: #ffffff;
+      border-color: #38bdf8;
+    }
+
+    /* Search & AI Answer Panel */
+    .search-panel {
+      margin-top: 18px;
+      padding: 16px 18px;
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 12px;
+    }
+    .search-panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #bae6fd;
+    }
+    .search-panel-tip {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: #94a3b8;
+    }
+    .search-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 8px;
+    }
+    .search-btn {
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.2s;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(30, 41, 59, 0.9);
+      color: #e2e8f0;
+    }
+    .search-btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.15);
+    }
+    .search-btn.ai-perplexity {
+      background: linear-gradient(135deg, #0ea5e9, #2563eb);
+      color: #ffffff;
+      border-color: #38bdf8;
+      box-shadow: 0 4px 14px rgba(14, 165, 233, 0.3);
+    }
+    .search-btn.ai-chatgpt {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #ffffff;
+      border-color: #34d399;
+    }
+    .search-btn.google {
+      background: rgba(59, 130, 246, 0.18);
+      color: #93c5fd;
+      border-color: rgba(59, 130, 246, 0.4);
+    }
+    .search-btn.naver {
+      background: rgba(34, 197, 94, 0.18);
+      color: #86efac;
+      border-color: rgba(34, 197, 94, 0.4);
+    }
+    .search-btn.youtube {
+      background: rgba(239, 68, 68, 0.18);
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.4);
+    }
     .toast-msg {
       text-align: center;
       font-size: 0.85rem;
@@ -416,10 +500,39 @@
         <button class="tool-btn copy" id="copyBtn" type="button">
           📋 전체 복사 (한글 2024 / 메모장 Ctrl+V)
         </button>
+        <button class="tool-btn save" id="saveTxtBtn" type="button">
+          💾 TXT 저장
+        </button>
         <button class="tool-btn clear" id="clearBtn" type="button">
           🧹 비우기
         </button>
       </div>
+
+      <!-- Search & AI Answer Panel -->
+      <div class="search-panel">
+        <div class="search-panel-header">
+          <span>🔎 구술 내용으로 즉시 검색 &amp; AI 답변 받기</span>
+          <span class="search-panel-tip">글 일부를 드래그하면 선택 부분만 검색합니다</span>
+        </div>
+        <div class="search-grid">
+          <button class="search-btn ai-perplexity" data-engine="perplexity" type="button">
+            ✨ AI 답변 (Perplexity)
+          </button>
+          <button class="search-btn ai-chatgpt" data-engine="chatgpt" type="button">
+            🤖 ChatGPT 질문
+          </button>
+          <button class="search-btn google" data-engine="google" type="button">
+            🔍 구글 검색
+          </button>
+          <button class="search-btn naver" data-engine="naver" type="button">
+            🟢 네이버 검색
+          </button>
+          <button class="search-btn youtube" data-engine="youtube" type="button">
+            🎬 유튜브 검색
+          </button>
+        </div>
+      </div>
+
       <div class="toast-msg" id="toastMsg"></div>
     </div>
 
@@ -481,7 +594,9 @@
       const textarea = document.getElementById('voiceTextarea');
       const charCount = document.getElementById('charCountBadge');
       const copyBtn = document.getElementById('copyBtn');
+      const saveTxtBtn = document.getElementById('saveTxtBtn');
       const clearBtn = document.getElementById('clearBtn');
+      const searchBtns = document.querySelectorAll('.search-btn');
       const toast = document.getElementById('toastMsg');
 
       function showToast(msg) {
@@ -489,6 +604,73 @@
         toast.classList.add('show');
         setTimeout(() => toast.classList.remove('show'), 2500);
       }
+
+      function getTargetQuery() {
+        const start = textarea.selectionStart;
+        const end = textarea.selectionEnd;
+        if (typeof start === 'number' && typeof end === 'number' && start !== end) {
+          const selected = textarea.value.substring(start, end).trim();
+          if (selected) return { text: selected, isSelection: true };
+        }
+        return { text: textarea.value.trim(), isSelection: false };
+      }
+
+      const ENGINE_URLS = {
+        perplexity: (q) => `https://www.perplexity.ai/search?q=${encodeURIComponent(q)}`,
+        chatgpt: (q) => `https://chatgpt.com/?q=${encodeURIComponent(q)}`,
+        google: (q) => `https://www.google.com/search?q=${encodeURIComponent(q)}`,
+        naver: (q) => `https://search.naver.com/search.naver?query=${encodeURIComponent(q)}`,
+        youtube: (q) => `https://www.youtube.com/results?search_query=${encodeURIComponent(q)}`
+      };
+
+      const ENGINE_NAMES = {
+        perplexity: 'Perplexity AI 답변',
+        chatgpt: 'ChatGPT 질문',
+        google: '구글 검색',
+        naver: '네이버 검색',
+        youtube: '유튜브 검색'
+      };
+
+      searchBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const { text, isSelection } = getTargetQuery();
+          if (!text) {
+            showToast('먼저 마이크를 눌러 말씀하시거나 내용을 입력해 주십시오.');
+            return;
+          }
+          const engine = btn.getAttribute('data-engine');
+          const urlBuilder = ENGINE_URLS[engine];
+          if (!urlBuilder) return;
+
+          if (engine === 'chatgpt' || engine === 'perplexity') {
+            navigator.clipboard.writeText(text).catch(() => {});
+          }
+          window.open(urlBuilder(text), '_blank', 'noopener,noreferrer');
+          const scope = isSelection ? '선택한 내용' : '구술 내용';
+          showToast(`🔎 ${scope}으로 ${ENGINE_NAMES[engine]} 창을 열었습니다.`);
+        });
+      });
+
+      saveTxtBtn.addEventListener('click', () => {
+        const content = textarea.value.trim();
+        if (!content) {
+          showToast('저장할 내용이 없습니다.');
+          return;
+        }
+        const now = new Date();
+        const pad = (n) => String(n).padStart(2, '0');
+        const fname = `파이튼_구술원고_${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}_${pad(now.getHours())}${pad(now.getMinutes())}.txt`;
+        const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = fname;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast(`💾 ${fname} 파일로 저장되었습니다.`);
+      });
 
       function updateCount() {
         charCount.textContent = `${textarea.value.length}자`;
