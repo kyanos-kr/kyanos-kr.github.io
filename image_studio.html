@@ -933,8 +933,8 @@
                         <option value="hf_flux_schnell">⚡ FLUX.1-schnell (공용 HuggingFace 클러스터 · 할당량 제한)</option>
                         <option value="puter_flux_pro">💎 Puter FLUX.1-pro (초고화질·무료계정)</option>
                         <option value="puter_gpt_image">🎨 Puter GPT-Image-1 (문맥·텍스트 최강)</option>
-                        <option value="gemini_multimodal">✨ Google Gemini 2.5 멀티모달 (참조 사진 합성·편집 · API 키)</option>
-                        <option value="gemini_imagen">🌟 Google Gemini Imagen 3 (API 키 필요)</option>
+                        <option value="gemini_multimodal">✨ Google Gemini 멀티모달 (참조 사진 합성·편집 · API 키)</option>
+                        <option value="gemini_imagen">🌟 Google Gemini Imagen (API 키 필요)</option>
                         <option value="hf_api_dev">🔧 HuggingFace FLUX.1-dev (토큰 필요)</option>
                     </select>
                     <button id="testTranslateBtn" class="tool-btn" title="한국어 입력을 영문 프롬프트로 미리 번역합니다">
@@ -957,7 +957,7 @@
                 <div class="form-group">
                     <div class="form-label">
                         <span>참조 사진 첨부 <span style="color:var(--kyanos-accent);font-weight:600;">(선택 · 최대 3장)</span></span>
-                        <span class="sub">인물 합성·연령/의상 변형 시 Gemini 2.5 멀티모달 사용</span>
+                        <span class="sub">인물 합성·연령/의상 변형 시 Gemini 멀티모달 사용</span>
                     </div>
                     <input type="file" id="refImageInput" accept="image/*" multiple style="display:none;">
                     <div id="refUploadZone" class="ref-upload-zone">
@@ -1368,7 +1368,7 @@
             if (referenceImages.length > 0 && engineSelect.value !== 'gemini_multimodal') {
                 engineSelect.value = 'gemini_multimodal';
                 engineStatusTag.innerText = 'API 키 직통 모드 (참조 사진 합성·편집 활성)';
-                showBanner('참조 사진이 첨부되어 [Google Gemini 2.5 멀티모달] 엔진으로 자동 전환되었습니다.', 'info');
+                showBanner('참조 사진이 첨부되어 [Google Gemini 멀티모달] 엔진으로 자동 전환되었습니다.', 'info');
             }
         }
 
@@ -1898,12 +1898,29 @@
                 return { blobUrl, usedSeed: seedToUse };
             }
 
+            async function discoverGoogleModels(apiKey, { method, includeRegex, excludeRegex }) {
+                try {
+                    const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?pageSize=100&key=${encodeURIComponent(apiKey)}`);
+                    if (!resp.ok) return [];
+                    const data = await resp.json();
+                    return (data.models || [])
+                        .filter(m =>
+                            Array.isArray(m.supportedGenerationMethods) &&
+                            m.supportedGenerationMethods.includes(method) &&
+                            includeRegex.test(m.name) &&
+                            (!excludeRegex || !excludeRegex.test(m.name))
+                        )
+                        .map(m => m.name.replace(/^models\//, ''))
+                        .sort((a, b) => b.localeCompare(a, undefined, { numeric: true }))
+                        .slice(0, 5);
+                } catch {
+                    return [];
+                }
+            }
+
             if (engine === 'gemini_multimodal') {
                 const apiKey = localStorage.getItem('kyanos_gemini_key');
                 if (!apiKey) throw new Error('우측 상단 [엔진 설정]에서 Google Gemini API Key를 먼저 입력해 주세요.');
-                loadingSubText.innerText = referenceImages.length > 0
-                    ? `참조 사진 ${referenceImages.length}장을 바탕으로 Gemini 2.5 멀티모달 합성·편집 중...`
-                    : "Google Gemini 2.5 멀티모달 이미지 생성 중...";
 
                 const parts = [];
                 referenceImages.forEach(img => {
@@ -1914,51 +1931,116 @@
                     : `${finalPrompt} (aspect ratio ${currentRatio})`;
                 parts.push({ text: promptInstruction });
 
-                const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent?key=${encodeURIComponent(apiKey)}`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        contents: [{ parts }],
-                        generationConfig: { responseModalities: ['IMAGE', 'TEXT'] }
-                    })
-                });
-                if (!resp.ok) {
-                    const errTxt = await resp.text();
-                    throw new Error(`Gemini 멀티모달 오류 (${resp.status}): ${errTxt.slice(0, 160)}`);
+                const defaultModels = ['gemini-3.8-flash-image', 'gemini-3.5-flash-image', 'gemini-2.5-flash-image'];
+                const cached = localStorage.getItem('kyanos_gemini_image_model') || '';
+                const isLegacy = !cached || /^gemini-(1\.|2\.)/.test(cached);
+                const candidates = (isLegacy ? [...defaultModels, cached] : [cached, ...defaultModels])
+                    .filter((m, idx, arr) => m && arr.indexOf(m) === idx);
+
+                let lastErr = '';
+                async function tryMultimodalModels(modelList) {
+                    for (const modelName of modelList) {
+                        loadingSubText.innerText = referenceImages.length > 0
+                            ? `참조 사진 ${referenceImages.length}장을 바탕으로 ${modelName} 합성·편집 중...`
+                            : `Google ${modelName} 이미지 생성 중...`;
+                        const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(apiKey)}`, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({
+                                contents: [{ parts }],
+                                generationConfig: { responseModalities: ['IMAGE', 'TEXT'] }
+                            })
+                        });
+                        if (resp.ok) {
+                            const data = await resp.json();
+                            const resParts = data?.candidates?.[0]?.content?.parts || [];
+                            const imgPart = resParts.find(p => p.inlineData?.data);
+                            if (imgPart) {
+                                localStorage.setItem('kyanos_gemini_image_model', modelName);
+                                const outMime = imgPart.inlineData.mimeType || 'image/png';
+                                const blobUrl = await fetchVerifiedImageBlob(`data:${outMime};base64,${imgPart.inlineData.data}`);
+                                return { blobUrl, usedSeed: seedToUse };
+                            }
+                            const txtPart = resParts.find(p => p.text)?.text || '이미지 데이터가 반환되지 않았습니다.';
+                            lastErr = `Gemini 멀티모달 응답 오류: ${txtPart.slice(0, 140)}`;
+                        } else {
+                            const errTxt = await resp.text();
+                            lastErr = `Gemini 멀티모달 오류 (${resp.status}): ${errTxt.slice(0, 160)}`;
+                            if (resp.status === 400 && /API key not valid/i.test(errTxt)) {
+                                throw new Error('유효하지 않은 Google Gemini API Key입니다.');
+                            }
+                        }
+                    }
+                    return null;
                 }
-                const data = await resp.json();
-                const resParts = data?.candidates?.[0]?.content?.parts || [];
-                const imgPart = resParts.find(p => p.inlineData?.data);
-                if (!imgPart) {
-                    const txtPart = resParts.find(p => p.text)?.text || '이미지 데이터가 반환되지 않았습니다.';
-                    throw new Error(`Gemini 멀티모달 응답 오류: ${txtPart.slice(0, 140)}`);
+
+                let result = await tryMultimodalModels(candidates);
+                if (!result) {
+                    const discovered = await discoverGoogleModels(apiKey, {
+                        method: 'generateContent',
+                        includeRegex: /^models\/gemini-.*image/i,
+                        excludeRegex: /(embedding|tts|audio|veo|aqa)/i
+                    });
+                    const extra = discovered.filter(m => !candidates.includes(m));
+                    if (extra.length) result = await tryMultimodalModels(extra);
                 }
-                const outMime = imgPart.inlineData.mimeType || 'image/png';
-                const blobUrl = await fetchVerifiedImageBlob(`data:${outMime};base64,${imgPart.inlineData.data}`);
-                return { blobUrl, usedSeed: seedToUse };
+                if (result) return result;
+                throw new Error(lastErr || 'Gemini 멀티모달 이미지 생성에 실패했습니다.');
             }
 
             if (engine === 'gemini_imagen') {
                 const apiKey = localStorage.getItem('kyanos_gemini_key');
                 if (!apiKey) throw new Error('우측 상단 [엔진 설정]에서 Google Gemini API Key를 먼저 입력해 주세요.');
-                loadingSubText.innerText = "Google Imagen 3 초고화질 엔진 렌더링 중...";
-                const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/imagen-3.0-generate-002:predict?key=${encodeURIComponent(apiKey)}`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        instances: [{ prompt: finalPrompt }],
-                        parameters: { sampleCount: 1, aspectRatio: currentRatio }
-                    })
-                });
-                if (!resp.ok) {
-                    const errTxt = await resp.text();
-                    throw new Error(`Gemini Imagen 오류 (${resp.status}): ${errTxt.slice(0, 140)}`);
+
+                const defaultImagen = ['imagen-4.0-generate-001', 'imagen-3.0-generate-002'];
+                const cached = localStorage.getItem('kyanos_imagen_model') || '';
+                const isLegacy = !cached || /^imagen-[123]\./.test(cached);
+                const candidates = (isLegacy ? [...defaultImagen, cached] : [cached, ...defaultImagen])
+                    .filter((m, idx, arr) => m && arr.indexOf(m) === idx);
+
+                let lastErr = '';
+                async function tryImagenModels(modelList) {
+                    for (const modelName of modelList) {
+                        loadingSubText.innerText = `Google ${modelName} 초고화질 엔진 렌더링 중...`;
+                        const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modelName}:predict?key=${encodeURIComponent(apiKey)}`, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({
+                                instances: [{ prompt: finalPrompt }],
+                                parameters: { sampleCount: 1, aspectRatio: currentRatio }
+                            })
+                        });
+                        if (resp.ok) {
+                            const data = await resp.json();
+                            const b64 = data?.predictions?.[0]?.bytesBase64Encoded;
+                            if (b64) {
+                                localStorage.setItem('kyanos_imagen_model', modelName);
+                                const blobUrl = await fetchVerifiedImageBlob(`data:image/png;base64,${b64}`);
+                                return { blobUrl, usedSeed: seedToUse };
+                            }
+                            lastErr = `${modelName} 응답에 이미지 데이터가 없습니다.`;
+                        } else {
+                            const errTxt = await resp.text();
+                            lastErr = `Gemini Imagen 오류 (${resp.status}): ${errTxt.slice(0, 140)}`;
+                            if (resp.status === 400 && /API key not valid/i.test(errTxt)) {
+                                throw new Error('유효하지 않은 Google Gemini API Key입니다.');
+                            }
+                        }
+                    }
+                    return null;
                 }
-                const data = await resp.json();
-                const b64 = data?.predictions?.[0]?.bytesBase64Encoded;
-                if (!b64) throw new Error('Imagen 3 응답에 이미지 데이터가 없습니다.');
-                const blobUrl = await fetchVerifiedImageBlob(`data:image/png;base64,${b64}`);
-                return { blobUrl, usedSeed: seedToUse };
+
+                let result = await tryImagenModels(candidates);
+                if (!result) {
+                    const discovered = await discoverGoogleModels(apiKey, {
+                        method: 'predict',
+                        includeRegex: /^models\/imagen-/i
+                    });
+                    const extra = discovered.filter(m => !candidates.includes(m));
+                    if (extra.length) result = await tryImagenModels(extra);
+                }
+                if (result) return result;
+                throw new Error(lastErr || 'Imagen 이미지 생성에 실패했습니다.');
             }
 
             if (engine === 'hf_api_dev') {
