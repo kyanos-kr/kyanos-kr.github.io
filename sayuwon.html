@@ -245,7 +245,7 @@
 
   <div class="offline-banner" id="offlineBanner">
     <div class="offline-inner">
-      <div>⚠️ <strong>사유원 내부 자율 엔진 연결 대기:</strong> 국왕 전용 로컬 워크스테이션에서 사유원 데몬이 가동 중일 때 실시간 내각 발제 및 의결이 동기화됩니다.</div>
+      <div>⚠️ <strong>사유원 내부 자율 엔진 연결 대기:</strong> 파이튼 전용 로컬 워크스테이션에서 사유원 데몬이 가동 중일 때 실시간 내각 발제 및 의결이 동기화됩니다.</div>
       <button class="btn-ghost" onclick="loadFeed()">🔄 다시 연결</button>
     </div>
   </div>
@@ -385,7 +385,7 @@
         body: JSON.stringify({ itemId, stance, note })
       }).then(r => r.json());
       if (res.ok) {
-        const msgMap = { adopted: '해당 발제를 채택 명으로 각인했습니다.', reconsider: '재숙고를 명했습니다.', directive: '국왕 지침이 내각 기억에 반영되었습니다.' };
+        const msgMap = { adopted: '해당 발제를 채택 명으로 각인했습니다.', reconsider: '재숙고를 명했습니다.', directive: '파이튼 지침이 내각 기억에 반영되었습니다.' };
         showToast(msgMap[stance] || '처리 완료');
         renderAll(res);
       } else {
@@ -513,7 +513,7 @@
               <button class="btn-ghost toggle-reply-btn">💬 한 줄 지침</button>
             </div>
             <form class="reply-form">
-              <input type="text" placeholder="이 의견에 대한 국왕의 지침이나 관점을 남기십시오..." required>
+              <input type="text" placeholder="이 의견에 대한 파이튼의 지침이나 관점을 남기십시오..." required>
               <button type="submit" class="btn" style="white-space:nowrap;">하달</button>
             </form>
           </article>

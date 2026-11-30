@@ -2,7 +2,7 @@
  * ============================================================================
  * KYANOS PASSPORT - UNIFIED AUTH GATEWAY & ZERO TRUST SHIELD (CLIENT ENGINE)
  * 키아노스 통합 로그인 관문 및 4계층 권한 차등화 제어 엔진
- * 통수권자: 국왕 파이튼 | 총괄 지휘: 국무총리 메티
+ * 통괄: 파이튼 | 운영 지휘: 메티
  * 2026-11-20 국정 시행안건 연동
  * ============================================================================
  */
@@ -13,7 +13,7 @@
   // 4계층 권한 상수
   const TIERS = {
     TIER_1: { id: 1, name: "국가최고원수", label: "👑 파이튼 님 집무실 (Tier-1 Sovereign)", role: "SOVEREIGN" },
-    TIER_2: { id: 2, name: "내각총괄", label: "🏛️ 총리실·수석비서실 (Tier-2 Cabinet)", role: "CABINET" },
+    TIER_2: { id: 2, name: "내각총괄", label: "🏛️ 메티·비비안 운영실 (Tier-2 Cabinet)", role: "CABINET" },
     TIER_3: { id: 3, name: "부처실무", label: "🏢 부처 행정관 (Tier-3 Ministry)", role: "MINISTRY" },
     TIER_4: { id: 4, name: "일반시민", label: "🌐 키아노스 시민 (Tier-4 Citizen)", role: "CITIZEN" }
   };
@@ -219,7 +219,7 @@
       statusEl.innerText = '인증 시퀀스 검증 중...';
 
       setTimeout(() => {
-        // 1. 최고통수권자 파이튼 님
+        // 1. 파이튼 님
         if (id.toLowerCase() === 'python' || id === '파이튼' || secret === 'kyanos-sovereign-2026' || secret === 'python2026') {
           this.saveSession(TIERS.TIER_1, '파이튼', persistCheck.checked);
           statusEl.className = 'kyanos-gate-status success';
@@ -235,7 +235,7 @@
 
         // 2. 내각 (메티, 비비안)
         if (id === '메티' || id === '비비안' || secret === 'kyanos-cabinet-2026') {
-          this.saveSession(TIERS.TIER_2, id || '총리실', persistCheck.checked);
+          this.saveSession(TIERS.TIER_2, id || '메티 관제실', persistCheck.checked);
           statusEl.className = 'kyanos-gate-status success';
           statusEl.innerText = `[${id || '내각'}] 집행 권한 세션이 활성화되었습니다.`;
           setTimeout(() => this.closeModal(), 800);

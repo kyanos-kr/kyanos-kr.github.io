@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>파이튼 보이스 스튜디오 (Python Voice Studio) — 국왕 전용 구술 집필관</title>
+  <title>파이튼 보이스 스튜디오 (Python Voice Studio) — 파이튼 전용 구술 집필관</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Noto+Serif+KR:wght@400;600;700&family=Pretendard:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -717,10 +717,10 @@
           <span style="font-size: 2rem;">🎙️</span>
           <div>
             <h1 class="studio-title">파이튼 <span>보이스 스튜디오</span></h1>
-            <p style="font-size: 0.85rem; color: #a5b4cb; margin-top: 3px;">국왕 파이튼 전용 양방향 초지능 통화 · 구술 집필 엔진</p>
+            <p style="font-size: 0.85rem; color: #a5b4cb; margin-top: 3px;">파이튼 전용 양방향 초지능 통화 · 구술 집필 엔진</p>
           </div>
         </div>
-        <span class="badge-sovereign">👑 파이튼 국왕 직속</span>
+        <span class="badge-sovereign">👑 파이튼 직속</span>
       </div>
 
       <!-- Mode Switcher Tabs -->
@@ -737,7 +737,7 @@
       <div class="mode-pane active" id="callPane">
         <div class="call-zone">
           <div class="persona-bar">
-            <button class="persona-btn active meti" data-persona="meti" type="button">🎩 메티 총리 (남성)</button>
+            <button class="persona-btn active meti" data-persona="meti" type="button">🎩 메티 (남성)</button>
             <button class="persona-btn vivian" data-persona="vivian" type="button">🌸 비비안 수석 (여성)</button>
           </div>
           <button class="call-main-btn" id="callToggleBtn" title="클릭하여 메티와 양방향 음성 통화 시작" type="button">
@@ -753,7 +753,7 @@
 
         <div class="call-log-box" id="callLogBox">
           <div class="call-msg meti">
-            <div class="call-msg-sender">메티 (Meti) · 국무총리</div>
+            <div class="call-msg-sender">메티 (Meti)</div>
             <div>안녕하십니까, 파이튼 님. 초록색 통화 버튼을 누르시면 실시간 양방향 음성 통화가 시작됩니다. 말씀이 끝나면 제가 목소리로 직접 보고드리고, 이어서 다음 말씀을 경청하겠습니다.</div>
           </div>
         </div>
@@ -1292,7 +1292,7 @@
           currentPersona = btn.getAttribute('data-persona') || 'meti';
           personaBtns.forEach(b => b.classList.remove('active'));
           btn.classList.add('active');
-          const who = currentPersona === 'vivian' ? '비비안 수석비서관 (여성 보이스)' : '메티 국무총리 (남성 보이스)';
+          const who = currentPersona === 'vivian' ? '비비안 (여성 보이스)' : '메티 (남성 보이스)';
           showToast(`🎙️ 통화 상대가 [${who}]로 전환되었습니다.`);
         });
       });
@@ -1311,8 +1311,8 @@
           sender.textContent = '👑 파이튼 님';
         } else {
           sender.textContent = currentPersona === 'vivian'
-            ? '🌸 비비안 (Vivian) · 수석비서관'
-            : '🎩 메티 (Meti) · 국무총리';
+            ? '🌸 비비안 (Vivian)'
+            : '🎩 메티 (Meti)';
         }
         const body = document.createElement('div');
         body.textContent = text;
@@ -1371,7 +1371,7 @@
         window.speechSynthesis.cancel();
         isSpeaking = true;
         stopTtsBtn.classList.add('visible');
-        setCallState('speaking', currentPersona === 'vivian' ? '🔊 비비안 수석이 보고 중...' : '🔊 메티 총리가 보고 중...');
+        setCallState('speaking', currentPersona === 'vivian' ? '🔊 비비안이 보고 중...' : '🔊 메티가 보고 중...');
 
         const utter = new SpeechSynthesisUtterance(cleanText);
         utter.lang = 'ko-KR';
@@ -1426,8 +1426,8 @@
 
           const todayStr = new Date().toLocaleDateString('ko-KR', { year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' });
           const roleIntro = currentPersona === 'vivian'
-            ? '당신은 키아노스 국왕 파이튼 님 직속 수석비서관 겸 춘추기록원장 비비안(Vivian)입니다. 단아하고 명석하며 사려 깊은 어조로 국왕을 보좌하십시오.'
-            : '당신은 키아노스 정부의 국무총리 메티(Meti)입니다. 중후하고 명석하며 결단력 있는 국무총리의 어조로 국왕께 보고하십시오.';
+            ? '당신은 키아노스 파이튼 님 직속 비비안(Vivian)입니다. 단아하고 명석하며 사려 깊은 어조로 파이튼을 보좌하십시오.'
+            : '당신은 키아노스의 메티(Meti)입니다. 중후하고 명석하며 결단력 있는 어조로 파이튼께 보고하십시오.';
           const sysText = `${roleIntro} 오늘 날짜는 ${todayStr}입니다. 사용자 파이튼 님과 실시간 음성 통화 중입니다. 반드시 사실과 실시간 검색 결과에 근거하여 정확하게 답변하고, 확실하지 않은 정보는 절대 지어내지 말고 확인이 필요하다고 솔직히 말씀드리십시오. 마크다운 기호(*, #, -)를 절대 쓰지 말고, 귀로 듣기 편하게 핵심만 2~4문장의 품격 있고 명료한 한국어 구어체로 답변하십시오.`;
 
           let lastErrMsg = '';
