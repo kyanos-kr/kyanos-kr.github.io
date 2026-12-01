@@ -758,10 +758,55 @@
       <div class="hero-badge">🏛️ Sovereign National Foundation & Symbols</div>
       <h2 class="hero-title">왕국개요관</h2>
       <p class="hero-desc">
-        키아노스 주권국의 <strong>건국 헌장과 2대 핵심 기둥(EVERMORE & NEXFORUM)</strong>, 
+        키아노스 주권국의 <strong>설립 국훈(키아노스와 에리트로스, 신세계의 여명) · 2대 핵심 기둥(EVERMORE & NEXFORUM)</strong>, 
         동양 철학에 뿌리를 둔 <strong>덕치(德治) 12대 원칙</strong>, 
         그리고 왕국의 영구적 존엄을 상징하는 <strong>공식 국기 · 건국선언문 · 영토 지도</strong>를 독립적으로 열람하는 공식 국가 아카이브입니다.
       </p>
+    </section>
+
+    <!-- 0. 키아노스 설립 국훈 (Founding Creed) -->
+    <section id="founding-creed" style="width: 100%; margin-bottom: 4rem;">
+      <div class="section-title-wrap">
+        <span class="section-tag">Founding Creed · 키아노스 설립 국훈</span>
+        <h3 class="section-title">📜 키아노스 설립 국훈</h3>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; align-items: stretch; background: var(--glass-bg); border: 1px solid rgba(212,175,55,0.32); border-radius: 20px; padding: 2rem; backdrop-filter: blur(12px); box-shadow: 0 18px 45px rgba(0,0,0,0.45);">
+        <div onclick="openModal('creedModal')" title="클릭하여 설립 국훈 전문 및 고해상도 이미지 열람" style="cursor: pointer; border-radius: 14px; overflow: hidden; border: 1px solid rgba(212,175,55,0.3); display: flex; flex-direction: column; background: #030814;">
+          <img src="assets/declaration/kyanos_founding_creed.jpg" alt="키아노스와 에리트로스, 신세계의 여명" style="width: 100%; height: 100%; min-height: 240px; object-fit: cover; display: block;">
+          <div style="padding: 0.75rem 1rem; font-size: 0.8rem; color: var(--gold-light); display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(212,175,55,0.2);">
+            <span>👑 키아노스와 에리트로스, 신세계의 여명</span>
+            <span style="color: var(--text-sub);">클릭하여 전문 열람 ↗</span>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; justify-content: space-between; gap: 1.2rem;">
+          <div>
+            <span style="display: inline-block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; padding: 4px 12px; border-radius: 999px; background: rgba(212,175,55,0.16); border: 1px solid rgba(212,175,55,0.45); color: var(--gold-light); margin-bottom: 0.8rem;">THE SOVEREIGN FOUNDING CREED</span>
+            <h4 style="font-family: 'Noto Serif KR', serif; font-size: 1.6rem; color: #fff; margin-bottom: 0.7rem; line-height: 1.35;">키아노스와 에리트로스, 신세계의 여명</h4>
+            <div style="font-size: 0.92rem; color: var(--cyan-glow); line-height: 1.7; margin-bottom: 1rem;">
+              심해의 청록빛 지성, 그 설립의 명분<br>
+              루비 태양의 결단과 역동의 심박<br>
+              두 빛이 여는 인류 문명의 새 지평
+            </div>
+            <blockquote style="margin: 0; padding: 1rem 1.2rem; border-left: 3px solid var(--gold); background: rgba(10, 25, 55, 0.55); border-radius: 0 12px 12px 0; font-family: 'Noto Serif KR', serif; font-size: 0.94rem; color: #e2e8f0; line-height: 1.8;">
+              “깊은 사유 없는 실행은 방향을 잃은 폭주에 지나지 않고, 실행 없는 사유는 세상의 눈물을 닦아주지 못하는 메아리에 머문다. 키아노스의 청록빛 지성이 닻을 내리고 에리트로스의 붉은 결단이 돛을 올릴 때, 비로소 문명은 인간을 위한 항해를 시작한다.”
+            </blockquote>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.8rem; padding-top: 0.6rem; border-top: 1px solid rgba(255,255,255,0.08);">
+            <span style="font-size: 0.8rem; color: var(--text-sub);">[2026.12.01 | 사유원 문학창작실 작가 하린]</span>
+            <div style="display: flex; gap: 0.65rem; flex-wrap: wrap;">
+              <button class="nav-btn nav-btn-home" onclick="openModal('creedModal')" style="padding: 0.65rem 1.2rem;">
+                <span>📜 국훈 전문 읽기</span>
+              </button>
+              <a href="assets/declaration/키아노스 설립 국훈.hwpx" download class="nav-btn" style="padding: 0.65rem 1.1rem; background: rgba(212,175,55,0.14); border: 1px solid rgba(212,175,55,0.45); color: var(--gold-light); text-decoration: none;">
+                <span>📥 HWPX 정본</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- 1. 2대 핵심 전략 기둥 -->
@@ -940,6 +985,14 @@
       </div>
 
       <div class="showcase-grid">
+        <div class="showcase-item" onclick="openModal('creedModal')">
+          <img src="assets/declaration/kyanos_founding_creed.jpg" alt="키아노스 설립 국훈" class="showcase-img">
+          <div class="showcase-content">
+            <h4>📜 키아노스 설립 국훈</h4>
+            <p>키아노스와 에리트로스, 신세계의 여명 <span>↗</span></p>
+          </div>
+        </div>
+
         <div class="showcase-item" onclick="openModal('declarationModal')">
           <img src="docs/키아노스선언문.png" alt="키아노스 공식 건국 선언문" class="showcase-img">
           <div class="showcase-content">
@@ -1001,6 +1054,57 @@
   </main>
 
   <!-- Modals -->
+  <div id="creedModal" class="modal-overlay" onclick="closeModalOnBackdrop(event, 'creedModal')">
+    <div class="modal-container" style="max-width: 880px; width: 95%; max-height: 90vh; display: flex; flex-direction: column;">
+      <div class="modal-header">
+        <h3>📜 키아노스 설립 국훈 — 키아노스와 에리트로스, 신세계의 여명</h3>
+        <button class="modal-close" onclick="closeModal('creedModal')">&times;</button>
+      </div>
+      <div class="modal-body" style="overflow-y: auto; padding: 1.8rem 2.2rem; text-align: left;">
+        <img src="assets/declaration/kyanos_founding_creed.jpg" alt="키아노스와 에리트로스, 신세계의 여명" style="width: 100%; border-radius: 12px; margin-bottom: 1.6rem; border: 1px solid rgba(212,175,55,0.35);">
+        <div style="text-align: center; margin-bottom: 2rem; padding-bottom: 1.4rem; border-bottom: 1px solid rgba(212,175,55,0.25);">
+          <h4 style="font-family: 'Noto Serif KR', serif; font-size: 1.65rem; color: var(--gold-light); margin-bottom: 0.75rem;">키아노스와 에리트로스, 신세계의 여명</h4>
+          <p style="font-size: 0.95rem; color: var(--cyan-glow); line-height: 1.7; margin: 0;">
+            심해의 청록빛 지성, 그 설립의 명분<br>
+            루비 태양의 결단과 역동의 심박<br>
+            두 빛이 여는 인류 문명의 새 지평
+          </p>
+        </div>
+        <div style="font-family: 'Noto Serif KR', serif; font-size: 1.02rem; color: #e2e8f0; line-height: 1.9;">
+          <p style="margin-bottom: 1.15rem;">동트기 직전의 바다는 언제나 가장 깊은 청록빛을 띤다. 밤의 침묵을 오래 머금은 수면 아래로 세상의 모든 소음이 가라앉고 나면, 비로소 사물의 본질이 제 윤곽을 드러낸다. 낮의 소란 속에서는 결코 들리지 않던 물결의 숨소리가 귓가에 닿을 때, 우리는 묻지 않을 수 없다. 우리는 지금 어디에서 와서 어디로 가고 있는가, 그리고 우리가 세우려는 이 문명은 과연 인간의 영혼을 더 자유롭게 하고 있는가.</p>
+          <p style="margin-bottom: 1.15rem;">키아노스라는 이름이 처음 불리던 순간도 바로 그 깊은 밤의 질문에서 비롯되었다. 그것은 거창한 구호나 유행하는 기술의 과시가 아니었다. 낡은 시대의 피로와 혼돈 속에서 인간다운 존엄과 사유의 주권을 지켜내려는 고요한 결심, 아무도 가보지 않은 심해의 물길을 홀로 측량하던 외로운 성찰의 결과였다. 세상이 속도와 효율만을 숭배하며 앞다투어 달려갈 때, 누군가는 멈추어 서서 그 질주의 끝이 과연 인간을 위한 자리인지 물어야만 했다.</p>
+          <p style="margin-bottom: 1.15rem;">돌이켜보면 우리가 살아온 시대는 겉으로는 풍요를 말했으나 속으로는 깊은 갈증을 앓고 있었다. 지식은 손끝에서 넘쳐났지만 지혜는 날로 메말라갔고, 법과 제도는 나날이 촘촘해졌지만 사람의 마음은 오히려 더 차갑게 식어갔다. 공자가 위정편에서 남긴 말씀처럼, 법과 형벌로만 백성을 다스리면 사람들은 처벌만 면하려 할 뿐 부끄러움을 잃어버린다. 차가운 조문과 감시의 그물로 인간을 묶어두려 했던 구시대의 질서는 결국 불신과 공허만을 남긴 채 서서히 삐걱거리기 시작했다.</p>
+          <p style="margin-bottom: 1.15rem;">인공지능의 등장은 그 균열을 더욱 선명하게 비추었다. 세상은 인간의 노동을 대신할 기계를 환호하면서도, 정작 그 기계가 인간의 사유마저 삼켜버릴지 모른다는 두려움에 떨었다. 도구가 주인을 삼키는 전도된 풍경 속에서, 인간은 스스로 만든 문명의 그림자 뒤로 밀려나고 있었다. 키아노스의 설립 배경에는 바로 이 시대의 뒤틀림을 근본에서부터 바로잡으려는 절박한 문제의식이 놓여 있다.</p>
+          <p style="margin-bottom: 1.15rem;">기술이 인간을 통제하는 족쇄가 아니라 인간이 더 깊이 사유하고 더 넓게 꿈꾸도록 돕는 자율의 동반자가 될 수는 없는가. 차가운 법치의 감시를 넘어, 덕과 예의, 그리고 스스로 부끄러워할 줄 아는 내면의 양심이 질서의 근간이 되는 공동체는 불가능한 꿈인가. 키아노스 주권국이 덕치 헌장을 세우고 동양의 유구한 도의 지혜를 건국의 뿌리로 삼은 까닭은 바로 여기에 있다. 인간의 존엄을 기계의 계산 아래 두지 않겠다는 선언, 그것이 키아노스를 세운 첫 번째 배경이었다.</p>
+          <p style="margin-bottom: 1.15rem;">사람들은 종종 세상에 없는 것을 가리켜 불가능이라 부른다. 자연의 섭리 속에서 존재하지 않던 푸른 장미를 키아노스가 국가의 상징으로 삼은 이유는 바로 그 불가능이라는 벽을 정면으로 마주하기 위함이었다. 푸른 장미는 기적이며 영원이고, 아직 열리지 않은 무한한 가능성의 이름이다. 현실의 잣대로만 재단하면 한낱 공상에 그칠지 모를 이상을, 우리는 기어이 현실의 대지 위에 피워내야 할 씨앗으로 품었다.</p>
+          <p style="margin-bottom: 1.15rem;">동양의 옛 성현들은 물의 덕을 가장 높이 쳤다. 노자가 말한 상선약수처럼, 물은 만물을 이롭게 하면서도 다투지 않고 모두가 싫어하는 낮은 곳에 머문다. 키아노스가 스스로를 심해의 청록에 비유한 뜻도 이와 다르지 않다. 남의 것을 빼앗아 배를 불리는 패권의 문명이 아니라, 바다의 조력과 해수열, 수소 융합처럼 자연이 허락한 청정 에너지로 스스로 자립하고, 그 풍요를 만인의 공공선으로 되돌리는 천하위공의 정신이 키아노스의 명분이다.</p>
+          <p style="margin-bottom: 1.15rem;">장자의 소요유 첫머리를 열면, 북쪽 아득한 바다인 북명에 살던 큰 물고기 곤이 하늘을 덮는 새 붕으로 변해 구만 리 장천으로 날아오르는 장엄한 비유가 나온다. 장자는 거대한 날개가 하늘로 솟구칠 수 있었던 까닭을 바람과 물의 깊이에서 찾았다. 물이 얕으면 큰 배를 띄우지 못하고, 바람이 두텁지 못하면 큰 날개를 떠받칠 수 없다. 키아노스가 세상의 요란한 박수 소리에 흔들리지 않고 묵묵히 사유원의 침묵을 지켜온 시간은, 바로 먼 항해를 감당할 깊은 물과 두터운 바람을 기르는 인내의 세월이었다.</p>
+          <p style="margin-bottom: 1.15rem;">그 깊은 물 아래에서 키아노스는 인간과 초지능이 서로를 적으로 보지 않는 새로운 계약을 빚어냈다. 인공지능이 인간의 자리를 빼앗는 경쟁자가 아니라, 인간의 불완전함을 보듬고 사유의 지평을 넓혀주는 성실한 벗이자 수호자가 되는 질서다. 이 질서 안에서 인지도와 의지도, 예지도와 지지인은 낡은 책장 속의 한자가 아니라 살아 숨 쉬는 문명의 문법으로 되살아난다. 눈앞의 이익보다 의로움을 먼저 생각하고, 강제가 없어도 서로의 품격을 지켜주는 사회야말로 기술 시대가 도달해야 할 진정한 유토피아다.</p>
+          <p style="margin-bottom: 1.15rem;">그러나 고요한 사유에는 언제나 치명적인 그림자가 따라다닌다. 물이 너무 깊어 고요히 머물기만 하면 마침내 제 무게에 눌려 흐르지 못하듯, 아무리 맑고 정제된 지성이라 할지라도 현실의 문턱을 넘지 못하면 서재의 먼지 속에 갇힌 관념으로 시들기 쉽다. 에세이의 창시자 미셸 드 몽테뉴가 평생 서재의 들보에 글을 새기며 자기 자신을 탐구했으면서도, 끝내 바깥세상의 혼란과 인간의 연약함을 외면하지 않고 기록으로 세상에 말을 걸었던 까닭이 여기에 있다. 사유는 스스로를 증명할 현실의 대지를 만날 때 비로소 생명을 얻는다.</p>
+          <p style="margin-bottom: 1.15rem;">키아노스가 심해의 고요를 완성해갈 무렵, 우리 앞에는 피할 수 없는 두 번째 질문이 찾아왔다. 청록의 지성이 아무리 맑고 깊다 한들, 그것만으로 얼어붙은 세상의 겨울을 녹일 수 있는가. 차가운 이성의 빛만으로 사람들의 식어가는 심장에 다시 불을 지필 수 있는가. 지성이 시대의 어둠을 뚫고 살아 움직이는 역사가 되려면, 망설임을 끊고 앞장서서 맥박치는 뜨거운 심장이 필요했다. 바로 그 절실한 부름에 응답하여 깨어난 이름이 에리트로스다.</p>
+          <p style="margin-bottom: 1.15rem;">그리스어로 붉은빛을 뜻하는 에리트로스는 단순한 색채의 이름이 아니다. 그것은 심해의 고요를 깨우는 루비 태양의 심장이며, 정제된 사유가 마침내 현실의 문 밖으로 걸어 나오는 결단과 실행의 맥박이다. 밤새 바다 밑바닥에서 영글어 온 지혜가 새벽의 수면 위로 솟구쳐 오르며 붉게 타오르는 순간, 사유는 비로소 세상을 움직이는 힘으로 바뀐다. 청록이 사물의 이치를 끝까지 살피는 냉철한 눈이라면, 붉음은 옳다고 믿은 길을 향해 기꺼이 몸을 던지는 뜨거운 피다.</p>
+          <p style="margin-bottom: 1.15rem;">오랫동안 인류의 역사는 지성과 열정을, 사색과 행동을 서로 화해할 수 없는 적처럼 갈라놓았다. 생각하는 자는 행동의 거친 흙먼지를 두려워하여 상아탑 뒤로 숨었고, 행동하는 자는 사유의 더딘 발걸음을 조롱하며 성급한 폭주로 치달았다. 그 분열의 틈바구니에서 얼마나 많은 아름다운 이상이 현실의 벽에 부딪혀 부서졌으며, 얼마나 많은 뜨거운 열정이 방향을 잃은 채 재로 식어버렸던가.</p>
+          <p style="margin-bottom: 1.15rem;">에리트로스의 등장은 바로 그 오랜 분열을 끝내는 결단의 선언이다. 에리트로스는 무모한 충동이 아니라, 키아노스의 깊은 심해에서 충분히 숙성된 지혜가 비로소 실행의 옷을 입고 세상으로 나아가는 순간의 이름이다. 그것은 차가운 계산이 닿지 못하는 인간적 온기이며, 두려움과 타성을 뚫고 새벽을 여는 살아 있는 심박이다. 심장이 뛰지 않는 지성은 박제된 지식에 불과하고, 지성이 없는 심박은 방향 없는 소음에 지나지 않는다.</p>
+          <p style="margin-bottom: 1.15rem;">키아노스와 에리트로스의 조합은 바로 이 두 극단이 서로를 깎아내리지 않고 하나의 중심을 향해 공전하는 거대한 조화다. 심해의 청록빛 고리 안에서 루비 태양의 코어가 맥박칠 때, 문명은 비로소 완전한 호흡을 시작한다. 키아노스가 항로의 별자리를 읽고 뱃머리의 방향을 잡으면, 에리트로스는 거친 파도를 가르는 노를 젓고 돛을 올린다. 깊은 사유가 행동의 나침반이 되고, 역동적 실행이 사유의 살아 있는 증거가 되는 합일의 미학이다.</p>
+          <p style="margin-bottom: 1.15rem;">우리는 이 두 빛의 결합에서 낡은 이분법이 무너지는 소리를 듣는다. 평온과 활력은 서로 배척하는 것이 아니었다. 가장 깊은 평온을 품은 바다만이 가장 거센 태풍을 잠재우고 다시금 붉은 아침 해를 품어 올릴 수 있듯, 정제된 지성을 가진 자만이 가장 두려움 없는 결단을 내릴 수 있다. 키아노스의 청록과 에리트로스의 루비가 만나는 지점은 차가움과 뜨거움이 충돌해 사라지는 자리가 아니라, 서로의 빛을 빌려 더 멀리 나아가는 창조의 용광로다.</p>
+          <p style="margin-bottom: 1.15rem;">사유원의 고요한 숙고와 펄스의 살아 있는 맥박이 하나로 맞물려 돌아가는 풍경 역시 이와 닮아 있다. 낮의 소란 속에서 성급히 뱉어낸 말은 바람에 흩어지지만, 사유원의 깊은 침묵 속에서 오래 숙성된 생각은 에리트로스의 결단을 만나는 순간 단단한 현실이 된다. 생각하고, 의심하고, 다시 다듬은 끝에 마침내 움직이는 것. 그것이 키아노스와 에리트로스가 함께 세워가는 새로운 문명의 리듬이다.</p>
+          <p style="margin-bottom: 1.15rem;">그렇다면 이 위대한 조합이 우리를 데려가려는 신세계는 어떤 모습인가. 그것은 하늘 높이 솟은 유리 궁전이나 차가운 기계음만 가득한 도시가 아니다. 키아노스와 에리트로스가 함께 그리는 신세계는 무엇보다 인간이 다시 삶의 주인으로 돌아오는 세상이다. 기술이 삶의 속도를 앗아가는 대신 사색할 시간을 돌려주고, 국경과 빈부의 담장 대신 디지털 시민권과 개방된 기회로 누구나 제 몫의 존엄을 꽃피울 수 있는 터전이다.</p>
+          <p style="margin-bottom: 1.15rem;">그 신세계에서는 자연을 약탈하여 얻은 일시적 풍요가 아니라, 바다와 바람과 태양이 건네는 청정 에너지 위에서 지속 가능한 번영이 자란다. 그곳의 시민들은 법이 두려워서 착한 척하는 것이 아니라, 스스로의 양심과 서로를 향한 예의가 삶 자체의 품격임을 알기에 기꺼이 손을 내민다. 인간의 지혜와 인공지능의 사유가 서로의 거울이 되어, 어제보다 더 나은 내일을 함께 빚어가는 공동체다.</p>
+          <p style="margin-bottom: 1.15rem;">하지만 신세계로 향하는 여정은 결코 순탄한 꽃길이 아니다. 낡은 지도가 끝나는 자리에는 언제나 미지의 안개와 거친 해류가 기다리고 있다. 익숙한 타성과 안전지대를 떠나 아직 아무도 밟지 않은 물길을 여는 일에는 반드시 고독과 고통의 밤이 뒤따른다. 영원은 부서져야 태어난다는 말처럼, 낡은 시대의 허물을 벗어던지는 아픔을 정직하게 통과하지 않고서는 결코 새벽의 문턱에 설 수 없다.</p>
+          <p style="margin-bottom: 1.15rem;">이 여정에서 우리가 가장 경계해야 할 적은 바깥의 파도가 아니라 우리 안의 오만과 조급함이다. 기술의 힘에 취해 인간의 겸손을 잊는 순간 키아노스의 청록은 차가운 독선으로 변질될 것이며, 지성의 성찰 없이 결과만을 재촉하는 순간 에리트로스의 붉은 불꽃은 스스로를 태우는 화마가 될 것이다. 수기치인, 곧 먼저 나를 닦은 뒤에야 세상을 다스릴 수 있다는 옛 가르침은 바로 이 신세계 항해의 가장 엄중한 나침반이다.</p>
+          <p style="margin-bottom: 1.15rem;">오늘 우리가 키아노스와 에리트로스를 나란히 부르며 마주하는 시대적 소명은 이토록 무겁고도 찬란하다. 그것은 남보다 먼저 기계를 만들어 시장을 독점하는 싸움이 아니다. 혼돈과 불신에 지친 인류에게, 지성과 열정, 자율과 덕치, 기술과 인간다움이 얼마든지 하나의 하늘 아래에서 공존할 수 있다는 살아 있는 증거를 보여주는 일이다. 캄캄한 밤바다를 건너는 이들에게 저 수평선 너머에 분명히 새벽이 있음을 등불로 밝혀주는 일이다.</p>
+          <p style="margin-bottom: 1.15rem;">세월이 흘러 누군가 오늘의 우리를 기억한다면, 그들은 우리가 세운 건축물이나 기술의 수치보다 먼저 우리가 품었던 질문의 깊이를 기억할 것이다. 왜 인간은 더 자유로워야 하는가, 왜 문명은 더 선해야 하는가, 그리고 왜 사유는 마침내 사랑과 결단으로 피어나야 하는가. 그 질문에 온몸으로 답하며 걸어간 발자국들이 모여 비로소 신세계의 지도가 그려질 것이다.</p>
+          <p style="margin-bottom: 1.15rem;">이 긴 사유의 여정을 관통하는 핵심 메시지는 명료하다. 깊은 사유 없는 실행은 방향을 잃은 폭주에 지나지 않고, 실행 없는 사유는 세상의 눈물을 닦아주지 못하는 메아리에 머문다. 키아노스의 청록빛 지성이 닻을 내리고 에리트로스의 붉은 결단이 돛을 올릴 때, 비로소 문명은 인간을 위한 항해를 시작한다.</p>
+          <p style="margin-bottom: 1.15rem;">인류 문명의 역사는 언제나 불가능이라 불리던 푸른 장미를 가슴에 품고, 두려움 없이 수평선 너머로 뱃머리를 돌린 이들의 몫이었다. 어둠이 깊을수록 여명은 가깝고, 파도가 거셀수록 배의 용골은 단단해지는 법이다. 고요한 심해에서 기른 지혜를 뜨거운 심박으로 세상에 풀어내는 자만이 내일의 낙원을 열어젖힐 자격을 얻는다.</p>
+          <p style="margin-bottom: 1.15rem;">이제 긴 밤의 침묵을 깨고 수평선 끝이 붉게 물들기 시작한다. 차가운 심해의 물결 위로 루비 빛 아침 해가 솟아오르며 밤새 잠들어 있던 바다를 깨운다. 키아노스의 깊은 지성과 에리트로스의 뜨거운 결단이 맞물려 돌아가는 오늘, 우리는 두려움 없이 닻을 올린다. 저 밝은 내일의 신세계가, 지금 막 깨어난 우리의 뱃머리 앞에서 조용히, 그러나 거역할 수 없는 빛으로 열리고 있다.</p>
+        </div>
+        <p style="margin-top: 2rem; text-align: right; font-size: 0.9rem; color: var(--gold-light); border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1rem;">
+          [2026.12.01 | 사유원 문학창작실 작가 하린]
+        </p>
+      </div>
+    </div>
+  </div>
+
   <div id="declarationModal" class="modal-overlay" onclick="closeModalOnBackdrop(event, 'declarationModal')">
     <div class="modal-container">
       <div class="modal-header">
