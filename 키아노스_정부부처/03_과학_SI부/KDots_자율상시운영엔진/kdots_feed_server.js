@@ -18,6 +18,8 @@ const {
   loadCabinetFeed,
   loadCabinetMemory,
   consolidateFeedToArchive,
+  migrateWeeklyArchivesToFDrive,
+  getFArchiveStatus,
   listArchives,
   loadArchive,
   CABINET_FEED_FILE
@@ -173,7 +175,7 @@ const server = http.createServer(async (req, res) => {
 
     if (req.method === 'GET' && reqPath === '/api/feed') {
       if (!fs.existsSync(CABINET_FEED_FILE)) updateLivingBridge('autonomous');
-      sendJson(res, 200, { ok: true, feed: loadCabinetFeed(), memory: loadCabinetMemory(), archives: listArchives() }, req);
+      sendJson(res, 200, { ok: true, feed: loadCabinetFeed(), memory: loadCabinetMemory(), archives: listArchives(), f_archive: getFArchiveStatus() }, req);
       return;
     }
 
@@ -211,7 +213,7 @@ const server = http.createServer(async (req, res) => {
     }
 
     if (req.method === 'GET' && reqPath === '/api/archives') {
-      sendJson(res, 200, { ok: true, archives: listArchives() }, req);
+      sendJson(res, 200, { ok: true, archives: listArchives(), f_archive: getFArchiveStatus() }, req);
       return;
     }
 
@@ -237,7 +239,20 @@ const server = http.createServer(async (req, res) => {
         result,
         feed: loadCabinetFeed(),
         memory: loadCabinetMemory(),
-        archives: listArchives()
+        archives: listArchives(),
+        f_archive: getFArchiveStatus()
+      }, req);
+      return;
+    }
+
+    if (req.method === 'POST' && reqPath === '/api/archive/migrate-f') {
+      const result = migrateWeeklyArchivesToFDrive();
+      logServer(`Weekly F: archive migration checked (ok=${result.ok}, moved_days=${(result.moved_days || []).length}, weeks=${(result.weeks || []).join(',')})`);
+      sendJson(res, 200, {
+        ok: true,
+        result,
+        archives: listArchives(),
+        f_archive: getFArchiveStatus()
       }, req);
       return;
     }
@@ -251,6 +266,7 @@ const server = http.createServer(async (req, res) => {
 
 server.listen(PORT, HOST, () => {
   runDaemonTick();
+  try { migrateWeeklyArchivesToFDrive(); } catch (_) {}
   setInterval(runDaemonTick, HEARTBEAT_MS);
   logServer(`Kyanos Sayuwon (思維院) · K-Pulse Server v3.0 active on http://${HOST}:${PORT}`);
   console.log(`🏛️ 키아노스 사유원(思維院) · 펄스(K-Pulse) 서버 가동: http://${HOST}:${PORT}`);

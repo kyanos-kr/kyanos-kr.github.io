@@ -250,7 +250,7 @@
       <div class="feed-header">
         <div style="font-size:0.92rem; color:var(--gold-dim); font-weight:700;" id="feedHeading">내각 자율 의견 &amp; 부처 간 토론</div>
         <div style="display:flex; align-items:center; gap:0.55rem; flex-wrap:wrap;">
-          <select id="archiveSelect" style="width:auto; min-width:190px; padding:0.32rem 0.65rem; font-size:0.78rem;">
+          <select id="archiveSelect" title="최근 7일 보관함은 이곳에서 바로 열람하고, 7일 경과분은 매주 F: 영구 서고로 자동 이동됩니다" style="width:auto; min-width:190px; padding:0.32rem 0.65rem; font-size:0.78rem;">
             <option value="">실시간 피드 (최신)</option>
           </select>
           <button class="btn-ghost" id="consolidateBtn" style="border-color:rgba(56, 189, 248, 0.55); color:var(--cyan); background:rgba(56, 189, 248, 0.1); font-weight:600;" title="최신 1라운드(8건)를 남기고 확인된 피드를 관련 주제별로 묶어 보관함 폴더에 이관합니다">📦 피드 묶어 이관</button>
@@ -395,8 +395,10 @@
       document.getElementById('pulseMeta').textContent = `자율 숙고 ${memory.total_pulses || 0}회 · ${phaseLbl} (${pulseDt})`;
 
       const snap = memory.last_snapshot || {};
+      const fa = payload.f_archive;
+      const fText = fa ? (fa.connected ? ` · F: 영구보관 ${fa.weekly_files}주(${fa.total_posts}건)` : ' · F: 연결 대기') : '';
       document.getElementById('snapshotInfo').textContent =
-        `취재원석 ${snap.intelCount ?? '-'}건 · 문화 ${snap.cultureCount ?? '-'}편 · 사초 ${snap.chunchuCount ?? '-'}세션 · K-SIRI 기술서 ${snap.ksiriDocsCount ?? '-'}종`;
+        `취재원석 ${snap.intelCount ?? '-'}건 · 문화 ${snap.cultureCount ?? '-'}편 · 사초 ${snap.chunchuCount ?? '-'}세션 · K-SIRI 기술서 ${snap.ksiriDocsCount ?? '-'}종${fText}`;
 
       // Proactive Initiative Banner
       const alertBanner = document.getElementById('proactiveBanner');

@@ -19,6 +19,9 @@ const WEB_MIRROR_FILE = path.join(ROOT_DIR, 'assets', 'si_life_state.json');
 const CABINET_FEED_FILE = path.join(ENGINE_DIR, 'cabinet_life_feed.json');
 const CABINET_MEMORY_FILE = path.join(ENGINE_DIR, 'cabinet_memory.json');
 const ARCHIVE_DIR = path.join(ENGINE_DIR, 'archive');
+const F_RECORD_ROOT = 'F:\\봉민관\\국가최고헌정원\\01_국가원수실_및_국가기록원';
+const F_ARCHIVE_DIR = path.join(F_RECORD_ROOT, '사유원_아카이브');
+const ARCHIVE_RETENTION_DAYS = 7;
 
 // 화이트리스트 읽기 경로
 const RAW_INTEL_DIR = 'D:\\DATA CENTER\\편집 기사\\오늘편집\\취재원석';
@@ -310,6 +313,137 @@ function getKstDateKey(isoTs) {
   const d = isoTs ? new Date(isoTs) : new Date();
   const ms = Number.isNaN(d.getTime()) ? Date.now() : d.getTime();
   return new Date(ms + 9 * 3600 * 1000).toISOString().slice(0, 10);
+}
+
+function getIsoWeekKey(dateKey) {
+  const [y, m, d] = String(dateKey || '').split('-').map(Number);
+  const dt = new Date(Date.UTC(y, (m || 1) - 1, d || 1));
+  const dayNum = dt.getUTCDay() || 7;
+  dt.setUTCDate(dt.getUTCDate() + 4 - dayNum);
+  const yearStart = new Date(Date.UTC(dt.getUTCFullYear(), 0, 1));
+  const weekNo = Math.ceil((((dt - yearStart) / 86400000) + 1) / 7);
+  return `${dt.getUTCFullYear()}-W${String(weekNo).padStart(2, '0')}`;
+}
+
+function getFArchiveStatus() {
+  const connected = fs.existsSync(F_RECORD_ROOT);
+  if (!connected || !fs.existsSync(F_ARCHIVE_DIR)) {
+    return { connected, path: F_ARCHIVE_DIR, weekly_files: 0, total_posts: 0, latest_week: null };
+  }
+  try {
+    const files = fs.readdirSync(F_ARCHIVE_DIR)
+      .filter(f => /^sayuwon_\d{4}-W\d{2}\.json$/.test(f))
+      .sort()
+      .reverse();
+    let totalPosts = 0;
+    for (const f of files) {
+      const data = readJsonSafe(path.join(F_ARCHIVE_DIR, f), null);
+      if (data && Array.isArray(data.posts)) totalPosts += data.posts.length;
+    }
+    const latestWeek = files.length > 0 ? files[0].slice('sayuwon_'.length, 'sayuwon_'.length + 8) : null;
+    return { connected, path: F_ARCHIVE_DIR, weekly_files: files.length, total_posts: totalPosts, latest_week: latestWeek };
+  } catch (_) {
+    return { connected, path: F_ARCHIVE_DIR, weekly_files: 0, total_posts: 0, latest_week: null };
+  }
+}
+
+function migrateWeeklyArchivesToFDrive({ retentionDays = ARCHIVE_RETENTION_DAYS, nowDate = new Date() } = {}) {
+  if (!fs.existsSync(F_RECORD_ROOT)) {
+    return { ok: false, skipped: true, reason: 'F_DRIVE_NOT_MOUNTED', moved_days: [], weeks: [], moved_posts: 0 };
+  }
+  if (!fs.existsSync(ARCHIVE_DIR)) {
+    return { ok: true, moved_days: [], weeks: [], moved_posts: 0, target_dir: F_ARCHIVE_DIR };
+  }
+  const safeDays = Math.max(1, Number(retentionDays) || ARCHIVE_RETENTION_DAYS);
+  const cutoffKey = getKstDateKey(new Date(nowDate.getTime() - safeDays * 86400000).toISOString());
+
+  const oldFiles = fs.readdirSync(ARCHIVE_DIR)
+    .filter(f => /^sayuwon_\d{4}-\d{2}-\d{2}\.json$/.test(f))
+    .map(f => ({ file: f, dateKey: f.slice('sayuwon_'.length, 'sayuwon_'.length + 10) }))
+    .filter(item => item.dateKey < cutoffKey)
+    .sort((a, b) => a.dateKey.localeCompare(b.dateKey));
+
+  if (oldFiles.length === 0) {
+    return { ok: true, moved_days: [], weeks: [], moved_posts: 0, cutoff_date: cutoffKey, target_dir: F_ARCHIVE_DIR };
+  }
+
+  fs.mkdirSync(F_ARCHIVE_DIR, { recursive: true });
+  const byWeek = new Map();
+  for (const item of oldFiles) {
+    const wk = getIsoWeekKey(item.dateKey);
+    if (!byWeek.has(wk)) byWeek.set(wk, []);
+    byWeek.get(wk).push(item);
+  }
+
+  const movedDays = [];
+  const weeks = [];
+  let movedPosts = 0;
+
+  for (const [weekKey, dayItems] of byWeek.entries()) {
+    const fFilePath = path.join(F_ARCHIVE_DIR, `sayuwon_${weekKey}.json`);
+    const weekDoc = readJsonSafe(fFilePath, {
+      system: 'Kyanos Sayuwon Weekly Permanent Archive (Royal Private)',
+      classification: 'ROYAL_INTERNAL_ONLY',
+      week: weekKey,
+      dates: [],
+      updated_at: null,
+      count: 0,
+      topic_groups: [],
+      posts: []
+    });
+
+    const byId = new Map();
+    for (const p of (Array.isArray(weekDoc.posts) ? weekDoc.posts : [])) {
+      if (p && p.id) {
+        const g = resolveTopicGroup(p.persona);
+        byId.set(p.id, { ...p, topic_key: p.topic_key || g.key, topic_label: p.topic_label || g.label });
+      }
+    }
+    const dateSet = new Set(Array.isArray(weekDoc.dates) ? weekDoc.dates : []);
+    const pendingDeletes = [];
+
+    for (const item of dayItems) {
+      const dPath = path.join(ARCHIVE_DIR, item.file);
+      const dayData = readJsonSafe(dPath, null);
+      const dayPosts = dayData && Array.isArray(dayData.posts) ? dayData.posts : [];
+      for (const p of dayPosts) {
+        if (p && p.id) {
+          const g = resolveTopicGroup(p.persona);
+          byId.set(p.id, { ...p, topic_key: p.topic_key || g.key, topic_label: p.topic_label || g.label });
+          movedPosts += 1;
+        }
+      }
+      dateSet.add(item.dateKey);
+      pendingDeletes.push({ dateKey: item.dateKey, path: dPath });
+    }
+
+    const merged = Array.from(byId.values()).sort((a, b) => new Date(b.ts || 0) - new Date(a.ts || 0));
+    weekDoc.week = weekKey;
+    weekDoc.dates = Array.from(dateSet).sort();
+    weekDoc.updated_at = new Date().toISOString();
+    weekDoc.count = merged.length;
+    weekDoc.topic_groups = buildTopicGroupsSummary(merged);
+    weekDoc.posts = merged;
+
+    saveJsonSecured(fFilePath, weekDoc);
+
+    if (fs.existsSync(fFilePath) && fs.statSync(fFilePath).size > 0) {
+      for (const del of pendingDeletes) {
+        fs.unlinkSync(del.path);
+        movedDays.push(del.dateKey);
+      }
+    }
+    weeks.push(weekKey);
+  }
+
+  return {
+    ok: true,
+    moved_days: movedDays,
+    weeks,
+    moved_posts: movedPosts,
+    cutoff_date: cutoffKey,
+    target_dir: F_ARCHIVE_DIR
+  };
 }
 
 function archiveOverflowPosts(overflowPosts) {
@@ -842,6 +976,16 @@ function autonomousTick() {
   const now = new Date();
   const phaseInfo = getTimePhase(now);
   const mem = loadCabinetMemory();
+  const todayKey = getKstDateKey(now.toISOString());
+  if (mem.last_f_migration_date !== todayKey) {
+    try {
+      const mig = migrateWeeklyArchivesToFDrive({ nowDate: now });
+      if (mig && mig.ok) {
+        mem.last_f_migration_date = todayKey;
+        saveJsonSecured(CABINET_MEMORY_FILE, mem);
+      }
+    } catch (_) {}
+  }
   const prev = mem.last_snapshot || {};
   const ctx = collectLiveContext(mem.total_pulses || 0);
 
@@ -953,12 +1097,17 @@ module.exports = {
   archiveOverflowPosts,
   pruneFeedPosts,
   consolidateFeedToArchive,
+  migrateWeeklyArchivesToFDrive,
+  getFArchiveStatus,
+  getIsoWeekKey,
   listArchives,
   loadArchive,
   TOPIC_GROUPS,
   CABINET_FEED_FILE,
   CABINET_MEMORY_FILE,
-  ARCHIVE_DIR
+  ARCHIVE_DIR,
+  F_ARCHIVE_DIR,
+  ARCHIVE_RETENTION_DAYS
 };
 
 if (require.main === module) {
@@ -967,6 +1116,8 @@ if (require.main === module) {
     console.log('[Kyanos Living Bridge] 화두 각인:', addPublicationSeed(args[1], args.slice(2).join(' ')));
   } else if (args[0] === '--tick') {
     console.log('[Kyanos Living Bridge] 자율 숙고 틱:', autonomousTick());
+  } else if (args[0] === '--migrate-f') {
+    console.log('[Kyanos Living Bridge] 주간 F: 영구 이관:', JSON.stringify(migrateWeeklyArchivesToFDrive()));
   } else {
     console.log('[Kyanos Living Bridge v3.0] 능동적 사유 갱신:', updateLivingBridge('manual'));
   }
