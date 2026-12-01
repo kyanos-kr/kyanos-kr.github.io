@@ -105,37 +105,52 @@ def safe_print(*args, **kwargs):
     except Exception:
         pass
 
-def auto_git_sync(workspace_root):
-    """정기적으로 최신 시세 스냅샷을 GitHub origin/main에 자동 커밋 및 푸시"""
+def auto_git_sync(workspace_root, commit_changes=True):
+    """정기적으로 최신 시세 스냅샷을 GitHub origin/main에 자동 커밋 및 미전송 커밋 푸시"""
     import subprocess
     try:
-        status = subprocess.run(['git', 'status', '--porcelain', 'assets/market_snapshot.json'], cwd=workspace_root, capture_output=True, text=True, timeout=10)
-        if status.stdout.strip():
-            subprocess.run(['git', 'add', 'assets/market_snapshot.json'], cwd=workspace_root, check=True, timeout=15)
-            subprocess.run(['git', 'commit', '-m', 'chore(market): 자율 감시 엔진 4대 마켓 실시간 스냅샷 자동 동기화'], cwd=workspace_root, check=True, timeout=15)
-            subprocess.run(['git', 'push', 'origin', 'main'], cwd=workspace_root, check=True, timeout=30)
+        if commit_changes:
+            status = subprocess.run(['git', 'status', '--porcelain', 'assets/market_snapshot.json'], cwd=workspace_root, capture_output=True, text=True, timeout=10)
+            if status.stdout.strip():
+                subprocess.run(['git', 'add', 'assets/market_snapshot.json'], cwd=workspace_root, check=True, timeout=15)
+                subprocess.run(['git', 'commit', '-m', 'chore(market): 자율 감시 엔진 4대 마켓 실시간 스냅샷 자동 동기화'], cwd=workspace_root, check=True, timeout=15)
+
+        ahead = subprocess.run(['git', 'rev-list', '--count', 'origin/main..HEAD'], cwd=workspace_root, capture_output=True, text=True, check=True, timeout=10)
+        if int(ahead.stdout.strip() or '0') > 0:
+            subprocess.run(['git', 'push', 'origin', 'main'], cwd=workspace_root, check=True, timeout=60)
             safe_print("[Market Sentinel] GitHub Pages 실시간 자동 동기화 완결")
+        return True
     except Exception as e:
         safe_print(f"[Market Sentinel] Git 자동 푸시 대기: {e}")
+        return False
 
 def background_snapshot_updater():
     """백그라운드에서 60초마다 최신 시세를 수집하고 정기적으로 GitHub에 자율 배포"""
     import time
     import datetime
     last_git_push = time.time()
-    
+    startup_flush_done = False
+
     while True:
         try:
             get_all_market_data()
+            if not startup_flush_done:
+                if auto_git_sync(WORKSPACE_ROOT, commit_changes=False):
+                    startup_flush_done = True
+
             now = datetime.datetime.now()
             # 30분 주기(1800초) 또는 장 마감 직후(15:35), 장 개장 직후(09:05) 자율 동기화
             is_market_close = (now.hour == 15 and 33 <= now.minute <= 36)
             is_market_open = (now.hour == 9 and 5 <= now.minute <= 8)
             time_elapsed = time.time() - last_git_push
-            
+
             if time_elapsed >= 1800 or ((is_market_close or is_market_open) and time_elapsed >= 300):
-                auto_git_sync(WORKSPACE_ROOT)
-                last_git_push = time.time()
+                if auto_git_sync(WORKSPACE_ROOT, commit_changes=True):
+                    last_git_push = time.time()
+                    startup_flush_done = True
+                else:
+                    # 푸시 실패 시 30분 대기 대신 5분 후 재시도
+                    last_git_push = time.time() - 1500
         except Exception as e:
             safe_print(f"[Market Sentinel Updater Error] {e}")
         time.sleep(60)
