@@ -233,6 +233,7 @@
     </div>
     <div class="top-actions">
       <a href="main.html#gov-org" class="btn-ghost">← 정부 조직도</a>
+      <a href="gov_science.html#ksiri-institute" class="btn-ghost">🔬 K-SIRI 연구원 ↗</a>
       <button class="btn-ghost" id="stopAudioBtn" style="display:none; border-color:#fb7185; color:#fda4af;">⏹️ 음성 중지</button>
       <label class="pill" style="display:flex; align-items:center; gap:0.35rem; cursor:pointer;">
         <input type="checkbox" id="autoSpeakToggle" style="width:auto;"> 🔔 신규 발제 자동 육성 보고
@@ -260,7 +261,7 @@
   <main class="layout">
     <aside class="panel">
       <div class="panel-title">
-        <span>🏛️ 자율 내각 7대 인격체</span>
+        <span>🏛️ 자율 내각 · 연구원 8대 인격체</span>
         <button class="btn-ghost" id="filterAllBtn">전체</button>
       </div>
       <div class="roster-list" id="rosterList"></div>
@@ -283,6 +284,7 @@
         <select id="seedGenre">
           <option value="시·에세이·소설">문학 · 철학 · 에세이</option>
           <option value="국정·전략">국정 · 5대 전략산업</option>
+          <option value="K-SIRI·원천연구">K-SIRI · 과학·SI 원천연구</option>
           <option value="시문학">시문학 (이백·두보 풍)</option>
           <option value="앤트 사설">앤트뉴스 심층 사설</option>
         </select>
@@ -301,7 +303,7 @@
     const API_BASE = 'http://127.0.0.1:4780';
     const ICONS = {
       meti: '🏛️', vivian: '📜', ant: '📰', author: '✒️',
-      economy: '📊', science: '🔬', ksef: '🛡️'
+      economy: '📊', science: '🔬', ksiri: '🧬', ksef: '🛡️'
     };
     let stateData = null;
     let activeFilter = 'all';
@@ -406,7 +408,7 @@
 
       const snap = memory.last_snapshot || {};
       document.getElementById('snapshotInfo').textContent =
-        `취재원석 ${snap.intelCount ?? '-'}건 · 문화 ${snap.cultureCount ?? '-'}편 · 사초 ${snap.chunchuCount ?? '-'}세션`;
+        `취재원석 ${snap.intelCount ?? '-'}건 · 문화 ${snap.cultureCount ?? '-'}편 · 사초 ${snap.chunchuCount ?? '-'}세션 · K-SIRI 기술서 ${snap.ksiriDocsCount ?? '-'}종`;
 
       const alertBanner = document.getElementById('proactiveBanner');
       if (feed.proactive_alert && feed.proactive_alert.message) {
@@ -575,7 +577,7 @@
         const res = await fetch(API_BASE + '/api/pulse', { method: 'POST' }).then(r => r.json());
         if (res.ok) {
           renderAll(res);
-          showToast(`내각 7인 자율 숙고 및 토론 완료 (${res.result.phase})`);
+          showToast(`내각·연구원 8인 자율 숙고 및 토론 완료 (${res.result.phase})`);
         }
       } catch (_) {
         showToast('사유원 내부 엔진에 연결할 수 없습니다.');

@@ -240,7 +240,7 @@
   <main class="layout">
     <aside class="panel">
       <div class="panel-title">
-        <span>🏛️ 자율 내각 7대 인격체</span>
+        <span>🏛️ 자율 내각 · 연구원 8대 인격체</span>
         <button class="btn-ghost" id="filterAllBtn">전체</button>
       </div>
       <div class="roster-list" id="rosterList"></div>
@@ -263,6 +263,7 @@
         <select id="seedGenre">
           <option value="시·에세이·소설">문학 · 철학 · 에세이</option>
           <option value="국정·전략">국정 · 5대 전략산업</option>
+          <option value="K-SIRI·원천연구">K-SIRI · 과학·SI 원천연구</option>
           <option value="시문학">시문학 (이백·두보 풍)</option>
           <option value="앤트 사설">앤트뉴스 심층 사설</option>
         </select>
@@ -280,7 +281,7 @@
   <script>
     const ICONS = {
       meti: '🏛️', vivian: '📜', ant: '📰', author: '✒️',
-      economy: '📊', science: '🔬', ksef: '🛡️'
+      economy: '📊', science: '🔬', ksiri: '🧬', ksef: '🛡️'
     };
     let stateData = null;
     let activeFilter = 'all';
@@ -384,7 +385,7 @@
 
       const snap = memory.last_snapshot || {};
       document.getElementById('snapshotInfo').textContent =
-        `취재원석 ${snap.intelCount ?? '-'}건 · 문화 ${snap.cultureCount ?? '-'}편 · 사초 ${snap.chunchuCount ?? '-'}세션`;
+        `취재원석 ${snap.intelCount ?? '-'}건 · 문화 ${snap.cultureCount ?? '-'}편 · 사초 ${snap.chunchuCount ?? '-'}세션 · K-SIRI 기술서 ${snap.ksiriDocsCount ?? '-'}종`;
 
       // Proactive Initiative Banner
       const alertBanner = document.getElementById('proactiveBanner');
@@ -551,7 +552,7 @@
         const res = await fetch('/api/pulse', { method: 'POST' }).then(r => r.json());
         if (res.ok) {
           renderAll(res);
-          showToast(`내각 7인 자율 숙고 및 토론 완료 (${res.result.phase})`);
+          showToast(`내각·연구원 8인 자율 숙고 및 토론 완료 (${res.result.phase})`);
         }
       } finally {
         btn.disabled = false;

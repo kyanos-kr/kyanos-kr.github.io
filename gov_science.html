@@ -720,13 +720,62 @@
         </div>
       </div>
 
+      <!-- [2026-12-01] K-SIRI 실무 연구·데이터 라이브 현황 & 사유원 협력 보드 -->
+      <div id="ksiri-live-board" style="margin-top: 1.5rem; padding: 1.25rem; border-radius: 12px; background: rgba(4, 12, 28, 0.72); border: 1px solid rgba(56, 189, 248, 0.25);">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 1rem;">
+          <div style="font-size: 0.95rem; font-weight: 700; color: var(--cyan);">
+            📡 K-SIRI 실무 연구·데이터 라이브 현황 &amp; 사유원(思維院) 협력 보드
+          </div>
+          <span id="ksiriUpdatedAt" style="font-size: 0.74rem; color: #94a3b8;">동기화 확인 중...</span>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 1.15rem;">
+          <div style="background: rgba(15, 23, 42, 0.78); border: 1px solid rgba(56, 189, 248, 0.2); border-radius: 10px; padding: 0.75rem 0.9rem;">
+            <div style="font-size: 0.7rem; color: #94a3b8;">보유 기술서·브리프</div>
+            <div id="ksiriStatDocs" style="font-size: 1.15rem; font-weight: 700; color: var(--gold-light); margin-top: 2px;">-</div>
+          </div>
+          <div style="background: rgba(15, 23, 42, 0.78); border: 1px solid rgba(56, 189, 248, 0.2); border-radius: 10px; padding: 0.75rem 0.9rem;">
+            <div style="font-size: 0.7rem; color: #94a3b8;">수집 실무 시그널</div>
+            <div id="ksiriStatSignals" style="font-size: 1.15rem; font-weight: 700; color: var(--cyan); margin-top: 2px;">-</div>
+          </div>
+          <div style="background: rgba(15, 23, 42, 0.78); border: 1px solid rgba(56, 189, 248, 0.2); border-radius: 10px; padding: 0.75rem 0.9rem;">
+            <div style="font-size: 0.7rem; color: #94a3b8;">지식그래프 연결망</div>
+            <div id="ksiriStatGraph" style="font-size: 1.02rem; font-weight: 700; color: #4ce89a; margin-top: 4px;">-</div>
+          </div>
+          <div style="background: rgba(15, 23, 42, 0.78); border: 1px solid rgba(56, 189, 248, 0.2); border-radius: 10px; padding: 0.75rem 0.9rem;">
+            <div style="font-size: 0.7rem; color: #94a3b8;">사유원 공동 의제</div>
+            <div id="ksiriStatAgendas" style="font-size: 1.15rem; font-weight: 700; color: #ffaa32; margin-top: 2px;">-</div>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1rem;">
+          <div style="background: rgba(10, 18, 36, 0.75); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 10px; padding: 1rem;">
+            <div style="font-size: 0.84rem; font-weight: 700; color: #e2e8f0; margin-bottom: 0.65rem;">🔬 최신 5대 전략산업·초지능 실무 시그널</div>
+            <div id="ksiriSignalList" style="display: flex; flex-direction: column; gap: 0.55rem; font-size: 0.79rem; color: #cbd5e1;">
+              <div>실무 연구 시그널 로드 중...</div>
+            </div>
+          </div>
+          <div style="background: rgba(10, 18, 36, 0.75); border: 1px solid rgba(245, 158, 11, 0.22); border-radius: 10px; padding: 1rem;">
+            <div style="font-size: 0.84rem; font-weight: 700; color: var(--gold-light); margin-bottom: 0.65rem;">🏛️ 키아노스 사유원(思維院 · K-Pulse) 공동 숙고 의제</div>
+            <div id="ksiriAgendaList" style="display: flex; flex-direction: column; gap: 0.6rem; font-size: 0.79rem; color: #cbd5e1;">
+              <div>공동 의제 로드 중...</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <div style="margin-top: 1.3rem; padding-top: 1rem; border-top: 1px solid rgba(255, 255, 255, 0.08); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
         <span style="font-size: 0.82rem; color: #cbd5e1;">
-          🛡️ 사이버 공방 실전·화이트해커 전담 연구는 <strong>국제질서유지 보안사령부(K-SEF) 직할 화이트햇 공방연구부</strong>와 기술 공조 체계로 운영됩니다.
+          🛡️ 실무 연구 데이터는 <strong>키아노스 사유원(思維院)</strong> 내각 토론 및 <strong>보안사령부(K-SEF) 화이트햇 공방연구부</strong>와 양방향 공조로 운영됩니다.
         </span>
-        <a href="gov_security.html#bureau-whitehat" class="nav-btn nav-btn-cyan" style="font-size: 0.78rem; padding: 6px 14px;">
-          <span>🛡️</span> 보안사령부 화이트햇 공방연구부 보기 ↗
-        </a>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <a href="sayuwon.html" target="_blank" class="nav-btn nav-btn-gold" style="font-size: 0.78rem; padding: 6px 14px;">
+            <span>🏛️</span> 사유원(思維院) 콘솔 입장 ↗
+          </a>
+          <a href="gov_security.html#bureau-whitehat" class="nav-btn nav-btn-cyan" style="font-size: 0.78rem; padding: 6px 14px;">
+            <span>🛡️</span> 보안사령부 화이트햇 공방연구부 보기 ↗
+          </a>
+        </div>
       </div>
     </section>
 
@@ -1016,5 +1065,60 @@
   <!-- 키아노스 글로벌 다국어 실시간 번역기 -->
   <script src="assets/js/kyanos_i18n.js"></script>
   <script src="assets/js/kyanos_omni_dialogue.js?v=20261129_0905" defer></script>
+  <script>
+    (function loadKsiriLiveBoard() {
+      const esc = (s) => String(s || '').replace(/[&<>"']/g, ch => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[ch]));
+      fetch('assets/ksiri_research_hub.json', { cache: 'no-store' })
+        .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(hub => {
+          const m = hub.metrics || {};
+          const upd = document.getElementById('ksiriUpdatedAt');
+          if (upd) upd.textContent = `최종 동기화: ${hub.updated_at || '-'} · ${hub.airgap_status || ''}`;
+          const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+          setTxt('ksiriStatDocs', `${m.total_tech_docs ?? '-'}종`);
+          setTxt('ksiriStatSignals', `${m.live_tech_signals ?? '-'}건`);
+          setTxt('ksiriStatGraph', `${(m.graph_nodes || 0).toLocaleString()}노드 / ${(m.graph_edges || 0).toLocaleString()}엣지`);
+          setTxt('ksiriStatAgendas', `${m.joint_agendas_count ?? '-'}건`);
+
+          const sigEl = document.getElementById('ksiriSignalList');
+          const sigs = (hub.live_signals || []).slice(0, 6);
+          if (sigEl) {
+            sigEl.innerHTML = sigs.length ? sigs.map(s => `
+              <div style="padding: 0.55rem 0.65rem; border-radius: 8px; background: rgba(15, 23, 42, 0.72); border-left: 2px solid var(--cyan);">
+                <div style="font-size: 0.7rem; color: var(--cyan); font-weight: 700;">[${esc(s.lab_name)}] · ${esc(s.sub_tag)}</div>
+                <div style="font-weight: 600; color: #f8fafc; margin-top: 2px;">${esc(s.title)}</div>
+                <div style="font-size: 0.73rem; color: #94a3b8; margin-top: 2px;">${esc(s.summary)}</div>
+              </div>
+            `).join('') : '<div>집계된 실무 시그널이 없습니다.</div>';
+          }
+
+          const agEl = document.getElementById('ksiriAgendaList');
+          const coop = hub.sayuwon_cooperation || {};
+          const agendas = coop.joint_agendas || [];
+          const seeds = (coop.synced_seeds || []).slice(0, 2);
+          if (agEl) {
+            const agendaHtml = agendas.map(a => `
+              <div style="padding: 0.6rem 0.7rem; border-radius: 8px; background: rgba(15, 23, 42, 0.72); border-left: 2px solid var(--gold);">
+                <div style="font-size: 0.7rem; color: var(--gold-light); font-weight: 700;">주관: ${esc(a.lead_lab)} · 공조: ${esc((a.partner_depts || []).join(', '))}</div>
+                <div style="font-weight: 600; color: #fffbeb; margin-top: 2px;">${esc(a.title)}</div>
+                <div style="font-size: 0.73rem; color: #cbd5e1; margin-top: 3px;">${esc(a.question)}</div>
+              </div>
+            `).join('');
+            const seedHtml = seeds.length ? `
+              <div style="padding: 0.5rem 0.65rem; border-radius: 8px; background: rgba(76, 232, 154, 0.08); border: 1px solid rgba(76, 232, 154, 0.22); font-size: 0.74rem; color: #a7f3d0;">
+                🌱 <strong>사유원 유입 화두:</strong> ${seeds.map(sd => `[${esc(sd.genre)}] ${esc(sd.seed)}`).join(' / ')}
+              </div>
+            ` : '';
+            agEl.innerHTML = (agendaHtml + seedHtml) || '<div>동기화된 공동 의제가 없습니다.</div>';
+          }
+        })
+        .catch(() => {
+          const upd = document.getElementById('ksiriUpdatedAt');
+          if (upd) upd.textContent = '연구 허브 데이터 대기 중';
+        });
+    })();
+  </script>
 </body>
 </html>

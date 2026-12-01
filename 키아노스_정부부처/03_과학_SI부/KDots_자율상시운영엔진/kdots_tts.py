@@ -19,13 +19,18 @@ VOICE_MAP = {
     "author": ("ko-KR-HyunsuMultilingualNeural", "-7%"),
     "economy": ("ko-KR-InJoonNeural", "-2%"),
     "science": ("ko-KR-HyunsuMultilingualNeural", "-2%"),
+    "ksiri": ("ko-KR-HyunsuMultilingualNeural", "-1%"),
     "ksef": ("ko-KR-HyunsuMultilingualNeural", "-5%"),
 }
 
 # 의미 변질 없는 순수 독음 매핑 (긴 토큰 우선 정렬 적용)
 ACRONYM_MAP = {
+    "K-SIRI": "케이시리",
     "K-SEF": "케이세프",
     "K-DOTS": "케이닷츠",
+    "HBM5": "에이치비엠 파이브",
+    "HBM": "에이치비엠",
+    "SMR": "에스엠알",
     "Graphify": "그래피파이",
     "HWPX": "한글 문서",
     "VRAM": "브이램",

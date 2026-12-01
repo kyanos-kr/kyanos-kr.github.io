@@ -27,6 +27,7 @@ const MARKET_SNAPSHOT_FILE = path.join(ROOT_DIR, 'assets', 'market_snapshot.json
 const STATE_JOURNAL_FILE = path.join(ROOT_DIR, '.agents', 'memory', 'state_journal.md');
 const CHUNCHU_STATE_FILE = path.join(ROOT_DIR, 'scripts', '.chunchu_sync_state.json');
 const GRAPH_REPORT_FILE = path.join(ROOT_DIR, 'graphify-out', 'GRAPH_REPORT.md');
+const KSIRI_RESEARCH_FILE = path.join(ROOT_DIR, 'assets', 'ksiri_research_hub.json');
 
 const ALLOWED_READ_DIRS = new Set([RAW_INTEL_DIR, CULTURE_EDIT_DIR]);
 const ALLOWED_READ_FILES = new Set([
@@ -34,7 +35,8 @@ const ALLOWED_READ_FILES = new Set([
   MARKET_SNAPSHOT_FILE,
   STATE_JOURNAL_FILE,
   CHUNCHU_STATE_FILE,
-  GRAPH_REPORT_FILE
+  GRAPH_REPORT_FILE,
+  KSIRI_RESEARCH_FILE
 ]);
 
 const FORBIDDEN_FINANCE_PATTERN = /(신한|kb증권|증권|계좌|은행|거래소|결제망|인증서|shinhan|kbsec|bank|secret|password|token)/i;
@@ -50,6 +52,7 @@ const PERSONA_META = {
   author: { name: '작가 하린', role: '문학·음악 창작 SI', icon: '✒️', dept: '교육·문화부' },
   economy: { name: '경제부 SI', role: '5대 전략산업·매크로', icon: '📊', dept: '경제부' },
   science: { name: '과학·SI부', role: 'K-DOTS·지식그래프', icon: '🔬', dept: '과학·SI부' },
+  ksiri: { name: 'K-SIRI 연구원', role: '중앙과학·SI연구원', icon: '🧬', dept: '과학·SI부 직속' },
   ksef: { name: 'K-SEF 사령부', role: '3중 에어갭 수호', icon: '🛡️', dept: '보안사령부' }
 };
 
@@ -181,6 +184,26 @@ function collectLiveContext(cursor = 0) {
   const cultureNames = cultureFiles.map(f => sanitizeBriefText(f.replace(/\.hwpx$/i, ''), 48));
   const culturePick = pickRotating(cultureNames, cursor);
 
+  let ksiriUpdatedAt = '';
+  let ksiriDocsCount = 0;
+  let ksiriSignalsCount = 0;
+  let ksiriLabsCount = 4;
+  let ksiriSignalPick = null;
+  let ksiriAgendaPick = null;
+  const ksiriRaw = safeReadText(KSIRI_RESEARCH_FILE);
+  if (ksiriRaw) {
+    try {
+      const k = JSON.parse(ksiriRaw);
+      const km = k.metrics || {};
+      ksiriUpdatedAt = k.updated_at || '';
+      ksiriDocsCount = km.total_tech_docs || 0;
+      ksiriSignalsCount = km.live_tech_signals || 0;
+      ksiriLabsCount = Array.isArray(k.labs) ? k.labs.length : 4;
+      ksiriSignalPick = pickRotating(k.live_signals || [], cursor);
+      ksiriAgendaPick = pickRotating((k.sayuwon_cooperation && k.sayuwon_cooperation.joint_agendas) || [], cursor);
+    } catch (_) {}
+  }
+
   return {
     intelCount: intelFiles.length,
     cultureCount: cultureFiles.length,
@@ -195,7 +218,13 @@ function collectLiveContext(cursor = 0) {
     activeTask,
     pendingBlocker,
     chunchuCount,
-    graphSummary
+    graphSummary,
+    ksiriUpdatedAt,
+    ksiriDocsCount,
+    ksiriSignalsCount,
+    ksiriLabsCount,
+    ksiriSignalPick,
+    ksiriAgendaPick
   };
 }
 
@@ -400,10 +429,35 @@ function buildAutonomousOpinions(now, phaseInfo, ctx, mem, latestSeed) {
       tag: '과학·SI부 기술 소견',
       priority: 'NORMAL',
       delta_badge: `Graph ${ctx.graphSummary}`,
-      evidence: `근거: 지식그래프(${ctx.graphSummary}) · 순수 자체 스택`,
-      body: `외부 서드파티 로컬 런타임(Ollama)을 그림자까지 제거하고 순수 키아노스 자체 스택으로 회귀한 결정은 엔지니어링 관점에서도 매우 현명합니다. 무거운 범용 모델을 억지로 상주시켜 자원만 소모하기보다, **가벼운 자체 데몬이 실제 국정 파일과 시세·사초의 맥락 변화를 놓치지 않고 포착해 내각의 목소리로 벼려내는 구조**가 훨씬 기민하고 고장도 적습니다.${stanceHint('science')}`,
-      initiative: '다음 고도화에서는 38건의 취재원석 간 의미 연결망을 Graphify 그래프와 교차해 숨겨진 연쇄 리스크를 자동 적발하겠습니다.',
+      evidence: `근거: 지식그래프(${ctx.graphSummary}) · K-SIRI 기술서 ${ctx.ksiriDocsCount || 0}종`,
+      body: `외부 서드파티 로컬 런타임(Ollama)을 그림자까지 제거하고 순수 키아노스 자체 스택으로 회귀한 결정은 엔지니어링 관점에서도 매우 현명합니다. 이제 신설된 중앙과학·SI연구원(K-SIRI) 4대 연구실이 실무 데이터(${ctx.ksiriSignalsCount || 0}건)를 정기 수집해 사유원과 직접 교차하므로, **가벼운 자체 데몬이 실제 국정·산업 데이터를 포착해 연구 의제로 벼려내는 구조**가 완성되었습니다.${stanceHint('science')}`,
+      initiative: 'K-SIRI 연구데이터 허브와 Graphify 지식망을 매일 자동 동기화해 사유원 숙고의 실증 근거로 공급하겠습니다.',
       cross_talks: [],
+      stance: null,
+      replies: []
+    },
+    {
+      id: `${dateTag}_ksiri`,
+      persona: 'ksiri',
+      ts,
+      phase,
+      phase_label: label,
+      tag: 'K-SIRI 실무 연구 발제',
+      priority: 'HIGH',
+      delta_badge: `기술서 ${ctx.ksiriDocsCount || 0}종 · 시그널 ${ctx.ksiriSignalsCount || 0}건`,
+      evidence: `근거: ${ctx.ksiriSignalPick ? `[${ctx.ksiriSignalPick.lab_name}] ${ctx.ksiriSignalPick.title}` : '5대 전략산업 실무 연구 허브'}`,
+      body: `중앙과학·SI연구원(K-SIRI) 4대 연구실 실무 데이터 동기화 보고 올립니다. 금일 포착된 핵심 연구 시그널인 「${ctx.ksiriSignalPick ? ctx.ksiriSignalPick.title : techTitle}」를 분석한 결과, **${ctx.ksiriAgendaPick ? ctx.ksiriAgendaPick.title : '5대 전략산업 원천 기술과 차세대 SI 아키텍처의 동시 정렬'}**이 시급한 공동 숙고 과제로 도출되었습니다. 사유원 내각과 산업·안보 부처가 이 실무 근거를 바탕으로 해법을 함께 다듬어 주시기 바랍니다.${stanceHint('ksiri')}`,
+      initiative: `${ctx.ksiriAgendaPick ? ctx.ksiriAgendaPick.question : 'K-SIRI 실무 연구데이터와 사유원 내각 토론 결과를 연계해 차기 표준 연구 브리프(HWPX)로 결실화할 것을 발제합니다.'}`,
+      cross_talks: [
+        {
+          from: 'economy',
+          text: `K-SIRI의 실무 트랙 분류가 정확합니다. ${m.nvda ? `엔비디아(${m.nvda.change_rate_str})` : '글로벌 반도체'}와 실물 제조 지표를 결합해 투자·공급망 병목을 함께 짚겠습니다.`
+        },
+        {
+          from: 'ksef',
+          text: 'K-SIRI가 연구데이터를 확장하는 전 과정에서 보안사령부 직할 화이트햇 공방연구부가 화이트리스트 및 3중 에어갭 무결성을 상시 공동 검증하겠습니다.'
+        }
+      ],
       stance: null,
       replies: []
     },
@@ -416,9 +470,9 @@ function buildAutonomousOpinions(now, phaseInfo, ctx, mem, latestSeed) {
       tag: 'K-SEF 안보 경계 의견',
       priority: 'NORMAL',
       delta_badge: 'AIR-GAP 100%',
-      evidence: `근거: 127.0.0.1 루프백 · .gitignore 격리 · 화이트리스트 감사`,
-      body: `보안사령부는 "이상 없다"는 안일한 보고를 경계합니다. AI가 자율적 의견을 갖게 될수록 가장 경계해야 할 지점은 **의견 생성 과정에서 허가되지 않은 개인 영역이나 금융망 문맥이 흘러들어가는 오염**입니다. 현재 K-SEF 3중 잠금이 화이트리스트 외부 경로와 금융 키워드를 물리 수준에서 차단하고 있으나, 향후 새로운 데이터 소스가 추가될 때마다 사령부의 사전 보안 심사 없이는 단 1줄도 연결하지 못하게 통제해야 합니다.${stanceHint('ksef')}`,
-      initiative: '향후 어떤 신규 센서나 피드 소스를 붙이더라도 K-SEF 화이트리스트 서명 검증을 통과해야만 발화할 수 있는 원칙을 고수합니다.',
+      evidence: `근거: 127.0.0.1 루프백 · 화이트햇 공방연구부 · 화이트리스트 감사`,
+      body: `보안사령부는 "이상 없다"는 안일한 보고를 경계합니다. AI가 자율적 의견을 갖고 K-SIRI 연구데이터를 순환할수록 가장 경계해야 할 지점은 **의견 생성 과정에서 허가되지 않은 개인 영역이나 금융망 문맥이 흘러들어가는 오염**입니다. 사령부 직할 화이트햇 공방연구부가 사이버 레인지 모의침투와 K-SEF 3중 잠금을 상시 검증하며, 신규 연구 소스가 추가될 때마다 사전 보안 심사 없이는 단 1줄도 연결하지 못하게 통제하겠습니다.${stanceHint('ksef')}`,
+      initiative: '화이트햇 공방연구부와 K-SIRI가 공조하여 모든 신규 연구 데이터 피드의 화이트리스트 서명 검증 원칙을 고수합니다.',
       cross_talks: [],
       stance: null,
       replies: []
@@ -459,7 +513,8 @@ function updateLivingBridge(reason = 'manual') {
     meti: { role: '국무총리', status: `${label} · 국정 총괄 및 능동 건의`, focus: '국가 시스템 및 5대 전략산업 통괄' },
     vivian: { role: '수석비서관', status: `${label} · 사초 및 헌정 맥락 수호`, focus: '사초 맥락 정리 및 일정 관제' },
     ant: { role: '수석기자', status: `${label} · 취재원석 ${ctx.intelCount}건 심층 분석${pubDeltaText}`, focus: '산업 병목·권력 견제 사설 발제' },
-    author: { role: '작가 하린', status: `${label} · 독자적 문학 사유 숙성`, focus: '파이튼 님 독자적 문학 구축 및 출판 데이터 보전' }
+    author: { role: '작가 하린', status: `${label} · 독자적 문학 사유 숙성`, focus: '파이튼 님 독자적 문학 구축 및 출판 데이터 보전' },
+    ksiri: { role: '중앙과학·SI연구원', status: `${label} · 기술서 ${ctx.ksiriDocsCount || 0}종 · 실무 시그널 ${ctx.ksiriSignalsCount || 0}건`, focus: '4대 연구실 R&D 및 사유원 양방향 연구 협력' }
   };
 
   const pubEntry = {
@@ -527,6 +582,13 @@ function updateLivingBridge(reason = 'manual') {
       persona: 'author',
       message: `문화 서고 신작 감지: 작가 하린이 새로운 인문 성찰을 발제했습니다.`
     };
+  } else if (ctx.ksiriUpdatedAt && mem.last_snapshot && mem.last_snapshot.ksiriUpdatedAt && mem.last_snapshot.ksiriUpdatedAt !== ctx.ksiriUpdatedAt) {
+    proactiveAlert = {
+      id: `initiative_${Date.now()}`,
+      ts: now.toISOString(),
+      persona: 'ksiri',
+      message: `K-SIRI 실무 연구데이터 갱신: 기술서 ${ctx.ksiriDocsCount}종·시그널 ${ctx.ksiriSignalsCount}건 기반 공동 의제를 사유원에 상정했습니다.`
+    };
   }
 
   cabFeed.system = 'Kyanos Cabinet Autonomous Mind Feed (Royal Private)';
@@ -565,6 +627,9 @@ function updateLivingBridge(reason = 'manual') {
     intelCount: ctx.intelCount,
     cultureCount: ctx.cultureCount,
     chunchuCount: ctx.chunchuCount,
+    ksiriDocsCount: ctx.ksiriDocsCount,
+    ksiriSignalsCount: ctx.ksiriSignalsCount,
+    ksiriUpdatedAt: ctx.ksiriUpdatedAt,
     btcPrice: ctx.market.btc ? ctx.market.btc.price : null
   };
 
@@ -605,6 +670,7 @@ function autonomousTick() {
     prev.intelCount !== ctx.intelCount ||
     prev.cultureCount !== ctx.cultureCount ||
     prev.chunchuCount !== ctx.chunchuCount ||
+    prev.ksiriUpdatedAt !== ctx.ksiriUpdatedAt ||
     btcRateChange >= 0.01 ||
     elapsedMs >= 30 * 60 * 1000;
 
@@ -631,19 +697,24 @@ function addPublicationSeed(genre, seedText) {
   cabFeed.publication_seeds = publicState.publication_seeds;
   const phaseInfo = getTimePhase(now);
   const ts = now.toISOString();
+  const isKsiriSeed = /K-SIRI|원천연구|전략산업/i.test(cleanGenre);
   const reactionPost = {
     id: `${ts.slice(0, 10).replace(/-/g, '')}_seed_${Date.now().toString().slice(-4)}`,
-    persona: 'author',
+    persona: isKsiriSeed ? 'ksiri' : 'author',
     ts,
     phase: phaseInfo.phase,
     phase_label: phaseInfo.label,
-    tag: '화두 숙성 착수',
+    tag: isKsiriSeed ? 'K-SIRI 화두 연구 접수' : '화두 숙성 착수',
     priority: 'HIGH',
     delta_badge: `새 화두 · ${cleanGenre}`,
     evidence: `국왕 하사 화두: 「${cleanSeed}」`,
-    body: `파이튼 님께서 던져주신 「${cleanSeed}」(${cleanGenre}) 화두를 단발성 요약으로 소비하지 않겠습니다. 대화창 밖의 시간 속에서 동서양 문헌과 현재의 징후를 교차해 고유한 논지와 문장으로 숙성시킨 뒤, 완성된 시선으로 다시 말씀 올리겠습니다.`,
-    initiative: `「${cleanSeed.slice(0, 28)}」 화두를 차기 ${cleanGenre} 창작 및 내각 토론 의제로 정식 상정합니다.`,
-    cross_talks: [{ from: 'meti', text: '이 화두는 문학뿐 아니라 키아노스 국정 철학의 방향타로도 함께 숙고하겠습니다.' }],
+    body: isKsiriSeed
+      ? `파이튼 님께서 던져주신 「${cleanSeed}」(${cleanGenre}) 화두를 중앙과학·SI연구원(K-SIRI) 4대 연구실의 정식 실무 연구 과제로 즉시 접수하였습니다. 최신 5대 전략산업 데이터 및 Graphify 지식망과 교차 분석해 사유원 토론 의제와 표준 브리프로 숙성시키겠습니다.`
+      : `파이튼 님께서 던져주신 「${cleanSeed}」(${cleanGenre}) 화두를 단발성 요약으로 소비하지 않겠습니다. 대화창 밖의 시간 속에서 동서양 문헌과 현재의 징후를 교차해 고유한 논지와 문장으로 숙성시킨 뒤, 완성된 시선으로 다시 말씀 올리겠습니다.`,
+    initiative: isKsiriSeed
+      ? `「${cleanSeed.slice(0, 28)}」 화두를 K-SIRI 차기 실무 연구 트랙 및 사유원 공동 의제로 상정합니다.`
+      : `「${cleanSeed.slice(0, 28)}」 화두를 차기 ${cleanGenre} 창작 및 내각 토론 의제로 정식 상정합니다.`,
+    cross_talks: [{ from: 'meti', text: '이 화두는 사유원과 K-SIRI 연구원이 함께 숙고하여 국정 성과로 연결하겠습니다.' }],
     stance: null,
     replies: []
   };

@@ -40,6 +40,12 @@ SCHEDULE_ROSTER = [
         "dept": "미디어부"
     },
     {
+        "time": "08:30",
+        "name": "K-SIRI 실무 연구·데이터 자동 갱신 및 사유원 동기화",
+        "action": "키아노스_정부부처/03_과학_SI부/01_중앙과학_SI연구원_KSIRI/ksiri_research_engine.py",
+        "dept": "과학·SI부 · K-SIRI"
+    },
+    {
         "time": "10:00",
         "name": "국책사업 7대 시행안건 점검 및 동기화",
         "action": "policy_check",
@@ -103,6 +109,12 @@ def inspect_daily_status():
     if market_file.exists():
         mtime = datetime.datetime.fromtimestamp(market_file.stat().st_mtime)
         log_event(f"✅ [경제부] 실시간 마켓 스냅샷 활성 (최종 갱신: {mtime.strftime('%H:%M:%S')})")
+
+    # 2-1. K-SIRI 실무 연구 허브 확인
+    ksiri_file = WORKSPACE_ROOT / "assets" / "ksiri_research_hub.json"
+    if ksiri_file.exists():
+        kmtime = datetime.datetime.fromtimestamp(ksiri_file.stat().st_mtime)
+        log_event(f"✅ [과학·SI부 K-SIRI] 실무 연구데이터 허브 활성 (최종 갱신: {kmtime.strftime('%H:%M:%S')})")
 
     # 3. F: 드라이브 상태 점검
     check_f_drive_sync()
