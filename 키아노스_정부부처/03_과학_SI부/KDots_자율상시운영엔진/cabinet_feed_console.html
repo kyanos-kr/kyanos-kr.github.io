@@ -249,8 +249,15 @@
     <section>
       <div class="feed-header">
         <div style="font-size:0.92rem; color:var(--gold-dim); font-weight:700;" id="feedHeading">내각 자율 의견 &amp; 부처 간 토론</div>
-        <div style="font-size:0.78rem; color:var(--muted);" id="snapshotInfo">숙고 데이터 로드 중</div>
+        <div style="display:flex; align-items:center; gap:0.55rem; flex-wrap:wrap;">
+          <select id="archiveSelect" style="width:auto; min-width:190px; padding:0.32rem 0.65rem; font-size:0.78rem;">
+            <option value="">실시간 피드 (최신)</option>
+          </select>
+          <button class="btn-ghost" id="consolidateBtn" style="border-color:rgba(56, 189, 248, 0.55); color:var(--cyan); background:rgba(56, 189, 248, 0.1); font-weight:600;" title="최신 1라운드(8건)를 남기고 확인된 피드를 관련 주제별로 묶어 보관함 폴더에 이관합니다">📦 피드 묶어 이관</button>
+          <div style="font-size:0.78rem; color:var(--muted);" id="snapshotInfo">숙고 데이터 로드 중</div>
+        </div>
       </div>
+      <div id="topicBar" style="display:none; gap:0.4rem; flex-wrap:wrap; margin-bottom:0.85rem;"></div>
       <div class="feed-list" id="feedList"></div>
     </section>
 
@@ -287,6 +294,10 @@
     let activeFilter = 'all';
     let currentAudio = null;
     let lastAlertId = null;
+    let activeArchiveDate = null;
+    let activeArchivePosts = null;
+    let activeArchiveGroups = [];
+    let activeTopicFilter = 'all';
 
     function showToast(msg) {
       const el = document.getElementById('toast');
@@ -452,10 +463,45 @@
         });
       }
 
+      const archiveSel = document.getElementById('archiveSelect');
+      if (archiveSel) {
+        const archives = Array.isArray(payload.archives) ? payload.archives : [];
+        const prevVal = activeArchiveDate || '';
+        archiveSel.innerHTML = `<option value="">실시간 피드 (${(feed.feed || []).length}건)</option>` +
+          archives.map(a => `<option value="${escapeHtml(a.date)}">보관함 · ${escapeHtml(a.date)} (${a.count}건)</option>`).join('');
+        archiveSel.value = archives.some(a => a.date === prevVal) ? prevVal : '';
+      }
+
       // Center Feed
-      const posts = (feed.feed || []).filter(item => activeFilter === 'all' || item.persona === activeFilter);
+      const isArchiveView = Boolean(activeArchiveDate);
+      const topicBarEl = document.getElementById('topicBar');
+      if (topicBarEl) {
+        if (isArchiveView && Array.isArray(activeArchiveGroups) && activeArchiveGroups.length > 0) {
+          topicBarEl.style.display = 'flex';
+          const totalGrpCount = (activeArchivePosts || []).length;
+          topicBarEl.innerHTML = `<button class="btn-ghost ${activeTopicFilter === 'all' ? 'active' : ''}" data-tkey="all" style="${activeTopicFilter === 'all' ? 'border-color:var(--gold); color:var(--gold-dim);' : ''}">전체 (${totalGrpCount})</button>` +
+            activeArchiveGroups.map(g => `<button class="btn-ghost" data-tkey="${escapeHtml(g.key)}" style="${activeTopicFilter === g.key ? 'border-color:var(--gold); color:var(--gold-dim);' : ''}">${escapeHtml(g.label)} (${g.count})</button>`).join('');
+          topicBarEl.querySelectorAll('button').forEach(btn => {
+            btn.onclick = () => {
+              activeTopicFilter = btn.dataset.tkey || 'all';
+              if (stateData) renderAll(stateData);
+            };
+          });
+        } else {
+          topicBarEl.style.display = 'none';
+          topicBarEl.innerHTML = '';
+        }
+      }
+
+      const sourcePosts = isArchiveView ? (activeArchivePosts || []) : (feed.feed || []);
+      const posts = sourcePosts.filter(item =>
+        (activeFilter === 'all' || item.persona === activeFilter) &&
+        (!isArchiveView || activeTopicFilter === 'all' || item.topic_key === activeTopicFilter)
+      );
       const activeName = activeFilter === 'all' ? '내각 자율 의견 & 부처 간 토론' : `${(personas[activeFilter] && personas[activeFilter].name) || activeFilter} 자율 사유`;
-      document.getElementById('feedHeading').textContent = `${activeName} (${posts.length}건)`;
+      document.getElementById('feedHeading').textContent = isArchiveView
+        ? `[보관함 ${activeArchiveDate}] ${activeName} (${posts.length}건)`
+        : `${activeName} (${posts.length}건)`;
 
       const feedEl = document.getElementById('feedList');
       feedEl.innerHTML = posts.map(item => {
@@ -491,14 +537,18 @@
             ${repliesHtml ? `<div class="replies-box">${repliesHtml}</div>` : ''}
             <div class="card-actions">
               <button class="btn-ghost listen-btn">🔊 육성 발제 듣기</button>
-              <button class="btn-ghost btn-adopt adopt-btn">✓ 채택</button>
-              <button class="btn-ghost btn-reconsider reconsider-btn">↺ 재숙고 명</button>
-              <button class="btn-ghost toggle-reply-btn">💬 한 줄 지침</button>
+              ${isArchiveView ? '' : `
+                <button class="btn-ghost btn-adopt adopt-btn">✓ 채택</button>
+                <button class="btn-ghost btn-reconsider reconsider-btn">↺ 재숙고 명</button>
+                <button class="btn-ghost toggle-reply-btn">💬 한 줄 지침</button>
+              `}
             </div>
-            <form class="reply-form">
-              <input type="text" placeholder="이 의견에 대한 국왕의 지침이나 관점을 남기십시오..." required>
-              <button type="submit" class="btn" style="white-space:nowrap;">하달</button>
-            </form>
+            ${isArchiveView ? '' : `
+              <form class="reply-form">
+                <input type="text" placeholder="이 의견에 대한 국왕의 지침이나 관점을 남기십시오..." required>
+                <button type="submit" class="btn" style="white-space:nowrap;">하달</button>
+              </form>
+            `}
           </article>
         `;
       }).join('');
@@ -507,23 +557,27 @@
         const id = card.dataset.id;
         const post = posts.find(p => p.id === id);
         const form = card.querySelector('.reply-form');
-        const input = form.querySelector('input');
+        const adoptBtn = card.querySelector('.adopt-btn');
+        const reconsiderBtn = card.querySelector('.reconsider-btn');
+        const toggleReplyBtn = card.querySelector('.toggle-reply-btn');
 
         card.querySelector('.listen-btn').onclick = () =>
           speakAsPersona(post.persona, buildSpokenScript(personas[post.persona], post));
-        card.querySelector('.adopt-btn').onclick = () => submitStance(id, 'adopted');
-        card.querySelector('.reconsider-btn').onclick = () => submitStance(id, 'reconsider');
-        card.querySelector('.toggle-reply-btn').onclick = () => {
-          form.classList.toggle('open');
-          if (form.classList.contains('open')) input.focus();
-        };
-
-        form.onsubmit = async (e) => {
-          e.preventDefault();
-          const text = input.value.trim();
-          if (!text) return;
-          await submitStance(id, 'directive', text);
-        };
+        if (adoptBtn) adoptBtn.onclick = () => submitStance(id, 'adopted');
+        if (reconsiderBtn) reconsiderBtn.onclick = () => submitStance(id, 'reconsider');
+        if (toggleReplyBtn && form) {
+          const input = form.querySelector('input');
+          toggleReplyBtn.onclick = () => {
+            form.classList.toggle('open');
+            if (form.classList.contains('open')) input.focus();
+          };
+          form.onsubmit = async (e) => {
+            e.preventDefault();
+            const text = input.value.trim();
+            if (!text) return;
+            await submitStance(id, 'directive', text);
+          };
+        }
       });
 
       const seeds = [...(feed.publication_seeds || [])].reverse();
@@ -545,12 +599,72 @@
       if (stateData) renderAll(stateData);
     };
 
+    document.getElementById('archiveSelect').onchange = async (e) => {
+      const dateVal = e.target.value;
+      if (!dateVal) {
+        activeArchiveDate = null;
+        activeArchivePosts = null;
+        activeArchiveGroups = [];
+        activeTopicFilter = 'all';
+        if (stateData) renderAll(stateData);
+        return;
+      }
+      try {
+        const res = await fetch('/api/archive?date=' + encodeURIComponent(dateVal), { cache: 'no-store' }).then(r => r.json());
+        if (res.ok && res.archive) {
+          activeArchiveDate = dateVal;
+          activeArchivePosts = res.archive.posts || [];
+          activeArchiveGroups = res.archive.topic_groups || [];
+          activeTopicFilter = 'all';
+          if (stateData) renderAll(stateData);
+          showToast(`${dateVal} 보관함(${activeArchivePosts.length}건)을 열람합니다.`);
+        } else {
+          showToast('오류: ' + (res.error || '보관함 로드 실패'));
+          e.target.value = activeArchiveDate || '';
+        }
+      } catch (_) {
+        showToast('사유원 보관함을 불러올 수 없습니다.');
+        e.target.value = activeArchiveDate || '';
+      }
+    };
+
+    document.getElementById('consolidateBtn').onclick = async (e) => {
+      const btn = e.currentTarget;
+      btn.disabled = true;
+      try {
+        const res = await fetch('/api/archive/consolidate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ keepLatest: 8 })
+        }).then(r => r.json());
+        if (res.ok) {
+          activeArchiveDate = null;
+          activeArchivePosts = null;
+          activeArchiveGroups = [];
+          activeTopicFilter = 'all';
+          renderAll(res);
+          const filesStr = (res.result && res.result.files && res.result.files.length) ? res.result.files.join(', ') : '보관함';
+          showToast(`확인 피드 ${res.result.archived}건을 보관함(${filesStr})에 주제별로 묶어 이관했습니다.`);
+        } else {
+          showToast('오류: ' + (res.error || '이관 실패'));
+        }
+      } catch (_) {
+        showToast('사유원 내부 엔진에 연결할 수 없습니다.');
+      } finally {
+        btn.disabled = false;
+      }
+    };
+
     document.getElementById('pulseBtn').onclick = async (e) => {
       const btn = e.currentTarget;
       btn.disabled = true;
       try {
         const res = await fetch('/api/pulse', { method: 'POST' }).then(r => r.json());
         if (res.ok) {
+          activeArchiveDate = null;
+          activeArchivePosts = null;
+          activeArchiveGroups = [];
+          activeTopicFilter = 'all';
           renderAll(res);
           showToast(`내각·연구원 8인 자율 숙고 및 토론 완료 (${res.result.phase})`);
         }
@@ -572,6 +686,10 @@
       }).then(r => r.json());
       if (res.ok) {
         seedEl.value = '';
+        activeArchiveDate = null;
+        activeArchivePosts = null;
+        activeArchiveGroups = [];
+        activeTopicFilter = 'all';
         renderAll(res);
         showToast('화두를 던져두었습니다. 내각이 대화창 밖에서 자율 숙성합니다.');
       } else {

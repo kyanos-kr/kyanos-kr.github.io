@@ -17,6 +17,9 @@ const {
   assertTripleLockSecurity,
   loadCabinetFeed,
   loadCabinetMemory,
+  consolidateFeedToArchive,
+  listArchives,
+  loadArchive,
   CABINET_FEED_FILE
 } = require('./kdots_living_bridge');
 
@@ -170,27 +173,27 @@ const server = http.createServer(async (req, res) => {
 
     if (req.method === 'GET' && reqPath === '/api/feed') {
       if (!fs.existsSync(CABINET_FEED_FILE)) updateLivingBridge('autonomous');
-      sendJson(res, 200, { ok: true, feed: loadCabinetFeed(), memory: loadCabinetMemory() }, req);
+      sendJson(res, 200, { ok: true, feed: loadCabinetFeed(), memory: loadCabinetMemory(), archives: listArchives() }, req);
       return;
     }
 
     if (req.method === 'POST' && reqPath === '/api/pulse') {
       const result = updateLivingBridge('manual');
-      sendJson(res, 200, { ok: true, result, feed: loadCabinetFeed(), memory: loadCabinetMemory() }, req);
+      sendJson(res, 200, { ok: true, result, feed: loadCabinetFeed(), memory: loadCabinetMemory(), archives: listArchives() }, req);
       return;
     }
 
     if (req.method === 'POST' && reqPath === '/api/seed') {
       const body = await readJsonBody(req);
       const result = addPublicationSeed(body.genre, body.seed);
-      sendJson(res, 200, { ok: true, result, feed: loadCabinetFeed(), memory: loadCabinetMemory() }, req);
+      sendJson(res, 200, { ok: true, result, feed: loadCabinetFeed(), memory: loadCabinetMemory(), archives: listArchives() }, req);
       return;
     }
 
     if (req.method === 'POST' && reqPath === '/api/stance') {
       const body = await readJsonBody(req);
       const result = recordRoyalStance(body.itemId, body.stance, body.note || '');
-      sendJson(res, 200, result, req);
+      sendJson(res, 200, { ...result, archives: listArchives() }, req);
       return;
     }
 
@@ -204,6 +207,38 @@ const server = http.createServer(async (req, res) => {
         ...buildCorsHeaders(req)
       });
       res.end(mp3Buffer);
+      return;
+    }
+
+    if (req.method === 'GET' && reqPath === '/api/archives') {
+      sendJson(res, 200, { ok: true, archives: listArchives() }, req);
+      return;
+    }
+
+    if (req.method === 'GET' && reqPath === '/api/archive') {
+      const parsedUrl = new URL(req.url || '/', `http://${HOST}:${PORT}`);
+      const dateKey = parsedUrl.searchParams.get('date') || '';
+      const archive = loadArchive(dateKey);
+      if (!archive) {
+        sendJson(res, 404, { ok: false, error: `해당 날짜의 보관함이 없습니다: ${dateKey}` }, req);
+        return;
+      }
+      sendJson(res, 200, { ok: true, archive }, req);
+      return;
+    }
+
+    if (req.method === 'POST' && reqPath === '/api/archive/consolidate') {
+      const body = await readJsonBody(req);
+      const keepLatest = body && body.keepLatest !== undefined ? Number(body.keepLatest) : 8;
+      const result = consolidateFeedToArchive({ keepLatest });
+      logServer(`Feed consolidated to archive (archived=${result.archived}, moved=${result.moved}, remaining=${result.remaining}, files=${(result.files || []).join(',')})`);
+      sendJson(res, 200, {
+        ok: true,
+        result,
+        feed: loadCabinetFeed(),
+        memory: loadCabinetMemory(),
+        archives: listArchives()
+      }, req);
       return;
     }
 

@@ -18,6 +18,7 @@ const WEB_MIRROR_FILE = path.join(ROOT_DIR, 'assets', 'si_life_state.json');
 // 제1안 국왕 직속 비공개 파일 (.gitignore 격리)
 const CABINET_FEED_FILE = path.join(ENGINE_DIR, 'cabinet_life_feed.json');
 const CABINET_MEMORY_FILE = path.join(ENGINE_DIR, 'cabinet_memory.json');
+const ARCHIVE_DIR = path.join(ENGINE_DIR, 'archive');
 
 // 화이트리스트 읽기 경로
 const RAW_INTEL_DIR = 'D:\\DATA CENTER\\편집 기사\\오늘편집\\취재원석';
@@ -41,7 +42,7 @@ const ALLOWED_READ_FILES = new Set([
 
 const FORBIDDEN_FINANCE_PATTERN = /(신한|kb증권|증권|계좌|은행|거래소|결제망|인증서|shinhan|kbsec|bank|secret|password|token)/i;
 const MAX_ENTRIES = 21;
-const MAX_FEED_POSTS = 60;
+const MAX_FEED_POSTS = 320;
 const MAX_SEEDS = 12;
 const MAX_BYTES = 32 * 1024;
 
@@ -273,6 +274,190 @@ function pruneTimeline(timeline) {
     trimmed.shift();
   }
   return trimmed;
+}
+
+const TOPIC_GROUPS = [
+  { key: 'state', label: '국정·헌정·사초', personas: ['meti', 'vivian'] },
+  { key: 'science', label: '과학·SI·K-SIRI', personas: ['science', 'ksiri'] },
+  { key: 'economy', label: '경제·5대전략·마켓', personas: ['economy'] },
+  { key: 'media', label: '미디어·사설·취재', personas: ['ant'] },
+  { key: 'culture', label: '문학·철학·문화', personas: ['author'] },
+  { key: 'security', label: '안보·K-SEF', personas: ['ksef'] }
+];
+
+function resolveTopicGroup(persona) {
+  return TOPIC_GROUPS.find(g => g.personas.includes(persona)) || { key: 'etc', label: '기타 사유', personas: [persona || 'unknown'] };
+}
+
+function buildTopicGroupsSummary(posts) {
+  const map = new Map();
+  for (const g of TOPIC_GROUPS) {
+    map.set(g.key, { key: g.key, label: g.label, count: 0, personas: [...g.personas], post_ids: [] });
+  }
+  for (const p of posts) {
+    const g = resolveTopicGroup(p.persona);
+    if (!map.has(g.key)) {
+      map.set(g.key, { key: g.key, label: g.label, count: 0, personas: [...g.personas], post_ids: [] });
+    }
+    const entry = map.get(g.key);
+    entry.count += 1;
+    entry.post_ids.push(p.id);
+  }
+  return Array.from(map.values()).filter(g => g.count > 0);
+}
+
+function getKstDateKey(isoTs) {
+  const d = isoTs ? new Date(isoTs) : new Date();
+  const ms = Number.isNaN(d.getTime()) ? Date.now() : d.getTime();
+  return new Date(ms + 9 * 3600 * 1000).toISOString().slice(0, 10);
+}
+
+function archiveOverflowPosts(overflowPosts) {
+  if (!Array.isArray(overflowPosts) || overflowPosts.length === 0) return { archived: 0, files: [] };
+  fs.mkdirSync(ARCHIVE_DIR, { recursive: true });
+  const grouped = new Map();
+  for (const post of overflowPosts) {
+    if (!post || !post.id) continue;
+    const dateKey = getKstDateKey(post.ts);
+    if (!grouped.has(dateKey)) grouped.set(dateKey, []);
+    const g = resolveTopicGroup(post.persona);
+    grouped.get(dateKey).push({ ...post, topic_key: g.key, topic_label: g.label });
+  }
+  const touched = [];
+  let totalArchived = 0;
+  for (const [dateKey, incoming] of grouped.entries()) {
+    const filePath = path.join(ARCHIVE_DIR, `sayuwon_${dateKey}.json`);
+    const existing = readJsonSafe(filePath, {
+      system: 'Kyanos Sayuwon Archive (Royal Private)',
+      classification: 'ROYAL_INTERNAL_ONLY',
+      date: dateKey,
+      updated_at: null,
+      count: 0,
+      topic_groups: [],
+      posts: []
+    });
+    const byId = new Map();
+    for (const p of (Array.isArray(existing.posts) ? existing.posts : [])) {
+      if (p && p.id) {
+        const g = resolveTopicGroup(p.persona);
+        byId.set(p.id, { ...p, topic_key: p.topic_key || g.key, topic_label: p.topic_label || g.label });
+      }
+    }
+    for (const p of incoming) {
+      byId.set(p.id, p);
+    }
+    const merged = Array.from(byId.values()).sort((a, b) => new Date(b.ts || 0) - new Date(a.ts || 0));
+    existing.date = dateKey;
+    existing.updated_at = new Date().toISOString();
+    existing.count = merged.length;
+    existing.topic_groups = buildTopicGroupsSummary(merged);
+    existing.posts = merged;
+    saveJsonSecured(filePath, existing);
+    touched.push(dateKey);
+    totalArchived += incoming.length;
+  }
+  return { archived: totalArchived, files: touched };
+}
+
+function listArchives() {
+  try {
+    if (!fs.existsSync(ARCHIVE_DIR)) return [];
+    const files = fs.readdirSync(ARCHIVE_DIR)
+      .filter(f => /^sayuwon_\d{4}-\d{2}-\d{2}\.json$/.test(f))
+      .sort()
+      .reverse();
+    return files.map(f => {
+      const full = path.join(ARCHIVE_DIR, f);
+      const date = f.slice('sayuwon_'.length, 'sayuwon_'.length + 10);
+      const data = readJsonSafe(full, null);
+      const stat = fs.statSync(full);
+      return {
+        date,
+        count: data && Array.isArray(data.posts) ? data.posts.length : 0,
+        updated_at: data ? data.updated_at : stat.mtime.toISOString(),
+        bytes: stat.size,
+        topic_groups: Array.isArray(data && data.topic_groups)
+          ? data.topic_groups.map(g => ({ key: g.key, label: g.label, count: g.count }))
+          : []
+      };
+    });
+  } catch (_) {
+    return [];
+  }
+}
+
+function loadArchive(dateKey) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(String(dateKey || ''))) {
+    throw new Error('올바른 날짜 형식(YYYY-MM-DD)이 아닙니다.');
+  }
+  const filePath = path.join(ARCHIVE_DIR, `sayuwon_${dateKey}.json`);
+  if (!fs.existsSync(filePath)) return null;
+  return readJsonSafe(filePath, null);
+}
+
+function isProtectedPost(p) {
+  return Boolean(p && (p.stance || (Array.isArray(p.replies) && p.replies.length > 0) || String(p.id || '').includes('_seed_')));
+}
+
+function pruneFeedPosts(posts, nowDate = new Date()) {
+  if (!Array.isArray(posts) || posts.length === 0) return [];
+  const todayKey = getKstDateKey(nowDate.toISOString());
+  const kept = [];
+  const overflow = [];
+  let regularCount = 0;
+  for (const p of posts) {
+    const isPastDay = Boolean(p && p.ts && getKstDateKey(p.ts) < todayKey);
+    if (isProtectedPost(p)) {
+      kept.push(p);
+      if (isPastDay) overflow.push(p);
+    } else if (isPastDay) {
+      overflow.push(p);
+    } else if (regularCount < MAX_FEED_POSTS) {
+      kept.push(p);
+      regularCount++;
+    } else {
+      overflow.push(p);
+    }
+  }
+  if (overflow.length > 0) {
+    archiveOverflowPosts(overflow);
+  }
+  return kept;
+}
+
+function consolidateFeedToArchive({ keepLatest = 8 } = {}) {
+  const cabFeed = loadCabinetFeed();
+  const feed = Array.isArray(cabFeed.feed) ? cabFeed.feed : [];
+  if (feed.length === 0) {
+    return { ok: true, archived: 0, moved: 0, remaining: 0, files: [], archive_dir: ARCHIVE_DIR };
+  }
+  const safeKeep = Math.max(0, Math.min(Number(keepLatest) || 8, 40));
+  if (feed.length <= safeKeep) {
+    const archRes = archiveOverflowPosts(feed);
+    return {
+      ok: true,
+      archived: archRes.archived,
+      moved: 0,
+      remaining: feed.length,
+      files: archRes.files,
+      archive_dir: ARCHIVE_DIR
+    };
+  }
+  const head = feed.slice(0, safeKeep);
+  const tail = feed.slice(safeKeep);
+  const protectedTail = tail.filter(p => isProtectedPost(p));
+  const nextFeed = [...head, ...protectedTail];
+  const archRes = archiveOverflowPosts(tail);
+  cabFeed.feed = nextFeed;
+  saveJsonSecured(CABINET_FEED_FILE, cabFeed);
+  return {
+    ok: true,
+    archived: archRes.archived,
+    moved: Math.max(0, feed.length - nextFeed.length),
+    remaining: nextFeed.length,
+    files: archRes.files,
+    archive_dir: ARCHIVE_DIR
+  };
 }
 
 function saveJsonSecured(filePath, data, mirrorPath = null) {
@@ -555,9 +740,9 @@ function updateLivingBridge(reason = 'manual') {
         p.stance = preserved.get(p.persona).stance;
       }
     });
-    cabFeed.feed = [...newPosts, ...cabFeed.feed.slice(newPosts.length)].slice(0, MAX_FEED_POSTS);
+    cabFeed.feed = pruneFeedPosts([...newPosts, ...cabFeed.feed.slice(newPosts.length)]);
   } else {
-    cabFeed.feed = [...newPosts, ...cabFeed.feed].slice(0, MAX_FEED_POSTS);
+    cabFeed.feed = pruneFeedPosts([...newPosts, ...cabFeed.feed]);
   }
 
   // 능동적 발제 알림: 최신 핵심 주장 요약
@@ -719,7 +904,7 @@ function addPublicationSeed(genre, seedText) {
     replies: []
   };
   if (!Array.isArray(cabFeed.feed)) cabFeed.feed = [];
-  cabFeed.feed = [reactionPost, ...cabFeed.feed].slice(0, MAX_FEED_POSTS);
+  cabFeed.feed = pruneFeedPosts([reactionPost, ...cabFeed.feed]);
   saveJsonSecured(CABINET_FEED_FILE, cabFeed);
 
   return { bytes, seeds: publicState.publication_seeds.length, security: lockStatus, post: reactionPost };
@@ -765,8 +950,15 @@ module.exports = {
   assertTripleLockSecurity,
   loadCabinetFeed,
   loadCabinetMemory,
+  archiveOverflowPosts,
+  pruneFeedPosts,
+  consolidateFeedToArchive,
+  listArchives,
+  loadArchive,
+  TOPIC_GROUPS,
   CABINET_FEED_FILE,
-  CABINET_MEMORY_FILE
+  CABINET_MEMORY_FILE,
+  ARCHIVE_DIR
 };
 
 if (require.main === module) {
