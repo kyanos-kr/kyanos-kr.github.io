@@ -1,5 +1,5 @@
 // Kyanos Sovereign Realm PWA Service Worker
-const CACHE_NAME = 'kyanos-cache-v1';
+const CACHE_NAME = 'kyanos-cache-v20261201';
 const CORE_ASSETS = [
   './',
   './index.html',

@@ -12,63 +12,63 @@
   const KYANOS_SERVICES = [
     {
       keywords: ['내각', '피드', '발제', '자율', '사유', '사유원', '펄스', 'pulse', 'k-pulse', '비비안', '메티'],
-      title: '🏛️ 키아노스 사유원 · 펄스(K-Pulse)',
+      title: '🏛️ 사유원 · 펄스(K-Pulse)',
       desc: '대화창 외부에서 7대 내각 SI가 스스로 사고하고 능동적 의견을 피력하는 키아노스 사유원(思維院)',
       url: 'http://127.0.0.1:4780',
       badge: '키아노스 직속'
     },
     {
       keywords: ['보이스', 'voice', '음성', '받아쓰기', '입력', 'f9', '마이크', '위스퍼'],
-      title: '🎙️ 키아노스 보이스 (KyanosFlow v1.0)',
+      title: '🎙️ 파이튼 보이스 (KyanosFlow v1.0)',
       desc: '파이튼 전용 무제한 로컬 음성 구술·집필 엔진 및 사용 안내',
       url: 'kyanos_voice_guide.html',
       badge: '파이튼 전용관'
     },
     {
       keywords: ['법률', '소송', '내용증명', '고소', '판결', '재판', '변호사', '덕치사법원', '법'],
-      title: '⚖️ 키아노스 시민 법률 나침반 (Lex-Kyanos)',
+      title: '⚖️ 시민 법률 나침반 (Lex-Kyanos)',
       desc: '덕치사법원 나홀로 소송·내용증명 작성 및 법률 인텔리전스',
       url: 'lex_kyanos.html',
       badge: '덕치사법원'
     },
     {
       keywords: ['의료', '건강', '병원', '약', '질병', '혈압', '당뇨', '응급', '생명', '증상', '치료'],
-      title: '🩺 키아노스 시민 생명케어 가이드 (Med-Kyanos)',
+      title: '🩺 시민 생명케어 가이드 (Med-Kyanos)',
       desc: '복지부 소관 의료 사각지대 해소 & 자가 건강 안내 가이드',
       url: 'med_kyanos.html',
       badge: '복지부'
     },
     {
       keywords: ['주식', 'xrp', '리플', '코인', '금', '은', '환율', '시장', '금융', '마켓', '시세', '경제'],
-      title: '📊 키아노스 마켓 펄스 (Market Pulse)',
+      title: '📊 마켓 펄스 (Market Pulse)',
       desc: '주식·XRP·금 실시간 시세 및 파이튼 경제 칼럼룸',
       url: 'market_monitor.html',
       badge: '경제부'
     },
     {
       keywords: ['뉴스', '기사', '앤트뉴스', '보도', '칼럼', '외신', '국제뉴스', '브리핑'],
-      title: '📰 키아노스 앤트뉴스 (AntNews)',
+      title: '📰 앤트뉴스 (AntNews)',
       desc: '글로벌 심층 보도, 오늘의 브리프 및 파이튼 통치 철학 미디어',
       url: 'gov_media.html',
       badge: '미디어부'
     },
     {
       keywords: ['음악', '노래', '시', '가을 그리고 차 한잔', '음악실', '플레이어', '코드악보', '문화'],
-      title: '🎶 키아노스 국립음악창작원 & 음악실',
+      title: '🎶 국립음악창작원 & 음악실',
       desc: '파이튼 원작 시 편곡 음원 및 음악 플레이어 감상',
       url: 'kyanos_music_hub.html',
       badge: '교육문화부'
     },
     {
       keywords: ['헌법', '원칙', '덕치', '12대원칙', '지도', '국기', '정부', '조직도', '개요'],
-      title: '🏛️ 키아노스 왕국개요관 & 정부조직',
+      title: '🏛️ 왕국개요관 & 정부조직',
       desc: '키아노스 헌법 원칙, 국가 지도, 상징 및 정부 기구 안내',
       url: 'gov_overview.html',
       badge: '국가원수실'
     },
     {
       keywords: ['후원', '재정', '국민', '기금', '트레저리', '국고', '자립'],
-      title: '💎 키아노스 자립 재정 센터 (Sovereign Treasury)',
+      title: '💎 자립 재정 센터 (Sovereign Treasury)',
       desc: '국가 자립 재원 확충 및 시민 후원 허브',
       url: 'treasury_hub.html',
       badge: '경제부'
@@ -88,7 +88,7 @@
     omniLauncher.setAttribute('aria-label', '키아노스 AI 통합 검색 대화창 열기');
     omniLauncher.innerHTML = `
       <span class="omni-launcher-icon">🏛️</span>
-      <span class="omni-launcher-text">키아노스 SI 지능창</span>
+      <span class="omni-launcher-text">SI 지능창</span>
       <span class="omni-launcher-badge">통합검색</span>
     `;
 
@@ -102,7 +102,7 @@
         <div class="omni-header-title-box">
           <span style="font-size:1.3rem;">🏛️</span>
           <div>
-            <div class="omni-header-title">키아노스 옴니 다이얼로그</div>
+            <div class="omni-header-title">옴니 다이얼로그</div>
             <div class="omni-header-sub">초지능(SI) 통합 검색 &amp; 왕국 안내소</div>
           </div>
         </div>
@@ -122,7 +122,7 @@
 
       <!-- 추천 칩 -->
       <div class="omni-chips-row">
-        <button class="omni-chip" style="background:rgba(254,240,138,0.25); border-color:#eab308; color:#fde047; font-weight:700;" data-query="키아노스 보이스 안내">🎙️ 키아노스 보이스</button>
+        <button class="omni-chip" style="background:rgba(254,240,138,0.25); border-color:#eab308; color:#fde047; font-weight:700;" data-query="파이튼 보이스 안내">🎙️ 파이튼 보이스</button>
         <button class="omni-chip" data-query="법률 나침반 소송">⚖️ 법률 검색</button>
         <button class="omni-chip" data-query="혈압 건강 상담">🩺 의료·건강</button>
         <button class="omni-chip" data-query="주식 XRP 시세">📊 금융·마켓</button>
@@ -254,141 +254,159 @@
       if (omniMicBtn) {
         omniMicBtn.style.display = 'none';
       }
+      window.openKyanosOmniVoiceSearch = function () {
+        toggleModal(true);
+        appendMessage('🎙️ 현재 브라우저에서는 음성 검색을 지원하지 않습니다. <strong>Microsoft Edge 또는 Chrome</strong>을 이용하시거나 아래 입력창에 텍스트로 질문해 주십시오.');
+      };
       return;
     }
 
-    // 보이스 모달 전용 음성 인식기
-    const recognition = new SpeechRecognition();
-    recognition.lang = 'ko-KR';
-    recognition.interimResults = true;
-    recognition.continuous = true;
+    // 보이스 모달 전용 음성 인식기 (모달 DOM이 존재하는 페이지에서만 바인딩)
+    if (micBtn && resultArea) {
+      const recognition = new SpeechRecognition();
+      recognition.lang = 'ko-KR';
+      recognition.interimResults = true;
+      recognition.continuous = true;
 
-    let isRecording = false;
-    let hasError = false;
-    let baseTranscript = '';
+      let isRecording = false;
+      let hasError = false;
+      let baseTranscript = '';
 
-    function startRecognitionWithPermission() {
-      if (!isRecording) {
+      function startRecognitionWithPermission() {
+        if (!isRecording) {
+          hasError = false;
+          baseTranscript = resultArea.value ? resultArea.value + (resultArea.value.endsWith(' ') || resultArea.value.endsWith('\n') ? '' : ' ') : '';
+          try {
+            recognition.start();
+          } catch (e) {
+            console.warn('Recognition start error:', e);
+          }
+        }
+      }
+
+      micBtn.addEventListener('click', () => {
+        if (isRecording) {
+          recognition.stop();
+          return;
+        }
+
         hasError = false;
-        baseTranscript = resultArea.value ? resultArea.value + (resultArea.value.endsWith(' ') || resultArea.value.endsWith('\n') ? '' : ' ') : '';
-        try {
-          recognition.start();
-        } catch (e) {
-          console.warn('Recognition start error:', e);
-        }
-      }
-    }
+        // Edge 브라우저 마이크 장치 및 권한 사전 정밀 점검
+        if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+          if (micStatus) {
+            micStatus.style.color = '#1d4ed8';
+            micStatus.textContent = '🎙️ 마이크 연결 및 권한 확인 중...';
+          }
+          if (micSubstatus) {
+            micSubstatus.textContent = '브라우저 상단에 "마이크 허용" 창이 뜨면 [허용]을 눌러주세요.';
+          }
 
-    micBtn.addEventListener('click', () => {
-      if (isRecording) {
-        recognition.stop();
-        return;
-      }
-
-      hasError = false;
-      // Edge 브라우저 마이크 장치 및 권한 사전 정밀 점검
-      if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
-        micStatus.style.color = '#1d4ed8';
-        micStatus.textContent = '🎙️ 마이크 연결 및 권한 확인 중...';
-        micSubstatus.textContent = '브라우저 상단에 "마이크 허용" 창이 뜨면 [허용]을 눌러주세요.';
-
-        navigator.mediaDevices.getUserMedia({ audio: true })
-          .then((stream) => {
-            // 권한 및 마이크 장치 확인 성공 시 스트림 해제 후 recognition 시작
-            stream.getTracks().forEach(track => track.stop());
-            startRecognitionWithPermission();
-          })
-          .catch((err) => {
-            console.warn('getUserMedia error:', err);
-            hasError = true;
-            isRecording = false;
-            micBtn.classList.remove('recording');
-            micStatus.style.color = '#dc2626';
-
-            if (err.name === 'NotFoundError' || err.name === 'DevicesNotFoundError') {
-              micStatus.textContent = '🔌 연결된 마이크 장치가 감지되지 않습니다.';
-              micSubstatus.innerHTML = '현재 PC에 마이크(이어폰·헤드셋·무선마이크)가 꽂혀 있지 않습니다. <strong>마이크 연결 후 다시 눌러주세요!</strong>';
-            } else if (err.name === 'NotAllowedError' || err.name === 'PermissionDeniedError') {
-              micStatus.textContent = '🔒 마이크 접근 권한이 차단되어 있습니다.';
-              micSubstatus.innerHTML = 'Edge 주소창 좌측 <strong>[자물쇠🔒]</strong> 클릭 ➔ <strong>[마이크: 허용]</strong>으로 설정해 주세요.';
-            } else if (err.name === 'NotReadableError' || err.name === 'TrackStartError') {
-              micStatus.textContent = '⚠️ 마이크가 다른 프로그램에서 사용 중입니다.';
-              micSubstatus.textContent = '다른 녹음 앱이나 통화 프로그램을 종료한 후 다시 시도해 주세요.';
-            } else {
-              // 기타 예외 시에는 음성인식 직접 시도
-              hasError = false;
+          navigator.mediaDevices.getUserMedia({ audio: true })
+            .then((stream) => {
+              // 권한 및 마이크 장치 확인 성공 시 스트림 해제 후 recognition 시작
+              stream.getTracks().forEach(track => track.stop());
               startRecognitionWithPermission();
-            }
-          });
-      } else {
-        startRecognitionWithPermission();
-      }
-    });
+            })
+            .catch((err) => {
+              console.warn('getUserMedia error:', err);
+              hasError = true;
+              isRecording = false;
+              micBtn.classList.remove('recording');
+              if (micStatus) micStatus.style.color = '#dc2626';
 
-    recognition.onstart = () => {
-      hasError = false;
-      isRecording = true;
-      micBtn.classList.add('recording');
-      micStatus.textContent = '🔴 듣고 있습니다... 편하게 말씀하세요!';
-      micStatus.style.color = '#dc2626';
-      micSubstatus.textContent = '말씀이 끝나면 마이크 버튼을 다시 눌러 완료하세요.';
-    };
-
-    recognition.onresult = (event) => {
-      let interim = '';
-      let final = '';
-
-      for (let i = event.resultIndex; i < event.results.length; ++i) {
-        if (event.results[i].isFinal) {
-          final += event.results[i][0].transcript;
+              if (err.name === 'NotFoundError' || err.name === 'DevicesNotFoundError') {
+                if (micStatus) micStatus.textContent = '🔌 연결된 마이크 장치가 감지되지 않습니다.';
+                if (micSubstatus) micSubstatus.innerHTML = '현재 PC에 마이크(이어폰·헤드셋·무선마이크)가 꽂혀 있지 않습니다. <strong>마이크 연결 후 다시 눌러주세요!</strong>';
+              } else if (err.name === 'NotAllowedError' || err.name === 'PermissionDeniedError') {
+                if (micStatus) micStatus.textContent = '🔒 마이크 접근 권한이 차단되어 있습니다.';
+                if (micSubstatus) micSubstatus.innerHTML = 'Edge 주소창 좌측 <strong>[자물쇠🔒]</strong> 클릭 ➔ <strong>[마이크: 허용]</strong>으로 설정해 주세요.';
+              } else if (err.name === 'NotReadableError' || err.name === 'TrackStartError') {
+                if (micStatus) micStatus.textContent = '⚠️ 마이크가 다른 프로그램에서 사용 중입니다.';
+                if (micSubstatus) micSubstatus.textContent = '다른 녹음 앱이나 통화 프로그램을 종료한 후 다시 시도해 주세요.';
+              } else {
+                // 기타 예외 시에는 음성인식 직접 시도
+                hasError = false;
+                startRecognitionWithPermission();
+              }
+            });
         } else {
-          interim += event.results[i][0].transcript;
+          startRecognitionWithPermission();
         }
-      }
+      });
 
-      if (final) {
-        baseTranscript += final + ' ';
-      }
+      recognition.onstart = () => {
+        hasError = false;
+        isRecording = true;
+        micBtn.classList.add('recording');
+        if (micStatus) {
+          micStatus.textContent = '🔴 듣고 있습니다... 편하게 말씀하세요!';
+          micStatus.style.color = '#dc2626';
+        }
+        if (micSubstatus) {
+          micSubstatus.textContent = '말씀이 끝나면 마이크 버튼을 다시 눌러 완료하세요.';
+        }
+      };
 
-      resultArea.value = baseTranscript + interim;
-      resultArea.scrollTop = resultArea.scrollHeight;
-      updateCharCount();
-    };
+      recognition.onresult = (event) => {
+        let interim = '';
+        let final = '';
 
-    recognition.onerror = (event) => {
-      console.warn('Speech recognition error:', event.error);
-      hasError = true;
-      isRecording = false;
-      micBtn.classList.remove('recording');
-      micStatus.style.color = '#dc2626';
+        for (let i = event.resultIndex; i < event.results.length; ++i) {
+          if (event.results[i].isFinal) {
+            final += event.results[i][0].transcript;
+          } else {
+            interim += event.results[i][0].transcript;
+          }
+        }
 
-      if (event.error === 'not-allowed') {
-        micStatus.textContent = '🔒 마이크 접근 권한이 필요합니다.';
-        micSubstatus.innerHTML = 'Edge 브라우저 주소창 좌측 <strong>[자물쇠🔒]</strong> 클릭 ➔ <strong>[마이크: 허용]</strong>으로 설정해 주세요.';
-      } else if (event.error === 'no-speech') {
-        micStatus.textContent = '소리가 감지되지 않았습니다.';
-        micSubstatus.textContent = '마이크에 가까이 대고 조금 더 큰 목소리로 말씀해 보세요.';
-      } else if (event.error === 'audio-capture') {
-        micStatus.textContent = '🔌 마이크 입력 장치를 찾을 수 없습니다.';
-        micSubstatus.innerHTML = 'PC에 마이크(이어폰·헤드셋·무선마이크)가 연결되어 있는지 확인해 주세요.';
-      } else if (event.error === 'network') {
-        micStatus.textContent = '음성 변환 네트워크 일시 지연';
-        micSubstatus.textContent = '잠시 후 다시 마이크 버튼을 눌러 시도해 주세요.';
-      } else {
-        micStatus.textContent = `음성 안내 (${event.error})`;
-        micSubstatus.textContent = '마이크 연결 상태를 확인하신 후 다시 눌러보세요.';
-      }
-    };
+        if (final) {
+          baseTranscript += final + ' ';
+        }
 
-    recognition.onend = () => {
-      isRecording = false;
-      micBtn.classList.remove('recording');
-      if (!hasError) {
-        micStatus.textContent = '마이크를 누르고 말씀해 보세요';
-        micStatus.style.color = '#78350f';
-        micSubstatus.textContent = '말씀하신 내용이 아래 텍스트 창에 완성되었습니다.';
-      }
-    };
+        resultArea.value = baseTranscript + interim;
+        resultArea.scrollTop = resultArea.scrollHeight;
+        updateCharCount();
+      };
+
+      recognition.onerror = (event) => {
+        console.warn('Speech recognition error:', event.error);
+        hasError = true;
+        isRecording = false;
+        micBtn.classList.remove('recording');
+        if (micStatus) micStatus.style.color = '#dc2626';
+
+        if (event.error === 'not-allowed') {
+          if (micStatus) micStatus.textContent = '🔒 마이크 접근 권한이 필요합니다.';
+          if (micSubstatus) micSubstatus.innerHTML = 'Edge 브라우저 주소창 좌측 <strong>[자물쇠🔒]</strong> 클릭 ➔ <strong>[마이크: 허용]</strong>으로 설정해 주세요.';
+        } else if (event.error === 'no-speech') {
+          if (micStatus) micStatus.textContent = '소리가 감지되지 않았습니다.';
+          if (micSubstatus) micSubstatus.textContent = '마이크에 가까이 대고 조금 더 큰 목소리로 말씀해 보세요.';
+        } else if (event.error === 'audio-capture') {
+          if (micStatus) micStatus.textContent = '🔌 마이크 입력 장치를 찾을 수 없습니다.';
+          if (micSubstatus) micSubstatus.innerHTML = 'PC에 마이크(이어폰·헤드셋·무선마이크)가 연결되어 있는지 확인해 주세요.';
+        } else if (event.error === 'network') {
+          if (micStatus) micStatus.textContent = '음성 변환 네트워크 일시 지연';
+          if (micSubstatus) micSubstatus.textContent = '잠시 후 다시 마이크 버튼을 눌러 시도해 주세요.';
+        } else {
+          if (micStatus) micStatus.textContent = `음성 안내 (${event.error})`;
+          if (micSubstatus) micSubstatus.textContent = '마이크 연결 상태를 확인하신 후 다시 눌러보세요.';
+        }
+      };
+
+      recognition.onend = () => {
+        isRecording = false;
+        micBtn.classList.remove('recording');
+        if (!hasError) {
+          if (micStatus) {
+            micStatus.textContent = '마이크를 누르고 말씀해 보세요';
+            micStatus.style.color = '#78350f';
+          }
+          if (micSubstatus) {
+            micSubstatus.textContent = '말씀하신 내용이 아래 텍스트 창에 완성되었습니다.';
+          }
+        }
+      };
+    }
 
     // 옴니 다이얼로그 전용 인라인 음성 검색
     if (omniMicBtn && omniInput) {
@@ -398,23 +416,35 @@
       omniRecognition.continuous = false;
       let isOmniRec = false;
 
+      function startOmniVoice() {
+        if (isOmniRec) return;
+        omniInput.value = '';
+        try {
+          omniRecognition.start();
+        } catch (e) {
+          console.warn('Omni recognition start error:', e);
+        }
+      }
+
       omniMicBtn.addEventListener('click', () => {
         if (isOmniRec) {
           omniRecognition.stop();
         } else {
-          try {
-            omniRecognition.start();
-          } catch (e) {
-            console.warn(e);
-          }
+          startOmniVoice();
         }
       });
+
+      // 외부 버튼(예: 메인 배너 '음성으로 즉시 검색') 직통 호출용 전역 API
+      window.openKyanosOmniVoiceSearch = function () {
+        toggleModal(true);
+        startOmniVoice();
+      };
 
       omniRecognition.onstart = () => {
         isOmniRec = true;
         omniMicBtn.classList.add('recording');
         omniMicBtn.textContent = '🔴';
-        omniInput.placeholder = '말씀하세요... (음성 듣는 중)';
+        omniInput.placeholder = '🔴 말씀하세요... (음성 검색 대기 중)';
       };
 
       omniRecognition.onresult = (event) => {
@@ -425,11 +455,18 @@
         omniInput.value = transcript;
       };
 
-      omniRecognition.onerror = () => {
+      omniRecognition.onerror = (event) => {
         isOmniRec = false;
         omniMicBtn.classList.remove('recording');
         omniMicBtn.textContent = '🎙️';
         omniInput.placeholder = '무엇이든 질문하거나 검색해 보세요...';
+        if (event.error === 'not-allowed') {
+          appendMessage('🔒 <strong>마이크 권한이 차단되어 있습니다.</strong> 브라우저 주소창 좌측 자물쇠 아이콘에서 마이크를 허용해 주시거나, 아래 입력창에 직접 질문해 주십시오.');
+        } else if (event.error === 'audio-capture') {
+          appendMessage('🔌 <strong>연결된 마이크를 찾을 수 없습니다.</strong> 마이크 연결을 확인하시거나 텍스트로 검색해 주십시오.');
+        } else if (event.error === 'no-speech') {
+          omniInput.placeholder = '음성이 감지되지 않았습니다. 🎙️ 버튼을 다시 눌러주세요.';
+        }
       };
 
       omniRecognition.onend = () => {
