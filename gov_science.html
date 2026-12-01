@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>과학·AGI부 (Ministry of Science & AGI) | 주권국 국정 포털</title>
+  <title>과학·SI부 (Ministry of Science & Super Intelligence) | 주권국 국정 포털</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Montserrat:wght@300;400;500;600;700&family=Noto+Serif+KR:wght@300;500;700;900&display=swap" rel="stylesheet">
@@ -265,6 +265,17 @@
     .arch-node.amber:hover {
       border-color: #ffaa32;
       box-shadow: 0 8px 25px rgba(255, 170, 50, 0.3);
+    }
+    .arch-node.gold { border: 1px solid rgba(245, 158, 11, 0.55); }
+    .arch-node.gold:hover {
+      border-color: var(--gold);
+      box-shadow: 0 8px 25px rgba(245, 158, 11, 0.32);
+    }
+    .architecture-card[id] { scroll-margin-top: 90px; }
+    .architecture-card[id]:target {
+      border-color: var(--gold) !important;
+      box-shadow: 0 0 35px rgba(245, 158, 11, 0.35) !important;
+      animation: cardPulse 2s ease-out 1;
     }
 
     .arch-node .node-icon { font-size: 2rem; margin-bottom: 0.5rem; }
@@ -541,7 +552,7 @@
       <span class="nav-logo-icon">👑</span>
       <div class="nav-title-box">
         <span class="en">THE SOVEREIGN REALM OF KYANOS</span>
-        <span class="kr">과학·AGI부 (Ministry of Science & AGI)</span>
+        <span class="kr">과학·SI부 (Ministry of Science &amp; Super Intelligence)</span>
       </div>
     </a>
     <div class="nav-actions">
@@ -571,10 +582,10 @@
 
     <!-- Hero Header -->
     <section class="gov-hero">
-      <div class="gov-badge">Ministry of Science & AGI · Strategic Blueprints</div>
-      <h1 class="gov-hero-title">🔬 과학·AGI부</h1>
+      <div class="gov-badge">Ministry of Science &amp; Super Intelligence · Strategic Blueprints</div>
+      <h1 class="gov-hero-title">🔬 과학·SI부</h1>
       <p class="gov-hero-desc">
-        파이튼의 덕치 철학에 기반한 <strong>4대 핵심 국(局)</strong>의 역할 지침과 초지능 AGI·우주·바이오 융합 청사진 및 물리적 무인 방위·생산(TALOS) 기술 주권을 총괄합니다.
+        파이튼의 덕치 철학에 기반한 <strong>4대 핵심 국(局)</strong>과 직속 종합 R&amp;D 기관 <strong>중앙과학·SI연구원(K-SIRI)</strong>을 중심으로 초지능(SI)·우주·바이오 융합 청사진 및 물리적 무인 방위·생산(TALOS) 기술 주권을 총괄합니다.
       </p>
     </section>
 
@@ -582,7 +593,7 @@
     <section class="architecture-card">
       <div class="architecture-header">
         <h2 class="architecture-title">
-          <span>🌐</span> 과학·AGI부 4대 테크 축 통합 개념도 (Conceptual Architecture)
+          <span>🌐</span> 과학·SI부 4대 테크 축 및 직속 연구원 통합 개념도 (Conceptual Architecture)
         </h2>
         <span class="architecture-status">Phase 1 초지능·물리 인프라 표준</span>
       </div>
@@ -592,7 +603,7 @@
           <div>
             <div class="node-icon">🌐</div>
             <div class="node-title" style="color: var(--cyan);">[사이버 지능] NEXFORUM</div>
-            <p class="node-desc">Ascendant AI OS 통합 플랫폼 & 양자 암호 사이버 방벽 ➔ <strong>국가 지능 코어</strong></p>
+            <p class="node-desc">Ascendant SI OS 통합 플랫폼 &amp; 양자 암호 사이버 방벽 ➔ <strong>국가 지능 코어</strong></p>
           </div>
           <span class="sub-action" style="color: var(--cyan);">▼ 세부 실무 지침 열람</span>
         </a>
@@ -600,30 +611,122 @@
           <div>
             <div class="node-icon">🚀</div>
             <div class="node-title" style="color: #88ccff;">[우주 에너지] 우주·미래연구</div>
-            <p class="node-desc">저궤도 위성망 & 심우주 무탄소 청정에너지 하베스팅 ➔ <strong>지속가능 우주 주권</strong></p>
+            <p class="node-desc">저궤도 위성망 &amp; 심우주 무탄소 청정에너지 하베스팅 ➔ <strong>지속가능 우주 주권</strong></p>
           </div>
-          <span class="sub-action" style="color: #88ccff);">▼ 세부 실무 지침 열람</span>
+          <span class="sub-action" style="color: #88ccff;">▼ 세부 실무 지침 열람</span>
         </a>
         <a href="#bureau-3" class="arch-node green" title="바이오·신기술 연구원 세부 실무 지침으로 이동">
           <div>
             <div class="node-icon">⚗️</div>
             <div class="node-title" style="color: #4ce89a;">[생명 조화] 바이오·신기술</div>
-            <p class="node-desc">유전자 웰에이징·장수 포트폴리오 & 친환경 해양 정화 ➔ <strong>인간 존엄 생명 연장</strong></p>
+            <p class="node-desc">유전자 웰에이징·장수 포트폴리오 &amp; 친환경 해양 정화 ➔ <strong>인간 존엄 생명 연장</strong></p>
           </div>
-          <span class="sub-action" style="color: #4ce89a);">▼ 세부 실무 지침 열람</span>
+          <span class="sub-action" style="color: #4ce89a;">▼ 세부 실무 지침 열람</span>
         </a>
         <a href="#bureau-4" class="arch-node amber" title="Project TALOS 생산기술국 세부 실무 지침으로 이동">
           <div>
             <div class="node-icon">🦾</div>
             <div class="node-title" style="color: #ffaa32;">[피지컬 AI] Project TALOS</div>
-            <p class="node-desc">휴머노이드 수호 로봇 & 드론 물류 파운드리(수석 티탄) ➔ <strong>물리적 무인 방위·생산</strong></p>
+            <p class="node-desc">휴머노이드 수호 로봇 &amp; 드론 물류 파운드리(수석 티탄) ➔ <strong>물리적 무인 방위·생산</strong></p>
           </div>
-          <span class="sub-action" style="color: #ffaa32);">▼ 세부 실무 지침 열람</span>
+          <span class="sub-action" style="color: #ffaa32;">▼ 세부 실무 지침 열람</span>
+        </a>
+        <a href="#ksiri-institute" class="arch-node gold" title="키아노스 중앙과학·SI연구원(K-SIRI) 상세 편제로 이동">
+          <div>
+            <div class="node-icon">🏛️</div>
+            <div class="node-title" style="color: var(--gold-light);">[직속 연구원] K-SIRI</div>
+            <p class="node-desc">초지능·5대 전략산업·피지컬·우주바이오 원천 R&amp;D ➔ <strong>국가 포괄 연구 허브</strong></p>
+          </div>
+          <span class="sub-action" style="color: var(--gold-light);">▼ 4대 연구실 편제 열람</span>
         </a>
       </div>
 
       <div style="text-align: center; margin-top: 1.5rem; font-size: 0.85rem; color: var(--cyan); font-style: italic;">
-        “사이버 지능(NEXFORUM)과 물리적 로봇(TALOS), 우주와 생명이 하나로 맞물리는 전방위 기술 주권”
+        “사이버 지능(NEXFORUM)과 물리적 로봇(TALOS), 우주와 생명, 그리고 중앙과학·SI연구원(K-SIRI)의 원천 연구가 하나로 맞물리는 전방위 기술 주권”
+      </div>
+    </section>
+
+    <!-- [2026-12-01] 키아노스 중앙과학·SI연구원 (K-SIRI) 공식 설립 섹션 -->
+    <section class="architecture-card" id="ksiri-institute" style="border-color: rgba(245, 158, 11, 0.5); background: linear-gradient(135deg, rgba(10, 24, 52, 0.92), rgba(20, 36, 68, 0.86));">
+      <div class="architecture-header">
+        <h2 class="architecture-title" style="color: var(--gold-light);">
+          <span>🏛️</span> 키아노스 중앙과학·SI연구원 (K-SIRI)
+        </h2>
+        <span class="architecture-status" style="border-color: var(--gold); color: var(--gold-light); background: rgba(245, 158, 11, 0.16);">과학·SI부 직속 포괄적 R&amp;D 전담 연구기관 · 2026.12.01 출범</span>
+      </div>
+      <p style="font-size: 0.92rem; color: var(--text-sub); line-height: 1.75; margin-bottom: 1.4rem;">
+        기존 4대 행정·기술국을 횡단하여 <strong>원천 과학 연구, 초지능(SI) 아키텍처, 5대 미래 전략산업(반도체·2차전지·EV·SI·로봇) 및 피지컬·자동화 시제품 개발</strong>을 포괄적으로 전담하는 국가 핵심 R&amp;D 연구기관입니다. 연구 성과는 단발성으로 소모되지 않고 영구 지식 그래프(SI 3단계)로 축적되어 키아노스 전 부처의 기술 표준을 선도합니다.
+      </p>
+
+      <div class="research-grid" style="margin-top: 0.5rem;">
+        <div class="research-item" style="border-color: rgba(0, 210, 255, 0.35);">
+          <div>
+            <div class="research-item-icon">🧠</div>
+            <span class="research-item-tag tag-cyan">LAB 01 · 초지능 코어</span>
+            <h3 class="research-item-title">초지능·에이전트 연구실</h3>
+            <p class="research-item-spec">
+              System 2 추론 연산, 멀티에이전트 오케스트레이션, Graphify 영구 지식그래프 고도화 및 오픈소스 SI 아키텍처의 완전한 국가 내재화를 전담합니다.
+            </p>
+          </div>
+          <div class="research-meta-box" style="margin-bottom: 0;">
+            소관: 01_초지능_에이전트_연구실<br>
+            핵심 축: 추론 엔진 · 지식그래프 · SI 내재화
+          </div>
+        </div>
+
+        <div class="research-item" style="border-color: rgba(245, 158, 11, 0.35);">
+          <div>
+            <div class="research-item-icon">⚡</div>
+            <span class="research-item-tag tag-gold">LAB 02 · 5대 미래산업</span>
+            <h3 class="research-item-title">미래전략산업 기술실</h3>
+            <p class="research-item-spec">
+              반도체·2차전지·전기차(EV)·초지능(SI)·로봇 등 국가 5대 전략산업의 원천 기술과 글로벌 공급망, 차세대 공정 혁신을 분석하고 엔지니어링 시뮬레이션을 수행합니다.
+            </p>
+          </div>
+          <div class="research-meta-box" style="border-left-color: var(--gold); margin-bottom: 0;">
+            소관: 02_미래전략산업_기술실<br>
+            핵심 축: 반도체 · 2차전지 · EV · SI · 로봇
+          </div>
+        </div>
+
+        <div class="research-item" style="border-color: rgba(255, 170, 50, 0.35);">
+          <div>
+            <div class="research-item-icon">🦾</div>
+            <span class="research-item-tag tag-amber">LAB 03 · 피지컬 시제품</span>
+            <h3 class="research-item-title">피지컬 AI·자동화개발실</h3>
+            <p class="research-item-spec">
+              탈로스 휴머노이드 로봇 및 자율 군집드론의 정밀 제어 소프트웨어, 웹 기반 엔지니어링 스튜디오, 건축 CAD 자동화 등 실전 프로토타입을 직접 제작·검증합니다.
+            </p>
+          </div>
+          <div class="research-meta-box" style="border-left-color: var(--amber); margin-bottom: 0;">
+            소관: 03_피지컬AI_자동화개발실<br>
+            핵심 축: 로보틱스 제어 · 드론 SW · CAD 자동화
+          </div>
+        </div>
+
+        <div class="research-item" style="border-color: rgba(76, 232, 154, 0.35);">
+          <div>
+            <div class="research-item-icon">🚀</div>
+            <span class="research-item-tag tag-emerald">LAB 04 · 에너지·바이오</span>
+            <h3 class="research-item-title">우주에너지·바이오융합실</h3>
+            <p class="research-item-spec">
+              소형모듈원자로(SMR) 폐쇄루프 냉각 및 무탄소 청정에너지, 저궤도 위성 통신 신소재, 인간 존엄에 기반한 웰에이징 바이오 융합 원천 기술을 연구합니다.
+            </p>
+          </div>
+          <div class="research-meta-box" style="border-left-color: var(--emerald); margin-bottom: 0;">
+            소관: 04_우주에너지_바이오융합실<br>
+            핵심 축: SMR 청정에너지 · 우주신소재 · 바이오
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top: 1.3rem; padding-top: 1rem; border-top: 1px solid rgba(255, 255, 255, 0.08); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+        <span style="font-size: 0.82rem; color: #cbd5e1;">
+          🛡️ 사이버 공방 실전·화이트해커 전담 연구는 <strong>국제질서유지 보안사령부(K-SEF) 직할 화이트햇 공방연구부</strong>와 기술 공조 체계로 운영됩니다.
+        </span>
+        <a href="gov_security.html#bureau-whitehat" class="nav-btn nav-btn-cyan" style="font-size: 0.78rem; padding: 6px 14px;">
+          <span>🛡️</span> 보안사령부 화이트햇 공방연구부 보기 ↗
+        </a>
       </div>
     </section>
 
