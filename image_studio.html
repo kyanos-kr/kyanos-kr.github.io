@@ -929,7 +929,8 @@
                 </div>
                 <div class="engine-bar">
                     <select id="engineSelect" class="select-input">
-                        <option value="kyanos_local_comfy" selected>🚀 키아노스 로컬 ComfyUI 초고속 (DreamShaper XL Turbo · RTX 3050 무제한)</option>
+                        <option value="kyanos_local_comfy_zimage" selected>🌟 키아노스 로컬 ComfyUI Z-Image-Turbo (6B 차세대 실사 · RTX 3050)</option>
+                        <option value="kyanos_local_comfy">🚀 키아노스 로컬 ComfyUI 초고속 (DreamShaper XL Turbo · RTX 3050 무제한)</option>
                         <option value="kyanos_local_comfy_flux">💎 키아노스 로컬 ComfyUI 정밀 (FLUX.1-schnell GGUF · 고화질/저속)</option>
                         <option value="pollinations_flux">⚡ Pollinations FLUX (무료·무제한 초고속 클라우드)</option>
                         <option value="hf_flux_schnell">🌐 FLUX.1-schnell (공용 HuggingFace 클러스터 · 할당량 제한)</option>
@@ -1489,7 +1490,9 @@
         engineSelect.addEventListener('change', () => {
             const label = engineSelect.options[engineSelect.selectedIndex].text.split('(')[0].trim();
             metaEngine.innerHTML = `<i class="fa-solid fa-server"></i> 엔진: ${label}`;
-            if (engineSelect.value === 'kyanos_local_comfy') {
+            if (engineSelect.value === 'kyanos_local_comfy_zimage') {
+                engineStatusTag.innerText = '로컬 RTX 3050 Z-Image-Turbo 가동 중 (차세대 고화질)';
+            } else if (engineSelect.value === 'kyanos_local_comfy') {
                 engineStatusTag.innerText = '로컬 RTX 3050 직통 가동 중 (무제한 초고속)';
             } else if (engineSelect.value === 'hf_flux_schnell') {
                 engineStatusTag.innerText = '공용 클러스터 모드 (ZeroGPU 할당량 주의)';
@@ -1508,11 +1511,13 @@
                 const resp = await fetch('http://127.0.0.1:8188/system_stats', { signal: controller.signal });
                 clearTimeout(timer);
                 if (resp.ok) {
+                    const zOpt = engineSelect.querySelector('option[value="kyanos_local_comfy_zimage"]');
+                    if (zOpt) zOpt.text = '🌟 키아노스 로컬 Z-Image-Turbo (RTX 3050 · 가동 감지됨)';
                     const comfyOpt = engineSelect.querySelector('option[value="kyanos_local_comfy"]');
                     if (comfyOpt) comfyOpt.text = '🚀 키아노스 로컬 ComfyUI (RTX 3050 · 가동 감지됨)';
-                    engineSelect.value = 'kyanos_local_comfy';
-                    engineStatusTag.innerText = '로컬 RTX 3050 하드웨어 가속 연결됨 (무제한 초고속)';
-                    metaEngine.innerHTML = '<i class="fa-solid fa-server"></i> 엔진: 🚀 로컬 ComfyUI (RTX 3050)';
+                    engineSelect.value = 'kyanos_local_comfy_zimage';
+                    engineStatusTag.innerText = '로컬 RTX 3050 Z-Image-Turbo 연결됨 (무제한 차세대 고화질)';
+                    metaEngine.innerHTML = '<i class="fa-solid fa-server"></i> 엔진: 🌟 로컬 Z-Image-Turbo (RTX 3050)';
                 }
             } catch (e) {
                 // 비가동 상태 시 기본 클라우드 모드 유지
@@ -1839,12 +1844,40 @@
         async function runGeneration(finalPrompt, seedToUse, randomizeSeed) {
             const engine = engineSelect.value;
 
-            if (engine === 'kyanos_local_comfy' || engine === 'kyanos_local_comfy_flux') {
+            if (engine === 'kyanos_local_comfy' || engine === 'kyanos_local_comfy_flux' || engine === 'kyanos_local_comfy_zimage') {
                 const comfyBase = 'http://127.0.0.1:8188';
                 const isFluxLocal = engine === 'kyanos_local_comfy_flux';
+                const isZImageLocal = engine === 'kyanos_local_comfy_zimage';
                 loadingSubText.innerText = "키아노스 로컬 ComfyUI (RTX 3050) 연결 상태 확인 중...";
 
-                const workflow = isFluxLocal
+                const workflow = isZImageLocal
+                    ? {
+                        "1": { "class_type": "UnetLoaderGGUF", "inputs": { "unet_name": "z_image_turbo-Q4_K_M.gguf" } },
+                        "2": { "class_type": "CLIPLoaderGGUF", "inputs": { "clip_name": "Qwen3-4B-Q4_K_M.gguf", "type": "lumina2" } },
+                        "3": { "class_type": "VAELoader", "inputs": { "vae_name": "ae.safetensors" } },
+                        "10": { "class_type": "ModelSamplingAuraFlow", "inputs": { "model": ["1", 0], "shift": 3.0 } },
+                        "4": { "class_type": "CLIPTextEncode", "inputs": { "text": finalPrompt, "clip": ["2", 0] } },
+                        "5": { "class_type": "CLIPTextEncode", "inputs": { "text": "", "clip": ["2", 0] } },
+                        "6": { "class_type": "EmptySD3LatentImage", "inputs": { "width": currentWidth, "height": currentHeight, "batch_size": 1 } },
+                        "7": {
+                            "class_type": "KSampler",
+                            "inputs": {
+                                "model": ["10", 0],
+                                "positive": ["4", 0],
+                                "negative": ["5", 0],
+                                "latent_image": ["6", 0],
+                                "seed": seedToUse,
+                                "steps": 8,
+                                "cfg": 1.0,
+                                "sampler_name": "euler",
+                                "scheduler": "simple",
+                                "denoise": 1.0
+                            }
+                        },
+                        "8": { "class_type": "VAEDecode", "inputs": { "samples": ["7", 0], "vae": ["3", 0] } },
+                        "9": { "class_type": "SaveImage", "inputs": { "images": ["8", 0], "filename_prefix": "kyanos_zimage" } }
+                    }
+                    : isFluxLocal
                     ? {
                         "1": { "class_type": "UnetLoaderGGUF", "inputs": { "unet_name": "flux1-schnell-Q4_K_S.gguf" } },
                         "2": { "class_type": "DualCLIPLoader", "inputs": { "clip_name1": "clip_l.safetensors", "clip_name2": "t5xxl_fp8_e4m3fn.safetensors", "type": "flux" } },
@@ -1918,9 +1951,11 @@
                 }
 
                 const { prompt_id } = await promptResp.json();
-                loadingSubText.innerText = isFluxLocal
-                    ? "로컬 RTX 3050에서 FLUX.1-schnell 정밀 렌더링 중 (약 2~3분)..."
-                    : "로컬 RTX 3050에서 DreamShaper XL Turbo 초고속 렌더링 중 (약 5~15초)...";
+                loadingSubText.innerText = isZImageLocal
+                    ? "로컬 RTX 3050에서 Z-Image-Turbo 차세대 실사 렌더링 중 (약 30~60초)..."
+                    : isFluxLocal
+                        ? "로컬 RTX 3050에서 FLUX.1-schnell 정밀 렌더링 중 (약 2~3분)..."
+                        : "로컬 RTX 3050에서 DreamShaper XL Turbo 초고속 렌더링 중 (약 5~15초)...";
 
                 let outputImage = null;
                 for (let attempt = 0; attempt < 180; attempt++) {
