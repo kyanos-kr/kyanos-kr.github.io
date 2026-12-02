@@ -7,6 +7,7 @@
     <!-- Three.js Core & OrbitControls (CDN) -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <script src="assets/kyanos_audio.js"></script>
     <style>
         * {
             margin: 0;
@@ -195,6 +196,10 @@
             <span class="stat-name">Engine FPS</span>
             <span class="stat-val" id="fps-counter">60 FPS</span>
         </div>
+        <div class="stat-row">
+            <span class="stat-name">Web Audio Synth</span>
+            <span class="stat-val" id="audio-status" style="color: #94a3b8;">대기 (0 KB)</span>
+        </div>
     </div>
 
     <!-- Control Panel -->
@@ -219,6 +224,13 @@
         <div class="panel-group">
             <span class="panel-label">시점 제어</span>
             <button class="btn-toggle" id="btn-camera-reset" onclick="resetCamera()">카메라 초기화</button>
+        </div>
+
+        <div style="width: 1px; height: 36px; background: rgba(255,255,255,0.1);"></div>
+
+        <div class="panel-group">
+            <span class="panel-label">Web Audio</span>
+            <button class="btn-toggle" id="btn-audio-toggle" onclick="toggleStudioAudio()">🔇 사운드 OFF</button>
         </div>
     </div>
 
@@ -546,6 +558,7 @@
                 btnShader.classList.remove('active');
                 btnGeo.classList.add('active');
             }
+            if (window.KyanosAudio) KyanosAudio.playModeShift();
         };
 
         window.toggleParticles = function() {
@@ -556,12 +569,32 @@
             } else {
                 btn.classList.remove('active');
             }
+            if (window.KyanosAudio) KyanosAudio.playShimmer();
         };
 
         window.resetCamera = function() {
             camera.position.set(0, 8, 22);
             controls.target.set(0, 0, 0);
             controls.update();
+            if (window.KyanosAudio) KyanosAudio.playClick();
+        };
+
+        window.toggleStudioAudio = function() {
+            if (!window.KyanosAudio) return;
+            const on = KyanosAudio.toggle();
+            const btn = document.getElementById('btn-audio-toggle');
+            const status = document.getElementById('audio-status');
+            if (on) {
+                btn.classList.add('active');
+                btn.textContent = '🔊 사운드 ON';
+                status.textContent = 'Web Audio 합성 중';
+                status.style.color = '#4ade80';
+            } else {
+                btn.classList.remove('active');
+                btn.textContent = '🔇 사운드 OFF';
+                status.textContent = '대기 (0 KB)';
+                status.style.color = '#94a3b8';
+            }
         };
 
         // 반응형 리사이징
