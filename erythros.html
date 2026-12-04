@@ -1,628 +1,658 @@
 <!DOCTYPE html>
 <html lang="ko" data-theme="erythros">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <script>(function(){try{localStorage.setItem('kyanos_theme_mode','erythros');document.documentElement.setAttribute('data-theme','erythros');}catch(e){}})();</script>
-  <title>에리트로스 | The Sovereign Realm of Erythros</title>
-  <meta name="description" content="에리트로스(Erythros) 공식 포털 — 현실 실행, 5대 미래 전략 산업, 7대 생존 프로젝트 및 실물 인텔리전스 신세계">
-  <meta name="theme-color" content="#14070d">
-  <link rel="icon" type="image/x-icon" href="favicon.ico">
-  <link rel="icon" type="image/png" href="favicon.png">
-  <link rel="apple-touch-icon" href="favicon.png">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Montserrat:wght@400;600&family=Noto+Sans+KR:wght@700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Montserrat:wght@400;600&family=Noto+Sans+KR:wght@700&display=optional">
-  </noscript>
-
-  <link rel="stylesheet" href="assets/css/kyanos_i18n.css">
-  <link rel="stylesheet" href="assets/css/kyanos_notice_popup.css">
-  <link rel="stylesheet" href="assets/css/kyanos_omni_dialogue.css?v=20261031_0925">
-  <link rel="stylesheet" href="assets/css/kyanos_mobile.css">
-
+  <title>ERYTHROS — 키아노스의 미래 세계 | The Future Realm</title>
+  <meta name="description" content="에리트로스(Erythros) — 키아노스의 이상이 환상적인 미래 문명과 도시로 열리는 신세계" />
+  <meta name="theme-color" content="#12050a" />
+  <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800;900&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-color: #19223c;
-      --bg-secondary: #28365c;
-      --gold-bright: #fde68a;
+      --crimson: #e11d48;
       --gold: #f59e0b;
-      --gold-light: #fef3c7;
-      --gold-dark: #d97706;
+      --gold-light: #fde68a;
+      --text-main: #f8fafc;
       --text-sub: #cbd5e1;
-      --cyan-glow: rgba(251, 191, 36, 0.32);
-      --glass-card: rgba(34, 46, 79, 0.68);
-      --glass-border: rgba(251, 191, 36, 0.36);
+      --glass: rgba(18, 6, 12, 0.62);
+      --glass-border: rgba(245, 158, 11, 0.28);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-    body {
-      background: radial-gradient(circle at 50% 22%, var(--bg-secondary) 0%, var(--bg-color) 78%);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      overflow-x: hidden;
-      font-family: 'Montserrat', 'Noto Serif KR', sans-serif;
-      position: relative;
-      user-select: none;
-      padding: 2rem 1rem;
-    }
-
-    .background-glow {
-      position: fixed;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: 750px;
-      height: 750px;
-      background: radial-gradient(circle, rgba(245, 158, 11, 0.22) 0%, rgba(99, 102, 241, 0.24) 45%, rgba(25, 34, 60, 0) 72%);
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    .top-brand-emblem {
-      position: fixed;
-      top: 1.6rem;
-      left: 2rem;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      text-decoration: none;
-      z-index: 50;
-      background: rgba(34, 46, 79, 0.72);
-      padding: 8px 18px;
-      border-radius: 40px;
-      border: 1px solid rgba(212, 175, 55, 0.25);
-      backdrop-filter: blur(10px);
-      box-shadow: 0 4px 20px rgba(0,0,0,0.5);
-      transition: all 0.3s ease;
-    }
-
-    .top-brand-emblem:hover {
-      border-color: var(--gold);
-      box-shadow: 0 0 22px rgba(212, 175, 55, 0.35);
-      transform: translateY(-2px);
-    }
-
-    .emblem-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      border: 1.5px solid var(--gold);
-      box-shadow: 0 0 12px rgba(239, 68, 68, 0.55);
-      background: radial-gradient(circle, #ef4444 0%, #2a0610 75%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.05rem;
-      color: #fff;
-    }
-
-    .emblem-text-group {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .emblem-main {
-      font-family: 'Cinzel', serif;
-      font-size: 1.05rem;
-      font-weight: 800;
-      letter-spacing: 0.2em;
-      color: #fff;
-      background: linear-gradient(90deg, #ffffff 10%, var(--gold-light) 60%, var(--gold) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      line-height: 1.15;
-    }
-
-    .emblem-sub {
-      font-family: 'Cinzel', serif;
-      font-size: 0.62rem;
-      font-weight: 600;
-      letter-spacing: 0.24em;
-      color: var(--text-sub);
-      text-transform: uppercase;
-      margin-top: 1px;
-    }
-
-    .intro-main-container {
-      position: relative;
-      z-index: 10;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
+    html, body {
       width: 100%;
-      max-width: 680px;
-      margin: auto 0;
-      opacity: 1;
-    }
-
-    .realm-title-area {
-      text-align: center;
-      margin-bottom: 1.4rem;
-      min-height: 115px;
-    }
-
-    .realm-badge-top {
-      font-size: 0.72rem;
-      letter-spacing: 0.28em;
-      text-transform: uppercase;
-      color: var(--gold-bright);
-      font-weight: 600;
-      margin-bottom: 0.4rem;
-      display: inline-block;
-      text-shadow: 0 0 10px rgba(255, 224, 102, 0.4);
-    }
-
-    .realm-gold-title {
-      font-family: 'Cinzel', 'Times New Roman', serif;
-      font-size: clamp(2.1rem, 4.5vw, 3.2rem);
-      font-weight: 900;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      line-height: 1.2;
-      background: linear-gradient(135deg, #ffffff 0%, var(--gold-light) 30%, var(--gold) 70%, var(--gold-dark) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 4px 15px rgba(212, 175, 55, 0.45));
-    }
-
-    .realm-kr-sub {
-      font-family: 'Noto Sans KR', 'Pretendard', 'Malgun Gothic', sans-serif;
-      font-size: clamp(1.4rem, 2.8vw, 1.95rem);
-      font-weight: 800;
-      letter-spacing: 0.38em;
-      text-indent: 0.38em;
-      margin-top: 0.45rem;
-      background: linear-gradient(135deg, #ffffff 0%, var(--gold-light) 40%, var(--gold) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 2px 12px rgba(212, 175, 55, 0.45));
-      display: inline-block;
-    }
-
-    .flag-card-wrap {
-      max-width: 380px;
-      width: 80vw;
-      aspect-ratio: 380 / 253;
-      border-radius: 14px;
+      height: 100%;
       overflow: hidden;
-      box-shadow: 0 15px 45px rgba(0, 0, 0, 0.85), 0 0 35px var(--cyan-glow), 0 0 25px rgba(212, 175, 55, 0.2);
-      border: 2px solid rgba(212, 175, 55, 0.4);
-      background: #000;
-      transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
-      cursor: pointer;
-      text-decoration: none;
+      background: #0a0307;
+      color: var(--text-main);
+      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      user-select: none;
+    }
+
+    /* Fullscreen 3D Future Megacity Canvas */
+    #future-city-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
       display: block;
     }
 
-    .flag-card-wrap:hover {
-      transform: translateY(-5px) scale(1.02);
-      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.95), 0 0 50px rgba(239, 68, 68, 0.5), 0 0 35px rgba(212, 175, 55, 0.5);
-      border-color: var(--gold-bright);
+    /* Subtle Horizon Vignette for Readability */
+    .sky-vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(225, 29, 72, 0.12) 0%, rgba(10, 3, 7, 0.25) 58%, rgba(6, 2, 5, 0.82) 100%),
+        linear-gradient(180deg, rgba(8, 2, 6, 0.55) 0%, transparent 28%, transparent 68%, rgba(8, 2, 6, 0.88) 100%);
     }
 
-    /* Erythros Sovereign Flag / Crest */
-    .erythros-flag-panel {
-      width: 100%;
-      height: 100%;
-      background: radial-gradient(circle at 50% 44%, rgba(220, 38, 38, 0.42) 0%, rgba(56, 10, 22, 0.94) 62%, rgba(16, 4, 8, 0.99) 100%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      position: relative;
-    }
-
-    .erythros-sun-ring {
-      width: 92px;
-      height: 92px;
-      border-radius: 50%;
-      border: 2px solid rgba(253, 230, 138, 0.85);
-      background: radial-gradient(circle, #fde68a 0%, #ef4444 48%, #450a0a 100%);
-      box-shadow: 0 0 32px rgba(239, 68, 68, 0.7);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Cinzel', serif;
-      font-weight: 900;
-      font-size: 2.1rem;
-      color: #fffbeb;
-    }
-
-    .erythros-flag-caption {
-      font-family: 'Cinzel', serif;
-      font-size: 0.78rem;
-      letter-spacing: 0.26em;
-      color: #fde68a;
-    }
-
-    .erythros-flag-sub {
-      font-size: 0.76rem;
-      color: #fecdd3;
-      letter-spacing: 0.08em;
-    }
-
-    .skip-section {
-      margin-top: 1.2rem;
-      display: flex;
-      justify-content: center;
-    }
-
-    .skip-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      color: #fff;
-      font-family: 'Cinzel', serif;
-      font-size: 1.05rem;
-      font-weight: 700;
-      letter-spacing: 0.24em;
-      text-transform: uppercase;
-      text-decoration: none;
-      padding: 11px 32px;
-      border-radius: 30px;
-      border: 1.5px solid var(--gold);
-      background: linear-gradient(135deg, #991b1b 0%, #450a0a 100%);
-      backdrop-filter: blur(12px);
-      box-shadow: 0 6px 25px rgba(0, 0, 0, 0.6), 0 0 18px rgba(212, 175, 55, 0.3);
-      transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
-      cursor: pointer;
-    }
-
-    .skip-btn:hover {
-      color: #030814;
-      background: linear-gradient(135deg, var(--gold-bright) 0%, var(--gold) 100%);
-      box-shadow: 0 8px 30px rgba(212, 175, 55, 0.6), 0 0 25px rgba(255, 224, 102, 0.5);
-      transform: translateY(-3px) scale(1.03);
-      border-color: #fff;
-    }
-
-    .skip-btn .arrow-icon {
-      font-size: 1rem;
-      transition: transform 0.3s ease;
-      letter-spacing: 0;
-    }
-
-    .skip-btn:hover .arrow-icon {
-      transform: translateX(-5px);
-    }
-
-    .brand-promo-container {
-      margin-top: 1.5rem;
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .promo-divider {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      width: 80%;
-      max-width: 380px;
-      margin-bottom: 0.9rem;
-    }
-
-    .promo-line {
-      flex: 1;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.3), transparent);
-    }
-
-    .promo-label {
-      font-size: 0.68rem;
-      letter-spacing: 0.24em;
-      color: var(--text-sub);
-      text-transform: uppercase;
-      white-space: nowrap;
-      font-weight: 600;
-    }
-
-    .brand-cards-row {
-      display: flex;
-      gap: 0.8rem;
-      justify-content: center;
-      width: 100%;
-      max-width: 1100px;
-      flex-wrap: wrap;
-    }
-
-    .brand-mini-card {
-      flex: 1 1 180px;
-      max-width: 220px;
-      min-width: 170px;
-      background: var(--glass-card);
-      border: 1px solid var(--glass-border);
-      border-radius: 12px;
-      padding: 0.65rem 0.9rem;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      backdrop-filter: blur(10px);
-      text-decoration: none;
-      transition: all 0.35s ease;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .brand-mini-card::before {
-      content: '';
-      position: absolute;
+    /* Top Bar */
+    .hud-top {
+      position: fixed;
       top: 0;
       left: 0;
-      width: 100%;
-      height: 2px;
-      transition: all 0.3s ease;
-    }
-
-    .brand-mini-card.evermore::before {
-      background: linear-gradient(90deg, transparent, var(--gold), transparent);
-    }
-
-    .brand-mini-card.nexforum::before {
-      background: linear-gradient(90deg, transparent, #f87171, transparent);
-    }
-
-    .brand-mini-card.market::before {
-      background: linear-gradient(90deg, transparent, #10b981, transparent);
-    }
-
-    .brand-mini-card:hover {
-      transform: translateY(-3px);
-      border-color: rgba(212, 175, 55, 0.45);
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.6);
-      background: rgba(74, 18, 34, 0.88);
-    }
-
-    .brand-logo-circle {
-      width: 44px;
-      height: 44px;
-      border-radius: 8px;
-      background: rgba(0, 0, 0, 0.45);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      right: 0;
+      z-index: 20;
+      padding: 20px 28px;
       display: flex;
       align-items: center;
-      justify-content: center;
-      padding: 4px;
-      flex-shrink: 0;
+      justify-content: space-between;
+      gap: 16px;
+      pointer-events: none;
     }
 
-    .brand-info {
+    .hud-top > * {
+      pointer-events: auto;
+    }
+
+    .realm-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(12px);
+      text-decoration: none;
+      color: var(--text-main);
+    }
+
+    .realm-orb {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--crimson);
+      box-shadow: 0 0 12px var(--crimson), 0 0 22px var(--gold);
+    }
+
+    .realm-chip-title {
+      font-family: 'Cinzel', serif;
+      font-size: 0.92rem;
+      font-weight: 800;
+      letter-spacing: 0.2em;
+      color: var(--gold-light);
+    }
+
+    .realm-chip-sub {
+      font-size: 0.72rem;
+      color: var(--text-sub);
+      border-left: 1px solid rgba(255, 255, 255, 0.18);
+      padding-left: 10px;
+    }
+
+    .hud-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hud-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: var(--glass);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: var(--text-main);
+      font-size: 0.8rem;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      backdrop-filter: blur(12px);
+      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .hud-btn:hover {
+      border-color: var(--gold-light);
+      background: rgba(136, 19, 55, 0.55);
+      transform: translateY(-1px);
+    }
+
+    .hud-btn.primary {
+      border-color: var(--glass-border);
+      color: var(--gold-light);
+    }
+
+    /* Upper-Center Title Overlay (leaves center cityscape clear) */
+    .hero-horizon {
+      position: fixed;
+      top: 12vh;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 15;
+      text-align: center;
+      pointer-events: none;
+      width: min(92vw, 760px);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    body.cinema-mode .hero-horizon,
+    body.cinema-mode .district-dock {
+      opacity: 0.08;
+      pointer-events: none;
+    }
+
+    .horizon-eyebrow {
+      font-family: 'Cinzel', serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.36em;
+      color: var(--gold-light);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    .horizon-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2.2rem, 5.2vw, 4rem);
+      font-weight: 900;
+      letter-spacing: 0.22em;
+      text-indent: 0.22em;
+      line-height: 1.1;
+      background: linear-gradient(180deg, #ffffff 0%, #fde68a 52%, #f59e0b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 6px 24px rgba(225, 29, 72, 0.5));
+    }
+
+    .horizon-sub {
+      margin-top: 10px;
+      font-size: clamp(0.88rem, 1.4vw, 1.02rem);
+      font-weight: 300;
+      letter-spacing: 0.12em;
+      color: rgba(248, 250, 252, 0.86);
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
+    }
+
+    /* Bottom Future District Dock */
+    .district-dock {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 20;
+      width: min(94vw, 1140px);
+      background: rgba(16, 5, 10, 0.74);
+      border: 1px solid var(--glass-border);
+      border-radius: 18px;
+      padding: 14px 18px;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.75);
+      transition: opacity 0.4s ease;
+    }
+
+    .dock-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      color: var(--gold-light);
+      font-family: 'Cinzel', serif;
+    }
+
+    .dock-hint {
+      font-family: 'Noto Sans KR', sans-serif;
+      letter-spacing: 0.02em;
+      color: var(--text-sub);
+      font-size: 0.74rem;
+    }
+
+    .district-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+    }
+
+    .district-link {
       display: flex;
       flex-direction: column;
-      overflow: hidden;
+      gap: 4px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      text-decoration: none;
+      color: var(--text-main);
+      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
     }
 
-    .brand-title {
-      font-family: 'Cinzel', 'Noto Sans KR', serif;
-      font-size: 0.96rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      color: #fff;
-      display: flex;
-      align-items: center;
-      gap: 6px;
+    .district-link:hover {
+      border-color: var(--gold);
+      background: rgba(225, 29, 72, 0.22);
+      transform: translateY(-2px);
     }
 
-    .brand-tag {
+    .district-code {
+      font-family: 'Cinzel', serif;
       font-size: 0.65rem;
-      color: var(--gold-light);
-      letter-spacing: 0.06em;
-      font-weight: 500;
-      margin-top: 1px;
+      letter-spacing: 0.14em;
+      color: #fda4af;
     }
 
-    .fade-out {
-      animation: introFadeOut 0.45s ease-in forwards !important;
+    .district-name {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    @keyframes introFadeOut {
-      0% { opacity: 1; transform: translateY(0); }
-      100% { opacity: 0; transform: translateY(-12px); }
+    .district-desc {
+      font-size: 0.7rem;
+      color: var(--text-sub);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    @media (max-width: 768px) {
-      .top-brand-emblem {
-        top: 1rem;
-        left: 1rem;
-        padding: 6px 14px;
+    @media (max-width: 980px) {
+      .district-grid {
+        grid-template-columns: repeat(3, 1fr);
       }
-      .emblem-main { font-size: 0.9rem; }
-      .emblem-sub { font-size: 0.55rem; }
-      .intro-main-container { margin-top: 5rem; }
-      .brand-cards-row {
-        flex-direction: column;
-        width: 82vw;
+    }
+
+    @media (max-width: 640px) {
+      .hud-top {
+        padding: 14px 16px;
       }
-      .realm-gold-title { font-size: 2rem; }
+      .realm-chip-sub {
+        display: none;
+      }
+      .hero-horizon {
+        top: 10vh;
+      }
+      .district-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .dock-hint {
+        display: none;
+      }
     }
   </style>
-  <link rel="stylesheet" href="assets/css/kyanos_passport.css?v=20261120">
-  <link rel="stylesheet" href="assets/css/kyanos_erythros_theme.css?v=20261124">
 </head>
 <body>
+  <canvas id="future-city-canvas" aria-label="키아노스 미래 메가시티 3D 파노라마"></canvas>
+  <div class="sky-vignette" aria-hidden="true"></div>
 
-  <div class="background-glow"></div>
-
-  <!-- Top-Left Official Realm Emblem -->
-  <a href="erythros.html" class="top-brand-emblem notranslate" id="topEmblem" translate="no" title="ERYTHROS The Reality &amp; Action Realm" aria-label="ERYTHROS The Reality &amp; Action Realm">
-    <div class="emblem-icon" aria-hidden="true">🔥</div>
-    <div class="emblem-text-group notranslate" translate="no">
-      <span class="emblem-main notranslate" translate="no">ERYTHROS</span>
-      <span class="emblem-sub notranslate" translate="no">The Reality &amp; Action Realm</span>
-    </div>
-  </a>
-
-  <!-- Central Content -->
-  <main class="intro-main-container" id="introContainer">
-
-    <!-- Golden Name Above Crest -->
-    <div class="realm-title-area notranslate" translate="no">
-      <div class="realm-badge-top notranslate" translate="no">THE REALITY &amp; ACTION REALM OF</div>
-      <h1 class="realm-gold-title notranslate" translate="no">ERYTHROS</h1>
-      <p class="realm-kr-sub notranslate" translate="no">에리트로스</p>
-    </div>
-
-    <!-- Erythros Sovereign Emblem -->
-    <a href="#categories" class="flag-card-wrap" id="flagLink" title="에리트로스 핵심 카테고리로 이동" aria-label="에리트로스 문장">
-      <div class="erythros-flag-panel">
-        <div class="erythros-sun-ring" aria-hidden="true">E</div>
-        <div class="erythros-flag-caption">SOLAR SOVEREIGNTY</div>
-        <div class="erythros-flag-sub">현실 실행 · 실물 산업 · 자산 구축</div>
-      </div>
+  <!-- Top HUD -->
+  <header class="hud-top">
+    <a href="erythros.html" class="realm-chip">
+      <span class="realm-orb" aria-hidden="true"></span>
+      <span class="realm-chip-title">ERYTHROS</span>
+      <span class="realm-chip-sub">키아노스 미래 신세계</span>
     </a>
 
-    <!-- Action Buttons -->
-    <div class="skip-section" style="display:flex; flex-direction:column; align-items:center; gap:14px;">
-      <a href="ant_briefing_room/index.html" target="_blank" style="display:inline-flex; align-items:center; gap:10px; padding:10px 24px; border-radius:30px; background:linear-gradient(135deg, rgba(185, 28, 28, 0.92), rgba(127, 29, 29, 0.92)); color:#fff; text-decoration:none; font-weight:700; font-size:1rem; box-shadow:0 4px 20px rgba(220, 38, 38, 0.45); border:1px solid #f87171; transition:transform 0.2s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
-        <span style="font-size:1.2rem;">📡</span>
-        <span>데일리 인텔리전스 브리핑룸 바로가기</span>
-        <span style="color:#fde68a;">↗</span>
-      </a>
-
-      <a href="index.html" class="skip-btn" id="skipBtn" title="키아노스(가상·사유 세계) 본영으로 이동" aria-label="KYANOS">
-        <span class="arrow-icon" aria-hidden="true">&larr;</span>
-        <span>KYANOS 본영</span>
-      </a>
-
-      <button type="button" class="kyanos-auth-trigger-btn" onclick="window.KyanosAuth &amp;&amp; window.KyanosAuth.openModal()" style="padding:10px 22px; font-size:0.95rem;" title="로그인">
-        <span>👑 로그인</span>
+    <div class="hud-actions">
+      <button type="button" class="hud-btn" id="cinemaToggleBtn" title="UI를 흐리게 하고 미래 도시 경관만 감상합니다">
+        <span>도시 경관 감상</span>
       </button>
+      <a href="index.html" class="hud-btn primary" id="returnKyanosBtn" title="키아노스 본영(가상·사유 세계)으로 복귀">
+        <span>&larr; KYANOS 본영</span>
+      </a>
     </div>
+  </header>
 
-    <!-- Erythros Core Categories Showcase -->
-    <section class="brand-promo-container" id="categories" aria-label="에리트로스 핵심 카테고리 쇼케이스">
-      <div class="promo-divider">
-        <div class="promo-line"></div>
-        <h2 class="promo-label">Erythros Core Categories</h2>
-        <div class="promo-line"></div>
-      </div>
+  <!-- Horizon Title -->
+  <section class="hero-horizon" aria-labelledby="future-title">
+    <div class="horizon-eyebrow">THE FUTURE REALM OF KYANOS</div>
+    <h1 class="horizon-title" id="future-title">ERYTHROS</h1>
+    <p class="horizon-sub">키아노스의 사유가 빛과 건축, 초지능 문명으로 피어나는 미래의 신세계</p>
+  </section>
 
-      <div class="brand-cards-row">
-        <!-- Category 1: 5대 전략 산업 -->
-        <a href="gov_economy.html" target="_blank" rel="noopener noreferrer" class="brand-mini-card economy" title="5대 미래 전략 산업 — SI·로봇·반도체·EV·2차전지" style="border-color: rgba(239, 68, 68, 0.6);">
-          <div class="brand-logo-circle" style="background: radial-gradient(circle, #ef4444 0%, #2a0610 70%);">
-            <span style="font-size: 1.2rem;" aria-hidden="true">⚡</span>
-          </div>
-          <div class="brand-info">
-            <span class="brand-title" style="color: #fca5a5;">5대 전략 산업</span>
-            <span class="brand-tag" style="color: #fecaca;">SI·로봇·반도체·EV·배터리</span>
-          </div>
-        </a>
+  <!-- Bottom Future District Dock -->
+  <nav class="district-dock" aria-label="에리트로스 미래 세계 구역 이동">
+    <div class="dock-header">
+      <span>ERYTHROS FUTURE DISTRICTS</span>
+      <span class="dock-hint">마우스를 움직여 미래 도시 상공을 조망할 수 있습니다</span>
+    </div>
+    <div class="district-grid">
+      <a href="gov_economy.html" target="_blank" rel="noopener noreferrer" class="district-link">
+        <span class="district-code">SECTOR 01</span>
+        <span class="district-name">솔라 타워 · 5대 산업</span>
+        <span class="district-desc">SI·로봇·반도체·EV·배터리</span>
+      </a>
+      <a href="gov_science.html" target="_blank" rel="noopener noreferrer" class="district-link">
+        <span class="district-code">SECTOR 02</span>
+        <span class="district-name">오비탈 허브 · K-SIRI</span>
+        <span class="district-desc">과학·SI부 초지능 R&amp;D</span>
+      </a>
+      <a href="gov_overview.html#pillars" target="_blank" rel="noopener noreferrer" class="district-link">
+        <span class="district-code">SECTOR 03</span>
+        <span class="district-name">아카데미 · 7대 생존</span>
+        <span class="district-desc">콘텐츠 · 시스템 · 자산 축</span>
+      </a>
+      <a href="ant_briefing_room/index.html" target="_blank" rel="noopener noreferrer" class="district-link">
+        <span class="district-code">SECTOR 04</span>
+        <span class="district-name">인텔리전스 관제탑</span>
+        <span class="district-desc">데일리 모닝 브리핑룸</span>
+      </a>
+      <a href="gov_media.html" target="_blank" rel="noopener noreferrer" class="district-link">
+        <span class="district-code">SECTOR 05</span>
+        <span class="district-name">미디어 스피어</span>
+        <span class="district-desc">앤트뉴스 · 8대 장르 출판</span>
+      </a>
+      <a href="video_studio.html" target="_blank" rel="noopener noreferrer" class="district-link">
+        <span class="district-code">SECTOR 06</span>
+        <span class="district-name">스카이 스튜디오</span>
+        <span class="district-desc">미래 영상 · 마켓 펄스</span>
+      </a>
+    </div>
+  </nav>
 
-        <!-- Category 2: 7대 생존 프로젝트 -->
-        <a href="gov_overview.html#pillars" target="_blank" rel="noopener noreferrer" class="brand-mini-card evermore" title="7대 생존 프로젝트 — 콘텐츠에서 시스템·자산으로" style="border-color: rgba(245, 158, 11, 0.6);">
-          <div class="brand-logo-circle" style="background: radial-gradient(circle, #f59e0b 0%, #2a0610 70%);">
-            <span style="font-size: 1.2rem;" aria-hidden="true">🛡️</span>
-          </div>
-          <div class="brand-info">
-            <span class="brand-title" style="color: #fde68a;">7대 생존 프로젝트</span>
-            <span class="brand-tag" style="color: #fef3c7;">1인 기업 · 수익 자산 구축</span>
-          </div>
-        </a>
-
-        <!-- Category 3: 피지컬 AI & 메가시티 -->
-        <a href="gov_science.html" target="_blank" rel="noopener noreferrer" class="brand-mini-card nexforum" title="피지컬 AI &amp; 메가시티 — 과학·SI부 첨단 기술 관제" style="border-color: rgba(248, 113, 113, 0.55);">
-          <div class="brand-logo-circle" style="background: radial-gradient(circle, #f87171 0%, #1c080d 70%);">
-            <span style="font-size: 1.2rem;" aria-hidden="true">🤖</span>
-          </div>
-          <div class="brand-info">
-            <span class="brand-title" style="color: #fca5a5;">피지컬 AI·메가시티</span>
-            <span class="brand-tag" style="color: #cbd5e1;">로보틱스 · 미래 인프라</span>
-          </div>
-        </a>
-
-        <!-- Category 4: 앤트뉴스 미디어 랩 -->
-        <a href="gov_media.html" target="_blank" rel="noopener noreferrer" class="brand-mini-card antnews" title="앤트뉴스 &amp; 미디어 랩 — 8대 장르 출판 및 보도" style="border-color: rgba(255, 77, 109, 0.6);">
-          <div class="brand-logo-circle" style="background: radial-gradient(circle, #ff4d6d 0%, #1c050a 70%);">
-            <span style="font-size: 1.2rem;" aria-hidden="true">📰</span>
-          </div>
-          <div class="brand-info">
-            <span class="brand-title" style="color: #ff859c;">앤트뉴스 미디어 랩</span>
-            <span class="brand-tag" style="color: #ffadb5;">실전 보도 · 8대 장르 출판</span>
-          </div>
-        </a>
-
-        <!-- Category 5: 글로벌 마켓 펄스 -->
-        <a href="market_monitor.html" target="_blank" rel="noopener noreferrer" class="brand-mini-card market" title="마켓 펄스 — 실시간 글로벌 시장 모니터" style="border-color: rgba(16, 185, 129, 0.45);">
-          <div class="brand-logo-circle" style="background: radial-gradient(circle, #10b981 0%, #1c080d 70%);">
-            <span style="font-size: 1.2rem;" aria-hidden="true">📊</span>
-          </div>
-          <div class="brand-info">
-            <span class="brand-title" style="color: #34d399;">글로벌 마켓 펄스</span>
-            <span class="brand-tag" style="color: #6ee7b7;">실물 경제 · 매크로 동향</span>
-          </div>
-        </a>
-
-        <!-- Category 6: 비디오 스튜디오 -->
-        <a href="video_studio.html" target="_blank" rel="noopener noreferrer" class="brand-mini-card video" title="비디오 스튜디오 — 롱·숏폼 미디어 제작" style="border-color: rgba(56, 189, 248, 0.5);">
-          <div class="brand-logo-circle" style="background: radial-gradient(circle, #0284c7 0%, #1c080d 70%);">
-            <span style="font-size: 1.2rem;" aria-hidden="true">🎬</span>
-          </div>
-          <div class="brand-info">
-            <span class="brand-title" style="color: #38bdf8;">비디오 스튜디오</span>
-            <span class="brand-tag" style="color: #7dd3fc;">롱·숏폼 실전 미디어</span>
-          </div>
-        </a>
-
-        <!-- Category 7: 신규 카테고리 확장 슬롯 -->
-        <a href="#categories" class="brand-mini-card" title="파이튼 님 지시에 따라 신규 현실 카테고리가 추가될 확장 슬롯입니다" style="border-style: dashed; border-color: rgba(253, 230, 138, 0.45); opacity: 0.88;">
-          <div class="brand-logo-circle" style="background: radial-gradient(circle, rgba(253, 230, 138, 0.35) 0%, #1c080d 75%);">
-            <span style="font-size: 1.2rem;" aria-hidden="true">➕</span>
-          </div>
-          <div class="brand-info">
-            <span class="brand-title" style="color: #fde68a;">카테고리 확장 대기</span>
-            <span class="brand-tag" style="color: #cbd5e1;">신세계 신규 영역 설치 슬롯</span>
-          </div>
-        </a>
-
-      </div>
-    </section>
-
-  </main>
-
-  <script>
-    function handleNavigation(e) {
-      if (this.getAttribute('target') === '_blank') return;
-      const href = this.getAttribute('href') || '';
-      if (href.startsWith('#')) return;
-      e.preventDefault();
-      if (href === 'index.html') {
-        try { localStorage.setItem('kyanos_theme_mode', 'kyanos'); } catch (err) {}
-      }
-      const container = document.getElementById('introContainer');
-      container.classList.add('fade-out');
-      setTimeout(() => {
-        window.location.href = href;
-      }, 350);
-    }
-
-    document.getElementById('skipBtn').addEventListener('click', handleNavigation);
-    document.querySelectorAll('.brand-mini-card').forEach(card => {
-      card.addEventListener('click', handleNavigation);
-    });
-  </script>
-  <script src="assets/js/kyanos_i18n.js" defer></script>
-  <script src="assets/js/kyanos_notice_popup.js" defer></script>
-  <script src="assets/js/kyanos_omni_dialogue.js?v=20261201_1030" defer></script>
-  <script src="assets/js/kyanos_mobile.js" defer></script>
-  <script src="assets/js/kyanos_passport.js?v=20261120" defer></script>
-  <script src="assets/js/kyanos_pulse_mode.js?v=20261204" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script src="assets/js/kyanos_erythros_fusion_bg.js?v=20261124"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      // Return to Kyanos cleanly updates mode
+      var returnBtn = document.getElementById('returnKyanosBtn');
+      if (returnBtn) {
+        returnBtn.addEventListener('click', function () {
+          try { localStorage.setItem('kyanos_theme_mode', 'kyanos'); } catch (e) {}
+        });
+      }
+
+      // Cinema / Scenic view toggle
+      var cinemaBtn = document.getElementById('cinemaToggleBtn');
+      if (cinemaBtn) {
+        cinemaBtn.addEventListener('click', function () {
+          var active = document.body.classList.toggle('cinema-mode');
+          cinemaBtn.querySelector('span').textContent = active ? '메뉴 다시 보기' : '도시 경관 감상';
+        });
+      }
+
+      // Procedural 3D Future Megacity of Kyanos (Three.js)
+      if (!window.THREE) return;
+
+      var canvas = document.getElementById('future-city-canvas');
+      var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, powerPreference: 'high-performance' });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.15;
+
+      var scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x0b0308);
+      scene.fog = new THREE.FogExp2(0x16050d, 0.0085);
+
+      var camera = new THREE.PerspectiveCamera(52, window.innerWidth / window.innerHeight, 0.5, 420);
+      camera.position.set(0, 26, 86);
+
+      // Lighting: Warm crimson horizon + golden core + cool rim light
+      var ambient = new THREE.AmbientLight(0x3a1426, 1.3);
+      scene.add(ambient);
+
+      var coreLight = new THREE.PointLight(0xff4d6d, 4.5, 160);
+      coreLight.position.set(0, 38, 0);
+      scene.add(coreLight);
+
+      var sunLight = new THREE.DirectionalLight(0xfbbf24, 2.2);
+      sunLight.position.set(-40, 60, -60);
+      scene.add(sunLight);
+
+      var rimLight = new THREE.DirectionalLight(0xf43f5e, 1.5);
+      rimLight.position.set(50, 25, 45);
+      scene.add(rimLight);
+
+      // Ground Energy Grid
+      var gridHelper = new THREE.GridHelper(320, 80, 0x9f1239, 0x2c0b19);
+      gridHelper.position.y = 0;
+      scene.add(gridHelper);
+
+      // Reflective Dark Obsidian Plane
+      var groundGeo = new THREE.PlaneGeometry(360, 360);
+      var groundMat = new THREE.MeshStandardMaterial({
+        color: 0x090206,
+        roughness: 0.25,
+        metalness: 0.85
+      });
+      var ground = new THREE.Mesh(groundGeo, groundMat);
+      ground.rotation.x = -Math.PI / 2;
+      ground.position.y = -0.05;
+      scene.add(ground);
+
+      // Central Landmark: The Solar Spire of Erythros
+      var spireGroup = new THREE.Group();
+      var spireMat = new THREE.MeshStandardMaterial({
+        color: 0x1b0b14,
+        metalness: 0.9,
+        roughness: 0.18
+      });
+      var goldWireMat = new THREE.MeshBasicMaterial({
+        color: 0xfbbf24,
+        transparent: true,
+        opacity: 0.82
+      });
+      var crimsonGlowMat = new THREE.MeshBasicMaterial({
+        color: 0xf43f5e,
+        transparent: true,
+        opacity: 0.88
+      });
+
+      // Twisted Central Core
+      for (var s = 0; s < 14; s++) {
+        var radius = 5.2 - s * 0.28;
+        var segGeo = new THREE.CylinderGeometry(radius * 0.92, radius, 4.2, 6);
+        var segMesh = new THREE.Mesh(segGeo, spireMat);
+        segMesh.position.y = 2.1 + s * 3.9;
+        segMesh.rotation.y = s * 0.14;
+        spireGroup.add(segMesh);
+
+        if (s % 2 === 0) {
+          var ringGeo = new THREE.TorusGeometry(radius + 0.35, 0.08, 8, 36);
+          var ringMesh = new THREE.Mesh(ringGeo, goldWireMat);
+          ringMesh.rotation.x = Math.PI / 2;
+          ringMesh.position.y = 2.1 + s * 3.9;
+          spireGroup.add(ringMesh);
+        }
+      }
+
+      // Floating Solar Sphere & Orbital Rings at Spire Crown
+      var crownOrb = new THREE.Mesh(
+        new THREE.SphereGeometry(2.8, 32, 32),
+        new THREE.MeshBasicMaterial({ color: 0xfde68a })
+      );
+      crownOrb.position.y = 62;
+      spireGroup.add(crownOrb);
+
+      var orbitalRing1 = new THREE.Mesh(
+        new THREE.TorusGeometry(9.5, 0.14, 12, 64),
+        crimsonGlowMat
+      );
+      orbitalRing1.position.y = 62;
+      orbitalRing1.rotation.x = Math.PI / 3;
+      spireGroup.add(orbitalRing1);
+
+      var orbitalRing2 = new THREE.Mesh(
+        new THREE.TorusGeometry(12.5, 0.1, 12, 64),
+        goldWireMat
+      );
+      orbitalRing2.position.y = 62;
+      orbitalRing2.rotation.y = Math.PI / 4;
+      orbitalRing2.rotation.x = -Math.PI / 4;
+      spireGroup.add(orbitalRing2);
+
+      scene.add(spireGroup);
+
+      // Procedural Megacity Towers & Skybridges
+      var cityGroup = new THREE.Group();
+      var towerMat = new THREE.MeshStandardMaterial({
+        color: 0x140810,
+        metalness: 0.82,
+        roughness: 0.24
+      });
+      var trimColors = [0xf43f5e, 0xfbbf24, 0xfb7185, 0x38bdf8];
+
+      function pseudoRand(seed) {
+        var x = Math.sin(seed) * 10000;
+        return x - Math.floor(x);
+      }
+
+      var towerPositions = [];
+      for (var i = 0; i < 110; i++) {
+        var angle = pseudoRand(i * 1.37) * Math.PI * 2;
+        var dist = 16 + pseudoRand(i * 2.91) * 92;
+        var x = Math.cos(angle) * dist;
+        var z = Math.sin(angle) * dist;
+        if (Math.abs(x) < 11 && z > 10 && z < 75) continue; // Keep front avenue open
+
+        var w = 2.2 + pseudoRand(i * 3.13) * 4.5;
+        var d = 2.2 + pseudoRand(i * 4.71) * 4.5;
+        var h = (8 + pseudoRand(i * 5.23) * 38) * (1 - dist / 165);
+        if (h < 5) h = 5;
+
+        var bGeo = new THREE.BoxGeometry(w, h, d);
+        var bMesh = new THREE.Mesh(bGeo, towerMat);
+        bMesh.position.set(x, h / 2, z);
+        cityGroup.add(bMesh);
+
+        // Glowing Crown / Vertical Light Strip
+        var trimColor = trimColors[i % trimColors.length];
+        var stripGeo = new THREE.BoxGeometry(w + 0.08, 0.26, d + 0.08);
+        var stripMat = new THREE.MeshBasicMaterial({ color: trimColor, transparent: true, opacity: 0.85 });
+        var stripMesh = new THREE.Mesh(stripGeo, stripMat);
+        stripMesh.position.set(x, h - 0.3, z);
+        cityGroup.add(stripMesh);
+
+        if (h > 18) {
+          var vLineGeo = new THREE.BoxGeometry(0.12, h * 0.86, 0.12);
+          var vLine = new THREE.Mesh(vLineGeo, stripMat);
+          vLine.position.set(x + w * 0.5, h * 0.45, z + d * 0.5);
+          cityGroup.add(vLine);
+          towerPositions.push({ x: x, y: h, z: z });
+        }
+      }
+
+      // Elevated Skybridges connecting tall towers
+      for (var b = 0; b < towerPositions.length - 1; b += 3) {
+        var p1 = towerPositions[b];
+        var p2 = towerPositions[b + 1];
+        var dx = p2.x - p1.x;
+        var dz = p2.z - p1.z;
+        var span = Math.sqrt(dx * dx + dz * dz);
+        if (span > 10 && span < 38) {
+          var bridgeY = Math.min(p1.y, p2.y) * 0.72;
+          var brGeo = new THREE.BoxGeometry(0.7, 0.5, span);
+          var brMesh = new THREE.Mesh(brGeo, goldWireMat);
+          brMesh.position.set((p1.x + p2.x) / 2, bridgeY, (p1.z + p2.z) / 2);
+          brMesh.lookAt(p2.x, bridgeY, p2.z);
+          cityGroup.add(brMesh);
+        }
+      }
+
+      scene.add(cityGroup);
+
+      // Autonomous Flying Vehicles / Sky-Train Light Streams
+      var flyers = [];
+      var flyerGeo = new THREE.SphereGeometry(0.24, 8, 8);
+      for (var f = 0; f < 85; f++) {
+        var isGold = f % 3 === 0;
+        var fMat = new THREE.MeshBasicMaterial({ color: isGold ? 0xfde68a : 0xfb7185 });
+        var fMesh = new THREE.Mesh(flyerGeo, fMat);
+        var orbitR = 14 + (f % 15) * 5.2;
+        var orbitY = 8 + (f % 9) * 4.8;
+        var speed = (0.12 + (f % 7) * 0.04) * (f % 2 === 0 ? 1 : -1);
+        var phase = f * 0.7;
+        scene.add(fMesh);
+        flyers.push({ mesh: fMesh, r: orbitR, y: orbitY, speed: speed, phase: phase });
+      }
+
+      // Starfield / Atmospheric Embers
+      var starCount = 900;
+      var starPos = new Float32Array(starCount * 3);
+      for (var st = 0; st < starCount; st++) {
+        starPos[st * 3] = (Math.random() - 0.5) * 320;
+        starPos[st * 3 + 1] = 15 + Math.random() * 140;
+        starPos[st * 3 + 2] = (Math.random() - 0.5) * 320;
+      }
+      var starGeo = new THREE.BufferGeometry();
+      starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
+      var starMat = new THREE.PointsMaterial({ color: 0xfecdd3, size: 0.55, transparent: true, opacity: 0.75 });
+      scene.add(new THREE.Points(starGeo, starMat));
+
+      // Mouse Parallax
+      var targetX = 0;
+      var targetY = 0;
+      window.addEventListener('mousemove', function (e) {
+        targetX = (e.clientX / window.innerWidth - 0.5) * 2;
+        targetY = (e.clientY / window.innerHeight - 0.5) * 2;
+      });
+
+      window.addEventListener('resize', function () {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
+
+      var clock = new THREE.Clock();
+      function animate() {
+        requestAnimationFrame(animate);
+        var t = clock.getElapsedTime();
+
+        // Smooth camera glide over future city
+        var camAngle = t * 0.055 + targetX * 0.35;
+        var camRadius = 82;
+        camera.position.x = Math.sin(camAngle) * camRadius;
+        camera.position.z = Math.cos(camAngle) * camRadius;
+        camera.position.y = 26 - targetY * 6 + Math.sin(t * 0.4) * 1.5;
+        camera.lookAt(0, 18, 0);
+
+        // Rotate orbital rings
+        orbitalRing1.rotation.z = t * 0.45;
+        orbitalRing2.rotation.z = -t * 0.35;
+        crownOrb.scale.setScalar(1 + Math.sin(t * 2.2) * 0.06);
+
+        // Update flying traffic
+        for (var i = 0; i < flyers.length; i++) {
+          var fl = flyers[i];
+          var a = fl.phase + t * fl.speed;
+          fl.mesh.position.set(
+            Math.cos(a) * fl.r,
+            fl.y + Math.sin(t * 1.5 + fl.phase) * 0.8,
+            Math.sin(a) * fl.r
+          );
+        }
+
+        renderer.render(scene, camera);
+      }
+      animate();
+    })();
+  </script>
 </body>
 </html>
