@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <script>(function(){try{localStorage.setItem('kyanos_theme_mode','erythros');document.documentElement.setAttribute('data-theme','erythros');}catch(e){}})();</script>
-  <title>ERYTHROS — 키아노스의 미래 세계 | The Future Realm</title>
-  <meta name="description" content="에리트로스(Erythros) — 키아노스의 이상이 환상적인 미래 문명과 도시로 열리는 신세계" />
-  <meta name="theme-color" content="#12050a" />
+  <title>ERYTHROS — 2050 여명의 창공 | The Future Realm of Kyanos</title>
+  <meta name="description" content="에리트로스(Erythros) — 에어리 블루와 진주빛 여명 위에 피어나는 2050년 키아노스의 미래 신세계" />
+  <meta name="theme-color" content="#e0f2fe" />
   <link rel="icon" type="image/x-icon" href="favicon.ico" />
   <link rel="icon" type="image/png" href="favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -14,13 +14,13 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800;900&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --crimson: #e11d48;
-      --gold: #f59e0b;
-      --gold-light: #fde68a;
-      --text-main: #f8fafc;
-      --text-sub: #cbd5e1;
-      --glass: rgba(18, 6, 12, 0.62);
-      --glass-border: rgba(245, 158, 11, 0.28);
+      --navy: #0f172a;
+      --navy-soft: #334155;
+      --rose-gold: #e11d48;
+      --gold: #d97706;
+      --gold-bright: #f59e0b;
+      --glass-white: rgba(255, 255, 255, 0.72);
+      --glass-border: rgba(15, 23, 42, 0.12);
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -29,13 +29,30 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background: #0a0307;
-      color: var(--text-main);
+      background: linear-gradient(
+        180deg,
+        #cfe8fc 0%,
+        #e4f2fe 34%,
+        #f8fafc 64%,
+        #fff1f2 86%,
+        #fef3c7 100%
+      );
+      color: var(--navy);
       font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
       user-select: none;
     }
 
-    /* Fullscreen 3D Future Megacity Canvas */
+    /* Soft Dawn Sun Halo behind the city */
+    .dawn-halo {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 50% 48%, rgba(254, 243, 199, 0.85) 0%, rgba(255, 228, 230, 0.42) 28%, rgba(224, 242, 254, 0) 62%);
+    }
+
+    /* Fullscreen 3D Future City Canvas */
     #future-city-canvas {
       position: fixed;
       inset: 0;
@@ -45,18 +62,7 @@
       display: block;
     }
 
-    /* Subtle Horizon Vignette for Readability */
-    .sky-vignette {
-      position: fixed;
-      inset: 0;
-      z-index: 2;
-      pointer-events: none;
-      background:
-        radial-gradient(circle at 50% 42%, rgba(225, 29, 72, 0.12) 0%, rgba(10, 3, 7, 0.25) 58%, rgba(6, 2, 5, 0.82) 100%),
-        linear-gradient(180deg, rgba(8, 2, 6, 0.55) 0%, transparent 28%, transparent 68%, rgba(8, 2, 6, 0.88) 100%);
-    }
-
-    /* Top Bar */
+    /* Top HUD */
     .hud-top {
       position: fixed;
       top: 0;
@@ -81,19 +87,20 @@
       gap: 12px;
       padding: 8px 18px;
       border-radius: 999px;
-      background: var(--glass);
+      background: var(--glass-white);
       border: 1px solid var(--glass-border);
-      backdrop-filter: blur(12px);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
       text-decoration: none;
-      color: var(--text-main);
+      color: var(--navy);
     }
 
     .realm-orb {
       width: 10px;
       height: 10px;
       border-radius: 50%;
-      background: var(--crimson);
-      box-shadow: 0 0 12px var(--crimson), 0 0 22px var(--gold);
+      background: linear-gradient(135deg, #f59e0b, #e11d48);
+      box-shadow: 0 0 10px rgba(225, 29, 72, 0.45);
     }
 
     .realm-chip-title {
@@ -101,13 +108,13 @@
       font-size: 0.92rem;
       font-weight: 800;
       letter-spacing: 0.2em;
-      color: var(--gold-light);
+      color: var(--navy);
     }
 
     .realm-chip-sub {
       font-size: 0.72rem;
-      color: var(--text-sub);
-      border-left: 1px solid rgba(255, 255, 255, 0.18);
+      color: var(--navy-soft);
+      border-left: 1px solid rgba(15, 23, 42, 0.16);
       padding-left: 10px;
     }
 
@@ -123,76 +130,82 @@
       gap: 8px;
       padding: 8px 16px;
       border-radius: 999px;
-      background: var(--glass);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      color: var(--text-main);
+      background: var(--glass-white);
+      border: 1px solid var(--glass-border);
+      color: var(--navy);
       font-size: 0.8rem;
-      font-weight: 500;
+      font-weight: 600;
       text-decoration: none;
       cursor: pointer;
-      backdrop-filter: blur(12px);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.07);
       transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
     }
 
     .hud-btn:hover {
-      border-color: var(--gold-light);
-      background: rgba(136, 19, 55, 0.55);
+      border-color: var(--gold);
+      background: rgba(255, 255, 255, 0.92);
       transform: translateY(-1px);
     }
 
     .hud-btn.primary {
-      border-color: var(--glass-border);
-      color: var(--gold-light);
+      background: rgba(15, 23, 42, 0.88);
+      color: #f8fafc;
+      border-color: rgba(15, 23, 42, 0.9);
     }
 
-    /* Upper-Center Title Overlay (leaves center cityscape clear) */
+    .hud-btn.primary:hover {
+      background: #1e293b;
+      border-color: var(--gold-bright);
+    }
+
+    /* Upper-Center Title Overlay */
     .hero-horizon {
       position: fixed;
-      top: 12vh;
+      top: 11vh;
       left: 50%;
       transform: translateX(-50%);
       z-index: 15;
       text-align: center;
       pointer-events: none;
       width: min(92vw, 760px);
-      transition: opacity 0.4s ease, transform 0.4s ease;
+      transition: opacity 0.4s ease;
     }
 
     body.cinema-mode .hero-horizon,
     body.cinema-mode .district-dock {
-      opacity: 0.08;
+      opacity: 0.06;
       pointer-events: none;
     }
 
     .horizon-eyebrow {
       font-family: 'Cinzel', serif;
-      font-size: 0.75rem;
-      letter-spacing: 0.36em;
-      color: var(--gold-light);
-      margin-bottom: 8px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.34em;
+      color: var(--gold);
+      margin-bottom: 6px;
       text-transform: uppercase;
     }
 
     .horizon-title {
       font-family: 'Cinzel', serif;
-      font-size: clamp(2.2rem, 5.2vw, 4rem);
+      font-size: clamp(2.2rem, 5vw, 3.9rem);
       font-weight: 900;
       letter-spacing: 0.22em;
       text-indent: 0.22em;
       line-height: 1.1;
-      background: linear-gradient(180deg, #ffffff 0%, #fde68a 52%, #f59e0b 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 6px 24px rgba(225, 29, 72, 0.5));
+      color: var(--navy);
+      text-shadow: 0 2px 18px rgba(255, 255, 255, 0.9);
     }
 
     .horizon-sub {
-      margin-top: 10px;
-      font-size: clamp(0.88rem, 1.4vw, 1.02rem);
-      font-weight: 300;
-      letter-spacing: 0.12em;
-      color: rgba(248, 250, 252, 0.86);
-      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
+      margin-top: 8px;
+      font-size: clamp(0.88rem, 1.35vw, 1.02rem);
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      color: var(--navy-soft);
+      text-shadow: 0 1px 12px rgba(255, 255, 255, 0.95);
     }
 
     /* Bottom Future District Dock */
@@ -203,12 +216,12 @@
       transform: translateX(-50%);
       z-index: 20;
       width: min(94vw, 1140px);
-      background: rgba(16, 5, 10, 0.74);
-      border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.76);
+      border: 1px solid rgba(255, 255, 255, 0.9);
       border-radius: 18px;
       padding: 14px 18px;
-      backdrop-filter: blur(16px);
-      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 18px 45px rgba(15, 23, 42, 0.12);
       transition: opacity 0.4s ease;
     }
 
@@ -218,18 +231,20 @@
       justify-content: space-between;
       margin-bottom: 10px;
       padding-bottom: 8px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      border-bottom: 1px solid rgba(15, 23, 42, 0.08);
       font-size: 0.72rem;
       letter-spacing: 0.16em;
-      color: var(--gold-light);
+      color: var(--gold);
       font-family: 'Cinzel', serif;
+      font-weight: 700;
     }
 
     .dock-hint {
       font-family: 'Noto Sans KR', sans-serif;
       letter-spacing: 0.02em;
-      color: var(--text-sub);
+      color: var(--navy-soft);
       font-size: 0.74rem;
+      font-weight: 400;
     }
 
     .district-grid {
@@ -244,30 +259,32 @@
       gap: 4px;
       padding: 10px 12px;
       border-radius: 10px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid rgba(15, 23, 42, 0.08);
       text-decoration: none;
-      color: var(--text-main);
-      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+      color: var(--navy);
+      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
     }
 
     .district-link:hover {
-      border-color: var(--gold);
-      background: rgba(225, 29, 72, 0.22);
+      border-color: var(--gold-bright);
+      background: #ffffff;
+      box-shadow: 0 8px 20px rgba(217, 119, 6, 0.14);
       transform: translateY(-2px);
     }
 
     .district-code {
       font-family: 'Cinzel', serif;
       font-size: 0.65rem;
+      font-weight: 700;
       letter-spacing: 0.14em;
-      color: #fda4af;
+      color: var(--rose-gold);
     }
 
     .district-name {
       font-size: 0.84rem;
-      font-weight: 600;
-      color: #fff;
+      font-weight: 700;
+      color: var(--navy);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -275,7 +292,7 @@
 
     .district-desc {
       font-size: 0.7rem;
-      color: var(--text-sub);
+      color: var(--navy-soft);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -288,41 +305,31 @@
     }
 
     @media (max-width: 640px) {
-      .hud-top {
-        padding: 14px 16px;
-      }
-      .realm-chip-sub {
-        display: none;
-      }
-      .hero-horizon {
-        top: 10vh;
-      }
-      .district-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .dock-hint {
-        display: none;
-      }
+      .hud-top { padding: 14px 16px; }
+      .realm-chip-sub { display: none; }
+      .hero-horizon { top: 9vh; }
+      .district-grid { grid-template-columns: repeat(2, 1fr); }
+      .dock-hint { display: none; }
     }
   </style>
 </head>
 <body>
-  <canvas id="future-city-canvas" aria-label="키아노스 미래 메가시티 3D 파노라마"></canvas>
-  <div class="sky-vignette" aria-hidden="true"></div>
+  <div class="dawn-halo" aria-hidden="true"></div>
+  <canvas id="future-city-canvas" aria-label="2050 여명의 창공 키아노스 미래 도시"></canvas>
 
   <!-- Top HUD -->
   <header class="hud-top">
     <a href="erythros.html" class="realm-chip">
       <span class="realm-orb" aria-hidden="true"></span>
       <span class="realm-chip-title">ERYTHROS</span>
-      <span class="realm-chip-sub">키아노스 미래 신세계</span>
+      <span class="realm-chip-sub">2050 여명의 창공</span>
     </a>
 
     <div class="hud-actions">
       <button type="button" class="hud-btn" id="cinemaToggleBtn" title="UI를 흐리게 하고 미래 도시 경관만 감상합니다">
         <span>도시 경관 감상</span>
       </button>
-      <a href="index.html" class="hud-btn primary" id="returnKyanosBtn" title="키아노스 본영(가상·사유 세계)으로 복귀">
+      <a href="index.html" class="hud-btn primary" id="returnKyanosBtn" title="키아노스 본영으로 복귀">
         <span>&larr; KYANOS 본영</span>
       </a>
     </div>
@@ -330,16 +337,16 @@
 
   <!-- Horizon Title -->
   <section class="hero-horizon" aria-labelledby="future-title">
-    <div class="horizon-eyebrow">THE FUTURE REALM OF KYANOS</div>
+    <div class="horizon-eyebrow">RADIANT DAWN HORIZON // 2050</div>
     <h1 class="horizon-title" id="future-title">ERYTHROS</h1>
-    <p class="horizon-sub">키아노스의 사유가 빛과 건축, 초지능 문명으로 피어나는 미래의 신세계</p>
+    <p class="horizon-sub">에어리 블루와 진주빛 여명 위에 피어나는 2050년 상상의 미래 문명</p>
   </section>
 
   <!-- Bottom Future District Dock -->
   <nav class="district-dock" aria-label="에리트로스 미래 세계 구역 이동">
     <div class="dock-header">
       <span>ERYTHROS FUTURE DISTRICTS</span>
-      <span class="dock-hint">마우스를 움직여 미래 도시 상공을 조망할 수 있습니다</span>
+      <span class="dock-hint">마우스를 움직여 여명의 창공 도시를 조망할 수 있습니다</span>
     </div>
     <div class="district-grid">
       <a href="gov_economy.html" target="_blank" rel="noopener noreferrer" class="district-link">
@@ -380,7 +387,6 @@
     (function () {
       'use strict';
 
-      // Return to Kyanos cleanly updates mode
       var returnBtn = document.getElementById('returnKyanosBtn');
       if (returnBtn) {
         returnBtn.addEventListener('click', function () {
@@ -388,7 +394,6 @@
         });
       }
 
-      // Cinema / Scenic view toggle
       var cinemaBtn = document.getElementById('cinemaToggleBtn');
       if (cinemaBtn) {
         cinemaBtn.addEventListener('click', function () {
@@ -397,111 +402,115 @@
         });
       }
 
-      // Procedural 3D Future Megacity of Kyanos (Three.js)
       if (!window.THREE) return;
 
       var canvas = document.getElementById('future-city-canvas');
-      var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, powerPreference: 'high-performance' });
+      var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       renderer.setSize(window.innerWidth, window.innerHeight);
-      renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.15;
+      renderer.setClearColor(0x000000, 0);
 
       var scene = new THREE.Scene();
-      scene.background = new THREE.Color(0x0b0308);
-      scene.fog = new THREE.FogExp2(0x16050d, 0.0085);
+      scene.fog = new THREE.FogExp2(0xf1f5f9, 0.0062);
 
-      var camera = new THREE.PerspectiveCamera(52, window.innerWidth / window.innerHeight, 0.5, 420);
+      var camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.5, 420);
       camera.position.set(0, 26, 86);
 
-      // Lighting: Warm crimson horizon + golden core + cool rim light
-      var ambient = new THREE.AmbientLight(0x3a1426, 1.3);
-      scene.add(ambient);
+      // Luminous Dawn Lighting
+      var hemiLight = new THREE.HemisphereLight(0xe0f2fe, 0xfef3c7, 1.35);
+      scene.add(hemiLight);
 
-      var coreLight = new THREE.PointLight(0xff4d6d, 4.5, 160);
-      coreLight.position.set(0, 38, 0);
-      scene.add(coreLight);
-
-      var sunLight = new THREE.DirectionalLight(0xfbbf24, 2.2);
-      sunLight.position.set(-40, 60, -60);
+      var sunLight = new THREE.DirectionalLight(0xfffbeb, 1.75);
+      sunLight.position.set(45, 75, 40);
       scene.add(sunLight);
 
-      var rimLight = new THREE.DirectionalLight(0xf43f5e, 1.5);
-      rimLight.position.set(50, 25, 45);
-      scene.add(rimLight);
+      var dawnRimLight = new THREE.DirectionalLight(0xfda4af, 0.95);
+      dawnRimLight.position.set(-55, 30, -50);
+      scene.add(dawnRimLight);
 
-      // Ground Energy Grid
-      var gridHelper = new THREE.GridHelper(320, 80, 0x9f1239, 0x2c0b19);
-      gridHelper.position.y = 0;
+      var coreLight = new THREE.PointLight(0xfbbf24, 1.8, 160);
+      coreLight.position.set(0, 42, 0);
+      scene.add(coreLight);
+
+      // Pearl Mirror Ground & Sky Grid
+      var gridHelper = new THREE.GridHelper(340, 84, 0x93c5fd, 0xdbeafe);
+      gridHelper.position.y = 0.02;
       scene.add(gridHelper);
 
-      // Reflective Dark Obsidian Plane
-      var groundGeo = new THREE.PlaneGeometry(360, 360);
+      var groundGeo = new THREE.PlaneGeometry(380, 380);
       var groundMat = new THREE.MeshStandardMaterial({
-        color: 0x090206,
-        roughness: 0.25,
-        metalness: 0.85
+        color: 0xf8fafc,
+        roughness: 0.18,
+        metalness: 0.25,
+        transparent: true,
+        opacity: 0.72
       });
       var ground = new THREE.Mesh(groundGeo, groundMat);
       ground.rotation.x = -Math.PI / 2;
-      ground.position.y = -0.05;
+      ground.position.y = 0;
       scene.add(ground);
 
-      // Central Landmark: The Solar Spire of Erythros
+      // Central Landmark: The Radiant Dawn Spire
       var spireGroup = new THREE.Group();
-      var spireMat = new THREE.MeshStandardMaterial({
-        color: 0x1b0b14,
-        metalness: 0.9,
-        roughness: 0.18
+      var pearlMat = new THREE.MeshStandardMaterial({
+        color: 0xffffff,
+        metalness: 0.22,
+        roughness: 0.14
       });
-      var goldWireMat = new THREE.MeshBasicMaterial({
-        color: 0xfbbf24,
-        transparent: true,
-        opacity: 0.82
-      });
-      var crimsonGlowMat = new THREE.MeshBasicMaterial({
-        color: 0xf43f5e,
+      var crystalMat = new THREE.MeshStandardMaterial({
+        color: 0xe0f2fe,
+        metalness: 0.45,
+        roughness: 0.1,
         transparent: true,
         opacity: 0.88
       });
+      var goldTrimMat = new THREE.MeshBasicMaterial({
+        color: 0xf59e0b,
+        transparent: true,
+        opacity: 0.9
+      });
+      var roseGoldMat = new THREE.MeshBasicMaterial({
+        color: 0xf43f5e,
+        transparent: true,
+        opacity: 0.78
+      });
 
-      // Twisted Central Core
       for (var s = 0; s < 14; s++) {
         var radius = 5.2 - s * 0.28;
         var segGeo = new THREE.CylinderGeometry(radius * 0.92, radius, 4.2, 6);
-        var segMesh = new THREE.Mesh(segGeo, spireMat);
+        var segMesh = new THREE.Mesh(segGeo, s % 2 === 0 ? pearlMat : crystalMat);
         segMesh.position.y = 2.1 + s * 3.9;
         segMesh.rotation.y = s * 0.14;
         spireGroup.add(segMesh);
 
         if (s % 2 === 0) {
-          var ringGeo = new THREE.TorusGeometry(radius + 0.35, 0.08, 8, 36);
-          var ringMesh = new THREE.Mesh(ringGeo, goldWireMat);
+          var ringGeo = new THREE.TorusGeometry(radius + 0.35, 0.09, 8, 36);
+          var ringMesh = new THREE.Mesh(ringGeo, goldTrimMat);
           ringMesh.rotation.x = Math.PI / 2;
           ringMesh.position.y = 2.1 + s * 3.9;
           spireGroup.add(ringMesh);
         }
       }
 
-      // Floating Solar Sphere & Orbital Rings at Spire Crown
+      // Luminous Sun Core & Orbital Rings
       var crownOrb = new THREE.Mesh(
-        new THREE.SphereGeometry(2.8, 32, 32),
-        new THREE.MeshBasicMaterial({ color: 0xfde68a })
+        new THREE.SphereGeometry(2.9, 32, 32),
+        new THREE.MeshBasicMaterial({ color: 0xfef08a })
       );
       crownOrb.position.y = 62;
       spireGroup.add(crownOrb);
 
       var orbitalRing1 = new THREE.Mesh(
-        new THREE.TorusGeometry(9.5, 0.14, 12, 64),
-        crimsonGlowMat
+        new THREE.TorusGeometry(9.8, 0.15, 12, 64),
+        roseGoldMat
       );
       orbitalRing1.position.y = 62;
       orbitalRing1.rotation.x = Math.PI / 3;
       spireGroup.add(orbitalRing1);
 
       var orbitalRing2 = new THREE.Mesh(
-        new THREE.TorusGeometry(12.5, 0.1, 12, 64),
-        goldWireMat
+        new THREE.TorusGeometry(13.0, 0.11, 12, 64),
+        goldTrimMat
       );
       orbitalRing2.position.y = 62;
       orbitalRing2.rotation.y = Math.PI / 4;
@@ -510,14 +519,19 @@
 
       scene.add(spireGroup);
 
-      // Procedural Megacity Towers & Skybridges
+      // Procedural Pearl & Crystal Future Towers
       var cityGroup = new THREE.Group();
-      var towerMat = new THREE.MeshStandardMaterial({
-        color: 0x140810,
-        metalness: 0.82,
-        roughness: 0.24
+      var towerMatLight = new THREE.MeshStandardMaterial({
+        color: 0xffffff,
+        metalness: 0.18,
+        roughness: 0.18
       });
-      var trimColors = [0xf43f5e, 0xfbbf24, 0xfb7185, 0x38bdf8];
+      var towerMatGlass = new THREE.MeshStandardMaterial({
+        color: 0xdbeafe,
+        metalness: 0.38,
+        roughness: 0.12
+      });
+      var accentColors = [0xf59e0b, 0x0ea5e9, 0xf43f5e, 0x38bdf8];
 
       function pseudoRand(seed) {
         var x = Math.sin(seed) * 10000;
@@ -530,7 +544,7 @@
         var dist = 16 + pseudoRand(i * 2.91) * 92;
         var x = Math.cos(angle) * dist;
         var z = Math.sin(angle) * dist;
-        if (Math.abs(x) < 11 && z > 10 && z < 75) continue; // Keep front avenue open
+        if (Math.abs(x) < 11 && z > 10 && z < 75) continue;
 
         var w = 2.2 + pseudoRand(i * 3.13) * 4.5;
         var d = 2.2 + pseudoRand(i * 4.71) * 4.5;
@@ -538,20 +552,19 @@
         if (h < 5) h = 5;
 
         var bGeo = new THREE.BoxGeometry(w, h, d);
-        var bMesh = new THREE.Mesh(bGeo, towerMat);
+        var bMesh = new THREE.Mesh(bGeo, i % 2 === 0 ? towerMatLight : towerMatGlass);
         bMesh.position.set(x, h / 2, z);
         cityGroup.add(bMesh);
 
-        // Glowing Crown / Vertical Light Strip
-        var trimColor = trimColors[i % trimColors.length];
-        var stripGeo = new THREE.BoxGeometry(w + 0.08, 0.26, d + 0.08);
-        var stripMat = new THREE.MeshBasicMaterial({ color: trimColor, transparent: true, opacity: 0.85 });
+        var accent = accentColors[i % accentColors.length];
+        var stripGeo = new THREE.BoxGeometry(w + 0.08, 0.28, d + 0.08);
+        var stripMat = new THREE.MeshBasicMaterial({ color: accent, transparent: true, opacity: 0.82 });
         var stripMesh = new THREE.Mesh(stripGeo, stripMat);
-        stripMesh.position.set(x, h - 0.3, z);
+        stripMesh.position.set(x, h - 0.25, z);
         cityGroup.add(stripMesh);
 
         if (h > 18) {
-          var vLineGeo = new THREE.BoxGeometry(0.12, h * 0.86, 0.12);
+          var vLineGeo = new THREE.BoxGeometry(0.11, h * 0.86, 0.11);
           var vLine = new THREE.Mesh(vLineGeo, stripMat);
           vLine.position.set(x + w * 0.5, h * 0.45, z + d * 0.5);
           cityGroup.add(vLine);
@@ -559,7 +572,7 @@
         }
       }
 
-      // Elevated Skybridges connecting tall towers
+      // Golden Skybridges
       for (var b = 0; b < towerPositions.length - 1; b += 3) {
         var p1 = towerPositions[b];
         var p2 = towerPositions[b + 1];
@@ -568,8 +581,8 @@
         var span = Math.sqrt(dx * dx + dz * dz);
         if (span > 10 && span < 38) {
           var bridgeY = Math.min(p1.y, p2.y) * 0.72;
-          var brGeo = new THREE.BoxGeometry(0.7, 0.5, span);
-          var brMesh = new THREE.Mesh(brGeo, goldWireMat);
+          var brGeo = new THREE.BoxGeometry(0.7, 0.45, span);
+          var brMesh = new THREE.Mesh(brGeo, goldTrimMat);
           brMesh.position.set((p1.x + p2.x) / 2, bridgeY, (p1.z + p2.z) / 2);
           brMesh.lookAt(p2.x, bridgeY, p2.z);
           cityGroup.add(brMesh);
@@ -578,33 +591,32 @@
 
       scene.add(cityGroup);
 
-      // Autonomous Flying Vehicles / Sky-Train Light Streams
+      // Luminous Sky Flyers
       var flyers = [];
-      var flyerGeo = new THREE.SphereGeometry(0.24, 8, 8);
+      var flyerGeo = new THREE.SphereGeometry(0.26, 8, 8);
       for (var f = 0; f < 85; f++) {
-        var isGold = f % 3 === 0;
-        var fMat = new THREE.MeshBasicMaterial({ color: isGold ? 0xfde68a : 0xfb7185 });
+        var fColor = f % 3 === 0 ? 0xf59e0b : (f % 3 === 1 ? 0x0284c7 : 0xf43f5e);
+        var fMat = new THREE.MeshBasicMaterial({ color: fColor });
         var fMesh = new THREE.Mesh(flyerGeo, fMat);
         var orbitR = 14 + (f % 15) * 5.2;
         var orbitY = 8 + (f % 9) * 4.8;
         var speed = (0.12 + (f % 7) * 0.04) * (f % 2 === 0 ? 1 : -1);
-        var phase = f * 0.7;
         scene.add(fMesh);
-        flyers.push({ mesh: fMesh, r: orbitR, y: orbitY, speed: speed, phase: phase });
+        flyers.push({ mesh: fMesh, r: orbitR, y: orbitY, speed: speed, phase: f * 0.7 });
       }
 
-      // Starfield / Atmospheric Embers
-      var starCount = 900;
-      var starPos = new Float32Array(starCount * 3);
-      for (var st = 0; st < starCount; st++) {
-        starPos[st * 3] = (Math.random() - 0.5) * 320;
-        starPos[st * 3 + 1] = 15 + Math.random() * 140;
-        starPos[st * 3 + 2] = (Math.random() - 0.5) * 320;
+      // Floating Light Motes in Dawn Sky
+      var moteCount = 650;
+      var motePos = new Float32Array(moteCount * 3);
+      for (var m = 0; m < moteCount; m++) {
+        motePos[m * 3] = (Math.random() - 0.5) * 300;
+        motePos[m * 3 + 1] = 10 + Math.random() * 120;
+        motePos[m * 3 + 2] = (Math.random() - 0.5) * 300;
       }
-      var starGeo = new THREE.BufferGeometry();
-      starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
-      var starMat = new THREE.PointsMaterial({ color: 0xfecdd3, size: 0.55, transparent: true, opacity: 0.75 });
-      scene.add(new THREE.Points(starGeo, starMat));
+      var moteGeo = new THREE.BufferGeometry();
+      moteGeo.setAttribute('position', new THREE.BufferAttribute(motePos, 3));
+      var moteMat = new THREE.PointsMaterial({ color: 0xffffff, size: 0.7, transparent: true, opacity: 0.85 });
+      scene.add(new THREE.Points(moteGeo, moteMat));
 
       // Mouse Parallax
       var targetX = 0;
@@ -625,7 +637,6 @@
         requestAnimationFrame(animate);
         var t = clock.getElapsedTime();
 
-        // Smooth camera glide over future city
         var camAngle = t * 0.055 + targetX * 0.35;
         var camRadius = 82;
         camera.position.x = Math.sin(camAngle) * camRadius;
@@ -633,12 +644,10 @@
         camera.position.y = 26 - targetY * 6 + Math.sin(t * 0.4) * 1.5;
         camera.lookAt(0, 18, 0);
 
-        // Rotate orbital rings
         orbitalRing1.rotation.z = t * 0.45;
         orbitalRing2.rotation.z = -t * 0.35;
         crownOrb.scale.setScalar(1 + Math.sin(t * 2.2) * 0.06);
 
-        // Update flying traffic
         for (var i = 0; i < flyers.length; i++) {
           var fl = flyers[i];
           var a = fl.phase + t * fl.speed;
