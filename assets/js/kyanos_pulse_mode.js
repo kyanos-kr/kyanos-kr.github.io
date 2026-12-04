@@ -77,7 +77,8 @@
       toast.className = 'kyanos-pulse-toast mode-erythros';
       toast.innerHTML =
         '<strong>ERYTHROS PULSE ACTIVE</strong>' +
-        '태양의 결단과 역동적 실행 모드로 전환되었습니다.';
+        '태양의 결단과 역동적 실행 모드로 전환되었습니다.' +
+        '<div style="margin-top:8px;"><a href="erythros.html" style="display:inline-block;padding:4px 10px;border:1px solid rgba(255,255,255,0.35);color:#fff;font-size:12px;text-decoration:none;border-radius:3px;">현실 작전실 입장 &rarr;</a></div>';
     } else {
       toast.className = 'kyanos-pulse-toast mode-kyanos';
       toast.innerHTML =
@@ -92,7 +93,7 @@
     if (toastTimer) clearTimeout(toastTimer);
     toastTimer = setTimeout(function () {
       toast.classList.remove('visible');
-    }, 2600);
+    }, mode === 'erythros' ? 4800 : 2600);
   }
 
   function syncControls(mode) {

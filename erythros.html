@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="erythros">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0d0b0d" />
+  <title>ERYTHROS — 현실세계 작전·실행 본부 | 키아노스 양대 축</title>
+  <meta name="description" content="사유는 키아노스(가상)에서 깊어지고, 실행과 자산은 에리트로스(현실)에서 완결된다. 5대 전략 산업 관제 및 7대 생존 프로젝트 실전 본부." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-base: #0d0b0d;
+      --bg-surface: #151216;
+      --bg-elevated: #1c181d;
+      --text-primary: #f2efe9;
+      --text-secondary: #a8a29e;
+      --text-muted: #706a67;
+      --accent: #d93848;
+      --accent-dim: rgba(217, 56, 72, 0.14);
+      --accent-border: rgba(217, 56, 72, 0.38);
+      --line-subtle: rgba(242, 239, 233, 0.08);
+      --line-strong: rgba(242, 239, 233, 0.18);
+      --ok: #4ade80;
+      --warn: #f59e0b;
+      --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --sans: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Top Operational Bar */
+    .ops-bar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(13, 11, 13, 0.94);
+      border-bottom: 1px solid var(--line-subtle);
+      backdrop-filter: blur(8px);
+    }
+
+    .ops-bar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: var(--text-primary);
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-secondary);
+      border-left: 1px solid var(--line-strong);
+      padding-left: 12px;
+    }
+
+    .ops-nav {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .clock-readout {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--text-secondary);
+      letter-spacing: 0.04em;
+    }
+
+    .world-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border: 1px solid var(--line-strong);
+      background: var(--bg-surface);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      color: var(--text-primary);
+      transition: border-color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .world-switch:hover {
+      border-color: var(--text-primary);
+      background: var(--bg-elevated);
+    }
+
+    /* Container */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 40px 24px 88px;
+    }
+
+    /* Hero / Above the Fold: Single Focal Point */
+    .hero-block {
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--line-subtle);
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 32px;
+      align-items: end;
+    }
+
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(26px, 3.4vw, 38px);
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-lead {
+      margin: 0;
+      font-size: 15px;
+      color: var(--text-secondary);
+      max-width: 620px;
+    }
+
+    .duality-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--line-subtle);
+      border-left: 3px solid var(--accent);
+      padding: 18px 20px;
+    }
+
+    .duality-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding: 6px 0;
+      font-size: 13px;
+    }
+
+    .duality-row + .duality-row {
+      border-top: 1px solid var(--line-subtle);
+    }
+
+    .duality-label {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+
+    .duality-val {
+      color: var(--text-primary);
+      font-weight: 500;
+      text-align: right;
+    }
+
+    /* Telemetry Strip */
+    .telemetry-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-bottom: 1px solid var(--line-subtle);
+    }
+
+    .telemetry-cell {
+      padding: 20px 18px;
+      border-right: 1px solid var(--line-subtle);
+    }
+
+    .telemetry-cell:last-child {
+      border-right: none;
+    }
+
+    .telemetry-k {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+    }
+
+    .telemetry-v {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .telemetry-note {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    /* Section Headings */
+    .section {
+      margin-top: 52px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line-strong);
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .section-meta {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+    }
+
+    /* 5 Strategic Industries Table */
+    .radar-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line-subtle);
+      background: var(--bg-surface);
+    }
+
+    table.radar-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 14px;
+    }
+
+    table.radar-table th {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--line-strong);
+      background: var(--bg-elevated);
+    }
+
+    table.radar-table td {
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--line-subtle);
+      vertical-align: top;
+    }
+
+    table.radar-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    table.radar-table tr:hover td {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .sector-name {
+      font-weight: 600;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    .sector-code {
+      display: block;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--accent);
+      margin-top: 2px;
+    }
+
+    .action-link {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--text-primary);
+      padding: 5px 10px;
+      border: 1px solid var(--line-strong);
+      white-space: nowrap;
+      transition: border-color 0.16s ease, color 0.16s ease;
+    }
+
+    .action-link:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Asymmetric 2-Column Operations Layout */
+    .ops-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    /* 7 Survival Projects Checklist */
+    .survival-list {
+      border: 1px solid var(--line-subtle);
+      background: var(--bg-surface);
+    }
+
+    .survival-item {
+      display: grid;
+      grid-template-columns: 36px 1fr auto;
+      gap: 14px;
+      align-items: start;
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--line-subtle);
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .survival-item:last-child {
+      border-bottom: none;
+    }
+
+    .survival-item:hover {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .survival-check {
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      margin-top: 3px;
+      border: 1px solid var(--line-strong);
+      background: var(--bg-base);
+      cursor: pointer;
+      position: relative;
+    }
+
+    .survival-check:checked {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .survival-check:checked::after {
+      content: '';
+      position: absolute;
+      left: 5px;
+      top: 2px;
+      width: 5px;
+      height: 9px;
+      border: solid #fff;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+    }
+
+    .survival-title {
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--text-primary);
+    }
+
+    .survival-item.is-done .survival-title {
+      color: var(--text-secondary);
+    }
+
+    .survival-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-top: 3px;
+    }
+
+    .survival-tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      padding-top: 2px;
+      white-space: nowrap;
+    }
+
+    /* Right Column: Execution Engines & Megacity Doctrine */
+    .engine-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .panel {
+      border: 1px solid var(--line-subtle);
+      background: var(--bg-surface);
+      padding: 20px;
+    }
+
+    .panel-label {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .panel h3 {
+      margin: 0 0 8px;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .panel p {
+      margin: 0 0 14px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .link-list {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--line-subtle);
+    }
+
+    .link-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line-subtle);
+      font-size: 13px;
+      transition: color 0.15s ease;
+    }
+
+    .link-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .link-row:hover {
+      color: var(--accent);
+    }
+
+    .link-row span.arrow {
+      font-family: var(--mono);
+      color: var(--text-muted);
+    }
+
+    .doctrine-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .doctrine-list li + li {
+      margin-top: 8px;
+    }
+
+    .doctrine-list strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    /* Footer */
+    .ops-footer {
+      margin-top: 64px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line-subtle);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 960px) {
+      .hero-block,
+      .ops-grid {
+        grid-template-columns: 1fr;
+      }
+      .telemetry-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .telemetry-cell:nth-child(2) {
+        border-right: none;
+      }
+      .telemetry-cell:nth-child(1),
+      .telemetry-cell:nth-child(2) {
+        border-bottom: 1px solid var(--line-subtle);
+      }
+    }
+
+    @media (max-width: 560px) {
+      .telemetry-strip {
+        grid-template-columns: 1fr;
+      }
+      .telemetry-cell {
+        border-right: none;
+        border-bottom: 1px solid var(--line-subtle);
+      }
+      .telemetry-cell:last-child {
+        border-bottom: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="ops-bar">
+    <div class="ops-bar-inner">
+      <div class="brand-lockup">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span class="brand-title">ERYTHROS</span>
+        <span class="brand-sub">현실세계 작전·실행 본부</span>
+      </div>
+      <nav class="ops-nav" aria-label="세계 전환 및 시간 계측">
+        <span class="clock-readout" id="kstClock">KST --:--:--</span>
+        <a href="index.html" class="world-switch" title="키아노스 가상·사유 본영으로 복귀">
+          <span>KYANOS 본영으로 복귀</span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero: Single Focal Point -->
+    <section class="hero-block" aria-labelledby="erythros-heading">
+      <div>
+        <div class="eyebrow">REALITY OPERATIONS COCKPIT // DUAL-HORIZON</div>
+        <h1 id="erythros-heading">사유는 키아노스에서, 실행은 에리트로스에서</h1>
+        <p class="hero-lead">
+          기존 키아노스가 철학·문학·헌정 질서를 보존하는 가상세계의 성채라면,
+          에리트로스는 오늘의 실물 산업을 관제하고 수익·소프트웨어·자산을 실제로 가동하는 현실세계의 작전 본부입니다.
+        </p>
+      </div>
+      <aside class="duality-box" aria-label="양대 축 역할 구분">
+        <div class="duality-row">
+          <span class="duality-label">KYANOS (가상)</span>
+          <span class="duality-val">사유 · 문학 · 사초 · 디지털 트윈</span>
+        </div>
+        <div class="duality-row">
+          <span class="duality-label">ERYTHROS (현실)</span>
+          <span class="duality-val">5대 산업 관제 · 생존 · 수익 실행</span>
+        </div>
+        <div class="duality-row">
+          <span class="duality-label">SECURITY</span>
+          <span class="duality-val">금융정보망 에어갭 헌법 준수</span>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Telemetry Strip -->
+    <section class="telemetry-strip" aria-label="운영 현황 요약">
+      <div class="telemetry-cell">
+        <div class="telemetry-k">STRATEGIC RADAR</div>
+        <div class="telemetry-v">5대 전략 산업</div>
+        <div class="telemetry-note">SI · 로봇 · 반도체 · EV · 2차전지</div>
+      </div>
+      <div class="telemetry-cell">
+        <div class="telemetry-k">SURVIVAL TRACK</div>
+        <div class="telemetry-v" id="survivalProgressText">0 / 7 점검</div>
+        <div class="telemetry-note">콘텐츠 &rarr; 시스템 &rarr; 자산 전환</div>
+      </div>
+      <div class="telemetry-cell">
+        <div class="telemetry-k">INTELLIGENCE</div>
+        <div class="telemetry-v" id="marketSnapStatus">대기 중</div>
+        <div class="telemetry-note">공개 시장 스냅샷 기준</div>
+      </div>
+      <div class="telemetry-cell">
+        <div class="telemetry-k">ARCHITECTURE</div>
+        <div class="telemetry-v">4계층 자산 국가</div>
+        <div class="telemetry-note">메가시티 복원력(Resilience) 기준</div>
+      </div>
+    </section>
+
+    <!-- Section 1: 5대 미래 전략 산업 현실 레이더 -->
+    <section class="section" aria-labelledby="radar-heading">
+      <div class="section-head">
+        <h2 class="section-title" id="radar-heading">1. 5대 미래 전략 산업 현실 레이더</h2>
+        <span class="section-meta">MEGACITY &amp; PHYSICAL AI INTERSECTION</span>
+      </div>
+      <div class="radar-table-wrap">
+        <table class="radar-table">
+          <thead>
+            <tr>
+              <th>산업 축</th>
+              <th>현실 관측 포인트 (메가시티·글로벌 동향)</th>
+              <th>에리트로스 대응 전략</th>
+              <th>연결 창구</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <span class="sector-name">초지능 (SI)</span>
+                <span class="sector-code">SEC-01 // AGENTIC</span>
+              </td>
+              <td>알리바바 다모 아카데미·슝안 디지털 트윈처럼 가상 연산이 현실 도시·물류를 직접 통제하는 단계로 진입</td>
+              <td>단발 프롬프트를 넘어 3단계 그래픽(Graph) 축적 및 에이전트 자동화 파이프라인 가동</td>
+              <td><a class="action-link" href="gov_science.html">과학·SI부 관제</a></td>
+            </tr>
+            <tr>
+              <td>
+                <span class="sector-name">로봇산업 (피지컬 AI)</span>
+                <span class="sector-code">SEC-02 // ROBOTICS</span>
+              </td>
+              <td>휴머노이드 양산, 물류 창고 AGV 군집 제어, 순찰·교통·무인 매장·소방·배송 드론의 일상 전면 침투</td>
+              <td>육체노동 대체 가속 구간에서 자동화 시스템을 설계·소유하는 3~4계층 포지션 선점</td>
+              <td><a class="action-link" href="ant_briefing_room/index.html">데일리 브리핑</a></td>
+            </tr>
+            <tr>
+              <td>
+                <span class="sector-name">반도체</span>
+                <span class="sector-code">SEC-03 // SILICON</span>
+              </td>
+              <td>난징 TSMC 자급형 단지 등 초순수·전력·연산 칩 공급망이 국가 패권 인프라로 고착화</td>
+              <td>AI 연산 수요와 파운드리·메모리 병목 지점을 주간 매크로 인텔리전스로 추적</td>
+              <td><a class="action-link" href="gov_economy.html">경제부 인텔리전스</a></td>
+            </tr>
+            <tr>
+              <td>
+                <span class="sector-name">전기자동차 (EV)</span>
+                <span class="sector-code">SEC-04 // MOBILITY</span>
+              </td>
+              <td>광저우 로보택시, 베이징 레벨4 무인 미니버스, BYD 윈바처럼 이동 수단이 자율주행 플랫폼으로 전환</td>
+              <td>자율주행 소프트웨어·센서·모빌리티 서비스 수익 모델 변화 밀착 감시</td>
+              <td><a class="action-link" href="gov_economy.html">경제부 마켓뷰</a></td>
+            </tr>
+            <tr>
+              <td>
+                <span class="sector-name">2차전지 &amp; 에너지</span>
+                <span class="sector-code">SEC-05 // ENERGY</span>
+              </td>
+              <td>펑닝 양수발전(3.6GW)·용융염 저장·초거대 데이터센터(30만 서버)가 요구하는 막대한 전력·저장 수요</td>
+              <td>AI 데이터센터 전력망과 차세대 배터리·ESS 밸류체인 핵심 시그널 추적</td>
+              <td><a class="action-link" href="gov_media.html">앤트뉴스 보도실</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 2: 7대 생존 프로젝트 & 3대 실전 엔진 -->
+    <section class="section" aria-labelledby="ops-heading">
+      <div class="section-head">
+        <h2 class="section-title" id="ops-heading">2. 7대 생존 프로젝트 &amp; 실전 파이프라인</h2>
+        <span class="section-meta">CONTENT &rarr; SYSTEM &rarr; ASSET</span>
+      </div>
+      <div class="ops-grid">
+        <div>
+          <div class="survival-list" id="survivalList" aria-label="7대 생존 프로젝트 체크리스트">
+            <label class="survival-item" data-id="p1">
+              <input type="checkbox" class="survival-check" />
+              <div>
+                <div class="survival-title">1. AI 1인 기업 구축</div>
+                <div class="survival-desc">멀티 초지능(SI) 역량과 반복 업무 자동화로 1인 = 10인 생산성 체계 가동</div>
+              </div>
+              <span class="survival-tag">STAGE 01</span>
+            </label>
+            <label class="survival-item" data-id="p2">
+              <input type="checkbox" class="survival-check" />
+              <div>
+                <div class="survival-title">2. AI 수익 자산 만들기</div>
+                <div class="survival-desc">노동 소득을 넘어 정보 사이트, 전자책, 뉴스레터 등 복제 가능한 자산 구축</div>
+              </div>
+              <span class="survival-tag">STAGE 02</span>
+            </label>
+            <label class="survival-item" data-id="p3">
+              <input type="checkbox" class="survival-check" />
+              <div>
+                <div class="survival-title">3. AI 에이전트 구축</div>
+                <div class="survival-desc">취재·요약·배포·모니터링을 자율 완결하는 Python 및 에이전트 워크플로우 장악</div>
+              </div>
+              <span class="survival-tag">STAGE 03</span>
+            </label>
+            <label class="survival-item" data-id="p4">
+              <input type="checkbox" class="survival-check" />
+              <div>
+                <div class="survival-title">4. AI + 개인 브랜드 구축</div>
+                <div class="survival-desc">단순 요약이 아닌 실제 구축 과정과 독자적 통찰로 '신뢰 자산' 축적</div>
+              </div>
+              <span class="survival-tag">STAGE 04</span>
+            </label>
+            <label class="survival-item" data-id="p5">
+              <input type="checkbox" class="survival-check" />
+              <div>
+                <div class="survival-title">5. 미래 직업 대비 (고유 역량)</div>
+                <div class="survival-desc">피지컬 AI 시대에 대체되지 않는 문제 정의·시스템 설계·최종 의사결정 집중</div>
+              </div>
+              <span class="survival-tag">STAGE 05</span>
+            </label>
+            <label class="survival-item" data-id="p6">
+              <input type="checkbox" class="survival-check" />
+              <div>
+                <div class="survival-title">6. 디지털 영토 확보</div>
+                <div class="survival-desc">외부 플랫폼 종속을 벗어난 독립 도메인(kyanos-kr.github.io) 및 자체 아카이브</div>
+              </div>
+              <span class="survival-tag">ACTIVE</span>
+            </label>
+            <label class="survival-item" data-id="p7">
+              <input type="checkbox" class="survival-check" />
+              <div>
+                <div class="survival-title">7. AI 생존 포트폴리오 다각화</div>
+                <div class="survival-desc">미디어, 소프트웨어, 디지털 제품, 자동화, 투자 등 5개 이상 파이프라인 분산</div>
+              </div>
+              <span class="survival-tag">STAGE 07</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="engine-stack">
+          <div class="panel">
+            <div class="panel-label">EXECUTION CHANNELS</div>
+            <h3>실전 가동 창구</h3>
+            <p>키아노스의 정적 서고와 분리되어, 매일의 보도·자동화·실물 정보를 처리하는 실행 라인입니다.</p>
+            <div class="link-list">
+              <a class="link-row" href="ant_briefing_room/index.html">
+                <span>데일리 인텔리전스 브리핑룸</span>
+                <span class="arrow">&rarr;</span>
+              </a>
+              <a class="link-row" href="gov_media.html">
+                <span>앤트뉴스(AntNews) &amp; 미디어 엔진</span>
+                <span class="arrow">&rarr;</span>
+              </a>
+              <a class="link-row" href="gov_economy.html">
+                <span>경제부 글로벌 마켓 &amp; 자산 리서치</span>
+                <span class="arrow">&rarr;</span>
+              </a>
+              <a class="link-row" href="gov_science.html">
+                <span>과학·SI부 K-SIRI &amp; 시스템 공학</span>
+                <span class="arrow">&rarr;</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-label">RESILIENCE DOCTRINE</div>
+            <h3>메가시티 교훈과 에리트로스 원칙</h3>
+            <ul class="doctrine-list">
+              <li><strong>디지털 트윈과 투사</strong>: 키아노스(가상)에서 먼저 시뮬레이션하고, 검증된 것만 에리트로스(현실)로 실행합니다.</li>
+              <li><strong>화려함보다 복원력</strong>: 간사이 공항과 거대 인프라의 교훈처럼, 겉의 규모가 아니라 유지 가능성과 수익 탄력성을 척도로 삼습니다.</li>
+              <li><strong>헌법적 에어갭</strong>: 개인 실명 금융정보망(증권·은행)은 시스템과 에이전트가 일절 접촉하지 않으며, 오직 파이튼 님의 단독 영역으로 보존합니다.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="ops-footer">
+      <span>ERYTHROS REALITY OPERATIONS // KYANOS SOVEREIGN SYSTEM</span>
+      <span>가상(Kyanos) &harr; 현실(Erythros) 양대 축 분리 운영</span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // KST Live Clock
+      var clockEl = document.getElementById('kstClock');
+      function updateClock() {
+        if (!clockEl) return;
+        try {
+          var now = new Date();
+          var fmt = new Intl.DateTimeFormat('ko-KR', {
+            timeZone: 'Asia/Seoul',
+            year: 'numeric',
+            month: '2-digit',
+            day: '2-digit',
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit',
+            hour12: false
+          });
+          clockEl.textContent = 'KST ' + fmt.format(now);
+        } catch (e) {
+          clockEl.textContent = 'KST LIVE';
+        }
+      }
+      updateClock();
+      setInterval(updateClock, 1000);
+
+      // 7 Survival Projects Local State
+      var STORAGE_KEY = 'erythros_survival_state_v1';
+      var listEl = document.getElementById('survivalList');
+      var progressEl = document.getElementById('survivalProgressText');
+
+      function loadState() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{"p6":true}');
+        } catch (e) {
+          return { p6: true };
+        }
+      }
+
+      function saveState(state) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      function renderSurvival() {
+        if (!listEl) return;
+        var state = loadState();
+        var items = listEl.querySelectorAll('.survival-item');
+        var doneCount = 0;
+
+        items.forEach(function (item) {
+          var id = item.getAttribute('data-id');
+          var cb = item.querySelector('.survival-check');
+          var checked = Boolean(state[id]);
+          cb.checked = checked;
+          item.classList.toggle('is-done', checked);
+          if (checked) doneCount += 1;
+        });
+
+        if (progressEl) {
+          progressEl.textContent = doneCount + ' / ' + items.length + ' 가동';
+        }
+      }
+
+      if (listEl) {
+        listEl.addEventListener('change', function (e) {
+          if (!e.target.classList.contains('survival-check')) return;
+          var item = e.target.closest('.survival-item');
+          if (!item) return;
+          var id = item.getAttribute('data-id');
+          var state = loadState();
+          state[id] = e.target.checked;
+          saveState(state);
+          renderSurvival();
+        });
+        renderSurvival();
+      }
+
+      // Optional: Read local static market snapshot timestamp if available
+      var snapEl = document.getElementById('marketSnapStatus');
+      if (snapEl) {
+        fetch('assets/market_snapshot.json', { cache: 'no-store' })
+          .then(function (res) { return res.ok ? res.json() : null; })
+          .then(function (data) {
+            if (!data) {
+              snapEl.textContent = '정상 대기';
+              return;
+            }
+            var ts = data.updated_at || data.timestamp || data.date;
+            snapEl.textContent = ts ? String(ts).slice(0, 16) : '스냅샷 활성';
+          })
+          .catch(function () {
+            snapEl.textContent = '로컬 모드';
+          });
+      }
+    })();
+  </script>
+</body>
+</html>
