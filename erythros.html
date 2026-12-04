@@ -19,8 +19,8 @@
       --rose-gold: #e11d48;
       --gold: #d97706;
       --gold-bright: #f59e0b;
-      --glass-white: rgba(255, 255, 255, 0.72);
-      --glass-border: rgba(15, 23, 42, 0.12);
+      --glass-white: rgba(255, 255, 255, 0.78);
+      --glass-border: rgba(15, 23, 42, 0.14);
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -31,10 +31,10 @@
       overflow: hidden;
       background: linear-gradient(
         180deg,
-        #cfe8fc 0%,
-        #e4f2fe 34%,
-        #f8fafc 64%,
-        #fff1f2 86%,
+        #b8dcfa 0%,
+        #d8ecfe 36%,
+        #f1f5f9 66%,
+        #ffe4e6 88%,
         #fef3c7 100%
       );
       color: var(--navy);
@@ -42,17 +42,15 @@
       user-select: none;
     }
 
-    /* Soft Dawn Sun Halo behind the city */
     .dawn-halo {
       position: fixed;
       inset: 0;
       z-index: 0;
       pointer-events: none;
       background:
-        radial-gradient(circle at 50% 48%, rgba(254, 243, 199, 0.85) 0%, rgba(255, 228, 230, 0.42) 28%, rgba(224, 242, 254, 0) 62%);
+        radial-gradient(circle at 50% 45%, rgba(254, 243, 199, 0.78) 0%, rgba(255, 228, 230, 0.35) 28%, rgba(224, 242, 254, 0) 64%);
     }
 
-    /* Fullscreen 3D Future City Canvas */
     #future-city-canvas {
       position: fixed;
       inset: 0;
@@ -62,7 +60,6 @@
       display: block;
     }
 
-    /* Top HUD */
     .hud-top {
       position: fixed;
       top: 0;
@@ -77,9 +74,7 @@
       pointer-events: none;
     }
 
-    .hud-top > * {
-      pointer-events: auto;
-    }
+    .hud-top > * { pointer-events: auto; }
 
     .realm-chip {
       display: inline-flex;
@@ -144,14 +139,14 @@
 
     .hud-btn:hover {
       border-color: var(--gold);
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.95);
       transform: translateY(-1px);
     }
 
     .hud-btn.primary {
-      background: rgba(15, 23, 42, 0.88);
+      background: rgba(15, 23, 42, 0.9);
       color: #f8fafc;
-      border-color: rgba(15, 23, 42, 0.9);
+      border-color: rgba(15, 23, 42, 0.92);
     }
 
     .hud-btn.primary:hover {
@@ -159,10 +154,9 @@
       border-color: var(--gold-bright);
     }
 
-    /* Upper-Center Title Overlay */
     .hero-horizon {
       position: fixed;
-      top: 11vh;
+      top: 9vh;
       left: 50%;
       transform: translateX(-50%);
       z-index: 15;
@@ -174,7 +168,7 @@
 
     body.cinema-mode .hero-horizon,
     body.cinema-mode .district-dock {
-      opacity: 0.06;
+      opacity: 0.05;
       pointer-events: none;
     }
 
@@ -190,38 +184,37 @@
 
     .horizon-title {
       font-family: 'Cinzel', serif;
-      font-size: clamp(2.2rem, 5vw, 3.9rem);
+      font-size: clamp(2.1rem, 4.8vw, 3.6rem);
       font-weight: 900;
       letter-spacing: 0.22em;
       text-indent: 0.22em;
       line-height: 1.1;
       color: var(--navy);
-      text-shadow: 0 2px 18px rgba(255, 255, 255, 0.9);
+      text-shadow: 0 2px 18px rgba(255, 255, 255, 0.95);
     }
 
     .horizon-sub {
       margin-top: 8px;
-      font-size: clamp(0.88rem, 1.35vw, 1.02rem);
-      font-weight: 400;
-      letter-spacing: 0.1em;
-      color: var(--navy-soft);
+      font-size: clamp(0.86rem, 1.3vw, 1rem);
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: #1e293b;
       text-shadow: 0 1px 12px rgba(255, 255, 255, 0.95);
     }
 
-    /* Bottom Future District Dock */
     .district-dock {
       position: fixed;
-      bottom: 24px;
+      bottom: 22px;
       left: 50%;
       transform: translateX(-50%);
       z-index: 20;
       width: min(94vw, 1140px);
-      background: rgba(255, 255, 255, 0.76);
-      border: 1px solid rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.95);
       border-radius: 18px;
       padding: 14px 18px;
       backdrop-filter: blur(18px);
-      box-shadow: 0 18px 45px rgba(15, 23, 42, 0.12);
+      box-shadow: 0 18px 45px rgba(15, 23, 42, 0.14);
       transition: opacity 0.4s ease;
     }
 
@@ -259,7 +252,7 @@
       gap: 4px;
       padding: 10px 12px;
       border-radius: 10px;
-      background: rgba(255, 255, 255, 0.65);
+      background: rgba(255, 255, 255, 0.72);
       border: 1px solid rgba(15, 23, 42, 0.08);
       text-decoration: none;
       color: var(--navy);
@@ -269,7 +262,7 @@
     .district-link:hover {
       border-color: var(--gold-bright);
       background: #ffffff;
-      box-shadow: 0 8px 20px rgba(217, 119, 6, 0.14);
+      box-shadow: 0 8px 20px rgba(217, 119, 6, 0.16);
       transform: translateY(-2px);
     }
 
@@ -299,15 +292,13 @@
     }
 
     @media (max-width: 980px) {
-      .district-grid {
-        grid-template-columns: repeat(3, 1fr);
-      }
+      .district-grid { grid-template-columns: repeat(3, 1fr); }
     }
 
     @media (max-width: 640px) {
       .hud-top { padding: 14px 16px; }
       .realm-chip-sub { display: none; }
-      .hero-horizon { top: 9vh; }
+      .hero-horizon { top: 8vh; }
       .district-grid { grid-template-columns: repeat(2, 1fr); }
       .dock-hint { display: none; }
     }
@@ -317,7 +308,6 @@
   <div class="dawn-halo" aria-hidden="true"></div>
   <canvas id="future-city-canvas" aria-label="2050 여명의 창공 키아노스 미래 도시"></canvas>
 
-  <!-- Top HUD -->
   <header class="hud-top">
     <a href="erythros.html" class="realm-chip">
       <span class="realm-orb" aria-hidden="true"></span>
@@ -335,14 +325,12 @@
     </div>
   </header>
 
-  <!-- Horizon Title -->
   <section class="hero-horizon" aria-labelledby="future-title">
     <div class="horizon-eyebrow">RADIANT DAWN HORIZON // 2050</div>
     <h1 class="horizon-title" id="future-title">ERYTHROS</h1>
-    <p class="horizon-sub">에어리 블루와 진주빛 여명 위에 피어나는 2050년 상상의 미래 문명</p>
+    <p class="horizon-sub">에어리 블루와 진주빛 여명 위에 우뚝 선 2050년 상상의 미래 문명</p>
   </section>
 
-  <!-- Bottom Future District Dock -->
   <nav class="district-dock" aria-label="에리트로스 미래 세계 구역 이동">
     <div class="dock-header">
       <span>ERYTHROS FUTURE DISTRICTS</span>
@@ -411,178 +399,233 @@
       renderer.setClearColor(0x000000, 0);
 
       var scene = new THREE.Scene();
-      scene.fog = new THREE.FogExp2(0xf1f5f9, 0.0062);
+      scene.fog = new THREE.FogExp2(0xe6f0fa, 0.0032);
 
-      var camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.5, 420);
-      camera.position.set(0, 26, 86);
+      var camera = new THREE.PerspectiveCamera(48, window.innerWidth / window.innerHeight, 0.5, 420);
+      camera.position.set(0, 22, 62);
 
-      // Luminous Dawn Lighting
-      var hemiLight = new THREE.HemisphereLight(0xe0f2fe, 0xfef3c7, 1.35);
+      // Strong directional sunlight + shadow contrast so towers stand out crisply
+      var hemiLight = new THREE.HemisphereLight(0xe0f2fe, 0x334155, 0.95);
       scene.add(hemiLight);
 
-      var sunLight = new THREE.DirectionalLight(0xfffbeb, 1.75);
-      sunLight.position.set(45, 75, 40);
+      var sunLight = new THREE.DirectionalLight(0xfff7ed, 1.85);
+      sunLight.position.set(55, 70, 35);
       scene.add(sunLight);
 
-      var dawnRimLight = new THREE.DirectionalLight(0xfda4af, 0.95);
-      dawnRimLight.position.set(-55, 30, -50);
-      scene.add(dawnRimLight);
+      var coolFill = new THREE.DirectionalLight(0x7dd3fc, 0.75);
+      coolFill.position.set(-55, 30, -45);
+      scene.add(coolFill);
 
-      var coreLight = new THREE.PointLight(0xfbbf24, 1.8, 160);
-      coreLight.position.set(0, 42, 0);
-      scene.add(coreLight);
+      // Procedural Glass Curtain-Wall Texture (gives real architectural depth & windows)
+      function createTowerTexture(baseHex, lineHex, glowHex) {
+        var c = document.createElement('canvas');
+        c.width = 256;
+        c.height = 512;
+        var ctx = c.getContext('2d');
 
-      // Pearl Mirror Ground & Sky Grid
-      var gridHelper = new THREE.GridHelper(340, 84, 0x93c5fd, 0xdbeafe);
-      gridHelper.position.y = 0.02;
+        ctx.fillStyle = baseHex;
+        ctx.fillRect(0, 0, 256, 512);
+
+        // Horizontal floor mullions
+        ctx.fillStyle = lineHex;
+        for (var y = 0; y < 512; y += 16) {
+          ctx.fillRect(0, y, 256, 3);
+        }
+        // Vertical structural ribs
+        for (var x = 0; x < 256; x += 32) {
+          ctx.fillRect(x, 0, 3, 512);
+        }
+        // Subtle sunlit window reflections
+        for (var wy = 5; wy < 512; wy += 16) {
+          for (var wx = 5; wx < 256; wx += 32) {
+            if (((wx * 7 + wy * 13) % 11) < 4) {
+              ctx.fillStyle = glowHex;
+              ctx.fillRect(wx, wy, 24, 9);
+            }
+          }
+        }
+        var tex = new THREE.CanvasTexture(c);
+        tex.wrapS = THREE.RepeatWrapping;
+        tex.wrapT = THREE.RepeatWrapping;
+        return tex;
+      }
+
+      var texSapphire = createTowerTexture('#1e3a5f', '#0f233d', 'rgba(186, 230, 253, 0.55)');
+      var texSlate = createTowerTexture('#273b54', '#162436', 'rgba(253, 230, 138, 0.45)');
+      var texTitanium = createTowerTexture('#3b4e68', '#1e293b', 'rgba(255, 255, 255, 0.5)');
+
+      var matSapphire = new THREE.MeshStandardMaterial({ map: texSapphire, metalness: 0.55, roughness: 0.25 });
+      var matSlate = new THREE.MeshStandardMaterial({ map: texSlate, metalness: 0.62, roughness: 0.22 });
+      var matTitanium = new THREE.MeshStandardMaterial({ map: texTitanium, metalness: 0.68, roughness: 0.2 });
+      var towerMats = [matSapphire, matSlate, matTitanium];
+
+      // Reflective Silver-Blue Plaza & Grid
+      var gridHelper = new THREE.GridHelper(340, 84, 0x64748b, 0x94a3b8);
+      gridHelper.position.y = 0.03;
+      gridHelper.material.opacity = 0.35;
+      gridHelper.material.transparent = true;
       scene.add(gridHelper);
 
       var groundGeo = new THREE.PlaneGeometry(380, 380);
       var groundMat = new THREE.MeshStandardMaterial({
-        color: 0xf8fafc,
-        roughness: 0.18,
-        metalness: 0.25,
+        color: 0xcbd5e1,
+        roughness: 0.25,
+        metalness: 0.45,
         transparent: true,
-        opacity: 0.72
+        opacity: 0.62
       });
       var ground = new THREE.Mesh(groundGeo, groundMat);
       ground.rotation.x = -Math.PI / 2;
       ground.position.y = 0;
       scene.add(ground);
 
-      // Central Landmark: The Radiant Dawn Spire
+      // Central Landmark: The Solar Spire of Erythros (Solid Dark Sapphire & Gold)
       var spireGroup = new THREE.Group();
-      var pearlMat = new THREE.MeshStandardMaterial({
-        color: 0xffffff,
-        metalness: 0.22,
-        roughness: 0.14
+      var spireCoreMat = new THREE.MeshStandardMaterial({
+        map: texSapphire,
+        color: 0x1e293b,
+        metalness: 0.72,
+        roughness: 0.18
       });
-      var crystalMat = new THREE.MeshStandardMaterial({
-        color: 0xe0f2fe,
-        metalness: 0.45,
-        roughness: 0.1,
-        transparent: true,
-        opacity: 0.88
+      var spireAccentMat = new THREE.MeshStandardMaterial({
+        color: 0x9f1239,
+        metalness: 0.6,
+        roughness: 0.25
       });
-      var goldTrimMat = new THREE.MeshBasicMaterial({
+      var goldRingMat = new THREE.MeshStandardMaterial({
         color: 0xf59e0b,
-        transparent: true,
-        opacity: 0.9
+        emissive: 0xd97706,
+        emissiveIntensity: 0.45,
+        metalness: 0.8,
+        roughness: 0.2
       });
-      var roseGoldMat = new THREE.MeshBasicMaterial({
+      var roseRingMat = new THREE.MeshStandardMaterial({
         color: 0xf43f5e,
-        transparent: true,
-        opacity: 0.78
+        emissive: 0xe11d48,
+        emissiveIntensity: 0.45,
+        metalness: 0.7,
+        roughness: 0.2
       });
 
-      for (var s = 0; s < 14; s++) {
-        var radius = 5.2 - s * 0.28;
-        var segGeo = new THREE.CylinderGeometry(radius * 0.92, radius, 4.2, 6);
-        var segMesh = new THREE.Mesh(segGeo, s % 2 === 0 ? pearlMat : crystalMat);
-        segMesh.position.y = 2.1 + s * 3.9;
-        segMesh.rotation.y = s * 0.14;
+      // Base podium
+      var podium = new THREE.Mesh(new THREE.CylinderGeometry(8.5, 10.5, 3, 8), spireCoreMat);
+      podium.position.y = 1.5;
+      spireGroup.add(podium);
+
+      for (var s = 0; s < 13; s++) {
+        var radius = 5.4 - s * 0.3;
+        var segGeo = new THREE.CylinderGeometry(radius * 0.9, radius, 4.0, 6);
+        var segMesh = new THREE.Mesh(segGeo, s % 3 === 0 ? spireAccentMat : spireCoreMat);
+        segMesh.position.y = 4.5 + s * 3.7;
+        segMesh.rotation.y = s * 0.18;
         spireGroup.add(segMesh);
 
         if (s % 2 === 0) {
-          var ringGeo = new THREE.TorusGeometry(radius + 0.35, 0.09, 8, 36);
-          var ringMesh = new THREE.Mesh(ringGeo, goldTrimMat);
+          var ringMesh = new THREE.Mesh(new THREE.TorusGeometry(radius + 0.45, 0.14, 10, 40), goldRingMat);
           ringMesh.rotation.x = Math.PI / 2;
-          ringMesh.position.y = 2.1 + s * 3.9;
+          ringMesh.position.y = 4.5 + s * 3.7;
           spireGroup.add(ringMesh);
         }
       }
 
-      // Luminous Sun Core & Orbital Rings
+      // Solar Crown Sphere & Orbital Rings
       var crownOrb = new THREE.Mesh(
-        new THREE.SphereGeometry(2.9, 32, 32),
-        new THREE.MeshBasicMaterial({ color: 0xfef08a })
+        new THREE.SphereGeometry(2.7, 32, 32),
+        new THREE.MeshStandardMaterial({
+          color: 0xfbbf24,
+          emissive: 0xf59e0b,
+          emissiveIntensity: 0.85,
+          metalness: 0.4,
+          roughness: 0.1
+        })
       );
-      crownOrb.position.y = 62;
+      crownOrb.position.y = 56;
       spireGroup.add(crownOrb);
 
-      var orbitalRing1 = new THREE.Mesh(
-        new THREE.TorusGeometry(9.8, 0.15, 12, 64),
-        roseGoldMat
-      );
-      orbitalRing1.position.y = 62;
+      var orbitalRing1 = new THREE.Mesh(new THREE.TorusGeometry(9.2, 0.22, 12, 64), roseRingMat);
+      orbitalRing1.position.y = 56;
       orbitalRing1.rotation.x = Math.PI / 3;
       spireGroup.add(orbitalRing1);
 
-      var orbitalRing2 = new THREE.Mesh(
-        new THREE.TorusGeometry(13.0, 0.11, 12, 64),
-        goldTrimMat
-      );
-      orbitalRing2.position.y = 62;
+      var orbitalRing2 = new THREE.Mesh(new THREE.TorusGeometry(12.2, 0.16, 12, 64), goldRingMat);
+      orbitalRing2.position.y = 56;
       orbitalRing2.rotation.y = Math.PI / 4;
       orbitalRing2.rotation.x = -Math.PI / 4;
       spireGroup.add(orbitalRing2);
 
       scene.add(spireGroup);
 
-      // Procedural Pearl & Crystal Future Towers
+      // Diverse Future Megacity Towers (Box + Cylindrical + Stepped + Tapered)
       var cityGroup = new THREE.Group();
-      var towerMatLight = new THREE.MeshStandardMaterial({
-        color: 0xffffff,
-        metalness: 0.18,
-        roughness: 0.18
-      });
-      var towerMatGlass = new THREE.MeshStandardMaterial({
-        color: 0xdbeafe,
-        metalness: 0.38,
-        roughness: 0.12
-      });
-      var accentColors = [0xf59e0b, 0x0ea5e9, 0xf43f5e, 0x38bdf8];
-
       function pseudoRand(seed) {
         var x = Math.sin(seed) * 10000;
         return x - Math.floor(x);
       }
 
       var towerPositions = [];
-      for (var i = 0; i < 110; i++) {
+      for (var i = 0; i < 115; i++) {
         var angle = pseudoRand(i * 1.37) * Math.PI * 2;
-        var dist = 16 + pseudoRand(i * 2.91) * 92;
+        var dist = 16 + pseudoRand(i * 2.91) * 86;
         var x = Math.cos(angle) * dist;
         var z = Math.sin(angle) * dist;
-        if (Math.abs(x) < 11 && z > 10 && z < 75) continue;
+        if (Math.abs(x) < 10 && z > 8 && z < 65) continue;
 
-        var w = 2.2 + pseudoRand(i * 3.13) * 4.5;
-        var d = 2.2 + pseudoRand(i * 4.71) * 4.5;
-        var h = (8 + pseudoRand(i * 5.23) * 38) * (1 - dist / 165);
-        if (h < 5) h = 5;
+        var w = 2.6 + pseudoRand(i * 3.13) * 4.4;
+        var d = 2.6 + pseudoRand(i * 4.71) * 4.4;
+        var h = (10 + pseudoRand(i * 5.23) * 36) * (1 - dist / 160);
+        if (h < 6) h = 6;
 
-        var bGeo = new THREE.BoxGeometry(w, h, d);
-        var bMesh = new THREE.Mesh(bGeo, i % 2 === 0 ? towerMatLight : towerMatGlass);
-        bMesh.position.set(x, h / 2, z);
-        cityGroup.add(bMesh);
+        var mat = towerMats[i % towerMats.length];
+        var shapeType = i % 4;
+        var mesh;
 
-        var accent = accentColors[i % accentColors.length];
-        var stripGeo = new THREE.BoxGeometry(w + 0.08, 0.28, d + 0.08);
-        var stripMat = new THREE.MeshBasicMaterial({ color: accent, transparent: true, opacity: 0.82 });
-        var stripMesh = new THREE.Mesh(stripGeo, stripMat);
-        stripMesh.position.set(x, h - 0.25, z);
-        cityGroup.add(stripMesh);
+        if (shapeType === 0) {
+          // Tapered Cylindrical Skyscraper
+          mesh = new THREE.Mesh(new THREE.CylinderGeometry(w * 0.42, w * 0.62, h, 16), mat);
+          mesh.position.set(x, h / 2, z);
+          cityGroup.add(mesh);
+        } else if (shapeType === 1) {
+          // Two-tier Stepped Skyscraper
+          var h1 = h * 0.65;
+          var h2 = h * 0.35;
+          var m1 = new THREE.Mesh(new THREE.BoxGeometry(w, h1, d), mat);
+          m1.position.set(x, h1 / 2, z);
+          var m2 = new THREE.Mesh(new THREE.BoxGeometry(w * 0.68, h2, d * 0.68), mat);
+          m2.position.set(x, h1 + h2 / 2, z);
+          cityGroup.add(m1);
+          cityGroup.add(m2);
+        } else {
+          // Classic Curtain-Wall Monolith
+          mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+          mesh.position.set(x, h / 2, z);
+          cityGroup.add(mesh);
+        }
 
-        if (h > 18) {
-          var vLineGeo = new THREE.BoxGeometry(0.11, h * 0.86, 0.11);
-          var vLine = new THREE.Mesh(vLineGeo, stripMat);
-          vLine.position.set(x + w * 0.5, h * 0.45, z + d * 0.5);
-          cityGroup.add(vLine);
+        // Architectural Crown Cap
+        var capColor = i % 3 === 0 ? 0xf59e0b : (i % 3 === 1 ? 0xe11d48 : 0x0284c7);
+        var cap = new THREE.Mesh(
+          new THREE.BoxGeometry(w * 0.72, 0.35, d * 0.72),
+          new THREE.MeshBasicMaterial({ color: capColor })
+        );
+        cap.position.set(x, h + 0.15, z);
+        cityGroup.add(cap);
+
+        if (h > 17) {
           towerPositions.push({ x: x, y: h, z: z });
         }
       }
 
-      // Golden Skybridges
-      for (var b = 0; b < towerPositions.length - 1; b += 3) {
+      // Elevated Skybridges connecting tall towers
+      var bridgeMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, metalness: 0.7, roughness: 0.25 });
+      for (var b = 0; b < towerPositions.length - 1; b += 2) {
         var p1 = towerPositions[b];
         var p2 = towerPositions[b + 1];
         var dx = p2.x - p1.x;
         var dz = p2.z - p1.z;
         var span = Math.sqrt(dx * dx + dz * dz);
-        if (span > 10 && span < 38) {
+        if (span > 9 && span < 36) {
           var bridgeY = Math.min(p1.y, p2.y) * 0.72;
-          var brGeo = new THREE.BoxGeometry(0.7, 0.45, span);
-          var brMesh = new THREE.Mesh(brGeo, goldTrimMat);
+          var brMesh = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.55, span), bridgeMat);
           brMesh.position.set((p1.x + p2.x) / 2, bridgeY, (p1.z + p2.z) / 2);
           brMesh.lookAt(p2.x, bridgeY, p2.z);
           cityGroup.add(brMesh);
@@ -591,32 +634,18 @@
 
       scene.add(cityGroup);
 
-      // Luminous Sky Flyers
+      // Autonomous Sky Flyers
       var flyers = [];
-      var flyerGeo = new THREE.SphereGeometry(0.26, 8, 8);
-      for (var f = 0; f < 85; f++) {
-        var fColor = f % 3 === 0 ? 0xf59e0b : (f % 3 === 1 ? 0x0284c7 : 0xf43f5e);
-        var fMat = new THREE.MeshBasicMaterial({ color: fColor });
-        var fMesh = new THREE.Mesh(flyerGeo, fMat);
-        var orbitR = 14 + (f % 15) * 5.2;
-        var orbitY = 8 + (f % 9) * 4.8;
-        var speed = (0.12 + (f % 7) * 0.04) * (f % 2 === 0 ? 1 : -1);
+      var flyerGeo = new THREE.SphereGeometry(0.32, 10, 10);
+      for (var f = 0; f < 75; f++) {
+        var fColor = f % 3 === 0 ? 0xd97706 : (f % 3 === 1 ? 0x0284c7 : 0xe11d48);
+        var fMesh = new THREE.Mesh(flyerGeo, new THREE.MeshBasicMaterial({ color: fColor }));
+        var orbitR = 14 + (f % 14) * 4.8;
+        var orbitY = 8 + (f % 9) * 4.5;
+        var speed = (0.14 + (f % 7) * 0.035) * (f % 2 === 0 ? 1 : -1);
         scene.add(fMesh);
         flyers.push({ mesh: fMesh, r: orbitR, y: orbitY, speed: speed, phase: f * 0.7 });
       }
-
-      // Floating Light Motes in Dawn Sky
-      var moteCount = 650;
-      var motePos = new Float32Array(moteCount * 3);
-      for (var m = 0; m < moteCount; m++) {
-        motePos[m * 3] = (Math.random() - 0.5) * 300;
-        motePos[m * 3 + 1] = 10 + Math.random() * 120;
-        motePos[m * 3 + 2] = (Math.random() - 0.5) * 300;
-      }
-      var moteGeo = new THREE.BufferGeometry();
-      moteGeo.setAttribute('position', new THREE.BufferAttribute(motePos, 3));
-      var moteMat = new THREE.PointsMaterial({ color: 0xffffff, size: 0.7, transparent: true, opacity: 0.85 });
-      scene.add(new THREE.Points(moteGeo, moteMat));
 
       // Mouse Parallax
       var targetX = 0;
@@ -638,11 +667,11 @@
         var t = clock.getElapsedTime();
 
         var camAngle = t * 0.055 + targetX * 0.35;
-        var camRadius = 82;
+        var camRadius = 62;
         camera.position.x = Math.sin(camAngle) * camRadius;
         camera.position.z = Math.cos(camAngle) * camRadius;
-        camera.position.y = 26 - targetY * 6 + Math.sin(t * 0.4) * 1.5;
-        camera.lookAt(0, 18, 0);
+        camera.position.y = 22 - targetY * 5 + Math.sin(t * 0.4) * 1.2;
+        camera.lookAt(0, 17, 0);
 
         orbitalRing1.rotation.z = t * 0.45;
         orbitalRing2.rotation.z = -t * 0.35;
