@@ -186,8 +186,22 @@
       var target = e.target.closest('.kyanos-pulse-btn[data-mode]');
       if (!target) return;
       var nextMode = target.getAttribute('data-mode');
+      var path = window.location.pathname || '';
+      var isRootKyanos = path === '/' || /\/index\.html$/i.test(path);
+      var isErythrosPortal = /\/erythros\.html$/i.test(path);
+
+      if (nextMode === 'erythros' && isRootKyanos) {
+        applyMode('erythros', { animate: true, persist: true, originEvent: e, source: 'dock' });
+        setTimeout(function () { window.location.href = 'erythros.html'; }, 380);
+        return;
+      }
+      if (nextMode === 'kyanos' && isErythrosPortal) {
+        applyMode('kyanos', { animate: true, persist: true, originEvent: e, source: 'dock' });
+        setTimeout(function () { window.location.href = 'index.html'; }, 380);
+        return;
+      }
+
       var currentMode = KyanosPulse.getMode();
-      // Clicking the already active button gently toggles to the other mode for effortless single-click switching
       if (nextMode === currentMode) {
         nextMode = currentMode === 'kyanos' ? 'erythros' : 'kyanos';
       }
