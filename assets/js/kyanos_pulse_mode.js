@@ -187,8 +187,8 @@
       if (!target) return;
       var nextMode = target.getAttribute('data-mode');
       var path = window.location.pathname || '';
-      var isRootKyanos = path === '/' || /\/index\.html$/i.test(path);
-      var isErythrosPortal = /\/erythros\.html$/i.test(path);
+      var isRootKyanos = path === '/' || /\/(index|main)(\.html)?$/i.test(path);
+      var isErythrosPortal = /\/erythros(\.html)?$/i.test(path);
 
       if (nextMode === 'erythros' && isRootKyanos) {
         applyMode('erythros', { animate: true, persist: true, originEvent: e, source: 'dock' });
