@@ -1,0 +1,1257 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KYANOS ATELIER | 대화형 3D 가상 쇼룸 쇼핑몰 시안</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Sans+KR:wght@300;400;500;600&family=Noto+Serif+KR:wght@400;500;700&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <style>
+    :root {
+      --bg-canvas: #F7F5F0;
+      --bg-surface: #FFFFFF;
+      --bg-muted: #EFECE6;
+      --bg-dark: #141413;
+      --text-primary: #141413;
+      --text-secondary: #5C5954;
+      --text-tertiary: #8A857E;
+      --accent: #8C6D46;
+      --accent-hover: #705533;
+      --border-subtle: #E2DDD4;
+      --border-strong: #C9C2B6;
+      --radius-sm: 2px;
+      --radius-md: 4px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-weight: 400;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .serif {
+      font-family: 'Cormorant Garamond', 'Noto Serif KR', serif;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: rgba(247, 245, 240, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .header-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 16px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-primary);
+    }
+
+    .brand-mark {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      color: var(--text-tertiary);
+      text-transform: uppercase;
+    }
+
+    .nav-list {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-list a {
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: color 0.2s ease;
+    }
+
+    .nav-list a:hover {
+      color: var(--text-primary);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      background: transparent;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-outline:hover {
+      background-color: var(--bg-muted);
+      border-color: var(--text-primary);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 20px;
+      background-color: var(--bg-dark);
+      border: 1px solid var(--bg-dark);
+      border-radius: var(--radius-sm);
+      color: #FFFFFF;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .cart-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      background-color: var(--accent);
+      color: #FFFFFF;
+      font-size: 0.7rem;
+      font-weight: 600;
+      border-radius: 999px;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    /* Editorial Intro */
+    .intro-band {
+      padding: 40px 0 28px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 32px;
+      align-items: end;
+    }
+
+    .intro-kicker {
+      font-size: 0.74rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .intro-title {
+      font-family: 'Noto Serif KR', serif;
+      font-size: clamp(1.75rem, 2.8vw, 2.5rem);
+      font-weight: 500;
+      line-height: 1.28;
+      letter-spacing: -0.02em;
+    }
+
+    .intro-desc {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      line-height: 1.75;
+    }
+
+    /* Interactive 3D Showroom Workspace */
+    .showroom-section {
+      padding: 32px 0 56px;
+    }
+
+    .showroom-grid {
+      display: grid;
+      grid-template-columns: 1.75fr 1fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .viewport-card {
+      position: relative;
+      background-color: #EAE6DD;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      min-height: 540px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    #three-canvas-wrap {
+      flex: 1;
+      width: 100%;
+      height: 540px;
+      cursor: grab;
+    }
+
+    #three-canvas-wrap:active {
+      cursor: grabbing;
+    }
+
+    .viewport-overlay-top {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      right: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      pointer-events: none;
+    }
+
+    .scene-status {
+      pointer-events: auto;
+      background-color: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--border-subtle);
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.78rem;
+      color: var(--text-primary);
+    }
+
+    .scene-status span {
+      color: var(--text-tertiary);
+      margin-right: 6px;
+    }
+
+    .viewport-controls {
+      pointer-events: auto;
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .ctrl-chip {
+      padding: 6px 12px;
+      background-color: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .ctrl-chip:hover,
+    .ctrl-chip.active {
+      background-color: var(--bg-dark);
+      border-color: var(--bg-dark);
+      color: #FFFFFF;
+    }
+
+    .viewport-overlay-bottom {
+      position: absolute;
+      bottom: 16px;
+      left: 16px;
+      right: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    .hint-text {
+      background-color: rgba(20, 20, 19, 0.78);
+      color: #F7F5F0;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.74rem;
+    }
+
+    .lighting-bar {
+      pointer-events: auto;
+      display: flex;
+      gap: 6px;
+      background-color: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--border-subtle);
+      padding: 4px;
+      border-radius: var(--radius-sm);
+    }
+
+    .light-btn {
+      padding: 5px 10px;
+      border: none;
+      background: transparent;
+      font-size: 0.74rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      cursor: pointer;
+      border-radius: 2px;
+    }
+
+    .light-btn.active {
+      background-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    /* AI Concierge Panel */
+    .concierge-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-direction: column;
+      height: 540px;
+    }
+
+    .concierge-header {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .concierge-title {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .concierge-badge {
+      font-size: 0.7rem;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      border: 1px solid var(--border-subtle);
+      padding: 3px 8px;
+      border-radius: var(--radius-sm);
+    }
+
+    .chat-log {
+      flex: 1;
+      padding: 18px 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .msg {
+      max-width: 90%;
+      padding: 11px 14px;
+      font-size: 0.84rem;
+      line-height: 1.55;
+      border-radius: var(--radius-md);
+    }
+
+    .msg-ai {
+      align-self: flex-start;
+      background-color: var(--bg-muted);
+      color: var(--text-primary);
+      border-left: 2px solid var(--accent);
+    }
+
+    .msg-user {
+      align-self: flex-end;
+      background-color: var(--bg-dark);
+      color: #FFFFFF;
+    }
+
+    .quick-prompts {
+      padding: 12px 20px 8px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .prompt-chip {
+      padding: 5px 10px;
+      background-color: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .prompt-chip:hover {
+      border-color: var(--accent);
+      color: var(--text-primary);
+    }
+
+    .chat-input-wrap {
+      padding: 12px 20px 16px;
+      display: flex;
+      gap: 8px;
+    }
+
+    .chat-input {
+      flex: 1;
+      padding: 10px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.84rem;
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+    }
+
+    .chat-input:focus {
+      outline: none;
+      border-color: var(--text-primary);
+    }
+
+    /* Curated Slot Catalog (Asymmetric Editorial Layout) */
+    .catalog-section {
+      padding: 56px 0;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 32px;
+      gap: 16px;
+    }
+
+    .section-title {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 1.55rem;
+      font-weight: 500;
+    }
+
+    .section-note {
+      font-size: 0.84rem;
+      color: var(--text-tertiary);
+    }
+
+    .editorial-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 28px;
+    }
+
+    .featured-slot {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .slot-visual {
+      height: 240px;
+      background-color: var(--bg-muted);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .slot-visual svg {
+      width: 84px;
+      height: 84px;
+      stroke: var(--accent);
+      stroke-width: 1.1;
+      fill: none;
+    }
+
+    .slot-meta {
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .slot-name {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .slot-desc {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+    }
+
+    .slot-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .slot-price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .slot-list {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .slot-row {
+      padding: 20px 4px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      transition: background-color 0.2s ease;
+    }
+
+    .slot-row:hover {
+      background-color: rgba(239, 236, 230, 0.45);
+    }
+
+    .slot-row-info h4 {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 1.02rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .slot-row-info p {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .slot-row-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    /* Process Section */
+    .process-section {
+      padding: 56px 0;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      margin-top: 28px;
+    }
+
+    .process-step {
+      padding-top: 16px;
+      border-top: 2px solid var(--text-primary);
+    }
+
+    .step-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .step-title {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .step-desc {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 32px 0;
+      margin-top: 24px;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--text-tertiary);
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Cart Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(20, 20, 19, 0.36);
+      z-index: 60;
+      display: none;
+      justify-content: flex-end;
+    }
+
+    .drawer-backdrop.open {
+      display: flex;
+    }
+
+    .drawer-panel {
+      width: 100%;
+      max-width: 400px;
+      background-color: var(--bg-surface);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      border-left: 1px solid var(--border-subtle);
+    }
+
+    .drawer-header {
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .drawer-body {
+      flex: 1;
+      padding: 20px 24px;
+      overflow-y: auto;
+    }
+
+    .cart-item {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .drawer-footer {
+      padding: 20px 24px;
+      border-top: 1px solid var(--border-subtle);
+      background-color: var(--bg-canvas);
+    }
+
+    @media (max-width: 1024px) {
+      .intro-band,
+      .showroom-grid,
+      .editorial-grid,
+      .process-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-list {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#" class="brand">
+        <span class="brand-mark">KYANOS ATELIER</span>
+        <span class="brand-sub">Virtual Space Commerce</span>
+      </a>
+      <ul class="nav-list">
+        <li><a href="#showroom">3D 가상 쇼룸</a></li>
+        <li><a href="#catalog">큐레이션 슬롯</a></li>
+        <li><a href="#process">주문 및 배송 구조</a></li>
+      </ul>
+      <div class="header-actions">
+        <button class="btn-outline" id="open-cart-btn">
+          <span>장바구니</span>
+          <span class="cart-count" id="cart-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="intro-band">
+      <div>
+        <p class="intro-kicker">Architecture &amp; Commerce Prototype</p>
+        <h1 class="intro-title">가상 공간에서 체험하고,<br>대화하며 실물을 소유하는 쇼룸</h1>
+      </div>
+      <p class="intro-desc">
+        단순한 상품 목록 나열을 넘어, 고객이 3D 가상 공간 안에서 빛과 구도, 배치를 직접 조율하고
+        AI 컨시어지와의 대화를 통해 즉시 주문과 실물 배송까지 연결하는 키아노스 차세대 쇼핑몰 디자인 시안입니다.
+      </p>
+    </section>
+
+    <section id="showroom" class="showroom-section">
+      <div class="showroom-grid">
+        <!-- 3D Viewport -->
+        <div class="viewport-card">
+          <div class="viewport-overlay-top">
+            <div class="scene-status">
+              <span>현재 공간</span>
+              <strong id="current-space-label">미니멀 갤러리</strong>
+            </div>
+            <div class="viewport-controls">
+              <button class="ctrl-chip active" data-space="gallery">미니멀 갤러리</button>
+              <button class="ctrl-chip" data-space="lounge">모던 라운지</button>
+              <button class="ctrl-chip" data-space="atelier">오브제 아틀리에</button>
+              <button class="ctrl-chip" id="toggle-door-btn">아치 도어 열기</button>
+            </div>
+          </div>
+
+          <div id="three-canvas-wrap"></div>
+
+          <div class="viewport-overlay-bottom">
+            <div class="hint-text">드래그: 360도 시점 회전 · 스크롤: 확대/축소</div>
+            <div class="lighting-bar">
+              <button class="light-btn active" data-light="day">자연광</button>
+              <button class="light-btn" data-light="warm">오후 햇살</button>
+              <button class="light-btn" data-light="evening">저녁 무드</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- AI Concierge -->
+        <aside class="concierge-card">
+          <div class="concierge-header">
+            <h2 class="concierge-title">AI 공간 컨시어지</h2>
+            <span class="concierge-badge">INTERACTIVE</span>
+          </div>
+          <div class="chat-log" id="chat-log">
+            <div class="msg msg-ai">
+              안녕하십니까. 키아노스 아틀리에 가상 쇼룸입니다.<br>
+              원하시는 공간 분위기나 문 개폐, 전시 오브제 교체를 말씀해 주시면 즉시 공간을 재구성해 드립니다.
+            </div>
+          </div>
+          <div class="quick-prompts">
+            <button class="prompt-chip" data-cmd="문을 만들어서 열어줘">문 열기</button>
+            <button class="prompt-chip" data-cmd="저녁 무드 조명으로 바꿔줘">저녁 조명</button>
+            <button class="prompt-chip" data-cmd="모던 라운지 공간으로 전환해줘">라운지 전환</button>
+            <button class="prompt-chip" data-cmd="현재 전시 상품 장바구니에 담아줘">장바구니 담기</button>
+          </div>
+          <form class="chat-input-wrap" id="chat-form">
+            <input type="text" class="chat-input" id="chat-input" placeholder="예: 따뜻한 조명으로 바꾸고 문 열어줘" autocomplete="off">
+            <button type="submit" class="btn-primary">전송</button>
+          </form>
+        </aside>
+      </div>
+    </section>
+
+    <section id="catalog" class="catalog-section">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">쇼룸 연동 큐레이션 슬롯</h2>
+          <p class="section-note">외부 제휴 품목 확정 시 즉시 치환되는 범용 전시 모듈입니다. 항목을 선택하면 상단 3D 무대에 배치됩니다.</p>
+        </div>
+      </div>
+
+      <div class="editorial-grid">
+        <article class="featured-slot">
+          <div>
+            <div class="slot-visual">
+              <svg viewBox="0 0 64 64" aria-hidden="true">
+                <rect x="16" y="16" width="32" height="32" rx="1"/>
+                <circle cx="32" cy="32" r="10"/>
+                <line x1="16" y1="48" x2="48" y2="16"/>
+              </svg>
+            </div>
+            <p class="slot-meta">Collection 01 · Signature Object</p>
+            <h3 class="slot-name">시그니처 아키텍처 모듈</h3>
+            <p class="slot-desc">
+              향후 키아노스 주력 제휴 품목이 배치될 메인 쇼룸 슬롯입니다. 3D 공간 중앙 좌대 위에서 재질과 비례를 실시간으로 확인할 수 있습니다.
+            </p>
+          </div>
+          <div class="slot-footer">
+            <span class="slot-price">전시 시안 · 품목 연동 대기</span>
+            <div style="display:flex; gap:8px;">
+              <button class="btn-outline preview-obj-btn" data-obj="monolith" data-title="시그니처 아키텍처 모듈">3D 무대 배치</button>
+              <button class="btn-primary add-cart-btn" data-title="시그니처 아키텍처 모듈">담기</button>
+            </div>
+          </div>
+        </article>
+
+        <div class="slot-list">
+          <div class="slot-row">
+            <div class="slot-row-info">
+              <h4>Collection 02 · 리빙 &amp; 공간 오브제</h4>
+              <p>거실·라운지 환경에 어울리는 인테리어 및 생활 품목 전용 슬롯</p>
+            </div>
+            <div class="slot-row-actions">
+              <button class="btn-outline preview-obj-btn" data-obj="sphere" data-title="리빙 & 공간 오브제">3D 배치</button>
+              <button class="btn-primary add-cart-btn" data-title="리빙 & 공간 오브제">담기</button>
+            </div>
+          </div>
+
+          <div class="slot-row">
+            <div class="slot-row-info">
+              <h4>Collection 03 · 테크 &amp; 정밀 크래프트</h4>
+              <p>전자기기·모빌리티·스마트 디바이스 등 기술 기반 상품 슬롯</p>
+            </div>
+            <div class="slot-row-actions">
+              <button class="btn-outline preview-obj-btn" data-obj="torus" data-title="테크 & 정밀 크래프트">3D 배치</button>
+              <button class="btn-primary add-cart-btn" data-title="테크 & 정밀 크래프트">담기</button>
+            </div>
+          </div>
+
+          <div class="slot-row">
+            <div class="slot-row-info">
+              <h4>Collection 04 · 비스포크 맞춤 에디션</h4>
+              <p>색상·규격·옵션을 대화로 커스터마이징하는 주문 제작 슬롯</p>
+            </div>
+            <div class="slot-row-actions">
+              <button class="btn-outline preview-obj-btn" data-obj="arch" data-title="비스포크 맞춤 에디션">3D 배치</button>
+              <button class="btn-primary add-cart-btn" data-title="비스포크 맞춤 에디션">담기</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="process" class="process-section">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">가상 체험에서 실물 배송까지의 흐름</h2>
+          <p class="section-note">오프라인 비즈니스 계약 완료 시 2단계 결제·물류 브릿지만 연결하면 즉시 가동됩니다.</p>
+        </div>
+      </div>
+      <div class="process-grid">
+        <div class="process-step">
+          <div class="step-num">01</div>
+          <h3 class="step-title">가상 공간 생성 및 탐색</h3>
+          <p class="step-desc">고객이 원하는 공간 프리셋을 선택하고 360도 시점 이동과 조명 변화를 통해 실제 배치 환경을 직관적으로 체험합니다.</p>
+        </div>
+        <div class="process-step">
+          <div class="step-num">02</div>
+          <h3 class="step-title">AI 컨시어지 대화형 맞춤</h3>
+          <p class="step-desc">복잡한 필터 검색 대신 자연어 대화로 상품 교체, 문 개폐, 분위기 전환을 요청하며 최적의 구성을 확정합니다.</p>
+        </div>
+        <div class="process-step">
+          <div class="step-num">03</div>
+          <h3 class="step-title">원클릭 주문 및 실물 배송</h3>
+          <p class="step-desc">가상 쇼룸에서 확정한 구성 그대로 장바구니에 담아 결제하면, 제휴 오프라인 공급망을 통해 실물이 고객에게 배송됩니다.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>KYANOS ATELIER · Virtual Space Commerce Design Prototype</span>
+      <span>키아노스 과학·SI부 · 경제부 협업 UI 시안</span>
+    </div>
+  </footer>
+
+  <!-- Cart Drawer -->
+  <div class="drawer-backdrop" id="cart-drawer">
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <h3 class="serif" style="font-size:1.3rem;">선택한 쇼룸 항목</h3>
+        <button class="btn-outline" id="close-cart-btn">닫기</button>
+      </div>
+      <div class="drawer-body" id="cart-items">
+        <p style="font-size:0.85rem; color:var(--text-tertiary);">아직 담긴 항목이 없습니다.</p>
+      </div>
+      <div class="drawer-footer">
+        <p style="font-size:0.78rem; color:var(--text-secondary); margin-bottom:12px;">
+          현재는 쇼핑몰 디자인 시안 단계이며, 실물 품목 및 결제 연동 시 즉시 주문 처리로 전환됩니다.
+        </p>
+        <button class="btn-primary" style="width:100%;" id="demo-order-btn">주문 요청 시뮬레이션</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // --- Three.js Virtual Showroom Engine ---
+    const wrap = document.getElementById('three-canvas-wrap');
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0xEAE6DD);
+
+    const camera = new THREE.PerspectiveCamera(42, wrap.clientWidth / wrap.clientHeight, 0.1, 100);
+    camera.position.set(5.2, 3.4, 6.2);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setSize(wrap.clientWidth, wrap.clientHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    wrap.appendChild(renderer.domElement);
+
+    const controls = new THREE.OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.06;
+    controls.maxPolarAngle = Math.PI / 2 - 0.04;
+    controls.minDistance = 3.2;
+    controls.maxDistance = 12;
+
+    // Lighting
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.65);
+    scene.add(ambientLight);
+
+    const dirLight = new THREE.DirectionalLight(0xfff8ee, 0.9);
+    dirLight.position.set(5, 8, 5);
+    dirLight.castShadow = true;
+    dirLight.shadow.mapSize.width = 1024;
+    dirLight.shadow.mapSize.height = 1024;
+    scene.add(dirLight);
+
+    const accentSpot = new THREE.SpotLight(0xffe6c7, 0.7, 15, Math.PI / 5, 0.4);
+    accentSpot.position.set(-3, 5, 2);
+    scene.add(accentSpot);
+
+    // Architectural Room Base
+    const floorGeo = new THREE.PlaneGeometry(14, 14);
+    const floorMat = new THREE.MeshStandardMaterial({ color: 0xDFD9CE, roughness: 0.85, metalness: 0.05 });
+    const floor = new THREE.Mesh(floorGeo, floorMat);
+    floor.rotation.x = -Math.PI / 2;
+    floor.receiveShadow = true;
+    scene.add(floor);
+
+    const wallMat = new THREE.MeshStandardMaterial({ color: 0xF5F2EB, roughness: 0.9 });
+    const backWall = new THREE.Mesh(new THREE.BoxGeometry(10, 4.2, 0.2), wallMat);
+    backWall.position.set(0, 2.1, -3.5);
+    backWall.receiveShadow = true;
+    scene.add(backWall);
+
+    const sideWall = new THREE.Mesh(new THREE.BoxGeometry(0.2, 4.2, 8), wallMat);
+    sideWall.position.set(-4.9, 2.1, 0.4);
+    sideWall.receiveShadow = true;
+    scene.add(sideWall);
+
+    // Interactive Arch Door on Back Wall
+    const doorPivot = new THREE.Group();
+    doorPivot.position.set(2.4, 0, -3.35);
+    const doorMat = new THREE.MeshStandardMaterial({ color: 0x8C6D46, roughness: 0.45, metalness: 0.2 });
+    const doorMesh = new THREE.Mesh(new THREE.BoxGeometry(1.3, 2.6, 0.08), doorMat);
+    doorMesh.position.set(0.65, 1.3, 0);
+    doorMesh.castShadow = true;
+    doorPivot.add(doorMesh);
+    scene.add(doorPivot);
+
+    const doorFrame = new THREE.Mesh(
+      new THREE.BoxGeometry(1.46, 2.72, 0.24),
+      new THREE.MeshStandardMaterial({ color: 0x2B2A28, roughness: 0.6 })
+    );
+    doorFrame.position.set(3.05, 1.36, -3.5);
+    scene.add(doorFrame);
+
+    let doorOpen = false;
+    let targetDoorAngle = 0;
+
+    // Central Pedestal
+    const pedestalMat = new THREE.MeshStandardMaterial({ color: 0xFFFFFF, roughness: 0.4 });
+    const pedestal = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.7, 1.6), pedestalMat);
+    pedestal.position.set(0, 0.35, 0);
+    pedestal.castShadow = true;
+    pedestal.receiveShadow = true;
+    scene.add(pedestal);
+
+    // Dynamic Product Object on Pedestal
+    let currentObject = null;
+    let currentObjTitle = '시그니처 아키텍처 모듈';
+
+    function setDisplayObject(type, title) {
+      if (currentObject) scene.remove(currentObject);
+      currentObjTitle = title || currentObjTitle;
+
+      const matPrimary = new THREE.MeshStandardMaterial({ color: 0x8C6D46, roughness: 0.3, metalness: 0.45 });
+      const matStone = new THREE.MeshStandardMaterial({ color: 0x2C2B29, roughness: 0.5, metalness: 0.15 });
+
+      const group = new THREE.Group();
+      if (type === 'sphere') {
+        const mesh = new THREE.Mesh(new THREE.SphereGeometry(0.62, 40, 40), matPrimary);
+        mesh.position.y = 1.35;
+        mesh.castShadow = true;
+        group.add(mesh);
+      } else if (type === 'torus') {
+        const mesh = new THREE.Mesh(new THREE.TorusKnotGeometry(0.42, 0.14, 96, 16), matStone);
+        mesh.position.y = 1.42;
+        mesh.castShadow = true;
+        group.add(mesh);
+      } else if (type === 'arch') {
+        const pillar1 = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 1.1, 24), matPrimary);
+        pillar1.position.set(-0.35, 1.25, 0);
+        const pillar2 = pillar1.clone();
+        pillar2.position.set(0.35, 1.25, 0);
+        const topBar = new THREE.Mesh(new THREE.BoxGeometry(1.05, 0.22, 0.36), matStone);
+        topBar.position.set(0, 1.85, 0);
+        [pillar1, pillar2, topBar].forEach(m => { m.castShadow = true; group.add(m); });
+      } else {
+        const box = new THREE.Mesh(new THREE.BoxGeometry(0.85, 1.1, 0.85), matStone);
+        box.position.y = 1.28;
+        box.castShadow = true;
+        const ring = new THREE.Mesh(new THREE.TorusGeometry(0.58, 0.04, 16, 48), matPrimary);
+        ring.position.y = 1.3;
+        ring.rotation.x = Math.PI / 3;
+        group.add(box, ring);
+      }
+
+      currentObject = group;
+      scene.add(currentObject);
+    }
+
+    setDisplayObject('monolith', '시그니처 아키텍처 모듈');
+
+    // Space Presets
+    function applySpacePreset(preset) {
+      document.querySelectorAll('[data-space]').forEach(b => b.classList.toggle('active', b.dataset.space === preset));
+      const label = document.getElementById('current-space-label');
+      if (preset === 'lounge') {
+        label.textContent = '모던 라운지';
+        floorMat.color.setHex(0xC9B9A6);
+        wallMat.color.setHex(0xEFE8DC);
+        scene.background.setHex(0xE5DDD0);
+      } else if (preset === 'atelier') {
+        label.textContent = '오브제 아틀리에';
+        floorMat.color.setHex(0x302E2B);
+        wallMat.color.setHex(0x3D3A36);
+        scene.background.setHex(0x2B2926);
+      } else {
+        label.textContent = '미니멀 갤러리';
+        floorMat.color.setHex(0xDFD9CE);
+        wallMat.color.setHex(0xF5F2EB);
+        scene.background.setHex(0xEAE6DD);
+      }
+    }
+
+    // Lighting Presets
+    function applyLightingPreset(mode) {
+      document.querySelectorAll('[data-light]').forEach(b => b.classList.toggle('active', b.dataset.light === mode));
+      if (mode === 'warm') {
+        ambientLight.intensity = 0.55;
+        dirLight.color.setHex(0xffd29d);
+        dirLight.intensity = 1.05;
+      } else if (mode === 'evening') {
+        ambientLight.intensity = 0.28;
+        dirLight.color.setHex(0x9bb5ff);
+        dirLight.intensity = 0.45;
+        accentSpot.intensity = 1.35;
+      } else {
+        ambientLight.intensity = 0.65;
+        dirLight.color.setHex(0xfff8ee);
+        dirLight.intensity = 0.9;
+        accentSpot.intensity = 0.7;
+      }
+    }
+
+    function toggleDoor(forceState) {
+      doorOpen = typeof forceState === 'boolean' ? forceState : !doorOpen;
+      targetDoorAngle = doorOpen ? -Math.PI * 0.45 : 0;
+      document.getElementById('toggle-door-btn').textContent = doorOpen ? '아치 도어 닫기' : '아치 도어 열기';
+      document.getElementById('toggle-door-btn').classList.toggle('active', doorOpen);
+    }
+
+    // Animation Loop
+    function animate() {
+      requestAnimationFrame(animate);
+      doorPivot.rotation.y += (targetDoorAngle - doorPivot.rotation.y) * 0.08;
+      if (currentObject) {
+        currentObject.rotation.y += 0.003;
+      }
+      controls.update();
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    window.addEventListener('resize', () => {
+      camera.aspect = wrap.clientWidth / wrap.clientHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(wrap.clientWidth, wrap.clientHeight);
+    });
+
+    // UI Bindings
+    document.querySelectorAll('[data-space]').forEach(btn => {
+      btn.addEventListener('click', () => applySpacePreset(btn.dataset.space));
+    });
+    document.querySelectorAll('[data-light]').forEach(btn => {
+      btn.addEventListener('click', () => applyLightingPreset(btn.dataset.light));
+    });
+    document.getElementById('toggle-door-btn').addEventListener('click', () => toggleDoor());
+
+    // Cart State
+    const cart = [];
+    const cartCountEl = document.getElementById('cart-count');
+    const cartItemsEl = document.getElementById('cart-items');
+    const drawer = document.getElementById('cart-drawer');
+
+    function renderCart() {
+      cartCountEl.textContent = cart.length;
+      if (cart.length === 0) {
+        cartItemsEl.innerHTML = '<p style="font-size:0.85rem; color:var(--text-tertiary);">아직 담긴 항목이 없습니다.</p>';
+        return;
+      }
+      cartItemsEl.innerHTML = cart.map((item, idx) => `
+        <div class="cart-item">
+          <div>
+            <div style="font-weight:600; font-size:0.9rem;">${item.title}</div>
+            <div style="font-size:0.76rem; color:var(--text-tertiary);">쇼룸 시안 예약 품목</div>
+          </div>
+          <button class="btn-outline" onclick="removeCart(${idx})" style="padding:4px 10px; font-size:0.75rem;">제거</button>
+        </div>
+      `).join('');
+    }
+
+    window.removeCart = (idx) => {
+      cart.splice(idx, 1);
+      renderCart();
+    };
+
+    function addToCart(title) {
+      cart.push({ title });
+      renderCart();
+    }
+
+    document.querySelectorAll('.preview-obj-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        setDisplayObject(btn.dataset.obj, btn.dataset.title);
+        document.getElementById('showroom').scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    document.querySelectorAll('.add-cart-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        addToCart(btn.dataset.title);
+        drawer.classList.add('open');
+      });
+    });
+
+    document.getElementById('open-cart-btn').addEventListener('click', () => drawer.classList.add('open'));
+    document.getElementById('close-cart-btn').addEventListener('click', () => drawer.classList.remove('open'));
+    drawer.addEventListener('click', (e) => {
+      if (e.target === drawer) drawer.classList.remove('open');
+    });
+    document.getElementById('demo-order-btn').addEventListener('click', () => {
+      if (cart.length === 0) {
+        alert('먼저 쇼룸에서 항목을 담아 주세요.');
+        return;
+      }
+      alert('디자인 시안 확인 완료: 향후 실물 품목 및 결제 브릿지가 연결되면 즉시 주문이 접수됩니다.');
+    });
+
+    // AI Concierge Command Parser (Prototype)
+    const chatLog = document.getElementById('chat-log');
+    const chatForm = document.getElementById('chat-form');
+    const chatInput = document.getElementById('chat-input');
+
+    function appendMessage(text, isUser) {
+      const div = document.createElement('div');
+      div.className = `msg ${isUser ? 'msg-user' : 'msg-ai'}`;
+      div.textContent = text;
+      chatLog.appendChild(div);
+      chatLog.scrollTop = chatLog.scrollHeight;
+    }
+
+    function handleCommand(raw) {
+      const cmd = raw.trim();
+      if (!cmd) return;
+      appendMessage(cmd, true);
+
+      const responses = [];
+      if (cmd.includes('문') && cmd.includes('닫')) {
+        toggleDoor(false);
+        responses.push('아치 도어를 닫았습니다.');
+      } else if (cmd.includes('문')) {
+        toggleDoor(true);
+        responses.push('요청하신 대로 아치 도어를 열었습니다.');
+      }
+
+      if (cmd.includes('저녁') || cmd.includes('어둡') || cmd.includes('무드')) {
+        applyLightingPreset('evening');
+        responses.push('저녁 무드 조명으로 전환하여 오브제에 스포트라이트를 집중했습니다.');
+      } else if (cmd.includes('따뜻') || cmd.includes('오후') || cmd.includes('햇살')) {
+        applyLightingPreset('warm');
+        responses.push('따뜻한 오후 햇살 조명으로 변경했습니다.');
+      } else if (cmd.includes('자연광') || cmd.includes('밝')) {
+        applyLightingPreset('day');
+        responses.push('기본 자연광 조명으로 복원했습니다.');
+      }
+
+      if (cmd.includes('라운지')) {
+        applySpacePreset('lounge');
+        responses.push('쇼룸을 모던 라운지 공간으로 재구성했습니다.');
+      } else if (cmd.includes('아틀리에')) {
+        applySpacePreset('atelier');
+        responses.push('쇼룸을 오브제 아틀리에 공간으로 전환했습니다.');
+      } else if (cmd.includes('갤러리')) {
+        applySpacePreset('gallery');
+        responses.push('쇼룸을 미니멀 갤러리 공간으로 전환했습니다.');
+      }
+
+      if (cmd.includes('담아') || cmd.includes('장바구니') || cmd.includes('주문')) {
+        addToCart(currentObjTitle);
+        responses.push(`현재 전시 중인 '${currentObjTitle}' 항목을 장바구니에 담았습니다.`);
+      }
+
+      if (responses.length === 0) {
+        responses.push('명령을 확인했습니다. 공간 전환(갤러리/라운지/아틀리에), 조명 조절(자연광/오후/저녁), 문 개폐, 장바구니 담기를 말씀해 주시면 즉시 반영합니다.');
+      }
+
+      setTimeout(() => appendMessage(responses.join(' '), false), 220);
+    }
+
+    chatForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      handleCommand(chatInput.value);
+      chatInput.value = '';
+    });
+
+    document.querySelectorAll('.prompt-chip').forEach(chip => {
+      chip.addEventListener('click', () => handleCommand(chip.dataset.cmd));
+    });
+  </script>
+</body>
+</html>
