@@ -56,7 +56,7 @@ def try_local_comfyui(prompt: str, width: int, height: int, seed: int) -> bytes 
                 "negative": ["5", 0],
                 "latent_image": ["6", 0],
                 "seed": seed,
-                "steps": 8,
+                "steps": 6,
                 "cfg": 1.0,
                 "sampler_name": "euler",
                 "scheduler": "simple",
