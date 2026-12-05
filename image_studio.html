@@ -1507,7 +1507,7 @@
         async function detectLocalComfyUI() {
             try {
                 const controller = new AbortController();
-                const timer = setTimeout(() => controller.abort(), 1200);
+                const timer = setTimeout(() => controller.abort(), 3000);
                 const resp = await fetch('http://127.0.0.1:8188/system_stats', { signal: controller.signal });
                 clearTimeout(timer);
                 if (resp.ok) {
@@ -1520,7 +1520,9 @@
                     metaEngine.innerHTML = '<i class="fa-solid fa-server"></i> 엔진: 🌟 로컬 Z-Image-Turbo (RTX 3050)';
                 }
             } catch (e) {
-                // 비가동 상태 시 기본 클라우드 모드 유지
+                if (window.location.protocol === 'https:') {
+                    engineStatusTag.innerText = 'HTTPS 보안 차단 또는 로컬 미연결 · 무제한 직통: http://127.0.0.1:8188/studio';
+                }
             }
         }
         detectLocalComfyUI();
@@ -1927,10 +1929,23 @@
                         "9": { "class_type": "SaveImage", "inputs": { "images": ["6", 0], "filename_prefix": "kyanos_studio" } }
                     };
 
+                const fallbackToUnlimitedCloud = async (reasonMsg) => {
+                    const directHint = window.location.protocol === 'https:'
+                        ? ' (무제한 로컬 직통: http://127.0.0.1:8188/studio)'
+                        : '';
+                    showBanner(`${reasonMsg}${directHint} — 무제한 Pollinations 클라우드로 자동 전환합니다.`, 'info');
+                    try {
+                        return await generateWithPollinations(finalPrompt, seedToUse);
+                    } catch (pollErr) {
+                        console.warn('Pollinations 전환 실패, HF 클러스터 시도:', pollErr);
+                        return await generateWithHFSchnell(finalPrompt, seedToUse, randomizeSeed);
+                    }
+                };
+
                 let promptResp = null;
                 try {
                     const controller = new AbortController();
-                    const timer = setTimeout(() => controller.abort(), 2000);
+                    const timer = setTimeout(() => controller.abort(), 3000);
                     promptResp = await fetch(`${comfyBase}/prompt`, {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
@@ -1939,15 +1954,13 @@
                     });
                     clearTimeout(timer);
                 } catch (e) {
-                    console.warn('로컬 ComfyUI 연결 불가, 클라우드로 자동 전환:', e);
-                    showBanner('로컬 ComfyUI(127.0.0.1:8188)가 가동 중이지 않아, 클라우드 엔진으로 자동 전환하여 창작합니다.', 'info');
-                    return await generateWithHFSchnell(finalPrompt, seedToUse, randomizeSeed);
+                    console.warn('로컬 ComfyUI 연결 불가, 무제한 클라우드로 자동 전환:', e);
+                    return await fallbackToUnlimitedCloud('로컬 ComfyUI(127.0.0.1:8188)에 연결할 수 없어');
                 }
 
                 if (!promptResp || !promptResp.ok) {
-                    console.warn('로컬 ComfyUI 오류 응답, 클라우드로 자동 전환');
-                    showBanner('로컬 ComfyUI 응답 이상으로 클라우드 엔진으로 안전하게 자동 전환합니다.', 'info');
-                    return await generateWithHFSchnell(finalPrompt, seedToUse, randomizeSeed);
+                    console.warn('로컬 ComfyUI 오류 응답, 무제한 클라우드로 자동 전환');
+                    return await fallbackToUnlimitedCloud('로컬 ComfyUI 응답 이상으로');
                 }
 
                 const { prompt_id } = await promptResp.json();
@@ -1965,9 +1978,8 @@
                     const histData = await histResp.json();
                     const entry = histData?.[prompt_id];
                     if (entry?.status?.status_str === 'error') {
-                        console.warn('로컬 ComfyUI 렌더링 오류, 클러스터로 전환');
-                        showBanner('로컬 ComfyUI 처리 중 오류가 발생하여 공용 FLUX.1-schnell 클러스터로 전환합니다.', 'info');
-                        return await generateWithHFSchnell(finalPrompt, seedToUse, randomizeSeed);
+                        console.warn('로컬 ComfyUI 렌더링 오류, 무제한 클라우드로 전환');
+                        return await fallbackToUnlimitedCloud('로컬 ComfyUI 처리 중 오류가 발생하여');
                     }
                     const imgs = entry?.outputs?.['9']?.images;
                     if (imgs && imgs.length > 0) {
@@ -1976,8 +1988,7 @@
                     }
                 }
                 if (!outputImage) {
-                    showBanner('로컬 ComfyUI 렌더링 시간 초과로 공용 FLUX.1-schnell 클러스터로 전환합니다.', 'info');
-                    return await generateWithHFSchnell(finalPrompt, seedToUse, randomizeSeed);
+                    return await fallbackToUnlimitedCloud('로컬 ComfyUI 렌더링 시간 초과로');
                 }
                 const viewUrl = `${comfyBase}/view?filename=${encodeURIComponent(outputImage.filename)}&subfolder=${encodeURIComponent(outputImage.subfolder || '')}&type=${encodeURIComponent(outputImage.type || 'output')}`;
                 const blobUrl = await fetchVerifiedImageBlob(viewUrl);
