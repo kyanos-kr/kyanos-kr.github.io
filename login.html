@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>KYANOS PASSPORT | 키아노스 통합 로그인 관문</title>
-  <meta name="description" content="키아노스 공국(The Sovereign Realm of Kyanos) 통합 로그인 및 4계층 디지털 패스포트 인증 관문">
+  <title>로그인 | KYANOS</title>
+  <meta name="description" content="키아노스(KYANOS) 공식 통합 로그인 및 회원 안내">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Montserrat:wght@400;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/kyanos_passport.css?v=20261206">
+  <link rel="stylesheet" href="assets/css/kyanos_passport.css?v=20261206_2">
   <style>
     :root {
       --bg-deep: #060914;
@@ -139,40 +139,33 @@
   <main class="login-shell-card" aria-label="키아노스 통합 로그인">
     <div class="kyanos-gate-header">
       <div class="kyanos-gate-emblem" id="pageEmblem">👑</div>
-      <h1 class="kyanos-gate-title notranslate" translate="no">KYANOS PASSPORT</h1>
-      <p class="kyanos-gate-subtitle" id="pageSubtitle">키아노스 통합 로그인 및 4계층 주권자 인증</p>
-    </div>
-
-    <div class="kyanos-gate-tiers-badge" id="pageTierBadges">
-      <span class="kyanos-tier-pill" data-tier="1">Tier-1 원수실</span>
-      <span class="kyanos-tier-pill" data-tier="2">Tier-2 내각총괄</span>
-      <span class="kyanos-tier-pill" data-tier="3">Tier-3 부처실무</span>
-      <span class="kyanos-tier-pill active" data-tier="4">Tier-4 일반열람</span>
+      <h1 class="kyanos-gate-title notranslate" translate="no">KYANOS LOGIN</h1>
+      <p class="kyanos-gate-subtitle" id="pageSubtitle">키아노스 공식 통합 로그인</p>
     </div>
 
     <!-- 로그인 폼 -->
     <form class="kyanos-gate-form" id="pageLoginForm" novalidate>
       <div class="kyanos-gate-input-group">
-        <label class="kyanos-gate-label" for="pageIdentity">식별자 (Identity / ID)</label>
-        <input type="text" id="pageIdentity" class="kyanos-gate-input" placeholder="성함, 직책 또는 시민 ID 입력" autocomplete="username" required>
+        <label class="kyanos-gate-label" for="pageIdentity">아이디 (ID)</label>
+        <input type="text" id="pageIdentity" class="kyanos-gate-input" placeholder="아이디 또는 성함 입력" autocomplete="username" required>
       </div>
 
       <div class="kyanos-gate-input-group">
-        <label class="kyanos-gate-label" for="pageSecret">보안 패스코드 (Access Key)</label>
+        <label class="kyanos-gate-label" for="pageSecret">비밀번호 (Password)</label>
         <div class="kyanos-input-wrap">
-          <input type="password" id="pageSecret" class="kyanos-gate-input has-toggle" placeholder="보안 인증 키 입력" autocomplete="current-password" required>
-          <button type="button" class="kyanos-secret-toggle" id="pageSecretToggle" title="패스코드 표시/숨기기" aria-label="패스코드 표시 전환">👁️</button>
+          <input type="password" id="pageSecret" class="kyanos-gate-input has-toggle" placeholder="비밀번호 입력" autocomplete="current-password" required>
+          <button type="button" class="kyanos-secret-toggle" id="pageSecretToggle" title="비밀번호 표시/숨기기" aria-label="비밀번호 표시 전환">👁️</button>
         </div>
       </div>
 
       <div class="kyanos-gate-options-row">
         <label class="kyanos-remember-label">
-          <input type="checkbox" id="pagePersist"> 세션 유지 (7일)
+          <input type="checkbox" id="pagePersist"> 로그인 유지 (7일)
         </label>
-        <button type="button" class="kyanos-guest-link-btn" id="pageGuestBtn">시민 · 방문객 간편 입장 →</button>
+        <button type="button" class="kyanos-guest-link-btn" id="pageGuestBtn">무료회원 · 방문객 입장 →</button>
       </div>
 
-      <button type="submit" class="kyanos-gate-btn-submit" id="pageSubmitBtn">인증 및 로그인</button>
+      <button type="submit" class="kyanos-gate-btn-submit" id="pageSubmitBtn">로그인</button>
       <div class="kyanos-gate-status" id="pageLoginStatus" role="status" aria-live="polite"></div>
     </form>
 
@@ -180,19 +173,19 @@
     <div class="kyanos-passport-session-view" id="pageSessionView" style="display:none;">
       <div class="kyanos-passport-card-box">
         <div class="kyanos-passport-row">
-          <span class="kyanos-passport-key">소지자 (Holder)</span>
+          <span class="kyanos-passport-key">회원명</span>
           <span class="kyanos-passport-val" id="pageSessionUser">-</span>
         </div>
         <div class="kyanos-passport-row">
-          <span class="kyanos-passport-key">권한 등급 (Clearance)</span>
+          <span class="kyanos-passport-key">회원 등급</span>
           <span class="kyanos-passport-val gold" id="pageSessionTier">-</span>
         </div>
         <div class="kyanos-passport-row">
-          <span class="kyanos-passport-key">접근 범위 (Scope)</span>
+          <span class="kyanos-passport-key">이용 범위</span>
           <span class="kyanos-passport-val" id="pageSessionScope">-</span>
         </div>
         <div class="kyanos-passport-row">
-          <span class="kyanos-passport-key">세션 만료 (Expires)</span>
+          <span class="kyanos-passport-key">로그인 유지</span>
           <span class="kyanos-passport-val muted" id="pageSessionExpiry">-</span>
         </div>
       </div>
@@ -206,19 +199,28 @@
 
       <div class="kyanos-passport-actions">
         <a href="main.html" class="kyanos-gate-btn-secondary">포털 진입하기</a>
-        <button type="button" class="kyanos-gate-btn-danger" id="pageLogoutBtn">안전 로그아웃</button>
+        <button type="button" class="kyanos-gate-btn-danger" id="pageLogoutBtn">로그아웃</button>
       </div>
     </div>
 
     <div class="kyanos-gate-footer">
-      <p>※ 외부 일반 방문객은 별도 인증 없이 <strong>기본 공개 서고 및 앤트뉴스</strong>를 자유롭게 열람하실 수 있습니다.</p>
-      <p style="margin-top:6px;">시민권 사전 등록 문의: <a href="mailto:kyanos.gov@gmail.com?subject=[키아노스 시민권 신청]" target="_blank" rel="noopener noreferrer">kyanos.gov@gmail.com ↗</a></p>
+      <p class="kyanos-legal-notice">
+        로그인 시 키아노스의
+        <a href="policy.html#terms" target="_blank" rel="noopener noreferrer">이용약관</a>,
+        <a href="policy.html#privacy" target="_blank" rel="noopener noreferrer">개인정보처리방침</a> 및
+        <a href="policy.html#membership" target="_blank" rel="noopener noreferrer">무료·유료 회원 정책</a>에 동의한 것으로 간주됩니다.
+      </p>
+      <p style="margin-top:8px;">
+        <a href="policy.html#membership" target="_blank" rel="noopener noreferrer">무료회원 vs 유료 멤버십 혜택 비교 ↗</a>
+        &nbsp;·&nbsp;
+        <a href="mailto:kyanos.gov@gmail.com?subject=[키아노스 회원 문의]" target="_blank" rel="noopener noreferrer">고객센터 문의</a>
+      </p>
     </div>
   </main>
 
-  <p class="login-copyright">© 2026 The Sovereign Realm of Kyanos · K-SEF Zero-Trust Gateway</p>
+  <p class="login-copyright">© 2026 KYANOS · <a href="policy.html" style="color:#94a3b8; text-decoration:none;">이용약관 및 회원 정책</a></p>
 
-  <script src="assets/js/kyanos_passport.js?v=20261206"></script>
+  <script src="assets/js/kyanos_passport.js?v=20261206_2"></script>
   <script>
     (function () {
       function syncPageView() {
@@ -229,29 +231,23 @@
         const sessionView = document.getElementById('pageSessionView');
         const emblem = document.getElementById('pageEmblem');
         const subtitle = document.getElementById('pageSubtitle');
-        const badges = document.querySelectorAll('#pageTierBadges .kyanos-tier-pill');
-
-        const activeTierId = auth.isAuthenticated ? auth.currentTier.id : 4;
-        badges.forEach((pill) => {
-          pill.classList.toggle('active', Number(pill.dataset.tier) === activeTierId);
-        });
 
         if (auth.isAuthenticated) {
           form.style.display = 'none';
           sessionView.style.display = 'flex';
           emblem.textContent = auth.currentTier.id === 1 ? '👑' : (auth.currentTier.id <= 3 ? '🛡️' : '🌐');
-          subtitle.textContent = '발급된 디지털 패스포트 세션 정보';
+          subtitle.textContent = '현재 로그인된 회원 정보';
           document.getElementById('pageSessionUser').textContent = auth.currentUser;
-          document.getElementById('pageSessionTier').textContent = `${auth.currentTier.name} (Tier-${auth.currentTier.id})`;
+          document.getElementById('pageSessionTier').textContent = auth.currentTier.name;
           document.getElementById('pageSessionScope').textContent = auth.currentTier.scope;
           document.getElementById('pageSessionExpiry').textContent = auth.sessionExpiresAt
             ? new Date(auth.sessionExpiresAt).toLocaleString('ko-KR', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' })
-            : '브라우저 세션 종료 시';
+            : '브라우저 종료 시';
         } else {
           form.style.display = 'flex';
           sessionView.style.display = 'none';
           emblem.textContent = '👑';
-          subtitle.textContent = '키아노스 통합 로그인 및 4계층 주권자 인증';
+          subtitle.textContent = '키아노스 공식 통합 로그인';
         }
       }
 
@@ -291,13 +287,13 @@
 
           if (!id || !secret) {
             statusEl.className = 'kyanos-gate-status error';
-            statusEl.textContent = '식별자와 보안 패스코드를 모두 입력하십시오.';
+            statusEl.textContent = '아이디와 비밀번호를 모두 입력해 주세요.';
             return;
           }
 
           submitBtn.disabled = true;
           statusEl.className = 'kyanos-gate-status';
-          statusEl.textContent = 'SHA-256 보안 시퀀스 검증 중...';
+          statusEl.textContent = '로그인 확인 중...';
 
           try {
             const result = await window.KyanosAuth.verifyCredentials(id, secret);
@@ -305,11 +301,11 @@
               window.KyanosAuth.saveSession(result.tier, result.user, persistCheck.checked);
               secretInput.value = '';
               statusEl.className = 'kyanos-gate-status success';
-              statusEl.textContent = `[${result.user}] ${result.tier.name} 인증이 완료되었습니다.`;
+              statusEl.textContent = `[${result.user}]님, 환영합니다.`;
               syncPageView();
             } else {
               statusEl.className = 'kyanos-gate-status error';
-              statusEl.textContent = '식별자 또는 보안 패스코드가 일치하지 않습니다.';
+              statusEl.textContent = '아이디 또는 비밀번호가 일치하지 않습니다.';
               secretInput.focus();
               secretInput.select();
             }
