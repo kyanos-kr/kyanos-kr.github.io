@@ -191,13 +191,12 @@
       var isErythrosPortal = /\/erythros(\.html)?$/i.test(path);
 
       if (nextMode === 'erythros' && isRootKyanos) {
-        applyMode('erythros', { animate: true, persist: true, originEvent: e, source: 'dock' });
-        setTimeout(function () { window.location.href = 'erythros.html'; }, 380);
+        window.location.href = 'erythros.html';
         return;
       }
       if (nextMode === 'kyanos' && isErythrosPortal) {
-        applyMode('kyanos', { animate: true, persist: true, originEvent: e, source: 'dock' });
-        setTimeout(function () { window.location.href = 'index.html'; }, 380);
+        writeStoredMode('kyanos');
+        window.location.href = 'index.html';
         return;
       }
 
@@ -260,7 +259,12 @@
     injectFloatingDock();
     bindMobileDrawerTile();
 
-    var initialMode = readStoredMode();
+    var path = window.location.pathname || '';
+    var isRootKyanos = path === '/' || /\/(index|main)(\.html)?$/i.test(path);
+    var initialMode = isRootKyanos ? 'kyanos' : readStoredMode();
+    if (isRootKyanos && readStoredMode() === 'erythros') {
+      writeStoredMode('kyanos');
+    }
     applyMode(initialMode, { animate: false, persist: false, source: 'init' });
 
     // Cross-tab real-time synchronization
