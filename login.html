@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KYANOS PASSPORT | 키아노스 통합 로그인 관문</title>
+  <meta name="description" content="키아노스 공국(The Sovereign Realm of Kyanos) 통합 로그인 및 4계층 디지털 패스포트 인증 관문">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Montserrat:wght@400;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/kyanos_passport.css?v=20261206">
+  <style>
+    :root {
+      --bg-deep: #060914;
+      --bg-card: rgba(15, 22, 42, 0.94);
+      --gold-primary: #d4af37;
+      --gold-light: #fde68a;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(212, 175, 55, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(56, 189, 248, 0.07) 0%, transparent 45%),
+        linear-gradient(160deg, #050812 0%, #0b1021 55%, #070b18 100%);
+      color: var(--text-main);
+      font-family: 'Noto Sans KR', 'Montserrat', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1.2rem;
+    }
+
+    .login-top-bar {
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.2rem;
+    }
+
+    .back-home-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .back-home-link:hover {
+      color: var(--gold-light);
+    }
+
+    .realm-tag {
+      font-family: 'Cinzel', serif;
+      font-size: 0.72rem;
+      letter-spacing: 2px;
+      color: var(--gold-primary);
+      opacity: 0.85;
+    }
+
+    .login-shell-card {
+      width: 100%;
+      max-width: 480px;
+      background: var(--bg-card);
+      border: 1.5px solid rgba(212, 175, 55, 0.52);
+      border-radius: 22px;
+      padding: 2.3rem 2rem 1.9rem;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 36px rgba(212, 175, 55, 0.12);
+    }
+
+    .portal-quick-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 0.4rem;
+    }
+
+    .portal-quick-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+
+    .portal-quick-link:hover {
+      border-color: rgba(251, 191, 36, 0.55);
+      background: rgba(251, 191, 36, 0.1);
+      color: #fde68a;
+    }
+
+    .login-copyright {
+      margin-top: 1.4rem;
+      font-size: 0.74rem;
+      color: #64748b;
+      text-align: center;
+      letter-spacing: 0.3px;
+    }
+
+    @media (max-width: 480px) {
+      .login-shell-card {
+        padding: 1.8rem 1.3rem 1.5rem;
+      }
+      .portal-quick-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="login-top-bar">
+    <a href="index.html" class="back-home-link">← 인트로 관문</a>
+    <span class="realm-tag notranslate" translate="no">THE SOVEREIGN REALM OF KYANOS</span>
+  </div>
+
+  <main class="login-shell-card" aria-label="키아노스 통합 로그인">
+    <div class="kyanos-gate-header">
+      <div class="kyanos-gate-emblem" id="pageEmblem">👑</div>
+      <h1 class="kyanos-gate-title notranslate" translate="no">KYANOS PASSPORT</h1>
+      <p class="kyanos-gate-subtitle" id="pageSubtitle">키아노스 통합 로그인 및 4계층 주권자 인증</p>
+    </div>
+
+    <div class="kyanos-gate-tiers-badge" id="pageTierBadges">
+      <span class="kyanos-tier-pill" data-tier="1">Tier-1 원수실</span>
+      <span class="kyanos-tier-pill" data-tier="2">Tier-2 내각총괄</span>
+      <span class="kyanos-tier-pill" data-tier="3">Tier-3 부처실무</span>
+      <span class="kyanos-tier-pill active" data-tier="4">Tier-4 일반열람</span>
+    </div>
+
+    <!-- 로그인 폼 -->
+    <form class="kyanos-gate-form" id="pageLoginForm" novalidate>
+      <div class="kyanos-gate-input-group">
+        <label class="kyanos-gate-label" for="pageIdentity">식별자 (Identity / ID)</label>
+        <input type="text" id="pageIdentity" class="kyanos-gate-input" placeholder="성함, 직책 또는 시민 ID 입력" autocomplete="username" required>
+      </div>
+
+      <div class="kyanos-gate-input-group">
+        <label class="kyanos-gate-label" for="pageSecret">보안 패스코드 (Access Key)</label>
+        <div class="kyanos-input-wrap">
+          <input type="password" id="pageSecret" class="kyanos-gate-input has-toggle" placeholder="보안 인증 키 입력" autocomplete="current-password" required>
+          <button type="button" class="kyanos-secret-toggle" id="pageSecretToggle" title="패스코드 표시/숨기기" aria-label="패스코드 표시 전환">👁️</button>
+        </div>
+      </div>
+
+      <div class="kyanos-gate-options-row">
+        <label class="kyanos-remember-label">
+          <input type="checkbox" id="pagePersist"> 세션 유지 (7일)
+        </label>
+        <button type="button" class="kyanos-guest-link-btn" id="pageGuestBtn">시민 · 방문객 간편 입장 →</button>
+      </div>
+
+      <button type="submit" class="kyanos-gate-btn-submit" id="pageSubmitBtn">인증 및 로그인</button>
+      <div class="kyanos-gate-status" id="pageLoginStatus" role="status" aria-live="polite"></div>
+    </form>
+
+    <!-- 로그인 완료 시 세션 카드 -->
+    <div class="kyanos-passport-session-view" id="pageSessionView" style="display:none;">
+      <div class="kyanos-passport-card-box">
+        <div class="kyanos-passport-row">
+          <span class="kyanos-passport-key">소지자 (Holder)</span>
+          <span class="kyanos-passport-val" id="pageSessionUser">-</span>
+        </div>
+        <div class="kyanos-passport-row">
+          <span class="kyanos-passport-key">권한 등급 (Clearance)</span>
+          <span class="kyanos-passport-val gold" id="pageSessionTier">-</span>
+        </div>
+        <div class="kyanos-passport-row">
+          <span class="kyanos-passport-key">접근 범위 (Scope)</span>
+          <span class="kyanos-passport-val" id="pageSessionScope">-</span>
+        </div>
+        <div class="kyanos-passport-row">
+          <span class="kyanos-passport-key">세션 만료 (Expires)</span>
+          <span class="kyanos-passport-val muted" id="pageSessionExpiry">-</span>
+        </div>
+      </div>
+
+      <div class="portal-quick-grid">
+        <a href="main.html" class="portal-quick-link">🏛️ 메인 포털</a>
+        <a href="gov_overview.html" class="portal-quick-link">📜 왕국 개요관</a>
+        <a href="gov_culture.html" class="portal-quick-link">📚 문화 · 철학관</a>
+        <a href="sayuwon.html" class="portal-quick-link">🌿 사유원</a>
+      </div>
+
+      <div class="kyanos-passport-actions">
+        <a href="main.html" class="kyanos-gate-btn-secondary">포털 진입하기</a>
+        <button type="button" class="kyanos-gate-btn-danger" id="pageLogoutBtn">안전 로그아웃</button>
+      </div>
+    </div>
+
+    <div class="kyanos-gate-footer">
+      <p>※ 외부 일반 방문객은 별도 인증 없이 <strong>기본 공개 서고 및 앤트뉴스</strong>를 자유롭게 열람하실 수 있습니다.</p>
+      <p style="margin-top:6px;">시민권 사전 등록 문의: <a href="mailto:kyanos.gov@gmail.com?subject=[키아노스 시민권 신청]" target="_blank" rel="noopener noreferrer">kyanos.gov@gmail.com ↗</a></p>
+    </div>
+  </main>
+
+  <p class="login-copyright">© 2026 The Sovereign Realm of Kyanos · K-SEF Zero-Trust Gateway</p>
+
+  <script src="assets/js/kyanos_passport.js?v=20261206"></script>
+  <script>
+    (function () {
+      function syncPageView() {
+        const auth = window.KyanosAuth;
+        if (!auth) return;
+
+        const form = document.getElementById('pageLoginForm');
+        const sessionView = document.getElementById('pageSessionView');
+        const emblem = document.getElementById('pageEmblem');
+        const subtitle = document.getElementById('pageSubtitle');
+        const badges = document.querySelectorAll('#pageTierBadges .kyanos-tier-pill');
+
+        const activeTierId = auth.isAuthenticated ? auth.currentTier.id : 4;
+        badges.forEach((pill) => {
+          pill.classList.toggle('active', Number(pill.dataset.tier) === activeTierId);
+        });
+
+        if (auth.isAuthenticated) {
+          form.style.display = 'none';
+          sessionView.style.display = 'flex';
+          emblem.textContent = auth.currentTier.id === 1 ? '👑' : (auth.currentTier.id <= 3 ? '🛡️' : '🌐');
+          subtitle.textContent = '발급된 디지털 패스포트 세션 정보';
+          document.getElementById('pageSessionUser').textContent = auth.currentUser;
+          document.getElementById('pageSessionTier').textContent = `${auth.currentTier.name} (Tier-${auth.currentTier.id})`;
+          document.getElementById('pageSessionScope').textContent = auth.currentTier.scope;
+          document.getElementById('pageSessionExpiry').textContent = auth.sessionExpiresAt
+            ? new Date(auth.sessionExpiresAt).toLocaleString('ko-KR', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' })
+            : '브라우저 세션 종료 시';
+        } else {
+          form.style.display = 'flex';
+          sessionView.style.display = 'none';
+          emblem.textContent = '👑';
+          subtitle.textContent = '키아노스 통합 로그인 및 4계층 주권자 인증';
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        const form = document.getElementById('pageLoginForm');
+        const idInput = document.getElementById('pageIdentity');
+        const secretInput = document.getElementById('pageSecret');
+        const persistCheck = document.getElementById('pagePersist');
+        const submitBtn = document.getElementById('pageSubmitBtn');
+        const statusEl = document.getElementById('pageLoginStatus');
+        const secretToggle = document.getElementById('pageSecretToggle');
+        const guestBtn = document.getElementById('pageGuestBtn');
+        const logoutBtn = document.getElementById('pageLogoutBtn');
+
+        secretToggle.addEventListener('click', () => {
+          const isHidden = secretInput.type === 'password';
+          secretInput.type = isHidden ? 'text' : 'password';
+          secretToggle.textContent = isHidden ? '🙈' : '👁️';
+        });
+
+        guestBtn.addEventListener('click', () => {
+          window.KyanosAuth.enterAsGuest(idInput.value, persistCheck.checked);
+          syncPageView();
+        });
+
+        logoutBtn.addEventListener('click', () => {
+          window.KyanosAuth.logout(true);
+          statusEl.className = 'kyanos-gate-status';
+          statusEl.textContent = '';
+          syncPageView();
+        });
+
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const id = idInput.value.trim();
+          const secret = secretInput.value.trim();
+
+          if (!id || !secret) {
+            statusEl.className = 'kyanos-gate-status error';
+            statusEl.textContent = '식별자와 보안 패스코드를 모두 입력하십시오.';
+            return;
+          }
+
+          submitBtn.disabled = true;
+          statusEl.className = 'kyanos-gate-status';
+          statusEl.textContent = 'SHA-256 보안 시퀀스 검증 중...';
+
+          try {
+            const result = await window.KyanosAuth.verifyCredentials(id, secret);
+            if (result) {
+              window.KyanosAuth.saveSession(result.tier, result.user, persistCheck.checked);
+              secretInput.value = '';
+              statusEl.className = 'kyanos-gate-status success';
+              statusEl.textContent = `[${result.user}] ${result.tier.name} 인증이 완료되었습니다.`;
+              syncPageView();
+            } else {
+              statusEl.className = 'kyanos-gate-status error';
+              statusEl.textContent = '식별자 또는 보안 패스코드가 일치하지 않습니다.';
+              secretInput.focus();
+              secretInput.select();
+            }
+          } finally {
+            submitBtn.disabled = false;
+          }
+        });
+
+        window.addEventListener('kyanos-auth-changed', syncPageView);
+        syncPageView();
+        if (!window.KyanosAuth.isAuthenticated) {
+          idInput.focus();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

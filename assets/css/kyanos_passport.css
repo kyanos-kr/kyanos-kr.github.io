@@ -336,3 +336,194 @@
   background: rgba(255, 77, 109, 0.3);
   border-color: #ff4d6d;
 }
+
+/* 인증 완료 상태 트리거 버튼 */
+.kyanos-auth-trigger-btn.authenticated {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(11, 16, 33, 0.92));
+  border-color: rgba(52, 211, 153, 0.65);
+  color: #a7f3d0;
+}
+
+.kyanos-auth-trigger-btn.authenticated:hover {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.35), rgba(15, 23, 42, 0.95));
+  border-color: #6ee7b7;
+  box-shadow: 0 0 14px rgba(52, 211, 153, 0.4);
+  color: #ffffff;
+}
+
+/* 패스코드 입력 래퍼 및 표시 토글 */
+.kyanos-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.kyanos-gate-input.has-toggle {
+  padding-right: 42px;
+}
+
+.kyanos-secret-toggle {
+  position: absolute;
+  right: 10px;
+  background: transparent;
+  border: none;
+  color: #94a3b8;
+  cursor: pointer;
+  font-size: 0.95rem;
+  padding: 4px;
+  line-height: 1;
+  transition: color 0.2s;
+}
+
+.kyanos-secret-toggle:hover {
+  color: #fde68a;
+}
+
+/* 옵션 행 (세션 유지 + 방문객 간편 입장) */
+.kyanos-gate-options-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.76rem;
+  color: #94a3b8;
+  gap: 8px;
+}
+
+.kyanos-remember-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.kyanos-remember-label input {
+  accent-color: #f59e0b;
+}
+
+.kyanos-guest-link-btn {
+  background: transparent;
+  border: none;
+  color: #38bdf8;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+  transition: color 0.2s;
+}
+
+.kyanos-guest-link-btn:hover {
+  color: #7dd3fc;
+  text-decoration: underline;
+}
+
+.kyanos-gate-btn-submit:disabled {
+  opacity: 0.65;
+  cursor: wait;
+  transform: none;
+}
+
+/* 디지털 패스포트 세션 카드 뷰 */
+.kyanos-passport-session-view {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.kyanos-passport-card-box {
+  background: rgba(15, 23, 42, 0.8);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  border-radius: 12px;
+  padding: 1rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.kyanos-passport-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.82rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  padding-bottom: 0.45rem;
+}
+
+.kyanos-passport-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.kyanos-passport-key {
+  color: #94a3b8;
+  font-size: 0.75rem;
+}
+
+.kyanos-passport-val {
+  color: #f8fafc;
+  font-weight: 600;
+  text-align: right;
+}
+
+.kyanos-passport-val.gold {
+  color: #fde68a;
+}
+
+.kyanos-passport-val.muted {
+  color: #cbd5e1;
+  font-weight: 400;
+  font-size: 0.78rem;
+}
+
+.kyanos-passport-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.kyanos-gate-btn-secondary,
+.kyanos-gate-btn-danger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.2s;
+  box-sizing: border-box;
+}
+
+.kyanos-gate-btn-secondary {
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  color: #7dd3fc;
+}
+
+.kyanos-gate-btn-secondary:hover {
+  background: rgba(56, 189, 248, 0.25);
+  color: #ffffff;
+}
+
+.kyanos-gate-btn-danger {
+  background: rgba(255, 77, 109, 0.14);
+  border: 1px solid rgba(255, 77, 109, 0.45);
+  color: #ff859c;
+}
+
+.kyanos-gate-btn-danger:hover {
+  background: rgba(255, 77, 109, 0.28);
+  color: #ffffff;
+}
+
+@media (max-width: 480px) {
+  .kyanos-gate-card {
+    padding: 1.7rem 1.3rem 1.4rem;
+  }
+  .kyanos-gate-options-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
