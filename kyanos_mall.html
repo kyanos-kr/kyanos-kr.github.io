@@ -620,6 +620,89 @@
       line-height: 1.7;
     }
 
+    /* 5-Gate Curation Charter */
+    .curation-section {
+      padding: 56px 0;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .curation-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 36px;
+      align-items: start;
+    }
+
+    .curation-manifesto {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 28px;
+    }
+
+    .curation-manifesto h3 {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .curation-manifesto p {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      line-height: 1.75;
+      margin-bottom: 16px;
+    }
+
+    .curation-rule-box {
+      padding: 14px 16px;
+      background-color: var(--bg-muted);
+      border-left: 2px solid var(--accent);
+      font-size: 0.82rem;
+      color: var(--text-primary);
+      line-height: 1.65;
+    }
+
+    .gate-list {
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .gate-item {
+      display: grid;
+      grid-template-columns: 92px 1fr;
+      gap: 16px;
+      padding: 18px 4px;
+      border-bottom: 1px solid var(--border-subtle);
+      align-items: baseline;
+    }
+
+    .gate-label {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+    }
+
+    .gate-body h4 {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 0.98rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .gate-body p {
+      font-size: 0.83rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    @media (max-width: 1024px) {
+      .curation-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
     /* Footer */
     .site-footer {
       border-top: 1px solid var(--border-subtle);
@@ -714,6 +797,7 @@
       <ul class="nav-list">
         <li><a href="#showroom">3D 가상 쇼룸</a></li>
         <li><a href="#catalog">큐레이션 슬롯</a></li>
+        <li><a href="#curation">5단계 입점 기준</a></li>
         <li><a href="#process">주문 및 배송 구조</a></li>
       </ul>
       <div class="header-actions">
@@ -857,6 +941,68 @@
             <div class="slot-row-actions">
               <button class="btn-outline preview-obj-btn" data-obj="arch" data-title="Partner Hall 03 · 비스포크 맞춤 에디션">3D 배치</button>
               <button class="btn-primary add-cart-btn" data-title="Partner Hall 03 · 비스포크 맞춤 에디션">담기</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="curation" class="curation-section">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">NEXFORUM 5단계 품질 보증 및 입점 심사 기준</h2>
+          <p class="section-note">브랜드 가치를 훼손하는 저가·중복 공산품을 원천 배제하고, 검증된 소수 정예 파트너만 입점시킵니다.</p>
+        </div>
+      </div>
+
+      <div class="curation-layout">
+        <aside class="curation-manifesto">
+          <p class="slot-meta">Brand Integrity Protocol</p>
+          <h3>타협 없는 큐레이션 원칙</h3>
+          <p>
+            에리트로스 NEXFORUM 백화점은 일반 위탁 도매 플랫폼의 대량 공산품을 취급하지 않습니다.
+            입점하는 모든 외부 제품은 키아노스의 이름과 명예를 걸고 보증할 수 있는 수준이어야 합니다.
+          </p>
+          <div class="curation-rule-box">
+            <strong>원스트라이크 아웃(사후 퇴출)</strong><br>
+            입점 이후에도 결함·배송 지연·CS 불만이 기준치를 초과할 경우, 즉시 <em>Certified by NEXFORUM</em> 인증을 회수하고 퇴출합니다.
+          </div>
+        </aside>
+
+        <div class="gate-list">
+          <div class="gate-item">
+            <span class="gate-label">GATE 01</span>
+            <div class="gate-body">
+              <h4>평판·리스크 AI 전수 조사</h4>
+              <p>후보 기업의 시장 리뷰, 불량·AS 클레임, 과대광고 및 분쟁 이력을 전수 추적해 하자 업체를 1차 배제합니다.</p>
+            </div>
+          </div>
+          <div class="gate-item">
+            <span class="gate-label">GATE 02</span>
+            <div class="gate-body">
+              <h4>정품·법적 안전성 검증</h4>
+              <p>상표권·특허 보유 여부, KC 및 안전 인증, 제조물 책임보험 가입 증빙을 확인해 법적·안전 리스크를 차단합니다.</p>
+            </div>
+          </div>
+          <div class="gate-item">
+            <span class="gate-label">GATE 03</span>
+            <div class="gate-body">
+              <h4>브랜드 철학·미감 부합성</h4>
+              <p>단순 모방품이 아닌 제작자 고유의 스토리, 디자인 완성도, 기술적 독창성이 에리트로스 쇼룸의 격조와 맞는지 심사합니다.</p>
+            </div>
+          </div>
+          <div class="gate-item">
+            <span class="gate-label">GATE 04</span>
+            <div class="gate-body">
+              <h4>가격 질서 및 희소성 보호</h4>
+              <p>오픈마켓 저가 덤핑으로 브랜드 신뢰를 해치는 품목을 제외하고, 정가·프리미엄 유통 질서를 지킬 수 있는 파트너만 선별합니다.</p>
+            </div>
+          </div>
+          <div class="gate-item">
+            <span class="gate-label">GATE 05</span>
+            <div class="gate-body">
+              <h4>실물 샘플 최종 친검</h4>
+              <p>1~4관문을 통과한 소수 정예 제품에 한해 실물 샘플의 패키징·소재·마감을 직접 검수한 뒤 최종 인증을 발급합니다.</p>
             </div>
           </div>
         </div>
