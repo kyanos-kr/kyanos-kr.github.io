@@ -1,25 +1,25 @@
 {
-  "updated_at": "2026-12-06 07:57",
+  "updated_at": "2026-12-06 15:00",
   "date_key": "20261206",
-  "total_count": 26,
+  "total_count": 36,
   "market_indicators": [
     {
       "symbol": "BTC",
-      "price": "59,500,000원",
-      "change": "▼5.38%",
-      "is_up": false
+      "price": "60,686,000원",
+      "change": "▲2.24%",
+      "is_up": true
     },
     {
       "symbol": "XRP",
-      "price": "1,011원",
-      "change": "▼0.59%",
-      "is_up": false
+      "price": "1,022원",
+      "change": "▲0.39%",
+      "is_up": true
     },
     {
       "symbol": "ETH",
-      "price": "1,827,000원",
-      "change": "▼6.64%",
-      "is_up": false
+      "price": "1,916,000원",
+      "change": "▲4.53%",
+      "is_up": true
     }
   ],
   "categories": [
@@ -64,11 +64,11 @@
       "id": "20261206_politics_11",
       "category": "politics",
       "sub_tag": "대통령실·국정로드맵",
-      "title": "정부 '모두의 AI' 출시 초읽기, '데이터 배당'으로 챗GPT 선점한 국내 AI 시장에 안착할까",
-      "summary": "• [대통령실·국정로드맵] 주요 현안 팩트: 정부 '모두의 AI' 출시 초읽기, '데이터 배당'으로 챗GPT 선점한 국내 AI 시장에 안착할까\n• 관련 정부 부처 및 시장 파급효과 실시간 점검 대상.",
+      "title": "李대통령 “기업 저평가 요인 철저히 제거”",
+      "summary": "• [대통령실·국정로드맵] 주요 현안 팩트: 李대통령 “기업 저평가 요인 철저히 제거”\n• 관련 정부 부처 및 시장 파급효과 실시간 점검 대상.",
       "editorial_angle": "🎯 [취재 각도] 국정 최고사령탑의 정책 드라이브 및 헌법적 통치 실효성 심층 분석 (앤트뉴스 독자 서술 및 1차 공식자료 교차검증 권장)",
-      "source": "팩트 레이더 (비즈니스포스트)",
-      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9nMDI4d2ZxbEc1OTU2b2Qzbzc2UWhmT050emtra2l0a0p5QXVCNXlsTV9faTlwWktqZzZ4andlYjlGNGlwN2dncmZOYmFhN3hfbGdMVHhCVldDMERrRE1GOGNLdDVWSzFUeVBTMXZOcmY2X0E?oc=5",
+      "source": "팩트 레이더 (동방일보)",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBqMjgwN25PakRETHBzVU84NTU4TzhvQlhfZVlRak9SUEZ1TEZqSDZKN2dZVE53enVGekRFWXBJd3ZJbmJvcUNUVDNjOEV1N1F6QmlZMXdfdjN5eVBKUnZfbTMzUGVRMWdmZ08zZ2FpWjYtb0U?oc=5",
       "time_badge": "오늘의 톱뉴스 ★",
       "tags": [
         "대통령실·국정로드맵",
@@ -80,11 +80,11 @@
       "id": "20261206_politics_12",
       "category": "politics",
       "sub_tag": "대통령실·국정로드맵",
-      "title": "서울 아파트값 95주 만에 하락…이재명 정부 부동산 정책 효과 나타나나",
-      "summary": "• [대통령실·국정로드맵] 주요 현안 팩트: 서울 아파트값 95주 만에 하락…이재명 정부 부동산 정책 효과 나타나나\n• 관련 정부 부처 및 시장 파급효과 실시간 점검 대상.",
+      "title": "이 대통령, ‘주가누르기 방지법’ 수정 지시…청와대 “독소조항 걷어내 자본 시장 정상화 발판 마련”",
+      "summary": "• [대통령실·국정로드맵] 주요 현안 팩트: 이 대통령, ‘주가누르기 방지법’ 수정 지시…청와대 “독소조항 걷어내 자본 시장 정상화 발판 마련”\n• 관련 정부 부처 및 시장 파급효과 실시간 점검 대상.",
       "editorial_angle": "🎯 [취재 각도] 국정 최고사령탑의 정책 드라이브 및 헌법적 통치 실효성 심층 분석 (앤트뉴스 독자 서술 및 1차 공식자료 교차검증 권장)",
-      "source": "팩트 레이더 (쿠키뉴스)",
-      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9rbENvQVQ5MTNwRDUtNkY3aGVSb20zaHU5b3ZZY1FTVFBfVkpmTF82MDlpSUt3b0VYYlRvR1owM2xqWnRoalRvM19URWJwSFZRVG43d3RaWkI5RzZabDlTTlBQRQ?oc=5",
+      "source": "팩트 레이더 (기호일보)",
+      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE02Vk9UcjR4Zjl1Tkl4WWJlaDctRWtSX1dnaS1rZjQ5X2ZrZVJwdTVvekxjYXhJN0h5ek9pbUhIRFZzNGVlQTQ2S2swMHIxcFJhMDRSbl96Q3V3M0NqLTRhVDNtRkx2cEVvbmNSaHd2NA?oc=5",
       "time_badge": "1시간 전 포착",
       "tags": [
         "대통령실·국정로드맵",
@@ -95,15 +95,15 @@
     {
       "id": "20261206_politics_13",
       "category": "politics",
-      "sub_tag": "국회·입법예산",
-      "title": "국회 금융입법 본격화…해킹 과징금·ESG·디지털자산법 주목",
-      "summary": "• [국회·입법예산] 주요 현안 팩트: 국회 금융입법 본격화…해킹 과징금·ESG·디지털자산법 주목\n• 관련 정부 부처 및 시장 파급효과 실시간 점검 대상.",
-      "editorial_angle": "🎯 [취재 각도] 삼권분립 원칙과 국가 본예산·민생 법안의 실질적 입법 동향 진단 (앤트뉴스 독자 서술 및 1차 공식자료 교차검증 권장)",
-      "source": "팩트 레이더 (연합뉴스)",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9xZFRTTTNWaWkzdjR3YzZ5SEpmTS1OS0hUVER5N2hESGt3a2xuU3dBempFNnNhZ2pSNk9mb29MRXA0ZUZsZ2hIZVNnQU9qWkw5TGlkOGp1ZkhIR1nSAWBBVV95cUxNRHZpcTJ5WE0tenRhZEpINF9Xbkw2WFdjNGhXSEVTeGFzdlhTYUZMckZfUDNVM3RILVYtUXJrUlp4N1JJVDhZNjB2MDdDUTJ6aHM3QWhRT3NTWlV6ZHczMEE?oc=5",
-      "time_badge": "1시간 전 포착",
+      "sub_tag": "대통령실·국정로드맵",
+      "title": "[영상] 15일 출격 '모두의 AI' 많이 쓰면 데이터 배당, 공부하면 지역화폐?",
+      "summary": "• [대통령실·국정로드맵] 주요 현안 팩트: [영상] 15일 출격 '모두의 AI' 많이 쓰면 데이터 배당, 공부하면 지역화폐?\n• 관련 정부 부처 및 시장 파급효과 실시간 점검 대상.",
+      "editorial_angle": "🎯 [취재 각도] 국정 최고사령탑의 정책 드라이브 및 헌법적 통치 실효성 심층 분석 (앤트뉴스 독자 서술 및 1차 공식자료 교차검증 권장)",
+      "source": "팩트 레이더 (경인방송 뉴스)",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE85ZVVZRWMtUGVLMUNTZDVHbDBYWjAxS2lIamlGN3pWeFNwQUlndFFMWllVejhlYmF2NzBxRHFzTTlYWEF6SDc0VWhwdkhJV25lZkMtM01QeXJKNzcyeENPSmk0LTUyZjlK0gFoQVVfeXFMTzllVVlFYy1QZUsxQ1NkNUdsMFhaMDFLaUhqaUY3elZ4U3BBSWd0UUxaWVV6OGViYXY3MHFEcXNNOVhYQXpINzRVaHB2SElXbmVmQy0zTVB5cko3NzJ4Q09KaTQtNTJmOUo?oc=5",
+      "time_badge": "5시간 전 포착",
       "tags": [
-        "국회·입법예산",
+        "대통령실·국정로드맵",
         "POLITICS",
         "당일신규원석"
       ]
@@ -112,12 +112,12 @@
       "id": "20261206_politics_14",
       "category": "politics",
       "sub_tag": "국회·입법예산",
-      "title": "박홍근의 '법사위는 법사위답게'…TK 통합법은 왜 예외인가[기자수첩-정치]",
-      "summary": "• [국회·입법예산] 주요 현안 팩트: 박홍근의 '법사위는 법사위답게'…TK 통합법은 왜 예외인가[기자수첩-정치]\n• 관련 정부 부처 및 시장 파급효과 실시간 점검 대상.",
+      "title": "국회 금융입법 본격화...금융사 보안 책임·ESG 공시·디지털자산 규제 분수령",
+      "summary": "• [국회·입법예산] 주요 현안 팩트: 국회 금융입법 본격화...금융사 보안 책임·ESG 공시·디지털자산 규제 분수령\n• 관련 정부 부처 및 시장 파급효과 실시간 점검 대상.",
       "editorial_angle": "🎯 [취재 각도] 삼권분립 원칙과 국가 본예산·민생 법안의 실질적 입법 동향 진단 (앤트뉴스 독자 서술 및 1차 공식자료 교차검증 권장)",
-      "source": "팩트 레이더 (데일리안)",
-      "url": "https://news.google.com/rss/articles/CBMijAJBVV95cUxOcktSdDU1Uzg5OWNPQnAxS0NnLVpIREZTOUNQSzFhVjVxSlBNZFVuYjdpSEVQek9uUTQ2X0pObENvZ1BFemxjWGtvUHBTRmZiYVUyWl9lX1VMUUtzQVBFRElYMVRrUThaRXFUR29JMFlOQmlXVWpBU0JSVXNCbjl5Nmp4a3ViYUViSVVhX3l1SWNfcmJVdGZmQlNUUDIxa0p1QkhCa0lyMnlhY1JlUDZiYjBTSkI4S3ljZWtETV9ZSUZ2aWxEU0NmZXBjaVdQYkhyZTJNbk43SUlhb1FsRzF6d3ZCTTJZRmd1dllMVlZ0V0pKaGpBMWtQRlVqcEZuNE1OQWN5TFhnWEZHbm4t?oc=5",
-      "time_badge": "2시간 전 포착",
+      "source": "팩트 레이더 (뉴스투데이)",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFB3VDhvZFhpMVlOZHJMSTJIYm9mM09SMk1OcTY4MnZnZFlVN2dsaksyem45X0Vza2ZHcFo3ZEZJd3VKamUzcS1mc1EyM1cwcFpIT1dsanZ3eDlpWGZfU0E?oc=5",
+      "time_badge": "3시간 전 포착",
       "tags": [
         "국회·입법예산",
         "POLITICS",
@@ -128,11 +128,27 @@
       "id": "20261206_politics_15",
       "category": "politics",
       "sub_tag": "국회·입법예산",
-      "title": "서산시 핵심 현안사업 정부예산 33억여원 증액",
-      "summary": "• [국회·입법예산] 주요 현안 팩트: 서산시 핵심 현안사업 정부예산 33억여원 증액\n• 관련 정부 부처 및 시장 파급효과 실시간 점검 대상.",
+      "title": "국회 금융입법 본격화…해킹 과징금·ESG·디지털자산법 주목",
+      "summary": "• [국회·입법예산] 주요 현안 팩트: 국회 금융입법 본격화…해킹 과징금·ESG·디지털자산법 주목\n• 관련 정부 부처 및 시장 파급효과 실시간 점검 대상.",
       "editorial_angle": "🎯 [취재 각도] 삼권분립 원칙과 국가 본예산·민생 법안의 실질적 입법 동향 진단 (앤트뉴스 독자 서술 및 1차 공식자료 교차검증 권장)",
-      "source": "팩트 레이더 (충청일보)",
-      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFAzbzdIYzgyTlNicnE4VUp4RXVRMVZNdGpmaHk1WFdYc29MUTNfUGdxTmU2T1dteGRlTGo2cXhQb0VBOHBIVnV1SlZ2d0dkUzR5RV9Ybk1mQ0FSaVJhU1ZWNjBXUVN3X2NIQzdyNHZkUVI?oc=5",
+      "source": "팩트 레이더 (연합뉴스)",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9xZFRTTTNWaWkzdjR3YzZ5SEpmTS1OS0hUVER5N2hESGt3a2xuU3dBempFNnNhZ2pSNk9mb29MRXA0ZUZsZ2hIZVNnQU9qWkw5TGlkOGp1ZkhIR1nSAWBBVV95cUxNRHZpcTJ5WE0tenRhZEpINF9Xbkw2WFdjNGhXSEVTeGFzdlhTYUZMckZfUDNVM3RILVYtUXJrUlp4N1JJVDhZNjB2MDdDUTJ6aHM3QWhRT3NTWlV6ZHczMEE?oc=5",
+      "time_badge": "8시간 전 포착",
+      "tags": [
+        "국회·입법예산",
+        "POLITICS",
+        "당일신규원석"
+      ]
+    },
+    {
+      "id": "20261206_politics_16",
+      "category": "politics",
+      "sub_tag": "국회·입법예산",
+      "title": "제16대 국회는 입법 사고방식에 있어 중요한 전환점을 맞이했다.",
+      "summary": "• [국회·입법예산] 주요 현안 팩트: 제16대 국회는 입법 사고방식에 있어 중요한 전환점을 맞이했다.\n• 관련 정부 부처 및 시장 파급효과 실시간 점검 대상.",
+      "editorial_angle": "🎯 [취재 각도] 삼권분립 원칙과 국가 본예산·민생 법안의 실질적 입법 동향 진단 (앤트뉴스 독자 서술 및 1차 공식자료 교차검증 권장)",
+      "source": "팩트 레이더 (Vietnam.vn)",
+      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNVXVZbEhUZE85MlpPbHRTNkFBbXlzZFFCTHdVeHl0SGNONHBQRFZDeVdrTk9xTFRrTU5pYnljb1pKWi1HNDljbGNLTFUyVENhLV9kb2NBTU1vSEoxMnlucURzM0lIOHVnZm9WNzJ1ZHA5ZFZXVm1Ybkw3Z1RYV0F3a1g1V2FLZTI3cERV?oc=5",
       "time_badge": "1시간 전 포착",
       "tags": [
         "국회·입법예산",
@@ -141,7 +157,39 @@
       ]
     },
     {
-      "id": "20261206_world_16",
+      "id": "20261206_politics_17",
+      "category": "politics",
+      "sub_tag": "정부부처·공공정책",
+      "title": "금융위 1급 인사 '물꼬'…국장 승진·금감원 수부 인사 검증 착수",
+      "summary": "• [정부부처·공공정책] 주요 현안 팩트: 금융위 1급 인사 '물꼬'…국장 승진·금감원 수부 인사 검증 착수\n• 관련 정부 부처 및 시장 파급효과 실시간 점검 대상.",
+      "editorial_angle": "🎯 [취재 각도] 정부 공식 정책 발표의 실효성과 산업·국민 체감도 심층 검증 (앤트뉴스 독자 서술 및 1차 공식자료 교차검증 권장)",
+      "source": "팩트 레이더 (이데일리)",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQUEc0ZERWRDQtRUJmRUM2RlBpVG1TeXdUMDdRa2QtNm8tNjF2YUh0UDlNT3JjbmxqSWdYU2d4ZXRWMVZfRVdHWWNCU2VUQkplMFZYN1RIV0lMNzlxWHQzVTRpSkxDdTdkTnZKOGZGTUhYWUhZMl9LZ2NweHVaT3JTUQ?oc=5",
+      "time_badge": "1시간 전 포착",
+      "tags": [
+        "정부부처·공공정책",
+        "POLITICS",
+        "당일신규원석"
+      ]
+    },
+    {
+      "id": "20261206_politics_18",
+      "category": "politics",
+      "sub_tag": "정부부처·공공정책",
+      "title": "금융위, 거래 적은 가상자산사업자 '100% 콜드월렛' 요구",
+      "summary": "• [정부부처·공공정책] 주요 현안 팩트: 금융위, 거래 적은 가상자산사업자 '100% 콜드월렛' 요구\n• 관련 정부 부처 및 시장 파급효과 실시간 점검 대상.",
+      "editorial_angle": "🎯 [취재 각도] 정부 공식 정책 발표의 실효성과 산업·국민 체감도 심층 검증 (앤트뉴스 독자 서술 및 1차 공식자료 교차검증 권장)",
+      "source": "팩트 레이더 (파이낸셜포스트)",
+      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBTbXEyM0RueUdZRHlKeDc0NHNaMjBoODg2SENhaHFETHZJV2ZFT1hxSDdaRkF3aEJIZmthYXl1Q1Z4WEtjcTVRYUNWd2MyWlN3VTQxOS1EMzJrT2gwZml6QVJqbVpzb1RvN2RlQmpMLTZDenNC?oc=5",
+      "time_badge": "5시간 전 포착",
+      "tags": [
+        "정부부처·공공정책",
+        "POLITICS",
+        "당일신규원석"
+      ]
+    },
+    {
+      "id": "20261206_world_19",
       "category": "world",
       "sub_tag": "미국 대선·글로벌외교",
       "title": "예측 불가능한 대통령: 바이든과 우크라이나",
@@ -157,15 +205,15 @@
       ]
     },
     {
-      "id": "20261206_world_17",
+      "id": "20261206_world_20",
       "category": "world",
       "sub_tag": "미국 대선·글로벌외교",
-      "title": "또 “김정은 만날 것”… 트럼프의 거듭된 회담 예고 실현 가능성은?",
-      "summary": "• [미국 대선·글로벌외교] 주요 현안 팩트: 또 “김정은 만날 것”… 트럼프의 거듭된 회담 예고 실현 가능성은?\n• 관련 정부 부처 및 시장 파급효과 실시간 점검 대상.",
+      "title": "美 트럼프 \"베네수엘라 우리가 운영, 석유 650억 배럴 소유\"",
+      "summary": "• [미국 대선·글로벌외교] 주요 현안 팩트: 美 트럼프 \"베네수엘라 우리가 운영, 석유 650억 배럴 소유\"\n• 관련 정부 부처 및 시장 파급효과 실시간 점검 대상.",
       "editorial_angle": "🎯 [취재 각도] 글로벌 패권 이동과 차기 미국 행정부 대외정책의 지정학적 파급력 (앤트뉴스 독자 서술 및 1차 공식자료 교차검증 권장)",
-      "source": "팩트 레이더 (샌드타임즈)",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBYdVY2aWYzNnRKOGZjbG9aRnlIUDhRLTVGRmpYRDBnTS1rclNSRGczZmZKa2IwZGlLckJTNG9MLUFRS1NJaU9Lcl9qSDUyLUtMeF9TZzJ6dnlRWjVwMGdlMXVrcU5DcWswRGVjVg?oc=5",
-      "time_badge": "7시간 전 포착",
+      "source": "팩트 레이더 (한국신용신문)",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5Jd1ZGaENnY3VVc29MazA4bEF4QllKZy1CdENvazZ2dlRyaFN1LTY1aHVySzVnYmhNTG5fMUVMNzdWX3pSUER4UkV4WTAwS01rVzdONFFtSjdCT2pYaE1TYzVRMHIyT0t4MDJv?oc=5",
+      "time_badge": "6시간 전 포착",
       "tags": [
         "미국 대선·글로벌외교",
         "WORLD",
@@ -173,14 +221,62 @@
       ]
     },
     {
-      "id": "20261206_world_18",
+      "id": "20261206_world_21",
+      "category": "world",
+      "sub_tag": "미국 대선·글로벌외교",
+      "title": "또 “김정은 만날 것”… 트럼프의 거듭된 회담 예고 실현 가능성은?",
+      "summary": "• [미국 대선·글로벌외교] 주요 현안 팩트: 또 “김정은 만날 것”… 트럼프의 거듭된 회담 예고 실현 가능성은?\n• 관련 정부 부처 및 시장 파급효과 실시간 점검 대상.",
+      "editorial_angle": "🎯 [취재 각도] 글로벌 패권 이동과 차기 미국 행정부 대외정책의 지정학적 파급력 (앤트뉴스 독자 서술 및 1차 공식자료 교차검증 권장)",
+      "source": "팩트 레이더 (샌드타임즈)",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBYdVY2aWYzNnRKOGZjbG9aRnlIUDhRLTVGRmpYRDBnTS1rclNSRGczZmZKa2IwZGlLckJTNG9MLUFRS1NJaU9Lcl9qSDUyLUtMeF9TZzJ6dnlRWjVwMGdlMXVrcU5DcWswRGVjVg?oc=5",
+      "time_badge": "14시간 전 포착",
+      "tags": [
+        "미국 대선·글로벌외교",
+        "WORLD",
+        "당일신규원석"
+      ]
+    },
+    {
+      "id": "20261206_world_22",
       "category": "world",
       "sub_tag": "미·중 패권 & 통상관세",
-      "title": "美 수출통제 전방위 압박에 中 빅테크 ‘국산 AI 칩’ 전환 총력전",
-      "summary": "• [미·중 패권 & 통상관세] 주요 현안 팩트: 美 수출통제 전방위 압박에 中 빅테크 ‘국산 AI 칩’ 전환 총력전\n• 관련 정부 부처 및 시장 파급효과 실시간 점검 대상.",
+      "title": "반도체 29.9% 늘고 비반도체 1.5% 전망…관세·칩 통제 겹친 2027년 한국 수출",
+      "summary": "• [미·중 패권 & 통상관세] 주요 현안 팩트: 반도체 29.9% 늘고 비반도체 1.5% 전망…관세·칩 통제 겹친 2027년 한국 수출\n• 관련 정부 부처 및 시장 파급효과 실시간 점검 대상.",
       "editorial_angle": "🎯 [취재 각도] 미·중 무역 냉전 격화 속 대한민국 전략 수출 산업의 생존로 타진 (앤트뉴스 독자 서술 및 1차 공식자료 교차검증 권장)",
       "source": "팩트 레이더 (글로벌이코노믹)",
-      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOUVUxaGQxa01yaEU5SldEV2JNc3N5TDJMYlM0TnNvRWluU1VZVzUtWmhmd0JDYjRsUGt2eUhfendMM1JhM3M2dVd0QzFYOHpsOEJyNEJ5Vy00UGEydnNDNU1nT2lpSHE5aFQ0cFZma0t3M2t0YkVhVTEzN1c4NEJ0alln?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNaVhWWFR1SC1ueWRrWkNYbTF3MnBORWpEQ2JvM2hpVVBncnZNREdkemhvSUJ1T28xUjB1djY4eUhSYi04MVFVTW1HdGNTYm1jcE5NWjRUa3JNWmNsTmU4Q3JWM05ON28wSkY3QnpJSC1BM1ltdHhnT2FrdERqc0RKNTJn?oc=5",
+      "time_badge": "5시간 전 포착",
+      "tags": [
+        "미·중 패권 & 통상관세",
+        "WORLD",
+        "당일신규원석"
+      ]
+    },
+    {
+      "id": "20261206_world_23",
+      "category": "world",
+      "sub_tag": "미·중 패권 & 통상관세",
+      "title": "미 의회 대중 강경론 확산...백악관, 젠슨 황에 발언 지침",
+      "summary": "• [미·중 패권 & 통상관세] 주요 현안 팩트: 미 의회 대중 강경론 확산...백악관, 젠슨 황에 발언 지침\n• 관련 정부 부처 및 시장 파급효과 실시간 점검 대상.",
+      "editorial_angle": "🎯 [취재 각도] 미·중 무역 냉전 격화 속 대한민국 전략 수출 산업의 생존로 타진 (앤트뉴스 독자 서술 및 1차 공식자료 교차검증 권장)",
+      "source": "팩트 레이더 (YTN)",
+      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5jaFBMTHlWSVlqRHFTSlZ6RTdBcjNMOWFMSmItLS00MkIzOGx6Y1ZYb2tqTm1HRy0tSVZfR001TkJiak5jSGtBTHBtblo0aGcySFpLeEs1LWQtVjE1WF9MOWR4TVNRaGFQV3lLUzlTWjFLUGYtbkE?oc=5",
+      "time_badge": "4시간 전 포착",
+      "tags": [
+        "미·중 패권 & 통상관세",
+        "WORLD",
+        "당일신규원석"
+      ]
+    },
+    {
+      "id": "20261206_world_24",
+      "category": "world",
+      "sub_tag": "미·중 패권 & 통상관세",
+      "title": "젠슨 황 의회 증언 '부메랑'…엔비디아 초대형 주주 집단소송 위기",
+      "summary": "• [미·중 패권 & 통상관세] 주요 현안 팩트: 젠슨 황 의회 증언 '부메랑'…엔비디아 초대형 주주 집단소송 위기\n• 관련 정부 부처 및 시장 파급효과 실시간 점검 대상.",
+      "editorial_angle": "🎯 [취재 각도] 미·중 무역 냉전 격화 속 대한민국 전략 수출 산업의 생존로 타진 (앤트뉴스 독자 서술 및 1차 공식자료 교차검증 권장)",
+      "source": "팩트 레이더 (법치뉴스)",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9mUDVKNjMwUV91WTVuU2ZiSkJLUDJSWS1fTWRId1FWYTNJVTViYWZxV29mMl9wY1hqR2RvSjlXUmg2NXBWdUdtNU5CYkFQZHlhcUFNd2Y0dEJmSUMzZlBPcVJ0emE0M1g50gFoQVVfeXFMT2ZQNUo2MzBRX3VZNW5TZmJKQktQMlJZLV9NZEh3UVZhM0lVNWJhZnFXb2YyX3BjWGpHZG9KOVdSaDY1cFZ1R201TkJiQVBkeWFxQU13ZjR0QmZJQzNmUE9xUnR6YTQzWDk?oc=5",
       "time_badge": "2시간 전 포착",
       "tags": [
         "미·중 패권 & 통상관세",
@@ -189,47 +285,15 @@
       ]
     },
     {
-      "id": "20261206_world_19",
-      "category": "world",
-      "sub_tag": "미·중 패권 & 통상관세",
-      "title": "엔비디아 사태에 美의회 '대중 강경론' 부상…미중 휴전 시험대",
-      "summary": "• [미·중 패권 & 통상관세] 주요 현안 팩트: 엔비디아 사태에 美의회 '대중 강경론' 부상…미중 휴전 시험대\n• 관련 정부 부처 및 시장 파급효과 실시간 점검 대상.",
-      "editorial_angle": "🎯 [취재 각도] 미·중 무역 냉전 격화 속 대한민국 전략 수출 산업의 생존로 타진 (앤트뉴스 독자 서술 및 1차 공식자료 교차검증 권장)",
-      "source": "팩트 레이더 (연합뉴스)",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFAyU094TDhqU3NTVGdxUmlrVnoxWURJUmtmTnpWbTFSRlROWjk2OXlBY3RNRUE0ak56YTlQdFRXUXBwT21IZXZqZngwVHlzY1lBelQ5VDVOM1lGUXJJcEhNT9IBYEFVX3lxTFAyU094TDhqU3NTVGdxUmlrVnoxWURJUmtmTnpWbTFSRlROWjk2OXlBY3RNRUE0ak56YTlQdFRXUXBwT21IZXZqZngwVHlzY1lBelQ5VDVOM1lGUXJJcEhNTw?oc=5",
-      "time_badge": "7시간 전 포착",
-      "tags": [
-        "미·중 패권 & 통상관세",
-        "WORLD",
-        "당일신규원석"
-      ]
-    },
-    {
-      "id": "20261206_world_20",
-      "category": "world",
-      "sub_tag": "미·중 패권 & 통상관세",
-      "title": "엔비디아 논란에 미국 의회 대중 강경파 결집 : 국제",
-      "summary": "• [미·중 패권 & 통상관세] 주요 현안 팩트: 엔비디아 논란에 미국 의회 대중 강경파 결집 : 국제\n• 관련 정부 부처 및 시장 파급효과 실시간 점검 대상.",
-      "editorial_angle": "🎯 [취재 각도] 미·중 무역 냉전 격화 속 대한민국 전략 수출 산업의 생존로 타진 (앤트뉴스 독자 서술 및 1차 공식자료 교차검증 권장)",
-      "source": "팩트 레이더 (재경일보)",
-      "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9rQjJaQm5QR0g3NkxZM1I3czFYTS1Tc3BrNjQ2OWpwTjNpSUhySHpwX19Bb1JyOFdJazh5SEtObkZobUdzemtrZXpUbw?oc=5",
-      "time_badge": "7시간 전 포착",
-      "tags": [
-        "미·중 패권 & 통상관세",
-        "WORLD",
-        "당일신규원석"
-      ]
-    },
-    {
-      "id": "20261206_world_21",
+      "id": "20261206_world_25",
       "category": "world",
       "sub_tag": "지정학 리스크 & 물류",
-      "title": "기뢰 드론이 반복되는 호르무즈 해협, 한국 에너지·해운 비용의 뇌관이 되다",
-      "summary": "• [지정학 리스크 & 물류] 주요 현안 팩트: 기뢰 드론이 반복되는 호르무즈 해협, 한국 에너지·해운 비용의 뇌관이 되다\n• 관련 정부 부처 및 시장 파급효과 실시간 점검 대상.",
+      "title": "美 LNG 수출 19.3% 증가…카타르는 67% 급감",
+      "summary": "• [지정학 리스크 & 물류] 주요 현안 팩트: 美 LNG 수출 19.3% 증가…카타르는 67% 급감\n• 관련 정부 부처 및 시장 파급효과 실시간 점검 대상.",
       "editorial_angle": "🎯 [취재 각도] 글로벌 부채·물류 병목 및 지정학 충격에 따른 공급망 리스크 객관 분석 (앤트뉴스 독자 서술 및 1차 공식자료 교차검증 권장)",
-      "source": "팩트 레이더 (한국공공정책신문)",
-      "url": "https://news.google.com/rss/articles/CBMiQ0FVX3lxTE9JcmJPUHI2a0hHeFBIelJmZC1POF84UFdIc051TlBoYTRZX2lkU3VSOGlwal9qOXBvZnJyeHJpSmVYUE0?oc=5",
-      "time_badge": "3시간 전 포착",
+      "source": "팩트 레이더 (해양통신)",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFA4Rk85NjZ3ZUFRNzRpRG1JZzhuM0pVa09YV2ZhelpSWEVXN3lrdXlZMGlCQzF5V1FndFRqYno3RTFuWUhIdjgwQ2ZtTkNHUjgwUV96VzBIS29TSHBYdW9wdg?oc=5",
+      "time_badge": "6시간 전 포착",
       "tags": [
         "지정학 리스크 & 물류",
         "WORLD",
@@ -237,14 +301,14 @@
       ]
     },
     {
-      "id": "20261206_world_22",
+      "id": "20261206_world_26",
       "category": "world",
       "sub_tag": "지정학 리스크 & 물류",
-      "title": "푸자이라 이틀 연속 유조선 피격, 한국 에너지 수입 비용 압박 커진다",
-      "summary": "• [지정학 리스크 & 물류] 주요 현안 팩트: 푸자이라 이틀 연속 유조선 피격, 한국 에너지 수입 비용 압박 커진다\n• 관련 정부 부처 및 시장 파급효과 실시간 점검 대상.",
+      "title": "치솟는 에너지 가격에도 세계 경제 3.2% 성장… OECD \"완충력 바닥나고 있다\" 경고",
+      "summary": "• [지정학 리스크 & 물류] 주요 현안 팩트: 치솟는 에너지 가격에도 세계 경제 3.2% 성장… OECD \"완충력 바닥나고 있다\" 경고\n• 관련 정부 부처 및 시장 파급효과 실시간 점검 대상.",
       "editorial_angle": "🎯 [취재 각도] 글로벌 부채·물류 병목 및 지정학 충격에 따른 공급망 리스크 객관 분석 (앤트뉴스 독자 서술 및 1차 공식자료 교차검증 권장)",
-      "source": "팩트 레이더 (뉴스N연합)",
-      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBuTWtxY1JTVWQ1RnBkaTg4cEQyR29wSnNMMlNJNDBsRlptSkcxMmUzNjl1THZVRXA1V00tRVRqX20zenptYk1zRFRCSHZKeW8?oc=5",
+      "source": "팩트 레이더 (www.2news.co.kr)",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9yZEtGOUpJcGpUeUxPNTFhZlN6aUdDN3Zab2thVTJLU01BcFBrbDJMb0NjeEVsd2N6Y0RqSjdKLU9UWkNfS2xVaVhPV1ZnRW1Ncy00SVNydmM1ckFWajBmU0hXSFEtQlRL?oc=5",
       "time_badge": "1시간 전 포착",
       "tags": [
         "지정학 리스크 & 물류",
@@ -253,31 +317,63 @@
       ]
     },
     {
-      "id": "20261206_tech_23",
+      "id": "20261206_world_27",
+      "category": "world",
+      "sub_tag": "지정학 리스크 & 물류",
+      "title": "“美 전투기까지 추락했다”…호르무즈 일대 해상 사건 189건, 선박 피해 신고 156건",
+      "summary": "• [지정학 리스크 & 물류] 주요 현안 팩트: “美 전투기까지 추락했다”…호르무즈 일대 해상 사건 189건, 선박 피해 신고 156건\n• 관련 정부 부처 및 시장 파급효과 실시간 점검 대상.",
+      "editorial_angle": "🎯 [취재 각도] 글로벌 부채·물류 병목 및 지정학 충격에 따른 공급망 리스크 객관 분석 (앤트뉴스 독자 서술 및 1차 공식자료 교차검증 권장)",
+      "source": "팩트 레이더 (데일리25)",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFB4V1Bob004Z3YtRm03NkR2NWc3RktVYjJmWjAzbmo0Z09vRDNsTTczSWp4Y3hyaXVRaXNHV29JZUZjZTVicENPRVBHOEtSOW95Zjc0Q0p0cVdXNWx4aURFXzZLNWhNY2FPYWRsYQ?oc=5",
+      "time_badge": "7시간 전 포착",
+      "tags": [
+        "지정학 리스크 & 물류",
+        "WORLD",
+        "당일신규원석"
+      ]
+    },
+    {
+      "id": "20261206_tech_28",
       "category": "tech",
-      "sub_tag": "반도체·초지능(SI)",
-      "title": "[엔비디아發 투자 파장] 젠슨 황 복귀, 안심 못하는 삼전닉스…AI 투자 지속성 관건 : 네이버 블로그",
-      "summary": "• [반도체·초지능(SI)] 주요 현안 팩트: [엔비디아發 투자 파장] 젠슨 황 복귀, 안심 못하는 삼전닉스…AI 투자 지속성 관건 : 네이버 블로그\n• 관련 정부 부처 및 시장 파급효과 실시간 점검 대상.",
-      "editorial_angle": "🎯 [취재 각도] HBM 및 차세대 초지능(SI) 인프라 데이터센터 슈퍼사이클 분석 (앤트뉴스 독자 서술 및 1차 공식자료 교차검증 권장)",
-      "source": "팩트 레이더 (Naver Blog)",
-      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPelZQVTRNRDh0Q2xDYU9oSXU1S3d0WWx4UjExUkQ4bHU2ZVVUR0xwbk9YdjV0SjJWZnRwTHRNbXhVNjY2Q2hzSWtDelJYdm53dERZLXVaYnNhckk0ZHBCN1VtLTRSVm9iUWVuYi1PM0R4ZURWUE9LRFNyOHpGa2pBRFd6TU9LNjhPOFFGTUxDYw?oc=5",
+      "sub_tag": "2차전지·소재혁신",
+      "title": "힘차게 돛 올린 민선 9기 김제 투자유치호 ‘순항’",
+      "summary": "• [2차전지·소재혁신] 주요 현안 팩트: 힘차게 돛 올린 민선 9기 김제 투자유치호 ‘순항’\n• 관련 정부 부처 및 시장 파급효과 실시간 점검 대상.",
+      "editorial_angle": "🎯 [취재 각도] 2차전지 캐즘 돌파 차세대 소재 혁신 및 핵심 밸류체인 수주 모멘텀 (앤트뉴스 독자 서술 및 1차 공식자료 교차검증 권장)",
+      "source": "팩트 레이더 (전라매일)",
+      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBZWHhULUdMdnFRd09OcTZzSGg3YlA4bnZhRU5pVHB6SVo4NkMxOThZeVFUOE5CeXA5T3ByUDFqX1dFbUdvV01MQU1rU1dDYlpnaUE?oc=5",
       "time_badge": "오늘의 톱뉴스 ★",
       "tags": [
-        "반도체·초지능(SI)",
+        "2차전지·소재혁신",
         "TECH",
         "당일신규원석"
       ]
     },
     {
-      "id": "20261206_tech_24",
+      "id": "20261206_tech_29",
+      "category": "tech",
+      "sub_tag": "2차전지·소재혁신",
+      "title": "[HS효성의 2막④] 독립경영의 청구서…오너 지배력에 가려진 견제 장치",
+      "summary": "• [2차전지·소재혁신] 주요 현안 팩트: [HS효성의 2막④] 독립경영의 청구서…오너 지배력에 가려진 견제 장치\n• 관련 정부 부처 및 시장 파급효과 실시간 점검 대상.",
+      "editorial_angle": "🎯 [취재 각도] 2차전지 캐즘 돌파 차세대 소재 혁신 및 핵심 밸류체인 수주 모멘텀 (앤트뉴스 독자 서술 및 1차 공식자료 교차검증 권장)",
+      "source": "팩트 레이더 (뷰어스)",
+      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1iV0FqQjBXNm8yczFxaVA0NjdGMkw2YjBXN01LNEktbEdTTlJoYm1WSjlKTVdZd0FqZDMwbWw1NmxHVlR6T0JEMU5FX1hMRjFlRVVSTEtGbWY?oc=5",
+      "time_badge": "6시간 전 포착",
+      "tags": [
+        "2차전지·소재혁신",
+        "TECH",
+        "당일신규원석"
+      ]
+    },
+    {
+      "id": "20261206_tech_30",
       "category": "tech",
       "sub_tag": "반도체·초지능(SI)",
-      "title": "[심층분석] 차세대 HBM4 양산 경쟁·범용 메모리 가격 향방…연말 국내 반도체 실적 가를 두 축",
-      "summary": "• [반도체·초지능(SI)] 주요 현안 팩트: [심층분석] 차세대 HBM4 양산 경쟁·범용 메모리 가격 향방…연말 국내 반도체 실적 가를 두 축\n• 관련 정부 부처 및 시장 파급효과 실시간 점검 대상.",
+      "title": "[기획] 간밤 엔비디아에 울고 웃던 삼전닉스…이젠 대낮에도",
+      "summary": "• [반도체·초지능(SI)] 주요 현안 팩트: [기획] 간밤 엔비디아에 울고 웃던 삼전닉스…이젠 대낮에도\n• 관련 정부 부처 및 시장 파급효과 실시간 점검 대상.",
       "editorial_angle": "🎯 [취재 각도] HBM 및 차세대 초지능(SI) 인프라 데이터센터 슈퍼사이클 분석 (앤트뉴스 독자 서술 및 1차 공식자료 교차검증 권장)",
-      "source": "팩트 레이더 (더페어)",
-      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5sN3hRbUpZa1dsVzktSnctV0VHSTNyTDRoU0xUUEpZYV94YXFxNUVGalJIbEc0RUQ4NWtYazk1VV9Pd01MNlpYNUxRaUtqOTUwMlEyMXhOS1M1YWx1VXR1eDZJc2E4Nk9BckZnX0R3UUjSAXRBVV95cUxONzdla29GVmtEWTFQWHB1bS1FMWdvS3RoT0pvcmZnYW9VaERscjlkSlNWSkllV09GdzhDSU9RWGVldzVValdXN2kwUjJkeE1nWHdQOEFrSERWTjc0Y0xrZ3dwY1FTV2FzejBxX2d5TUhVc1dzMQ?oc=5",
-      "time_badge": "7시간 전 포착",
+      "source": "팩트 레이더 (매일일보)",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE81X24zZHplYlRXYmRaWXI3ZE9DVGJwQUYwb2FLZy1vaTlmRm92c3dQYzdTNFN4MDdKNTZiN2V5aG8ya1BZNl9ucFB4bFBsZDdvbVRwV2xXd3hpU0t6YWpxRENoVTI?oc=5",
+      "time_badge": "2시간 전 포착",
       "tags": [
         "반도체·초지능(SI)",
         "TECH",
@@ -285,15 +381,15 @@
       ]
     },
     {
-      "id": "20261206_tech_25",
+      "id": "20261206_tech_31",
       "category": "tech",
       "sub_tag": "반도체·초지능(SI)",
-      "title": "[마켓인사이트] 잘나다가 오픈AI발 악재에 '덜컹'…코스피 향배는",
-      "summary": "• [반도체·초지능(SI)] 주요 현안 팩트: [마켓인사이트] 잘나다가 오픈AI발 악재에 '덜컹'…코스피 향배는\n• 관련 정부 부처 및 시장 파급효과 실시간 점검 대상.",
+      "title": "AI 메모리 쏠리는 삼성·SK…구형 D램, 중국이 '싹쓸이'",
+      "summary": "• [반도체·초지능(SI)] 주요 현안 팩트: AI 메모리 쏠리는 삼성·SK…구형 D램, 중국이 '싹쓸이'\n• 관련 정부 부처 및 시장 파급효과 실시간 점검 대상.",
       "editorial_angle": "🎯 [취재 각도] HBM 및 차세대 초지능(SI) 인프라 데이터센터 슈퍼사이클 분석 (앤트뉴스 독자 서술 및 1차 공식자료 교차검증 권장)",
-      "source": "팩트 레이더 (매일경제 마켓)",
-      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBIS2tTeFFkaGJKeWVYbkk5cldFdG1sLWVwdzVSeFQ1enZSRGhJXzZhazJ4MEs1T2J4ZURPVWpScnFwN2x1d0RPNlBuLUF3c1hXREE?oc=5",
-      "time_badge": "1시간 전 포착",
+      "source": "팩트 레이더 (SBS Biz)",
+      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1uUExKOUNtMklfV1J6SVlpbXFIMzgzazl0NlhGdHJqdlExcmYwaVFpblpHRHVrRWdkZWxVTURhdk9ueGFSYUJGSERIRVVGRVlzNlhv0gFYQVVfeXFMTlMwNm1EMHIwUzJmbmpEdTBheWt0bG1EZTZIWnNjT3d6OS1qWU1hWUVZVHVmNEJIcUtiZWFfY3ZWRE5YcUF6emxKMnhYVGxaMWwxc240RG51YQ?oc=5",
+      "time_badge": "5시간 전 포착",
       "tags": [
         "반도체·초지능(SI)",
         "TECH",
@@ -301,15 +397,31 @@
       ]
     },
     {
-      "id": "20261206_tech_26",
+      "id": "20261206_tech_32",
+      "category": "tech",
+      "sub_tag": "반도체·초지능(SI)",
+      "title": "[단독] 삼성전자 로직개발팀장에 박진표… 커스텀 HBM 승부수",
+      "summary": "• [반도체·초지능(SI)] 주요 현안 팩트: [단독] 삼성전자 로직개발팀장에 박진표… 커스텀 HBM 승부수\n• 관련 정부 부처 및 시장 파급효과 실시간 점검 대상.",
+      "editorial_angle": "🎯 [취재 각도] HBM 및 차세대 초지능(SI) 인프라 데이터센터 슈퍼사이클 분석 (앤트뉴스 독자 서술 및 1차 공식자료 교차검증 권장)",
+      "source": "팩트 레이더 (매일경제)",
+      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5aZmZxUXlpMnNYYS1wUE5wV1hQWTZQNDNfM3pjY1RPeW9ZbFFabW1KU3lnQ0xTSkxHcDVYbkVNYkd4N2J1YjdpOTIwTWZjZDI5ZEdIMVBR?oc=5",
+      "time_badge": "4시간 전 포착",
+      "tags": [
+        "반도체·초지능(SI)",
+        "TECH",
+        "당일신규원석"
+      ]
+    },
+    {
+      "id": "20261206_tech_33",
       "category": "tech",
       "sub_tag": "휴머노이드 로봇·피지컬AI",
-      "title": "\"쉬세요, 제가 할게요\" 24시간 일한다...혼자 '4인분' 해내는 수술 로봇",
-      "summary": "• [휴머노이드 로봇·피지컬AI] 주요 현안 팩트: \"쉬세요, 제가 할게요\" 24시간 일한다...혼자 '4인분' 해내는 수술 로봇\n• 관련 정부 부처 및 시장 파급효과 실시간 점검 대상.",
+      "title": "삼성·LG 휴머노이드…CES 2027서 中과 '피지컬 AI' 격돌",
+      "summary": "• [휴머노이드 로봇·피지컬AI] 주요 현안 팩트: 삼성·LG 휴머노이드…CES 2027서 中과 '피지컬 AI' 격돌\n• 관련 정부 부처 및 시장 파급효과 실시간 점검 대상.",
       "editorial_angle": "🎯 [취재 각도] 제조 및 서비스 현장 실전 배치와 정밀 감속기·구동계 부품 수혜 점검 (앤트뉴스 독자 서술 및 1차 공식자료 교차검증 권장)",
-      "source": "팩트 레이더 (머니투데이)",
-      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5WVlVqS2ZSRVZSbm5HWkQ1THRzUjI1NDJFVlVtdTJoZkpqQzJUYUFiRG5ZWHpOZFpDai15dXplZGlUVkFTQ3JqY2oxNkJGS3dZeWFkU1d5RnJGTnFaanhLT1c0V1M2dDgtMVHSAW9BVV95cUxQUHVET3R4V2tsVG5obE1NMlFOMGRDeno3R1lOQUJIMWg3dFp2RDdJNm81TDF1TWx6Nk9FY0YyVTE2OGFGSEVMOXlJbkJkWnA1VW1ZSkRycXd1QmdVLU4xRmtKMnhkdFdLUDBFU2M0RWM?oc=5",
-      "time_badge": "방금 전 실시간 포착",
+      "source": "팩트 레이더 (뉴스웍스)",
+      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE45bEJ2V1NBa2F6WVFuV00wbE1RSVhNbzFqV044TS1jUmNVTlo2ZzVlaENQeDJCOTQwclFKbzRmUXJuX01XaHRsanlhckFsQUZsWmJjck41VHhzMXlRYUZhelVXeFJoMDE3blhYLXZ6QdIBc0FVX3lxTE5rbmRZVENKdDU1Zkx4TVl0M29pT1FvOWFUZHBsQnFEUl9FSzJ4aDBGcmZVa0p2X1ZnTkx5ODBZLUdiTFdMdDhtTkVYb0pXVG9ZTEJPU0ZnUkFVQUo0R19mMk5URlpEdG9WXzhCU1RlSmllazA?oc=5",
+      "time_badge": "7시간 전 포착",
       "tags": [
         "휴머노이드 로봇·피지컬AI",
         "TECH",
@@ -317,13 +429,45 @@
       ]
     },
     {
-      "id": "20261206_economy_27",
+      "id": "20261206_tech_34",
+      "category": "tech",
+      "sub_tag": "휴머노이드 로봇·피지컬AI",
+      "title": "\"가위 줘\" 의사 한 마디에 '척'…\"실제 인력 대체할 '지능형 AI 조수' 될 것\"",
+      "summary": "• [휴머노이드 로봇·피지컬AI] 주요 현안 팩트: \"가위 줘\" 의사 한 마디에 '척'…\"실제 인력 대체할 '지능형 AI 조수' 될 것\"\n• 관련 정부 부처 및 시장 파급효과 실시간 점검 대상.",
+      "editorial_angle": "🎯 [취재 각도] 제조 및 서비스 현장 실전 배치와 정밀 감속기·구동계 부품 수혜 점검 (앤트뉴스 독자 서술 및 1차 공식자료 교차검증 권장)",
+      "source": "팩트 레이더 (머니투데이)",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFAycllrb19yblVhOHdnUldDNERyWkVCTjJPWTlzUWRGbmFscXo5R0VrX1hjcWJBbVNnR0FVaWU0aXFHQ0tHVjlYSFE0R1lvbk1VRFlEZXJVdUtGSzFpamVsZVRRdUhwRTk2eHfSAW9BVV95cUxOME41ZUR1Q2pvdV9IcE9aWkJQdVBUUTVIeWJwTHA5Y0VwUDZOdXZqR2oyWUFrNjNDbG5lcDBaZGttNXhtdlJZblZJUEk0aWZLZTJVRV9NNE5TMERaNU55RzByekdSYkRnUUpXY3dqMHc?oc=5",
+      "time_badge": "6시간 전 포착",
+      "tags": [
+        "휴머노이드 로봇·피지컬AI",
+        "TECH",
+        "당일신규원석"
+      ]
+    },
+    {
+      "id": "20261206_tech_35",
+      "category": "tech",
+      "sub_tag": "휴머노이드 로봇·피지컬AI",
+      "title": "올해 11만대 판 테슬라, 韓서 '사고수리' 인력 집중 확충…AS로 판매 뒷받침",
+      "summary": "• [휴머노이드 로봇·피지컬AI] 주요 현안 팩트: 올해 11만대 판 테슬라, 韓서 '사고수리' 인력 집중 확충…AS로 판매 뒷받침\n• 관련 정부 부처 및 시장 파급효과 실시간 점검 대상.",
+      "editorial_angle": "🎯 [취재 각도] 제조 및 서비스 현장 실전 배치와 정밀 감속기·구동계 부품 수혜 점검 (앤트뉴스 독자 서술 및 1차 공식자료 교차검증 권장)",
+      "source": "팩트 레이더 (뉴시스)",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1EQlZFTHZkNjh4M0NoVld4ckRFY2xCNTl1cTBsRVBaZlVaaGU2WnJTc2o1U250WjNhZkpYdmVvNkl3UThRMXdCcFp2dzhpUFhGM2x1V3NqTFNobnc4WmlLR9IBeEFVX3lxTE1Sa1pnOUtYbDZEYVlpeDdoZXpSSWFlM3JkU1cweW5rRkVCV0J6SHBOaEljaGhNbDBaUkNXcmtWbElqZFVlS3hCdDVBckVKYlZwMkZoMjhFaXJIaE5aTmhpRmxmcU0yOW04T0o4MlBwZUtYdjN4UmlSNg?oc=5",
+      "time_badge": "3시간 전 포착",
+      "tags": [
+        "휴머노이드 로봇·피지컬AI",
+        "TECH",
+        "당일신규원석"
+      ]
+    },
+    {
+      "id": "20261206_economy_36",
       "category": "economy",
       "sub_tag": "증시·수급동향",
       "title": "[위클리 재테크 레터] 서울 아파트 95주 만에 하락, 코스피는 하루 5% 급락…AI주·빚투·대출 점검",
       "summary": "• [증시·수급동향] 주요 현안 팩트: [위클리 재테크 레터] 서울 아파트 95주 만에 하락, 코스피는 하루 5% 급락…AI주·빚투·대출 점검\n• 관련 정부 부처 및 시장 파급효과 실시간 점검 대상.",
       "editorial_angle": "🎯 [취재 각도] 시장 변동성 속 주도 업종 펀더멘털 및 국고자산 분할 대응 전략 (앤트뉴스 독자 서술 및 1차 공식자료 교차검증 권장)",
-      "source": "팩트 레이더 (www.theconnectmoney.com)",
+      "source": "팩트 레이더 (https://www.theconnectmoney.com/)",
       "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5paUhOdXJQV2pJNDc1aDltSkRPWktRaXdHNFZqSTRqTTRFdS1UY014ZnhKM2dJWElHUUxJbHVLZnBaS2lVN1N5S1BERnVJSzdjMzBQaUdlZlFCZW53TXlNYg?oc=5",
       "time_badge": "오늘의 톱뉴스 ★",
       "tags": [
@@ -333,15 +477,47 @@
       ]
     },
     {
-      "id": "20261206_economy_28",
+      "id": "20261206_economy_37",
+      "category": "economy",
+      "sub_tag": "환율·금리·거시지표",
+      "title": "[주간환율전망] 美 긴축 경계감 속 강달러···1320원대 눈치게임",
+      "summary": "• [환율·금리·거시지표] 주요 현안 팩트: [주간환율전망] 美 긴축 경계감 속 강달러···1320원대 눈치게임\n• 관련 정부 부처 및 시장 파급효과 실시간 점검 대상.",
+      "editorial_angle": "🎯 [취재 각도] 고환율·고금리 복합 압박 속 가계·기업 재정 건전성 방어 분석 (앤트뉴스 독자 서술 및 1차 공식자료 교차검증 권장)",
+      "source": "팩트 레이더 (서울파이낸스)",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5OX1AwQ3FGR0FQbVBlWTlqNnUxRHJmV0tMd0lNSmZ4VS1fVUpxMDJsb1FKdzl0X1lZT05kSkFEVXZJREpqektkemFSbENaNzFkSHMtMF9wTVA1dGVBU2hKNTJEMmdiRWRtTGc?oc=5",
+      "time_badge": "2시간 전 포착",
+      "tags": [
+        "환율·금리·거시지표",
+        "ECONOMY",
+        "당일신규원석"
+      ]
+    },
+    {
+      "id": "20261206_economy_38",
+      "category": "economy",
+      "sub_tag": "환율·금리·거시지표",
+      "title": "[이번주 환율] 강달러 뚫고 2년여 만에 최저치…1300원선 향해 가나",
+      "summary": "• [환율·금리·거시지표] 주요 현안 팩트: [이번주 환율] 강달러 뚫고 2년여 만에 최저치…1300원선 향해 가나\n• 관련 정부 부처 및 시장 파급효과 실시간 점검 대상.",
+      "editorial_angle": "🎯 [취재 각도] 고환율·고금리 복합 압박 속 가계·기업 재정 건전성 방어 분석 (앤트뉴스 독자 서술 및 1차 공식자료 교차검증 권장)",
+      "source": "팩트 레이더 (오피니언뉴스)",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE1WZEJNWE40cFRoV05iUUhDSDlyX2UyYUU5Y2pLLVJMcEJ5Sl81UXhVNHlFMXh1SlFMX21RRzQ2QXdCdjhvYWptWXB1NEh3SkNPc0xYRXhaY0ZwVGxpcG5FSjZPSGltSXV1ZVdLS3hRRWNldw?oc=5",
+      "time_badge": "2시간 전 포착",
+      "tags": [
+        "환율·금리·거시지표",
+        "ECONOMY",
+        "당일신규원석"
+      ]
+    },
+    {
+      "id": "20261206_economy_39",
       "category": "economy",
       "sub_tag": "환율·금리·거시지표",
       "title": "개인투자자, 하반기 美 '주식+채권' 역대 최대 33조원 매수",
       "summary": "• [환율·금리·거시지표] 주요 현안 팩트: 개인투자자, 하반기 美 '주식+채권' 역대 최대 33조원 매수\n• 관련 정부 부처 및 시장 파급효과 실시간 점검 대상.",
       "editorial_angle": "🎯 [취재 각도] 고환율·고금리 복합 압박 속 가계·기업 재정 건전성 방어 분석 (앤트뉴스 독자 서술 및 1차 공식자료 교차검증 권장)",
-      "source": "팩트 레이더 (매일경제 마켓)",
-      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFB2WEZsZ004dGtzc0tHeFI1M3VWZVRlVXc5LU5lWUJmdHVFU1ZWdi12R0dTdi1fdm5rVkN5V2NNWXRLLXNHckpIVm4zMUFLWUsyV2c?oc=5",
-      "time_badge": "1시간 전 포착",
+      "source": "팩트 레이더 (연합뉴스)",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9FTFNPTURMNWRZX0Zna1plUjdRd0xmUE1oT19Lc1RGTFVnZU5IMkhySVlxekZJRktRclpYdnhaOVYxX29ITEVsVHAtU0NiMFJCODBITGd4bkduUDTSAWBBVV95cUxOYmF5T2JtX2tKWlBNVnlfaUs3RTQ0ci1OM1k5UUswYmZFZ2FVXzctNUFVZHdnUHBqUVRlVlJFSmVyRFpHa0lpMlF3YU9iSzFINF95akduSWZyei1ON2ZHeUQ?oc=5",
+      "time_badge": "8시간 전 포착",
       "tags": [
         "환율·금리·거시지표",
         "ECONOMY",
@@ -349,39 +525,7 @@
       ]
     },
     {
-      "id": "20261206_economy_29",
-      "category": "economy",
-      "sub_tag": "환율·금리·거시지표",
-      "title": "美금리인상에 물가까지…원화 강세 시험대[주간외환전망]",
-      "summary": "• [환율·금리·거시지표] 주요 현안 팩트: 美금리인상에 물가까지…원화 강세 시험대[주간외환전망]\n• 관련 정부 부처 및 시장 파급효과 실시간 점검 대상.",
-      "editorial_angle": "🎯 [취재 각도] 고환율·고금리 복합 압박 속 가계·기업 재정 건전성 방어 분석 (앤트뉴스 독자 서술 및 1차 공식자료 교차검증 권장)",
-      "source": "팩트 레이더 (이데일리)",
-      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNN0JCcXl6X0lsaFFzai1za3VCQWtSczZXYnNnaG1UMlpPNWlZLTJVMllYWXBhNW5qdlNrRGJVZWNKX1YzN3l4d2Q4bEdzdm1OZU00Wjh5SV9yeTE2eTZuOTMzLW9FY1dwNmV1SnJGNWxwRFJ4RVFQUkxJR1dTSVh6ZA?oc=5",
-      "time_badge": "방금 전 실시간 포착",
-      "tags": [
-        "환율·금리·거시지표",
-        "ECONOMY",
-        "당일신규원석"
-      ]
-    },
-    {
-      "id": "20261206_economy_30",
-      "category": "economy",
-      "sub_tag": "환율·금리·거시지표",
-      "title": "161엔대 뚫은 엔 달러 환율…‘엔저 경계’ 미국의 시나리오는[마켓무버]",
-      "summary": "• [환율·금리·거시지표] 주요 현안 팩트: 161엔대 뚫은 엔 달러 환율…‘엔저 경계’ 미국의 시나리오는[마켓무버]\n• 관련 정부 부처 및 시장 파급효과 실시간 점검 대상.",
-      "editorial_angle": "🎯 [취재 각도] 고환율·고금리 복합 압박 속 가계·기업 재정 건전성 방어 분석 (앤트뉴스 독자 서술 및 1차 공식자료 교차검증 권장)",
-      "source": "팩트 레이더 (서울경제)",
-      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1jQzQ4UFhNLUp4SUc2dWxqZzc3b0JtcjRnWERMZnBIM3d0eHE4ZjFHdWhpSVg2WHNCeGwtYzgtOVVrVkNCOHdRX0FycWpSOVVORmfSAVNBVV95cUxPeTRhZTM3Z2FyeVdodzl2akF4TlN0MHlpQ1ctSC04T1A2eVdydFJFREhZbXFya2EwUVd6dy11LXNuaVZxaDhEQUpuOUZvQkI3VUI4SQ?oc=5",
-      "time_badge": "방금 전 실시간 포착",
-      "tags": [
-        "환율·금리·거시지표",
-        "ECONOMY",
-        "당일신규원석"
-      ]
-    },
-    {
-      "id": "20261206_economy_31",
+      "id": "20261206_economy_40",
       "category": "economy",
       "sub_tag": "디지털 자산·귀금속",
       "title": "국제금값, 美 고용 쇼크에 3766달러…장중 급락 딛고 반등",
@@ -389,7 +533,7 @@
       "editorial_angle": "🎯 [취재 각도] 디지털 자산 제도권 편입 및 금·은 대체 안전자산 배분 궤도 (앤트뉴스 독자 서술 및 1차 공식자료 교차검증 권장)",
       "source": "팩트 레이더 (글로벌이코노믹)",
       "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOTjNTS1pwX3VkRmowTkh1LTRGS1BBbENReWFhakcwOHJCbUFSaWZuU0g5a294RV93NmI0SUo1dWNlWi1fblBvcXB4OF9kQWNIWk44Qi1DdnZCeEJtQXBqRGJ0dURIZHRkRGh0VVotd090STJGV2NuTzR5YmxqcHBvNnB3?oc=5",
-      "time_badge": "4시간 전 포착",
+      "time_badge": "12시간 전 포착",
       "tags": [
         "디지털 자산·귀금속",
         "ECONOMY",
@@ -397,7 +541,7 @@
       ]
     },
     {
-      "id": "20261206_economy_32",
+      "id": "20261206_economy_41",
       "category": "economy",
       "sub_tag": "디지털 자산·귀금속",
       "title": "오늘 금(금값, 금시세) 주말 18K 14K 등 가격은?",
@@ -405,7 +549,23 @@
       "editorial_angle": "🎯 [취재 각도] 디지털 자산 제도권 편입 및 금·은 대체 안전자산 배분 궤도 (앤트뉴스 독자 서술 및 1차 공식자료 교차검증 권장)",
       "source": "팩트 레이더 (CBC뉴스)",
       "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9Vd09lQk5LdE5aaFNYaHVMVERubjNBaEZ5Z2pDd0VSWXd4bGRBMkNOX0ZSTWJidjhJenpxbzhma1NsOVdUWngxa2ljdTNwT1VQS1ZHZlFibGlCQmZ1cEZ5a0hlOXh4eHQ0?oc=5",
-      "time_badge": "7시간 전 포착",
+      "time_badge": "15시간 전 포착",
+      "tags": [
+        "디지털 자산·귀금속",
+        "ECONOMY",
+        "당일신규원석"
+      ]
+    },
+    {
+      "id": "20261206_economy_42",
+      "category": "economy",
+      "sub_tag": "디지털 자산·귀금속",
+      "title": "금시세 6일, 금값시세 전망…10일 새벽 금리·밤 물가",
+      "summary": "• [디지털 자산·귀금속] 주요 현안 팩트: 금시세 6일, 금값시세 전망…10일 새벽 금리·밤 물가\n• 관련 정부 부처 및 시장 파급효과 실시간 점검 대상.",
+      "editorial_angle": "🎯 [취재 각도] 디지털 자산 제도권 편입 및 금·은 대체 안전자산 배분 궤도 (앤트뉴스 독자 서술 및 1차 공식자료 교차검증 권장)",
+      "source": "팩트 레이더 (톱스타뉴스)",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE1zQzF2VzBRR0N3TDlxdE5BNkktUWhDS1ZnMER1R2k1UEtoVHJ5XzBZTDVaaWxkZ2xYektTaWpvY3hUZGlfaE9kN1Z2V2trYU9pV0daMEw2OU8wekRYRVZBVmZmZmRCNFNCcmFWVWdOdE5Sdw?oc=5",
+      "time_badge": "4시간 전 포착",
       "tags": [
         "디지털 자산·귀금속",
         "ECONOMY",
@@ -416,8 +576,8 @@
       "id": "20261206_car_01",
       "category": "cartoons",
       "sub_tag": "만평 01 · 국정·정치",
-      "title": "🎨 [세상만평 #1] 정쟁의 확성기와 ‘정부 '모두의 AI' 출시 초읽기’의 현주소",
-      "summary": "• [풍자 모티브]: 오늘 국정 현안 — '정부 '모두의 AI' 출시 초읽기, '데이터 배당'으로 챗GPT 선점한 국내 AI 시장에 안착할까'\n• [시각적 구도]: 당일 긴급 현안인 '정부 '모두의 AI' 출시 초읽기, '데이터 배당'으로 챗GPT 선점한 국내 AI 시장에 안착할까'을 둘러싸고 마이크 볼륨만 키우는 여의도 의사당 앞, 차분하게 장바구니 영수증을 맞춰보는 서민들의 서늘한 침묵.\n• [결정적 한 방 말풍선]: “확성기 소리는 요란한데, 서민들 손에 쥐어지는 해결책은 어디에 있습니까?”",
+      "title": "🎨 [세상만평 #1] 정쟁의 확성기와 ‘李대통령 “기업 저평가 요인 철저’의 현주소",
+      "summary": "• [풍자 모티브]: 오늘 국정 현안 — '李대통령 “기업 저평가 요인 철저히 제거”'\n• [시각적 구도]: 당일 긴급 현안인 '李대통령 “기업 저평가 요인 철저히 제거”'을 둘러싸고 마이크 볼륨만 키우는 여의도 의사당 앞, 차분하게 장바구니 영수증을 맞춰보는 서민들의 서늘한 침묵.\n• [결정적 한 방 말풍선]: “확성기 소리는 요란한데, 서민들 손에 쥐어지는 해결책은 어디에 있습니까?”",
       "editorial_angle": "📚 [출판·만평 포인트] 단행본 〈정치의 소음, 국민의 심판〉 수록 후보. 한컴 HWPX 표준 만평 기사 및 640px 풍자화 즉시 제작 연동.",
       "source": "앤트뉴스 만평 연구실 (파이튼 출판 컬렉션)",
       "url": "#",
@@ -450,9 +610,9 @@
       "id": "20261206_car_03",
       "category": "cartoons",
       "sub_tag": "만평 03 · 초지능·로봇",
-      "title": "🎨 [세상만평 #3] 목표주가 깎는 증권사 리포트와 고요한 ‘반도체 용광로’",
-      "summary": "• [풍자 모티브]: 오늘 5대 테크 현안 — '[엔비디아發 투자 파장] 젠슨 황 복귀, 안심 못하는 삼전닉스…AI 투자 지속성 관건 : 네이버 블로그'\n• [시각적 구도]: 얼마 전까지 ‘반도체 20만 전자 간다’며 나팔을 불던 증권사 애널리스트들이 태세를 바꿔 ‘조정 국면 시작’ 깃발로 갈아치우는 동안, 반도체 팹 안에서는 차세대 HBM 웨이퍼를 묵묵히 연마하는 엔지니어들의 땀방울.\n• [결정적 한 방 말풍선]: “오를 때는 장밋빛 찬가, 내릴 때는 절망의 곡소리… 당신들의 목표가는 도대체 누구를 위한 것입니까?”",
-      "editorial_angle": "📚 [출판·만평 포인트] 단행본 〈반도체 슈퍼사이클의 허상과 실체〉 수록 후보. 초지능(SI)과 반도체 산업의 현실을 조명하는 만평.",
+      "title": "🎨 [세상만평 #3] 테크 혁신의 질주와 ‘힘차게 돛 올린 민선 9기 김제 ’의 명암",
+      "summary": "• [풍자 모티브]: 오늘 5대 테크 현안 — '힘차게 돛 올린 민선 9기 김제 투자유치호 ‘순항’'\n• [시각적 구도]: '힘차게 돛 올린 민선 9기 김제 투자유치호 ‘순항’' 기술 드라이브로 화려하게 빛나는 테크 기업 본사 유리창과, 그 기술 변화의 속도를 따라잡지 못해 숨이 가쁜 사회적 인프라의 간극.\n• [결정적 한 방 말풍선]: “속도만 앞세우는 기술 앞에 인간의 삶과 제도는 어디쯤 서 있습니까?”",
+      "editorial_angle": "📚 [출판·만평 포인트] 단행본 〈초격차 기술의 명암〉 수록 후보. 초지능(SI)과 반도체 산업의 현실을 조명하는 만평.",
       "source": "앤트뉴스 만평 연구실 (파이튼 출판 컬렉션)",
       "url": "#",
       "time_badge": "미래문명 ★",
