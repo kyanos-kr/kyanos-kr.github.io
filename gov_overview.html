@@ -858,9 +858,9 @@
               <li>글로벌 지식 플랫폼 B2B SaaS 및 인텔리전스 인프라</li>
             </ul>
           </div>
-          <button class="nav-btn nav-btn-home" style="width: 100%; justify-content: center; padding: 0.85rem;" onclick="alert('🌐 NEXFORUM 글로벌 서밋 플랫폼은 준비 중입니다.')">
-            NEXFORUM 포럼 확인
-          </button>
+          <a href="kyanos_mall.html" target="_blank" class="nav-btn nav-btn-home" style="width: 100%; justify-content: center; padding: 0.85rem; text-decoration: none;">
+            NEXFORUM 가상 쇼룸 열기 ↗
+          </a>
         </div>
       </div>
     </section>
@@ -1095,7 +1095,7 @@
           <p style="margin-bottom: 1.15rem;">이제 긴 밤의 침묵을 깨고 수평선 끝이 붉게 물들기 시작한다. 차가운 심해의 물결 위로 루비 빛 아침 해가 솟아오르며 밤새 잠들어 있던 바다를 깨운다. 키아노스의 깊은 지성과 에리트로스의 뜨거운 결단이 맞물려 돌아가는 오늘, 우리는 두려움 없이 닻을 올린다. 저 밝은 내일의 신세계가, 지금 막 깨어난 우리의 뱃머리 앞에서 조용히, 그러나 거역할 수 없는 빛으로 열리고 있다.</p>
         </div>
         <p style="margin-top: 2rem; text-align: right; font-size: 0.9rem; color: var(--gold-light); border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1rem;">
-          [2026.12.01 | 사유원 문학창작실 작가 하린]
+          [2026.12.01 | 사유원 원장 하린]
         </p>
       </div>
     </div>
@@ -1279,7 +1279,7 @@
         .then(data => {
           const dt = data.last_pulse ? new Date(data.last_pulse).toLocaleString('ko-KR') : '-';
           metaEl.textContent = `최근 맥박: ${dt} · 기록 ${data.timeline ? data.timeline.length : 0}/${data.constraints ? data.constraints.max_entries : 21}건`;
-          const icons = { meti: '🏛️ 메티', vivian: '📜 비비안', ant: '📰 @앤트', author: '✒️ 작가 하린' };
+          const icons = { meti: '🏛️ 메티', vivian: '📜 비비안', ant: '📰 @앤트', author: '✒️ 하린' };
           personasEl.innerHTML = Object.entries(data.personas || {}).map(([k, p]) => `
             <div style="padding: 1rem; border-radius: 12px; background: rgba(10, 25, 55, 0.55); border: 1px solid rgba(212,175,55,0.22);">
               <div style="font-weight: 700; color: var(--gold-light); margin-bottom: 0.25rem;">${icons[k] || k} <span style="font-size:0.75rem; color:var(--cyan-glow); font-weight:500;">(${p.role})</span></div>
