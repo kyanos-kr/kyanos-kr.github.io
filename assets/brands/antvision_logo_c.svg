@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-labelledby="avC-title avC-desc">
+  <title id="avC-title">AntVision Logo Concept C — Sovereign Monogram AV</title>
+  <desc id="avC-desc">A minimalist single-flow Kianos gold ribbon monogram uniting A and V toward an ascendant spire.</desc>
+  <defs>
+    <linearGradient id="avC-gold-main" x1="15%" y1="90%" x2="85%" y2="10%">
+      <stop offset="0%" stop-color="#966C12"/>
+      <stop offset="28%" stop-color="#D4AF37"/>
+      <stop offset="54%" stop-color="#E9CD70"/>
+      <stop offset="80%" stop-color="#C59722"/>
+      <stop offset="100%" stop-color="#986D13"/>
+    </linearGradient>
+
+    <linearGradient id="avC-gold-fold" x1="20%" y1="10%" x2="80%" y2="90%">
+      <stop offset="0%" stop-color="#875E0D"/>
+      <stop offset="45%" stop-color="#B5871B"/>
+      <stop offset="82%" stop-color="#CFA42D"/>
+      <stop offset="100%" stop-color="#855C0C"/>
+    </linearGradient>
+
+    <linearGradient id="avC-gold-bar" x1="0%" y1="60%" x2="100%" y2="40%">
+      <stop offset="0%" stop-color="#9A6F14"/>
+      <stop offset="35%" stop-color="#D4AF37"/>
+      <stop offset="68%" stop-color="#E4C463"/>
+      <stop offset="100%" stop-color="#A67A17"/>
+    </linearGradient>
+
+    <!-- Negative-space cut where the sweeping A-crossbar crosses OVER the shared diagonal spine -->
+    <mask id="avC-mask-spine" maskUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="240" height="240" fill="#ffffff"/>
+      <path d="M 46 139 C 80 123, 120 119, 160 113 C 122 128, 84 136, 46 139 Z"
+            fill="none" stroke="#000000" stroke-width="7.5" stroke-linejoin="round"/>
+    </mask>
+  </defs>
+
+  <!-- 1. Shared Diagonal Fold Spine (1.5px tucked under foreground legs to prevent subpixel seam bleed) -->
+  <path d="M 84 52 L 82 78 C 101 114, 118 148, 138 188 L 140 162 C 120 124, 102 88, 84 52 Z"
+        fill="url(#avC-gold-fold)" mask="url(#avC-mask-spine)"/>
+
+  <!-- 2. Left Ascending Leg of 'A' (Mitered cleanly at A-apex 84,52 -> 84,78) -->
+  <path d="M 28 184 C 46 134, 64 92, 84 52 L 84 78 C 68 112, 56 146, 46 184 Z"
+        fill="url(#avC-gold-main)"/>
+
+  <!-- 3. Right Soaring Arm of 'V' (Mitered cleanly at V-nadir 138,188 -> 138,162, fuller sculptural blade) -->
+  <path d="M 138 188 L 138 162 C 164 128, 188 88, 210 44 C 194 108, 170 152, 138 188 Z"
+        fill="url(#avC-gold-main)"/>
+
+  <!-- 4. Sweeping Calligraphic A-Crossbar Ribbon (Bridges A-arch and points forward into V heart) -->
+  <path d="M 45 140 C 79 122, 120 119, 162 113 C 122 128, 84 136, 45 140 Z"
+        fill="url(#avC-gold-bar)"/>
+</svg>

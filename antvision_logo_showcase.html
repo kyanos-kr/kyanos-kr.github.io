@@ -1,0 +1,2311 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ANTVISION 앤트비전 — 공식 패밀리 로고 시안 비교 보고서</title>
+  <link id="dynamic-favicon" rel="icon" type="image/svg+xml" href="assets/brands/antvision_logo_a.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-canvas: #0B1120;
+      --bg-surface: #0F172A;
+      --bg-elevated: #141E33;
+      --bg-paper: #F8FAFC;
+      --bg-paper-alt: #F1F5F9;
+
+      --gold-royal: #D4AF37;
+      --gold-champagne: #E8CB6D;
+      --gold-deep: #9A6F14;
+
+      --text-primary: #F8FAFC;
+      --text-secondary: #CBD5E1;
+      --text-muted: #8B9BB4;
+      --text-ink: #0F172A;
+      --text-ink-sub: #475569;
+
+      --line-subtle: rgba(148, 163, 184, 0.16);
+      --line-gold: rgba(212, 175, 55, 0.28);
+      --line-paper: #E2E8F0;
+
+      --font-display: 'Cinzel', Georgia, serif;
+      --font-sans: 'Inter', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+      --font-kr: 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      line-height: 1.65;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    /* Top Executive Dossier Header */
+    .dossier-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: rgba(11, 17, 32, 0.94);
+      border-bottom: 1px solid var(--line-subtle);
+    }
+
+    .dossier-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 14px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .dossier-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .dossier-dot {
+      width: 6px;
+      height: 6px;
+      background-color: var(--gold-royal);
+      transform: rotate(45deg);
+      flex-shrink: 0;
+    }
+
+    .dossier-nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .dossier-nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 13px;
+      font-family: var(--font-kr);
+      font-weight: 500;
+      transition: color 0.18s ease;
+    }
+
+    .dossier-nav a:hover {
+      color: var(--gold-champagne);
+    }
+
+    .favicon-tester {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-left: 20px;
+      border-left: 1px solid var(--line-subtle);
+    }
+
+    .favicon-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-family: var(--font-kr);
+      margin-right: 4px;
+    }
+
+    .fav-btn {
+      background: transparent;
+      border: 1px solid var(--line-subtle);
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      cursor: pointer;
+      transition: border-color 0.18s ease, color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .fav-btn:hover {
+      border-color: var(--gold-royal);
+      color: var(--gold-champagne);
+    }
+
+    .fav-btn.is-active {
+      border-color: var(--gold-royal);
+      background-color: rgba(212, 175, 55, 0.12);
+      color: var(--gold-champagne);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    section {
+      padding: 72px 0;
+      border-bottom: 1px solid var(--line-subtle);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    /* Section Header */
+    .sec-kicker {
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold-royal);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .sec-title {
+      font-family: var(--font-kr);
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+    }
+
+    .sec-lead {
+      font-family: var(--font-kr);
+      font-size: 15px;
+      color: var(--text-secondary);
+      max-width: 720px;
+      line-height: 1.75;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 88px 0 72px;
+      border-bottom: 1px solid var(--line-subtle);
+    }
+
+    .hero-meta {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-royal);
+      margin-bottom: 24px;
+    }
+
+    .hero-rule {
+      width: 36px;
+      height: 1px;
+      background-color: var(--gold-royal);
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(36px, 5vw, 56px);
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--text-primary);
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+
+    .hero-kr {
+      font-family: var(--font-kr);
+      font-size: clamp(20px, 2.4vw, 26px);
+      font-weight: 500;
+      color: var(--gold-champagne);
+      letter-spacing: -0.01em;
+      margin-bottom: 24px;
+    }
+
+    .hero-desc {
+      font-family: var(--font-kr);
+      font-size: 16px;
+      color: var(--text-secondary);
+      max-width: 760px;
+      line-height: 1.8;
+    }
+
+    .hero-specs {
+      margin-top: 40px;
+      padding-top: 28px;
+      border-top: 1px solid var(--line-subtle);
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .spec-item dt {
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .spec-item dd {
+      font-family: var(--font-kr);
+      font-size: 14px;
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    /* Section 01: Lineage Comparison */
+    .lineage-grid {
+      margin-top: 40px;
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .origin-panel {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--line-gold);
+      padding: 32px;
+    }
+
+    .origin-label {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-royal);
+      margin-bottom: 20px;
+    }
+
+    .origin-frame {
+      width: 200px;
+      height: 200px;
+      margin: 0 auto 24px;
+      background-color: #0F172A;
+      border: 1px solid var(--line-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .origin-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .origin-caption {
+      font-family: var(--font-kr);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+      text-align: center;
+      margin-bottom: 4px;
+    }
+
+    .origin-path {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      color: var(--text-muted);
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .swatches {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line-subtle);
+    }
+
+    .swatch {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--text-secondary);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    .swatch-chip {
+      width: 16px;
+      height: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      flex-shrink: 0;
+    }
+
+    .evolution-col {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .dna-pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--line-subtle);
+      border-bottom: 1px solid var(--line-subtle);
+    }
+
+    .dna-pillar {
+      padding: 24px 20px;
+      border-right: 1px solid var(--line-subtle);
+    }
+
+    .dna-pillar:last-child {
+      border-right: none;
+    }
+
+    .dna-num {
+      font-family: var(--font-display);
+      font-size: 13px;
+      color: var(--gold-royal);
+      margin-bottom: 8px;
+    }
+
+    .dna-pillar h3 {
+      font-family: var(--font-kr);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .dna-pillar p {
+      font-family: var(--font-kr);
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    .lineage-trio {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--line-subtle);
+      padding: 24px;
+    }
+
+    .lineage-trio-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 20px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .lineage-trio-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .lineage-mini {
+      padding: 20px 16px;
+      background-color: var(--bg-canvas);
+      border: 1px solid var(--line-subtle);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 12px;
+    }
+
+    .lineage-mini img {
+      width: 84px;
+      height: 84px;
+    }
+
+    .lineage-mini strong {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      color: var(--gold-champagne);
+      text-transform: uppercase;
+    }
+
+    .lineage-mini span {
+      font-family: var(--font-kr);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Section 02: Side-by-Side Overview Strip */
+    .overview-matrix {
+      margin-top: 40px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: 1px solid var(--line-subtle);
+      background-color: var(--bg-surface);
+    }
+
+    .overview-col {
+      padding: 32px 28px;
+      border-right: 1px solid var(--line-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .overview-col:last-child {
+      border-right: none;
+    }
+
+    .overview-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .opt-code {
+      font-family: var(--font-display);
+      font-size: 13px;
+      letter-spacing: 0.14em;
+      color: var(--gold-royal);
+    }
+
+    .opt-jump {
+      font-size: 12px;
+      color: var(--text-muted);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+    }
+
+    .opt-jump:hover {
+      color: var(--gold-champagne);
+      border-bottom-color: var(--gold-champagne);
+    }
+
+    .overview-stage {
+      height: 168px;
+      background-color: var(--bg-canvas);
+      border: 1px solid var(--line-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .overview-stage img {
+      width: 128px;
+      height: 128px;
+    }
+
+    .overview-title {
+      font-family: var(--font-kr);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .overview-sub {
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .overview-desc {
+      font-family: var(--font-kr);
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    .scale-ladder {
+      margin-top: auto;
+      padding-top: 16px;
+      border-top: 1px solid var(--line-subtle);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .scale-step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .scale-step span {
+      font-size: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: var(--text-muted);
+    }
+
+    /* Section 03: Deep Specimen Sections (A, B, C) */
+    .specimen-block {
+      padding: 64px 0;
+      border-bottom: 1px solid var(--line-subtle);
+    }
+
+    .specimen-block:last-of-type {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .specimen-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+    }
+
+    .specimen-title-group h3 {
+      font-family: var(--font-kr);
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-top: 4px;
+    }
+
+    .specimen-title-group .en-sub {
+      font-family: var(--font-display);
+      font-size: 13px;
+      letter-spacing: 0.14em;
+      color: var(--gold-champagne);
+    }
+
+    .specimen-file {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      color: var(--text-muted);
+      padding: 6px 12px;
+      border: 1px solid var(--line-subtle);
+      background-color: var(--bg-surface);
+    }
+
+    /* Row 1: Dark Navy Lockup vs Light Paper Application */
+    .surface-pair {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+
+    .surface-card {
+      padding: 36px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    .surface-dark {
+      background-color: #0B1120;
+      border: 1px solid var(--line-gold);
+    }
+
+    .surface-light {
+      background-color: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      color: var(--text-ink);
+    }
+
+    .surface-tag {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .surface-dark .surface-tag {
+      color: var(--text-muted);
+    }
+
+    .surface-light .surface-tag {
+      color: var(--text-ink-sub);
+    }
+
+    .lockup-showcase {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    /* Horizontal Wordmark Lockup */
+    .lockup-horizontal {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      padding: 16px 0;
+    }
+
+    .lockup-horizontal .symbol-md {
+      width: 76px;
+      height: 76px;
+      flex-shrink: 0;
+    }
+
+    .lockup-divider {
+      width: 1px;
+      height: 52px;
+      background-color: rgba(212, 175, 55, 0.36);
+      flex-shrink: 0;
+    }
+
+    .surface-light .lockup-divider {
+      background-color: #CBD5E1;
+    }
+
+    .wordmark-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .wm-en {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      line-height: 1.1;
+    }
+
+    .surface-dark .wm-en {
+      color: #F8FAFC;
+    }
+
+    .surface-light .wm-en {
+      color: #0F172A;
+    }
+
+    .wm-kr {
+      font-family: var(--font-kr);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.28em;
+    }
+
+    .surface-dark .wm-kr {
+      color: var(--gold-champagne);
+    }
+
+    .surface-light .wm-kr {
+      color: #9A6F14;
+    }
+
+    /* Vertical Centered Lockup */
+    .lockup-vertical-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(148, 163, 184, 0.14);
+    }
+
+    .lockup-vertical {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .lockup-vertical img {
+      width: 64px;
+      height: 64px;
+    }
+
+    .lockup-vertical .wm-en {
+      font-size: 15px;
+      letter-spacing: 0.28em;
+    }
+
+    .lockup-vertical .wm-kr {
+      font-size: 11px;
+      letter-spacing: 0.24em;
+    }
+
+    .lockup-note {
+      font-family: var(--font-kr);
+      font-size: 12.5px;
+      color: var(--text-muted);
+      max-width: 280px;
+      line-height: 1.65;
+    }
+
+    /* Light Surface Dual Specimen */
+    .light-lockups {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .light-horizontal {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 16px 0;
+    }
+
+    .light-horizontal img {
+      width: 68px;
+      height: 68px;
+      flex-shrink: 0;
+    }
+
+    .light-horizontal .wm-en {
+      font-size: 22px;
+      letter-spacing: 0.2em;
+    }
+
+    .light-paper-meta {
+      padding-top: 18px;
+      border-top: 1px solid var(--line-paper);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-kr);
+      font-size: 12px;
+      color: var(--text-ink-sub);
+    }
+
+    /* Row 2: 4 Real-World Practical Previews */
+    .practical-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .mockup-box {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--line-subtle);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .mockup-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .mockup-label span:last-child {
+      font-family: var(--font-kr);
+      text-transform: none;
+      letter-spacing: 0;
+      font-weight: 400;
+    }
+
+    /* 1. Favicon 16px & 32px Browser Tab Mockup */
+    .browser-chrome {
+      background-color: #070B14;
+      border: 1px solid var(--line-subtle);
+      overflow: hidden;
+    }
+
+    .browser-tabs {
+      display: flex;
+      align-items: flex-end;
+      gap: 4px;
+      padding: 10px 12px 0;
+      background-color: #050810;
+      border-bottom: 1px solid var(--line-subtle);
+    }
+
+    .browser-tab {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      background-color: #0B1120;
+      border: 1px solid var(--line-subtle);
+      border-bottom: none;
+      font-family: var(--font-kr);
+      font-size: 12px;
+      color: var(--text-primary);
+      max-width: 240px;
+    }
+
+    .browser-tab.inactive {
+      background-color: transparent;
+      border-color: transparent;
+      color: var(--text-muted);
+    }
+
+    .browser-tab-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      background-color: #1E293B;
+      flex-shrink: 0;
+    }
+
+    .browser-url {
+      padding: 8px 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      color: var(--text-muted);
+      background-color: #0B1120;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .favicon-sizes-row {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      padding-top: 6px;
+    }
+
+    .fav-tile {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .fav-well {
+      background-color: #0B1120;
+      border: 1px solid var(--line-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .fav-well-32 { width: 48px; height: 48px; }
+    .fav-well-16 { width: 32px; height: 32px; }
+
+    .fav-well-light {
+      background-color: #F8FAFC;
+      border: 1px solid #CBD5E1;
+    }
+
+    .fav-meta {
+      font-size: 11px;
+      color: var(--text-secondary);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    /* 2. YouTube Circular Channel Profile Mockup */
+    .yt-card {
+      background-color: #090E1A;
+      border: 1px solid var(--line-subtle);
+      overflow: hidden;
+    }
+
+    .yt-banner {
+      height: 54px;
+      background-color: #111B33;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.22);
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      font-family: var(--font-display);
+      font-size: 10px;
+      letter-spacing: 0.24em;
+      color: rgba(232, 203, 109, 0.55);
+    }
+
+    .yt-body {
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .yt-identity {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .yt-avatar-lg {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background-color: #0B1120;
+      border: 1.5px solid rgba(212, 175, 55, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      padding: 6px;
+    }
+
+    .yt-avatar-lg img {
+      width: 100%;
+      height: 100%;
+    }
+
+    .yt-info h4 {
+      font-family: var(--font-kr);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .yt-handle {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .yt-comment-mini {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 20px 14px;
+      border-top: 1px solid var(--line-subtle);
+      background-color: #0B1120;
+    }
+
+    .yt-avatar-sm {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background-color: #0F172A;
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      padding: 4px;
+      flex-shrink: 0;
+    }
+
+    .yt-comment-text {
+      font-family: var(--font-kr);
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    /* 3. 16:9 Broadcast Video Watermark Mockup */
+    .video-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background-color: #09101D;
+      border: 1px solid var(--line-subtle);
+      overflow: hidden;
+    }
+
+    /* Architectural dusk horizon scene (clean SVG background, no AI-slop neon) */
+    .video-scene {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .video-watermark {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      opacity: 0.84;
+      pointer-events: none;
+    }
+
+    .video-watermark img {
+      width: 24px;
+      height: 24px;
+    }
+
+    .video-watermark span {
+      font-family: var(--font-display);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      color: #F8FAFC;
+    }
+
+    .video-lower-third {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .video-caption {
+      border-left: 2px solid var(--gold-royal);
+      padding-left: 10px;
+    }
+
+    .video-caption-tag {
+      font-size: 9px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-champagne);
+    }
+
+    .video-caption-title {
+      font-family: var(--font-kr);
+      font-size: 12px;
+      font-weight: 600;
+      color: #F8FAFC;
+    }
+
+    .video-timecode {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 10px;
+      color: #CBD5E1;
+      background-color: rgba(11, 17, 32, 0.72);
+      padding: 3px 7px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    /* 4. Web Navigation Header Mockup */
+    .web-header-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      justify-content: center;
+      height: 100%;
+    }
+
+    .web-nav-dark {
+      background-color: #0B1120;
+      border: 1px solid var(--line-subtle);
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .web-nav-light {
+      background-color: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-brand img {
+      width: 28px;
+      height: 28px;
+    }
+
+    .nav-brand-text {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+    }
+
+    .web-nav-dark .nav-brand-text { color: #F8FAFC; }
+    .web-nav-light .nav-brand-text { color: #0F172A; }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-family: var(--font-kr);
+      font-size: 12px;
+    }
+
+    .web-nav-dark .nav-menu { color: #CBD5E1; }
+    .web-nav-light .nav-menu { color: #334155; }
+
+    .nav-cta-dark {
+      font-family: var(--font-kr);
+      font-size: 11px;
+      padding: 5px 11px;
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      color: var(--gold-champagne);
+    }
+
+    .nav-cta-light {
+      font-family: var(--font-kr);
+      font-size: 11px;
+      padding: 5px 11px;
+      border: 1px solid #0F172A;
+      color: #0F172A;
+      font-weight: 500;
+    }
+
+    /* Section 04: Evaluation Matrix & Claire's Assessment */
+    .eval-table-wrap {
+      margin-top: 36px;
+      overflow-x: auto;
+      border: 1px solid var(--line-subtle);
+      background-color: var(--bg-surface);
+    }
+
+    table.eval-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-family: var(--font-kr);
+    }
+
+    table.eval-table th,
+    table.eval-table td {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--line-subtle);
+      border-right: 1px solid var(--line-subtle);
+      font-size: 13.5px;
+      vertical-align: top;
+    }
+
+    table.eval-table th:last-child,
+    table.eval-table td:last-child {
+      border-right: none;
+    }
+
+    table.eval-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    table.eval-table thead th {
+      background-color: #080D19;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold-champagne);
+      font-weight: 600;
+    }
+
+    table.eval-table tbody th {
+      color: var(--text-primary);
+      font-weight: 600;
+      width: 190px;
+      background-color: rgba(11, 17, 32, 0.5);
+    }
+
+    table.eval-table td {
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    .assessment-note {
+      margin-top: 36px;
+      padding: 32px;
+      background-color: var(--bg-surface);
+      border-left: 3px solid var(--gold-royal);
+      border-top: 1px solid var(--line-subtle);
+      border-right: 1px solid var(--line-subtle);
+      border-bottom: 1px solid var(--line-subtle);
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .assessment-signoff {
+      font-family: var(--font-kr);
+    }
+
+    .assessment-signoff strong {
+      display: block;
+      font-size: 15px;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .assessment-signoff span {
+      font-size: 12px;
+      color: var(--gold-royal);
+    }
+
+    .assessment-body {
+      font-family: var(--font-kr);
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.8;
+    }
+
+    .assessment-body p + p {
+      margin-top: 12px;
+    }
+
+    footer {
+      border-top: 1px solid var(--line-subtle);
+      padding: 36px 32px;
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 12px;
+      color: var(--text-muted);
+      font-family: var(--font-kr);
+    }
+
+    @media (max-width: 1024px) {
+      .lineage-grid,
+      .surface-pair,
+      .practical-grid,
+      .assessment-note {
+        grid-template-columns: 1fr;
+      }
+
+      .overview-matrix,
+      .dna-pillars {
+        grid-template-columns: 1fr;
+      }
+
+      .overview-col,
+      .dna-pillar {
+        border-right: none;
+        border-bottom: 1px solid var(--line-subtle);
+      }
+
+      .overview-col:last-child,
+      .dna-pillar:last-child {
+        border-bottom: none;
+      }
+
+      .hero-specs {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container, .dossier-inner {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      .favicon-tester {
+        padding-left: 0;
+        border-left: none;
+      }
+
+      .hero-specs,
+      .lineage-trio-row {
+        grid-template-columns: 1fr;
+      }
+
+      .lockup-horizontal,
+      .light-horizontal {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .lockup-divider {
+        width: 48px;
+        height: 1px;
+      }
+
+      .nav-menu {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Dossier Bar -->
+  <header class="dossier-bar">
+    <div class="dossier-inner">
+      <div class="dossier-brand">
+        <span class="dossier-dot" aria-hidden="true"></span>
+        <span>KYANOS DESIGN OFFICE · ANTVISION BRAND DOSSIER</span>
+      </div>
+      <nav class="dossier-nav" aria-label="문서 내 이동">
+        <a href="#lineage">혈통 계승</a>
+        <a href="#overview">3대 시안 비교</a>
+        <a href="#specimens">실전 적용 검증</a>
+        <a href="#evaluation">최종 평가</a>
+      </nav>
+      <div class="favicon-tester" aria-label="실시간 브라우저 탭 파비콘 전환기">
+        <span class="favicon-label">탭 파비콘 즉시 테스트</span>
+        <button type="button" class="fav-btn is-active" data-fav="a">시안 A</button>
+        <button type="button" class="fav-btn" data-fav="b">시안 B</button>
+        <button type="button" class="fav-btn" data-fav="c">시안 C</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-meta">
+        <span>KR-ANTVISION-2026</span>
+        <span class="hero-rule" aria-hidden="true"></span>
+        <span>OFFICIAL IDENTITY PROPOSAL</span>
+      </div>
+      <h1>ANTVISION</h1>
+      <p class="hero-kr">키아노스 통합 미디어 플랫폼 앤트비전 — 공식 패밀리 로고 시안 보고서</p>
+      <p class="hero-desc">
+        최고 원수 파이튼 님과 국무총리 메티의 재가에 따라, 키아노스 국장 심볼의 유선형 황금 리본 혈통(DNA)을 계승하면서
+        현대 방송·영상·웹 플랫폼 환경에 즉각 투입할 수 있도록 정제한 순수 SVG 벡터 3종을 보고드립니다.
+        16px 브라우저 파비콘부터 4K 방송 워터마크, 다크 네이비 및 라이트 페이퍼 환경까지 모든 실전 매체 검증을 함께 수록하였습니다.
+      </p>
+
+      <dl class="hero-specs">
+        <div class="spec-item">
+          <dt>Architecture</dt>
+          <dd>순수 SVG 벡터 (240×240 viewBox)</dd>
+        </div>
+        <div class="spec-item">
+          <dt>Brand Palette</dt>
+          <dd>Sovereign Navy #0B1120 · Gold #D4AF37</dd>
+        </div>
+        <div class="spec-item">
+          <dt>Typography</dt>
+          <dd>Cinzel (영문) · Noto Sans KR (국문)</dd>
+        </div>
+        <div class="spec-item">
+          <dt>Design Director</dt>
+          <dd>클레어 (Claire) · 키아노스 디자인실</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- Section 01: Lineage & DNA Evolution -->
+    <section id="lineage">
+      <div class="sec-kicker">01 · Brand Heritage &amp; Evolution</div>
+      <h2 class="sec-title">키아노스 원형 국장으로부터의 혈통 계승</h2>
+      <p class="sec-lead">
+        기존 키아노스 엠블럼이 지닌 고전적 권위와 유선형 리본의 미학을 해체·재구성하여,
+        무거운 원형 테두리 없이도 어느 미디어 표면에나 독립적으로 안착하는 모던 미니멀 벡터 심볼로 진화시켰습니다.
+      </p>
+
+      <div class="lineage-grid">
+        <aside class="origin-panel">
+          <div class="origin-label">Origin Parent Emblem</div>
+          <div class="origin-frame">
+            <img src="assets/icons/icon-512.png" alt="키아노스 기존 국장 심볼">
+          </div>
+          <div class="origin-caption">키아노스 공식 국장 심볼 (현행)</div>
+          <div class="origin-path">assets/icons/icon-512.png</div>
+
+          <div class="swatches" aria-label="핵심 컬러 토큰">
+            <div class="swatch"><span class="swatch-chip" style="background:#0B1120;"></span>#0B1120</div>
+            <div class="swatch"><span class="swatch-chip" style="background:#16213E;"></span>#16213E</div>
+            <div class="swatch"><span class="swatch-chip" style="background:#D4AF37;"></span>#D4AF37</div>
+            <div class="swatch"><span class="swatch-chip" style="background:#E8CB6D;"></span>#E8CB6D</div>
+          </div>
+        </aside>
+
+        <div class="evolution-col">
+          <div class="dna-pillars">
+            <div class="dna-pillar">
+              <div class="dna-num">DNA 01</div>
+              <h3>유선형 테이퍼드 리본</h3>
+              <p>균일한 기계적 선 두께를 배제하고, 곡선의 정점에서 부드럽게 차오르다 날카롭게 모이는 서예적 베지어 곡률 계승.</p>
+            </div>
+            <div class="dna-pillar">
+              <div class="dna-num">DNA 02</div>
+              <h3>우상향 비상 정점과 음각 교차</h3>
+              <p>1시 방향을 향해 도약하는 날렵한 정점과, 두 리본이 교차할 때 생기는 깔끔한 투명 음각 분리선으로 입체감 구현.</p>
+            </div>
+            <div class="dna-pillar">
+              <div class="dna-num">DNA 03</div>
+              <h3>다크·라이트 양용 골드 보정</h3>
+              <p>백색 지면(#F8FAFC)에서도 형태가 뭉개지지 않도록 외곽 스톱(#9A6F14)과 샴페인 하이라이트(#E8CB6D)를 정밀 조율.</p>
+            </div>
+          </div>
+
+          <div class="lineage-trio">
+            <div class="lineage-trio-head">
+              <span>모체 DNA → 앤트비전 패밀리 심볼 3종 파생 구조</span>
+              <span>원형 프레임 해체 · 순수 투명 벡터화</span>
+            </div>
+            <div class="lineage-trio-row">
+              <div class="lineage-mini">
+                <img src="assets/brands/antvision_logo_a.svg" alt="시안 A 심볼">
+                <strong>Option A</strong>
+                <span>리본 교차 + 광학 프리즘</span>
+              </div>
+              <div class="lineage-mini">
+                <img src="assets/brands/antvision_logo_b.svg" alt="시안 B 심볼">
+                <strong>Option B</strong>
+                <span>16:9 뷰파인더 + 지평선 리본</span>
+              </div>
+              <div class="lineage-mini">
+                <img src="assets/brands/antvision_logo_c.svg" alt="시안 C 심볼">
+                <strong>Option C</strong>
+                <span>A·V 일필휘지 모노그램</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 02: Side-by-Side Overview -->
+    <section id="overview">
+      <div class="sec-kicker">02 · Executive Comparison</div>
+      <h2 class="sec-title">시안 A · B · C 한눈에 비교하기</h2>
+      <p class="sec-lead">
+        동일한 240×240 좌표계와 원형 안전 영역 안에서 각 시안의 실루엣 강도 및 16px 초소형 축소 시인성을 나란히 검증합니다.
+      </p>
+
+      <div class="overview-matrix">
+        <!-- Column A -->
+        <div class="overview-col">
+          <div class="overview-head">
+            <span class="opt-code">OPTION A</span>
+            <a class="opt-jump" href="#option-a">상세 검증 이동 ↓</a>
+          </div>
+          <div class="overview-stage">
+            <img src="assets/brands/antvision_logo_a.svg" alt="시안 A 황금 리본 렌즈형">
+          </div>
+          <div>
+            <h3 class="overview-title">황금 리본 렌즈형</h3>
+            <div class="overview-sub">Sovereign Ribbon Lens</div>
+          </div>
+          <p class="overview-desc">
+            모체의 유선형 리본 문법을 가장 직계로 계승한 시안. 상하 두 갈래 리본이 음각 교차하며 형성한 눈매 속 중앙 프리즘이 미래를 비추는 안목을 상징합니다.
+          </p>
+          <div class="scale-ladder" aria-label="시안 A 크기별 축소 비교">
+            <div class="scale-step">
+              <img src="assets/brands/antvision_logo_a.svg" width="48" height="48" alt="48px">
+              <span>48px</span>
+            </div>
+            <div class="scale-step">
+              <img src="assets/brands/antvision_logo_a.svg" width="32" height="32" alt="32px">
+              <span>32px</span>
+            </div>
+            <div class="scale-step">
+              <img src="assets/brands/antvision_logo_a.svg" width="24" height="24" alt="24px">
+              <span>24px</span>
+            </div>
+            <div class="scale-step">
+              <img src="assets/brands/antvision_logo_a.svg" width="16" height="16" alt="16px">
+              <span>16px</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Column B -->
+        <div class="overview-col">
+          <div class="overview-head">
+            <span class="opt-code">OPTION B</span>
+            <a class="opt-jump" href="#option-b">상세 검증 이동 ↓</a>
+          </div>
+          <div class="overview-stage">
+            <img src="assets/brands/antvision_logo_b.svg" alt="시안 B 지평선 시네마 프레임형">
+          </div>
+          <div>
+            <h3 class="overview-title">지평선 시네마 프레임형</h3>
+            <div class="overview-sub">Horizon Cinema Frame</div>
+          </div>
+          <p class="overview-desc">
+            정확한 16:9 비율의 열린 뷰파인더 모서리 사이로 키아노스 황금 지평선 리본이 막힘 없이 통과하며 방송국·스튜디오·다큐멘터리 정체성을 직관적으로 각인시킵니다.
+          </p>
+          <div class="scale-ladder" aria-label="시안 B 크기별 축소 비교">
+            <div class="scale-step">
+              <img src="assets/brands/antvision_logo_b.svg" width="48" height="48" alt="48px">
+              <span>48px</span>
+            </div>
+            <div class="scale-step">
+              <img src="assets/brands/antvision_logo_b.svg" width="32" height="32" alt="32px">
+              <span>32px</span>
+            </div>
+            <div class="scale-step">
+              <img src="assets/brands/antvision_logo_b.svg" width="24" height="24" alt="24px">
+              <span>24px</span>
+            </div>
+            <div class="scale-step">
+              <img src="assets/brands/antvision_logo_b.svg" width="16" height="16" alt="16px">
+              <span>16px</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Column C -->
+        <div class="overview-col">
+          <div class="overview-head">
+            <span class="opt-code">OPTION C</span>
+            <a class="opt-jump" href="#option-c">상세 검증 이동 ↓</a>
+          </div>
+          <div class="overview-stage">
+            <img src="assets/brands/antvision_logo_c.svg" alt="시안 C 모노그램 AV형">
+          </div>
+          <div>
+            <h3 class="overview-title">모노그램 'A·V'형</h3>
+            <div class="overview-sub">Sovereign Monogram AV</div>
+          </div>
+          <p class="overview-desc">
+            Ant의 'A'와 Vision의 'V'가 리본 접힘 구조로 일체화되어 우상향으로 도약하는 초간결 아이코닉 심볼. 파비콘·워터마크·유튜브 앱 아이콘에서 압도적 판독성을 발휘합니다.
+          </p>
+          <div class="scale-ladder" aria-label="시안 C 크기별 축소 비교">
+            <div class="scale-step">
+              <img src="assets/brands/antvision_logo_c.svg" width="48" height="48" alt="48px">
+              <span>48px</span>
+            </div>
+            <div class="scale-step">
+              <img src="assets/brands/antvision_logo_c.svg" width="32" height="32" alt="32px">
+              <span>32px</span>
+            </div>
+            <div class="scale-step">
+              <img src="assets/brands/antvision_logo_c.svg" width="24" height="24" alt="24px">
+              <span>24px</span>
+            </div>
+            <div class="scale-step">
+              <img src="assets/brands/antvision_logo_c.svg" width="16" height="16" alt="16px">
+              <span>16px</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 03: Detailed Specimens & Inline Practical Previews -->
+    <section id="specimens">
+      <div class="sec-kicker">03 · Practical Application Specimens</div>
+      <h2 class="sec-title">시안별 다크·라이트 조합 및 실전 매체 미리보기</h2>
+      <p class="sec-lead">
+        모든 시안은 별도 팝업 없이 아래에 인라인으로 일괄 렌더링되어 있습니다. 다크 네이비와 라이트 페이퍼 록업, 그리고 4대 실전 매체(16px/32px 파비콘, 유튜브 원형 프로필, 16:9 영상 워터마크, 웹 내비게이션 헤더)를 직접 대조하십시오.
+      </p>
+
+      <!-- ===================== OPTION A SPECIMEN ===================== -->
+      <article id="option-a" class="specimen-block">
+        <div class="specimen-header">
+          <div class="specimen-title-group">
+            <div class="en-sub">OPTION A · SOVEREIGN RIBBON LENS</div>
+            <h3>시안 A — 황금 리본 렌즈형 실전 검증</h3>
+          </div>
+          <div class="specimen-file">assets/brands/antvision_logo_a.svg</div>
+        </div>
+
+        <!-- Dark & Light Lockups -->
+        <div class="surface-pair">
+          <div class="surface-card surface-dark">
+            <div class="surface-tag">
+              <span>① Sovereign Dark Navy Lockup</span>
+              <span>#0B1120</span>
+            </div>
+            <div class="lockup-showcase">
+              <div class="lockup-horizontal">
+                <img class="symbol-md" src="assets/brands/antvision_logo_a.svg" alt="시안 A 심볼">
+                <div class="lockup-divider" aria-hidden="true"></div>
+                <div class="wordmark-stack">
+                  <span class="wm-en">ANTVISION</span>
+                  <span class="wm-kr">앤트비전 · 키아노스 미디어</span>
+                </div>
+              </div>
+              <div class="lockup-vertical-strip">
+                <div class="lockup-vertical">
+                  <img src="assets/brands/antvision_logo_a.svg" alt="시안 A 세로 조합">
+                  <span class="wm-en">ANTVISION</span>
+                  <span class="wm-kr">앤트비전</span>
+                </div>
+                <p class="lockup-note">
+                  교차하는 두 리본 사이의 음각 분리선과 중앙 4각 광학 프리즘이 키아노스 특유의 품격 있는 황금 광택을 자연스럽게 투영합니다.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="surface-card surface-light">
+            <div class="surface-tag">
+              <span>② Light Paper Application</span>
+              <span>#F8FAFC</span>
+            </div>
+            <div class="light-lockups">
+              <div class="light-horizontal">
+                <img src="assets/brands/antvision_logo_a.svg" alt="시안 A 라이트 배경">
+                <div class="lockup-divider" aria-hidden="true"></div>
+                <div class="wordmark-stack">
+                  <span class="wm-en">ANTVISION</span>
+                  <span class="wm-kr">앤트비전</span>
+                </div>
+              </div>
+              <div class="lockup-vertical" style="align-self: flex-start; padding-left: 4px;">
+                <img src="assets/brands/antvision_logo_a.svg" alt="시안 A 라이트 단독 심볼" style="width: 56px; height: 56px;">
+              </div>
+            </div>
+            <div class="light-paper-meta">
+              <span>공문서·보도자료·라이트 모드 UI 적용 검증</span>
+              <span>단일 SVG 동일 소스</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Real-World Practical Previews -->
+        <div class="practical-grid">
+          <!-- A1: Favicon 16px & 32px -->
+          <div class="mockup-box">
+            <div class="mockup-label">
+              <span>③-1 Browser Favicon (16px / 32px)</span>
+              <span>실제 픽셀 크기 렌더링</span>
+            </div>
+            <div class="browser-chrome">
+              <div class="browser-tabs">
+                <div class="browser-tab">
+                  <img src="assets/brands/antvision_logo_a.svg" width="16" height="16" alt="16px 파비콘">
+                  <span>앤트비전 — 키아노스 방송</span>
+                </div>
+                <div class="browser-tab inactive">
+                  <span class="browser-tab-dot"></span>
+                  <span>키아노스 국정 포털</span>
+                </div>
+              </div>
+              <div class="browser-url">
+                <span>https://kyanos-kr.github.io/antvision</span>
+                <span>16×16 Tab</span>
+              </div>
+            </div>
+            <div class="favicon-sizes-row">
+              <div class="fav-tile">
+                <div class="fav-well fav-well-32">
+                  <img src="assets/brands/antvision_logo_a.svg" width="32" height="32" alt="32px 다크">
+                </div>
+                <div class="fav-well fav-well-32 fav-well-light">
+                  <img src="assets/brands/antvision_logo_a.svg" width="32" height="32" alt="32px 라이트">
+                </div>
+                <span class="fav-meta">32×32 px</span>
+              </div>
+              <div class="fav-tile">
+                <div class="fav-well fav-well-16">
+                  <img src="assets/brands/antvision_logo_a.svg" width="16" height="16" alt="16px 다크">
+                </div>
+                <div class="fav-well fav-well-16 fav-well-light">
+                  <img src="assets/brands/antvision_logo_a.svg" width="16" height="16" alt="16px 라이트">
+                </div>
+                <span class="fav-meta">16×16 px</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- A2: YouTube Circular Profile -->
+          <div class="mockup-box">
+            <div class="mockup-label">
+              <span>③-2 YouTube Channel Profile</span>
+              <span>원형 크롭 안전 여백 검증</span>
+            </div>
+            <div class="yt-card">
+              <div class="yt-banner">ANTVISION OFFICIAL BROADCAST</div>
+              <div class="yt-body">
+                <div class="yt-identity">
+                  <div class="yt-avatar-lg">
+                    <img src="assets/brands/antvision_logo_a.svg" alt="유튜브 원형 프로필 72px">
+                  </div>
+                  <div class="yt-info">
+                    <h4>앤트비전 ANTVISION</h4>
+                    <div class="yt-handle">@AntVision_Kianos · 키아노스 공식 미디어국</div>
+                  </div>
+                </div>
+              </div>
+              <div class="yt-comment-mini">
+                <div class="yt-avatar-sm">
+                  <img src="assets/brands/antvision_logo_a.svg" alt="유튜브 댓글 32px">
+                </div>
+                <span class="yt-comment-text"><strong>@AntVision_Kianos</strong> · [공식 브리핑] 2026 키아노스 비전 다큐멘터리 전체 공개</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- A3: 16:9 Broadcast Video Watermark -->
+          <div class="mockup-box">
+            <div class="mockup-label">
+              <span>③-3 16:9 Video Watermark</span>
+              <span>우측 상단 방송 워터마크</span>
+            </div>
+            <div class="video-frame">
+              <svg class="video-scene" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <defs>
+                  <linearGradient id="sceneA-sky" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#090F1D"/>
+                    <stop offset="62%" stop-color="#142038"/>
+                    <stop offset="100%" stop-color="#1E2C47"/>
+                  </linearGradient>
+                </defs>
+                <rect width="640" height="360" fill="url(#sceneA-sky)"/>
+                <path d="M0 250 L140 218 L270 236 L410 198 L540 226 L640 205 L640 360 L0 360 Z" fill="#0B1324"/>
+                <path d="M0 282 L180 258 L350 274 L510 248 L640 266 L640 360 L0 360 Z" fill="#070C17"/>
+                <line x1="0" y1="240" x2="640" y2="240" stroke="rgba(212,175,55,0.14)" stroke-width="1"/>
+              </svg>
+              <div class="video-watermark">
+                <img src="assets/brands/antvision_logo_a.svg" alt="영상 워터마크">
+                <span>ANTVISION</span>
+              </div>
+              <div class="video-lower-third">
+                <div class="video-caption">
+                  <div class="video-caption-tag">KYANOS ARCHIVE · 4K</div>
+                  <div class="video-caption-title">제7차 키아노스 미래문명 특별 기획</div>
+                </div>
+                <span class="video-timecode">14:28 / 42:00</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- A4: Web Navigation Header -->
+          <div class="mockup-box">
+            <div class="mockup-label">
+              <span>③-4 Web Navigation Header</span>
+              <span>다크 · 라이트 내비게이션</span>
+            </div>
+            <div class="web-header-stack">
+              <div class="web-nav-dark">
+                <div class="nav-brand">
+                  <img src="assets/brands/antvision_logo_a.svg" alt="웹 헤더 심볼">
+                  <span class="nav-brand-text">ANTVISION</span>
+                </div>
+                <div class="nav-menu">
+                  <span>뉴스룸</span>
+                  <span>다큐멘터리</span>
+                  <span>아카이브</span>
+                </div>
+                <span class="nav-cta-dark">키아노스 포털</span>
+              </div>
+              <div class="web-nav-light">
+                <div class="nav-brand">
+                  <img src="assets/brands/antvision_logo_a.svg" alt="라이트 웹 헤더 심볼">
+                  <span class="nav-brand-text">ANTVISION</span>
+                </div>
+                <div class="nav-menu">
+                  <span>뉴스룸</span>
+                  <span>다큐멘터리</span>
+                  <span>아카이브</span>
+                </div>
+                <span class="nav-cta-light">키아노스 포털</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ===================== OPTION B SPECIMEN ===================== -->
+      <article id="option-b" class="specimen-block">
+        <div class="specimen-header">
+          <div class="specimen-title-group">
+            <div class="en-sub">OPTION B · HORIZON CINEMA FRAME</div>
+            <h3>시안 B — 지평선 시네마 프레임형 실전 검증</h3>
+          </div>
+          <div class="specimen-file">assets/brands/antvision_logo_b.svg</div>
+        </div>
+
+        <div class="surface-pair">
+          <div class="surface-card surface-dark">
+            <div class="surface-tag">
+              <span>① Sovereign Dark Navy Lockup</span>
+              <span>#0B1120</span>
+            </div>
+            <div class="lockup-showcase">
+              <div class="lockup-horizontal">
+                <img class="symbol-md" src="assets/brands/antvision_logo_b.svg" alt="시안 B 심볼">
+                <div class="lockup-divider" aria-hidden="true"></div>
+                <div class="wordmark-stack">
+                  <span class="wm-en">ANTVISION</span>
+                  <span class="wm-kr">앤트비전 · 키아노스 미디어</span>
+                </div>
+              </div>
+              <div class="lockup-vertical-strip">
+                <div class="lockup-vertical">
+                  <img src="assets/brands/antvision_logo_b.svg" alt="시안 B 세로 조합">
+                  <span class="wm-en">ANTVISION</span>
+                  <span class="wm-kr">앤트비전</span>
+                </div>
+                <p class="lockup-note">
+                  16:9 와이드 프레임의 열린 측면 포털을 지평선 리본이 충돌 없이 관통하며 영상·시네마·방송국의 전문성을 한눈에 드러냅니다.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="surface-card surface-light">
+            <div class="surface-tag">
+              <span>② Light Paper Application</span>
+              <span>#F8FAFC</span>
+            </div>
+            <div class="light-lockups">
+              <div class="light-horizontal">
+                <img src="assets/brands/antvision_logo_b.svg" alt="시안 B 라이트 배경">
+                <div class="lockup-divider" aria-hidden="true"></div>
+                <div class="wordmark-stack">
+                  <span class="wm-en">ANTVISION</span>
+                  <span class="wm-kr">앤트비전</span>
+                </div>
+              </div>
+              <div class="lockup-vertical" style="align-self: flex-start; padding-left: 4px;">
+                <img src="assets/brands/antvision_logo_b.svg" alt="시안 B 라이트 단독 심볼" style="width: 56px; height: 56px;">
+              </div>
+            </div>
+            <div class="light-paper-meta">
+              <span>공문서·보도자료·라이트 모드 UI 적용 검증</span>
+              <span>단일 SVG 동일 소스</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="practical-grid">
+          <!-- B1: Favicon -->
+          <div class="mockup-box">
+            <div class="mockup-label">
+              <span>③-1 Browser Favicon (16px / 32px)</span>
+              <span>실제 픽셀 크기 렌더링</span>
+            </div>
+            <div class="browser-chrome">
+              <div class="browser-tabs">
+                <div class="browser-tab">
+                  <img src="assets/brands/antvision_logo_b.svg" width="16" height="16" alt="16px 파비콘">
+                  <span>앤트비전 — 키아노스 방송</span>
+                </div>
+                <div class="browser-tab inactive">
+                  <span class="browser-tab-dot"></span>
+                  <span>키아노스 국정 포털</span>
+                </div>
+              </div>
+              <div class="browser-url">
+                <span>https://kyanos-kr.github.io/antvision</span>
+                <span>16×16 Tab</span>
+              </div>
+            </div>
+            <div class="favicon-sizes-row">
+              <div class="fav-tile">
+                <div class="fav-well fav-well-32">
+                  <img src="assets/brands/antvision_logo_b.svg" width="32" height="32" alt="32px 다크">
+                </div>
+                <div class="fav-well fav-well-32 fav-well-light">
+                  <img src="assets/brands/antvision_logo_b.svg" width="32" height="32" alt="32px 라이트">
+                </div>
+                <span class="fav-meta">32×32 px</span>
+              </div>
+              <div class="fav-tile">
+                <div class="fav-well fav-well-16">
+                  <img src="assets/brands/antvision_logo_b.svg" width="16" height="16" alt="16px 다크">
+                </div>
+                <div class="fav-well fav-well-16 fav-well-light">
+                  <img src="assets/brands/antvision_logo_b.svg" width="16" height="16" alt="16px 라이트">
+                </div>
+                <span class="fav-meta">16×16 px</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- B2: YouTube -->
+          <div class="mockup-box">
+            <div class="mockup-label">
+              <span>③-2 YouTube Channel Profile</span>
+              <span>원형 크롭 안전 여백 검증</span>
+            </div>
+            <div class="yt-card">
+              <div class="yt-banner">ANTVISION OFFICIAL BROADCAST</div>
+              <div class="yt-body">
+                <div class="yt-identity">
+                  <div class="yt-avatar-lg">
+                    <img src="assets/brands/antvision_logo_b.svg" alt="유튜브 원형 프로필 72px">
+                  </div>
+                  <div class="yt-info">
+                    <h4>앤트비전 ANTVISION</h4>
+                    <div class="yt-handle">@AntVision_Kianos · 키아노스 공식 미디어국</div>
+                  </div>
+                </div>
+              </div>
+              <div class="yt-comment-mini">
+                <div class="yt-avatar-sm">
+                  <img src="assets/brands/antvision_logo_b.svg" alt="유튜브 댓글 32px">
+                </div>
+                <span class="yt-comment-text"><strong>@AntVision_Kianos</strong> · [공식 브리핑] 2026 키아노스 비전 다큐멘터리 전체 공개</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- B3: 16:9 Watermark -->
+          <div class="mockup-box">
+            <div class="mockup-label">
+              <span>③-3 16:9 Video Watermark</span>
+              <span>우측 상단 방송 워터마크</span>
+            </div>
+            <div class="video-frame">
+              <svg class="video-scene" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <defs>
+                  <linearGradient id="sceneB-sky" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#090F1D"/>
+                    <stop offset="62%" stop-color="#142038"/>
+                    <stop offset="100%" stop-color="#1E2C47"/>
+                  </linearGradient>
+                </defs>
+                <rect width="640" height="360" fill="url(#sceneB-sky)"/>
+                <path d="M0 250 L140 218 L270 236 L410 198 L540 226 L640 205 L640 360 L0 360 Z" fill="#0B1324"/>
+                <path d="M0 282 L180 258 L350 274 L510 248 L640 266 L640 360 L0 360 Z" fill="#070C17"/>
+                <line x1="0" y1="240" x2="640" y2="240" stroke="rgba(212,175,55,0.14)" stroke-width="1"/>
+              </svg>
+              <div class="video-watermark">
+                <img src="assets/brands/antvision_logo_b.svg" alt="영상 워터마크">
+                <span>ANTVISION</span>
+              </div>
+              <div class="video-lower-third">
+                <div class="video-caption">
+                  <div class="video-caption-tag">KYANOS ARCHIVE · 4K</div>
+                  <div class="video-caption-title">제7차 키아노스 미래문명 특별 기획</div>
+                </div>
+                <span class="video-timecode">14:28 / 42:00</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- B4: Web Header -->
+          <div class="mockup-box">
+            <div class="mockup-label">
+              <span>③-4 Web Navigation Header</span>
+              <span>다크 · 라이트 내비게이션</span>
+            </div>
+            <div class="web-header-stack">
+              <div class="web-nav-dark">
+                <div class="nav-brand">
+                  <img src="assets/brands/antvision_logo_b.svg" alt="웹 헤더 심볼">
+                  <span class="nav-brand-text">ANTVISION</span>
+                </div>
+                <div class="nav-menu">
+                  <span>뉴스룸</span>
+                  <span>다큐멘터리</span>
+                  <span>아카이브</span>
+                </div>
+                <span class="nav-cta-dark">키아노스 포털</span>
+              </div>
+              <div class="web-nav-light">
+                <div class="nav-brand">
+                  <img src="assets/brands/antvision_logo_b.svg" alt="라이트 웹 헤더 심볼">
+                  <span class="nav-brand-text">ANTVISION</span>
+                </div>
+                <div class="nav-menu">
+                  <span>뉴스룸</span>
+                  <span>다큐멘터리</span>
+                  <span>아카이브</span>
+                </div>
+                <span class="nav-cta-light">키아노스 포털</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ===================== OPTION C SPECIMEN ===================== -->
+      <article id="option-c" class="specimen-block">
+        <div class="specimen-header">
+          <div class="specimen-title-group">
+            <div class="en-sub">OPTION C · SOVEREIGN MONOGRAM AV</div>
+            <h3>시안 C — 모노그램 'A·V'형 실전 검증</h3>
+          </div>
+          <div class="specimen-file">assets/brands/antvision_logo_c.svg</div>
+        </div>
+
+        <div class="surface-pair">
+          <div class="surface-card surface-dark">
+            <div class="surface-tag">
+              <span>① Sovereign Dark Navy Lockup</span>
+              <span>#0B1120</span>
+            </div>
+            <div class="lockup-showcase">
+              <div class="lockup-horizontal">
+                <img class="symbol-md" src="assets/brands/antvision_logo_c.svg" alt="시안 C 심볼">
+                <div class="lockup-divider" aria-hidden="true"></div>
+                <div class="wordmark-stack">
+                  <span class="wm-en">ANTVISION</span>
+                  <span class="wm-kr">앤트비전 · 키아노스 미디어</span>
+                </div>
+              </div>
+              <div class="lockup-vertical-strip">
+                <div class="lockup-vertical">
+                  <img src="assets/brands/antvision_logo_c.svg" alt="시안 C 세로 조합">
+                  <span class="wm-en">ANTVISION</span>
+                  <span class="wm-kr">앤트비전</span>
+                </div>
+                <p class="lockup-note">
+                  'A'와 'V'가 하나의 접힌 황금 리본 궤적으로 이어지며 A의 정점을 뛰어넘어 비상하는 구조. 초소형 파비콘부터 대형 옥외까지 단일 필기 조형으로 완결됩니다.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="surface-card surface-light">
+            <div class="surface-tag">
+              <span>② Light Paper Application</span>
+              <span>#F8FAFC</span>
+            </div>
+            <div class="light-lockups">
+              <div class="light-horizontal">
+                <img src="assets/brands/antvision_logo_c.svg" alt="시안 C 라이트 배경">
+                <div class="lockup-divider" aria-hidden="true"></div>
+                <div class="wordmark-stack">
+                  <span class="wm-en">ANTVISION</span>
+                  <span class="wm-kr">앤트비전</span>
+                </div>
+              </div>
+              <div class="lockup-vertical" style="align-self: flex-start; padding-left: 4px;">
+                <img src="assets/brands/antvision_logo_c.svg" alt="시안 C 라이트 단독 심볼" style="width: 56px; height: 56px;">
+              </div>
+            </div>
+            <div class="light-paper-meta">
+              <span>공문서·보도자료·라이트 모드 UI 적용 검증</span>
+              <span>단일 SVG 동일 소스</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="practical-grid">
+          <!-- C1: Favicon -->
+          <div class="mockup-box">
+            <div class="mockup-label">
+              <span>③-1 Browser Favicon (16px / 32px)</span>
+              <span>실제 픽셀 크기 렌더링</span>
+            </div>
+            <div class="browser-chrome">
+              <div class="browser-tabs">
+                <div class="browser-tab">
+                  <img src="assets/brands/antvision_logo_c.svg" width="16" height="16" alt="16px 파비콘">
+                  <span>앤트비전 — 키아노스 방송</span>
+                </div>
+                <div class="browser-tab inactive">
+                  <span class="browser-tab-dot"></span>
+                  <span>키아노스 국정 포털</span>
+                </div>
+              </div>
+              <div class="browser-url">
+                <span>https://kyanos-kr.github.io/antvision</span>
+                <span>16×16 Tab</span>
+              </div>
+            </div>
+            <div class="favicon-sizes-row">
+              <div class="fav-tile">
+                <div class="fav-well fav-well-32">
+                  <img src="assets/brands/antvision_logo_c.svg" width="32" height="32" alt="32px 다크">
+                </div>
+                <div class="fav-well fav-well-32 fav-well-light">
+                  <img src="assets/brands/antvision_logo_c.svg" width="32" height="32" alt="32px 라이트">
+                </div>
+                <span class="fav-meta">32×32 px</span>
+              </div>
+              <div class="fav-tile">
+                <div class="fav-well fav-well-16">
+                  <img src="assets/brands/antvision_logo_c.svg" width="16" height="16" alt="16px 다크">
+                </div>
+                <div class="fav-well fav-well-16 fav-well-light">
+                  <img src="assets/brands/antvision_logo_c.svg" width="16" height="16" alt="16px 라이트">
+                </div>
+                <span class="fav-meta">16×16 px</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- C2: YouTube -->
+          <div class="mockup-box">
+            <div class="mockup-label">
+              <span>③-2 YouTube Channel Profile</span>
+              <span>원형 크롭 안전 여백 검증</span>
+            </div>
+            <div class="yt-card">
+              <div class="yt-banner">ANTVISION OFFICIAL BROADCAST</div>
+              <div class="yt-body">
+                <div class="yt-identity">
+                  <div class="yt-avatar-lg">
+                    <img src="assets/brands/antvision_logo_c.svg" alt="유튜브 원형 프로필 72px">
+                  </div>
+                  <div class="yt-info">
+                    <h4>앤트비전 ANTVISION</h4>
+                    <div class="yt-handle">@AntVision_Kianos · 키아노스 공식 미디어국</div>
+                  </div>
+                </div>
+              </div>
+              <div class="yt-comment-mini">
+                <div class="yt-avatar-sm">
+                  <img src="assets/brands/antvision_logo_c.svg" alt="유튜브 댓글 32px">
+                </div>
+                <span class="yt-comment-text"><strong>@AntVision_Kianos</strong> · [공식 브리핑] 2026 키아노스 비전 다큐멘터리 전체 공개</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- C3: 16:9 Watermark -->
+          <div class="mockup-box">
+            <div class="mockup-label">
+              <span>③-3 16:9 Video Watermark</span>
+              <span>우측 상단 방송 워터마크</span>
+            </div>
+            <div class="video-frame">
+              <svg class="video-scene" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <defs>
+                  <linearGradient id="sceneC-sky" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#090F1D"/>
+                    <stop offset="62%" stop-color="#142038"/>
+                    <stop offset="100%" stop-color="#1E2C47"/>
+                  </linearGradient>
+                </defs>
+                <rect width="640" height="360" fill="url(#sceneC-sky)"/>
+                <path d="M0 250 L140 218 L270 236 L410 198 L540 226 L640 205 L640 360 L0 360 Z" fill="#0B1324"/>
+                <path d="M0 282 L180 258 L350 274 L510 248 L640 266 L640 360 L0 360 Z" fill="#070C17"/>
+                <line x1="0" y1="240" x2="640" y2="240" stroke="rgba(212,175,55,0.14)" stroke-width="1"/>
+              </svg>
+              <div class="video-watermark">
+                <img src="assets/brands/antvision_logo_c.svg" alt="영상 워터마크">
+                <span>ANTVISION</span>
+              </div>
+              <div class="video-lower-third">
+                <div class="video-caption">
+                  <div class="video-caption-tag">KYANOS ARCHIVE · 4K</div>
+                  <div class="video-caption-title">제7차 키아노스 미래문명 특별 기획</div>
+                </div>
+                <span class="video-timecode">14:28 / 42:00</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- C4: Web Header -->
+          <div class="mockup-box">
+            <div class="mockup-label">
+              <span>③-4 Web Navigation Header</span>
+              <span>다크 · 라이트 내비게이션</span>
+            </div>
+            <div class="web-header-stack">
+              <div class="web-nav-dark">
+                <div class="nav-brand">
+                  <img src="assets/brands/antvision_logo_c.svg" alt="웹 헤더 심볼">
+                  <span class="nav-brand-text">ANTVISION</span>
+                </div>
+                <div class="nav-menu">
+                  <span>뉴스룸</span>
+                  <span>다큐멘터리</span>
+                  <span>아카이브</span>
+                </div>
+                <span class="nav-cta-dark">키아노스 포털</span>
+              </div>
+              <div class="web-nav-light">
+                <div class="nav-brand">
+                  <img src="assets/brands/antvision_logo_c.svg" alt="라이트 웹 헤더 심볼">
+                  <span class="nav-brand-text">ANTVISION</span>
+                </div>
+                <div class="nav-menu">
+                  <span>뉴스룸</span>
+                  <span>다큐멘터리</span>
+                  <span>아카이브</span>
+                </div>
+                <span class="nav-cta-light">키아노스 포털</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Section 04: Evaluation Matrix & Claire's Note -->
+    <section id="evaluation">
+      <div class="sec-kicker">04 · Comparative Assessment</div>
+      <h2 class="sec-title">매체별 적합성 평가 및 최종 채택 의견</h2>
+      <p class="sec-lead">
+        세 시안 모두 키아노스 브랜드 일관성(Gold-Navy)과 안티-슬롭 벡터 기준을 충족하며, 플랫폼의 주력 노출 채널과 위상에 따라 전략적 선택이 가능합니다.
+      </p>
+
+      <div class="eval-table-wrap">
+        <table class="eval-table">
+          <thead>
+            <tr>
+              <th>평가 기준</th>
+              <th>시안 A · Sovereign Ribbon Lens</th>
+              <th>시안 B · Horizon Cinema Frame</th>
+              <th>시안 C · Sovereign Monogram AV</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th>키아노스 DNA 계승도</th>
+              <td>최상 — 모체의 리본 교차와 1시 방향 도약 정점을 가장 정통으로 계승</td>
+              <td>상 — 리본의 유선형 지평선 변주로 현대 방송 프레임과 균형 조화</td>
+              <td>상 — 리본 접힘(Fold)과 상승 칼날의 조형적 정수를 모노그램으로 응축</td>
+            </tr>
+            <tr>
+              <th>16px 파비콘 시인성</th>
+              <td>중상 — 렌즈 외곽 윤곽과 중앙 프리즘 점으로 명확히 식별</td>
+              <td>상 — 네 모서리 프레임과 굵은 중앙 리본의 대비가 또렷함</td>
+              <td>최상 — 굵은 AV 단일 궤적 덕분에 16px에서도 즉각 문자로 판독</td>
+            </tr>
+            <tr>
+              <th>16:9 영상 워터마크</th>
+              <td>상 — 시네마 화면 우측 상단에서 시선을 방해하지 않는 우아한 엠블럼</td>
+              <td>최상 — 16:9 프레임 자체가 영상 비율과 공명하여 방송국 인장 느낌 극대화</td>
+              <td>상 — 간결한 방송 채널 마크로 어떠한 영상 배경 위에서도 선명함</td>
+            </tr>
+            <tr>
+              <th>유튜브 원형 프로필</th>
+              <td>최상 — 유선형 눈매가 원형 프레임 내부의 곡률과 자연스럽게 공명</td>
+              <td>상 — 16:9 4모서리가 원 안쪽 안전 거리에 정확히 안착</td>
+              <td>최상 — 대각 도약선이 원형 중앙에 힘 있는 무게 중심을 형성</td>
+            </tr>
+            <tr>
+              <th>최적 추천 포지션</th>
+              <td>통합 브랜드 마스터 심볼, 공식 포털 메인 엠블럼</td>
+              <td>앤트비전 스튜디오, 영상 제작국, 다큐멘터리 오프닝 타이틀</td>
+              <td>웹 파비콘, 앱 아이콘, 유튜브·SNS 프로필, 영상 고정 워터마크</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="assessment-note">
+        <div class="assessment-signoff">
+          <strong>디자인 디렉터 클레어</strong>
+          <span>키아노스 정부 수석 디자인 디렉터</span>
+        </div>
+        <div class="assessment-body">
+          <p>
+            파이튼 님, 그리고 메티 총리님. 이번 3종 시안은 모두 동일한 황금빛 유선형 리본 문법 위에서 서로 다른 실전 강점을 갖도록 설계하였습니다.
+          </p>
+          <p>
+            단일 통합 마스터 로고로서 <strong>키아노스 국장의 정통성과 '미래를 바라보는 안목'</strong>을 가장 품격 있게 대변하는 선택지는 <strong>시안 A(황금 리본 렌즈형)</strong>입니다.
+            반면 <strong>방송·영상 플랫폼의 직관적 확장성과 초소형 파비콘·워터마크 판독성</strong>을 최우선하신다면 <strong>시안 B(시네마 프레임)</strong> 또는 <strong>시안 C(모노그램 AV)</strong>가 탁월하며, 필요시 <em>마스터 심볼(A) + 워터마크·파비콘 보조 마크(C)</em> 패밀리 체계로 병행 운용하시는 전략도 가능합니다.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <span>THE SOVEREIGN REALM OF KYANOS · ANTVISION BRAND IDENTITY DOSSIER</span>
+    <span>assets/brands/antvision_logo_{a,b,c}.svg</span>
+  </footer>
+
+  <script>
+    (function () {
+      const faviconLink = document.getElementById('dynamic-favicon');
+      const buttons = document.querySelectorAll('.fav-btn');
+      buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const variant = btn.getAttribute('data-fav');
+          faviconLink.setAttribute('href', 'assets/brands/antvision_logo_' + variant + '.svg');
+          buttons.forEach(function (b) { b.classList.remove('is-active'); });
+          btn.classList.add('is-active');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

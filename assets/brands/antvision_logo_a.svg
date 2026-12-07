@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-labelledby="avA-title avA-desc">
+  <title id="avA-title">AntVision Logo Concept A — Sovereign Ribbon Lens</title>
+  <desc id="avA-desc">Two intertwined champagne-gold calligraphic ribbons echoing the Kianos emblem, forming an optical lens framing a faceted diamond prism.</desc>
+  <defs>
+    <!-- Calibrated Royal-to-Champagne Gold: luminous on #0B1120, crisp metallic foil on #F8FAFC -->
+    <linearGradient id="avA-gold-main" x1="10%" y1="12%" x2="90%" y2="88%">
+      <stop offset="0%" stop-color="#9A6F14"/>
+      <stop offset="22%" stop-color="#CFA42D"/>
+      <stop offset="46%" stop-color="#E8CB6D"/>
+      <stop offset="72%" stop-color="#C69823"/>
+      <stop offset="100%" stop-color="#916710"/>
+    </linearGradient>
+
+    <linearGradient id="avA-gold-deep" x1="10%" y1="88%" x2="90%" y2="12%">
+      <stop offset="0%" stop-color="#875E0D"/>
+      <stop offset="28%" stop-color="#B8891E"/>
+      <stop offset="56%" stop-color="#DDBB56"/>
+      <stop offset="82%" stop-color="#C29421"/>
+      <stop offset="100%" stop-color="#946A12"/>
+    </linearGradient>
+
+    <linearGradient id="avA-prism-light" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EED784"/>
+      <stop offset="55%" stop-color="#D4AF37"/>
+      <stop offset="100%" stop-color="#A67A17"/>
+    </linearGradient>
+    <linearGradient id="avA-prism-shade" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#C49623"/>
+      <stop offset="100%" stop-color="#88600E"/>
+    </linearGradient>
+
+    <!-- Negative-space weave cutouts (true transparency on any background) -->
+    <!-- Left crossing: Ribbon 1 passes OVER Ribbon 2 -->
+    <mask id="avA-mask-r2" maskUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="240" height="240" fill="#ffffff"/>
+      <path d="M 28 144 C 40 84, 76 58, 114 58 C 152 58, 186 84, 204 142 C 178 104, 148 77, 114 77 C 80 77, 50 102, 28 144 Z"
+            fill="none" stroke="#000000" stroke-width="7.5" stroke-linejoin="round" clip-path="url(#avA-left-half)"/>
+    </mask>
+
+    <!-- Right crossing: Ribbon 2 (ascendant spire) passes OVER Ribbon 1 -->
+    <mask id="avA-mask-r1" maskUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="240" height="240" fill="#ffffff"/>
+      <path d="M 28 96 C 46 154, 78 185, 114 185 C 158 185, 190 138, 210 46 C 182 114, 152 164, 114 164 C 80 164, 52 138, 28 96 Z"
+            fill="none" stroke="#000000" stroke-width="7.5" stroke-linejoin="round" clip-path="url(#avA-right-half)"/>
+    </mask>
+
+    <clipPath id="avA-left-half">
+      <rect x="0" y="0" width="114" height="240"/>
+    </clipPath>
+    <clipPath id="avA-right-half">
+      <rect x="114" y="0" width="126" height="240"/>
+    </clipPath>
+  </defs>
+
+  <!-- Ribbon 2: Upper-left tail curving down around the cradle and soaring to the Kianos ascendant spire -->
+  <path d="M 28 96 C 46 154, 78 185, 114 185 C 158 185, 190 138, 210 46 C 182 114, 152 164, 114 164 C 80 164, 52 138, 28 96 Z"
+        fill="url(#avA-gold-deep)" mask="url(#avA-mask-r2)"/>
+
+  <!-- Ribbon 1: Lower-left tail arching boldly over the crown and sweeping down-right -->
+  <path d="M 28 144 C 40 84, 76 58, 114 58 C 152 58, 186 84, 204 142 C 178 104, 148 77, 114 77 C 80 77, 50 102, 28 144 Z"
+        fill="url(#avA-gold-main)" mask="url(#avA-mask-r1)"/>
+
+  <!-- Central Optical Iris Arcs (Dual precision lens aperture around center 114, 121) -->
+  <path d="M 86 107 A 31 31 0 0 1 138 100" fill="none" stroke="url(#avA-gold-main)" stroke-width="4.2" stroke-linecap="round"/>
+  <path d="M 142 135 A 31 31 0 0 1 90 142" fill="none" stroke="url(#avA-gold-main)" stroke-width="4.2" stroke-linecap="round"/>
+
+  <!-- Central Faceted Optical Prism (4-point concave crystal diamond at 114, 121) -->
+  <path d="M 114 95 Q 107 114, 88 121 Q 107 128, 114 147 Z" fill="url(#avA-prism-light)"/>
+  <path d="M 114 95 Q 121 114, 140 121 Q 121 128, 114 147 Z" fill="url(#avA-prism-shade)"/>
+</svg>

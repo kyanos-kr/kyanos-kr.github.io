@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-labelledby="avB-title avB-desc">
+  <title id="avB-title">AntVision Logo Concept B — Horizon Cinema Frame</title>
+  <desc id="avB-desc">An architectural 16:9 open viewfinder frame crossed cleanly through its side portals by a twin Kianos gold horizon ribbon.</desc>
+  <defs>
+    <linearGradient id="avB-gold-frame" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9A6F14"/>
+      <stop offset="35%" stop-color="#CFA42D"/>
+      <stop offset="65%" stop-color="#E2C261"/>
+      <stop offset="100%" stop-color="#906610"/>
+    </linearGradient>
+
+    <linearGradient id="avB-gold-ribbon" x1="5%" y1="70%" x2="95%" y2="30%">
+      <stop offset="0%" stop-color="#986D13"/>
+      <stop offset="28%" stop-color="#D4AF37"/>
+      <stop offset="52%" stop-color="#E9CD70"/>
+      <stop offset="78%" stop-color="#C59722"/>
+      <stop offset="100%" stop-color="#916710"/>
+    </linearGradient>
+
+    <linearGradient id="avB-gold-echo" x1="0%" y1="20%" x2="100%" y2="80%">
+      <stop offset="0%" stop-color="#875E0D"/>
+      <stop offset="48%" stop-color="#BF911F"/>
+      <stop offset="85%" stop-color="#D8B64D"/>
+      <stop offset="100%" stop-color="#916710"/>
+    </linearGradient>
+
+    <!-- Negative-space weave cutout where Primary Ribbon crosses OVER Echo Ribbon -->
+    <mask id="avB-mask-echo" maskUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="240" height="240" fill="#ffffff"/>
+      <path d="M 16 132 C 58 92, 100 100, 134 119 C 166 136, 198 128, 224 102 C 196 142, 162 153, 124 134 C 90 117, 54 108, 16 132 Z"
+            fill="none" stroke="#000000" stroke-width="7.5" stroke-linejoin="round"/>
+    </mask>
+  </defs>
+
+  <!-- Architectural 16:9 Viewfinder Brackets (Outer bounds 26..214 x 67..173 = 188x106 = 16:9, wide 52px side portals y: 94..146) -->
+  <!-- Top-Left Corner -->
+  <path d="M 26 94 L 26 69 Q 26 67, 28 67 L 68 67 L 68 77 L 36 77 L 36 94 Z" fill="url(#avB-gold-frame)"/>
+  <!-- Top-Right Corner -->
+  <path d="M 172 67 L 212 67 Q 214 67, 214 69 L 214 94 L 204 94 L 204 77 L 172 77 Z" fill="url(#avB-gold-frame)"/>
+  <!-- Bottom-Left Corner -->
+  <path d="M 26 146 L 36 146 L 36 163 L 68 163 L 68 173 L 28 173 Q 26 173, 26 171 Z" fill="url(#avB-gold-frame)"/>
+  <!-- Bottom-Right Corner -->
+  <path d="M 204 146 L 214 146 L 214 171 Q 214 173, 212 173 L 172 173 L 172 163 L 204 163 Z" fill="url(#avB-gold-frame)"/>
+
+  <!-- Secondary Horizon Echo Ribbon (sweeping cleanly underneath primary horizon wave) -->
+  <path d="M 48 139 C 88 159, 138 151, 194 108 C 154 133, 102 143, 48 139 Z"
+        fill="url(#avB-gold-echo)" mask="url(#avB-mask-echo)"/>
+
+  <!-- Primary Sovereign Horizon Ribbon (threads cleanly through open left & right 16:9 side portals without touching brackets) -->
+  <path d="M 16 132 C 58 92, 100 100, 134 119 C 166 136, 198 128, 224 102 C 196 142, 162 153, 124 134 C 90 117, 54 108, 16 132 Z"
+        fill="url(#avB-gold-ribbon)"/>
+</svg>
