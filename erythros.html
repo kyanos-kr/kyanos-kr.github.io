@@ -78,7 +78,7 @@
     /* Top HUD */
     .hud-top {
       position: fixed;
-      top: 0;
+      top: var(--kyanos-bridge-h, 0px);
       left: 0;
       right: 0;
       z-index: 20;
@@ -171,7 +171,7 @@
     /* Upper Sky Title (positioned high in the sky so the city skyline stays clear) */
     .hero-horizon {
       position: fixed;
-      top: 7.5vh;
+      top: calc(7.5vh + var(--kyanos-bridge-h, 0px));
       left: 50%;
       transform: translateX(-50%);
       z-index: 15;
@@ -259,7 +259,7 @@
 
     .district-grid {
       display: grid;
-      grid-template-columns: repeat(7, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 10px;
     }
 
@@ -322,6 +322,8 @@
   </style>
 </head>
 <body>
+  <kyanos-family-bridge data-axis="erythros"></kyanos-family-bridge>
+  <script src="assets/js/kyanos_family_bridge.js"></script>
   <div class="panorama-stage">
     <img src="assets/erythros_future_realm.jpg?v=20261204_utopia" alt="2050 에리트로스 미래 문명 파노라마" class="panorama-img" id="panoramaImg" />
   </div>
@@ -336,6 +338,9 @@
     </a>
 
     <div class="hud-actions">
+      <a href="erythros_world_builder.html" class="hud-btn" title="에리트로스 미래 도시 설계 스튜디오 열기">
+        <span>도시 설계 스튜디오</span>
+      </a>
       <button type="button" class="hud-btn" id="cinemaToggleBtn" title="UI를 숨기고 2050년 미래 도시 전경만 감상합니다">
         <span>전경 온전히 보기</span>
       </button>
@@ -392,6 +397,11 @@
         <span class="district-name">NEXFORUM 쇼핑몰</span>
         <span class="district-desc">가상 쇼룸 · EVERMORE</span>
       </a>
+      <a href="erythros_world_builder.html" target="_blank" rel="noopener noreferrer" class="district-link">
+        <span class="district-code">SECTOR 08</span>
+        <span class="district-name">월드 빌더 · 도시 설계</span>
+        <span class="district-desc">AI 2.5D 공간 시뮬레이터</span>
+      </a>
     </div>
   </nav>
 
@@ -410,6 +420,11 @@
       if (cinemaBtn) {
         cinemaBtn.addEventListener('click', function () {
           var active = document.body.classList.toggle('cinema-mode');
+          var bridgeEl = document.querySelector('kyanos-family-bridge');
+          if (bridgeEl) {
+            if (active) bridgeEl.setAttribute('data-hidden', 'true');
+            else bridgeEl.removeAttribute('data-hidden');
+          }
           cinemaBtn.querySelector('span').textContent = active ? '메뉴 다시 보기' : '전경 온전히 보기';
         });
       }

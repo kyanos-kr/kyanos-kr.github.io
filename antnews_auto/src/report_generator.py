@@ -281,4 +281,40 @@ def generate_report(articles: List[Dict]) -> str:
     with open(dated_file, "w", encoding="utf-8") as f:
         f.write(html_content)
 
+    # 파일 동기화 (3. AntVision SSOT JSON 피드 자동 갱신)
+    try:
+        import json
+        root_dir = os.path.abspath(os.path.join(output_dir, "..", ".."))
+        feed_path = os.path.join(root_dir, "data", "antvision_feed.json")
+        os.makedirs(os.path.dirname(feed_path), exist_ok=True)
+        existing = {}
+        if os.path.exists(feed_path):
+            with open(feed_path, "r", encoding="utf-8") as ff:
+                existing = json.load(ff)
+        signals = []
+        for idx, a in enumerate(articles[:5], 1):
+            signals.append({
+                "id": f"daily-{date_file}-{idx}",
+                "category": a.get("category", "데일리 브리핑"),
+                "title": a.get("title", "키아노스 인텔리전스 브리핑"),
+                "summary": a.get("summary", ""),
+                "date": now.strftime("%Y-%m-%d"),
+                "url": f"antnews_auto/output/antnews_{date_file}.html",
+            })
+        existing.setdefault("schemaVersion", "2.1.0")
+        existing["revision"] = {
+            "updatedAt": now.strftime("%Y-%m-%dT%H:%M:%S+09:00"),
+            "ttlSeconds": 60,
+            "source": "antnews_auto",
+        }
+        existing.setdefault("meta", {})
+        existing["meta"]["publishedDate"] = now.strftime("%Y-%m-%d")
+        existing["meta"]["publishedLabel"] = date_display
+        existing["meta"]["dailyArchiveUrl"] = f"antnews_auto/output/antnews_{date_file}.html"
+        existing["deskSignals"] = signals
+        with open(feed_path, "w", encoding="utf-8") as ff:
+            json.dump(existing, ff, ensure_ascii=False, indent=2)
+    except Exception as sync_err:
+        print(f"[WARN] antvision_feed.json sync skipped: {sync_err}")
+
     return dated_file

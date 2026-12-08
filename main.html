@@ -106,7 +106,7 @@
     /* Top Navigation Bar */
     header {
       position: fixed;
-      top: 0;
+      top: var(--kyanos-bridge-h, 0px);
       left: 0;
       width: 100%;
       padding: 1.2rem 3rem;
@@ -1334,6 +1334,8 @@
   <link rel="stylesheet" href="assets/css/kyanos_erythros_theme.css?v=20261124">
 </head>
 <body>
+  <kyanos-family-bridge data-axis="kyanos"></kyanos-family-bridge>
+  <script src="assets/js/kyanos_family_bridge.js"></script>
 
   <!-- Ambient Interactive Canvas -->
   <canvas id="particle-canvas"></canvas>
@@ -1376,7 +1378,9 @@
             <li><a href="med_kyanos.html" target="_blank" style="color:#34d399; font-size:0.76rem; padding-left:1.8rem;"><span style="display:inline-block; width:5px; height:5px; background:#10b981; border-radius:50%; margin-right:4px;"></span>🩺 생명케어 가이드 (SI) ↗</a></li>
             <li><a href="gov_society.html" target="_blank">🤝 사회부 ↗</a></li>
             <li><a href="gov_international.html" target="_blank">🌍 국제부 ↗</a></li>
-            <li><a href="gov_media.html" target="_blank" style="color:#ff859c; font-weight:700;">📰 미디어부 (앤트뉴스) ↗</a></li>
+            <li><a href="gov_media.html" target="_blank" rel="noopener noreferrer" style="color:#ff859c; font-weight:700;">📰 미디어부 (앤트뉴스) ↗</a></li>
+            <li><a href="antvision.html" style="color:#fbbf24; font-size:0.76rem; padding-left:1.8rem;"><span style="display:inline-block; width:5px; height:5px; background:#d4af37; border-radius:50%; margin-right:4px;"></span>🏛️ 앤트비전 저널 (정론지)</a></li>
+            <li><a href="antvision_tv.html" style="color:#38bdf8; font-size:0.76rem; padding-left:1.8rem;"><span style="display:inline-block; width:5px; height:5px; background:#38bdf8; border-radius:50%; margin-right:4px;"></span>📡 앤트비전 TV (영상관)</a></li>
             <li style="border-top:1px solid rgba(212,175,55,0.15); margin:3px 0;"></li>
             <li><a href="gov_justice.html" target="_blank" style="color:#ffe066; font-weight:700;">⚖️ 덕치사법원 ↗</a></li>
             <li><a href="lex_kyanos.html" target="_blank" style="color:#ffe066; font-size:0.76rem; padding-left:1.8rem;"><span style="display:inline-block; width:5px; height:5px; background:#ffe066; border-radius:50%; margin-right:4px;"></span>⚖️ 법률 나침반 (SI) ↗</a></li>
@@ -1835,8 +1839,16 @@
             👑 키아노스 공식 지정 국가 미디어 · Officially Designated by Sovereign Python
           </div>
           <div class="media-cta-row">
-            <a href="video_studio.html" target="_blank" class="btn btn-gold" style="background: linear-gradient(135deg, #0284c7, #00ADB5); border-color: #00ADB5;">
-              <span>🎬 비디오 스튜디오 (공식 영상관)</span>
+            <a href="antvision.html" class="btn btn-gold" style="background: linear-gradient(135deg, #d4af37, #9a7418); border-color: #f3e5ab; color: #080e1c;">
+              <span>🏛️ 앤트비전 저널 (공식 정론지)</span>
+              <span>→</span>
+            </a>
+            <a href="antvision_tv.html" class="btn btn-gold" style="background: linear-gradient(135deg, #0284c7, #00ADB5); border-color: #00ADB5;">
+              <span>📡 앤트비전 TV (방송관)</span>
+              <span>→</span>
+            </a>
+            <a href="video_studio.html" target="_blank" rel="noopener noreferrer" class="btn btn-gold" style="background: rgba(15, 23, 42, 0.75); border-color: rgba(0, 173, 181, 0.5);">
+              <span>🎬 비디오 스튜디오</span>
               <span>↗</span>
             </a>
             <a href="image_studio.html" target="_blank" class="btn btn-gold" style="background: linear-gradient(135deg, #d97706, #f59e0b); border-color: #fbbf24;">
@@ -2305,11 +2317,11 @@
           </div>
         </div>
 
-        <a href="http://www.antnews.org" target="_blank" 
+        <a href="antvision.html" target="_blank" rel="noopener noreferrer" 
            style="display:flex; align-items:center; justify-content:center; gap:10px; width:100%; padding:1rem; background:linear-gradient(135deg,#e8223a,#9e0a1e); border:1px solid rgba(232,34,58,0.6); border-radius:8px; font-size:0.95rem; font-weight:700; letter-spacing:0.15em; text-transform:uppercase; color:#fff; text-decoration:none; transition:all 0.3s ease;" 
            onmouseover="this.style.boxShadow='0 0 30px rgba(232,34,58,0.6)'" 
            onmouseout="this.style.boxShadow='none'">
-          📰 앤트뉴스 공식 사이트 방문하기 ↗
+          📰 앤트비전 공식 사이트 방문하기 ↗
         </a>
       </div>
     </div>

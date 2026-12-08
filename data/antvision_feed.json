@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "2.1.0",
+  "revision": {
+    "updatedAt": "2026-12-08T12:14:00+09:00",
+    "ttlSeconds": 60,
+    "source": "kyanos-ssot-bridge"
+  },
+  "platform": {
+    "brandName": "ANTVISION",
+    "targetDomain": "antvision.kr",
+    "apiEndpoint": "https://api.antvision.kr/v1/feed",
+    "mediaBaseUrl": "",
+    "logoPath": "assets/brands/antvision_logo.svg"
+  },
+  "meta": {
+    "publishedDate": "2026-12-08",
+    "publishedLabel": "2026년 12월 08일",
+    "dailyArchiveUrl": "antnews_auto/output/index.html",
+    "legacyLandingUrl": "antnews_landing.html"
+  },
+  "deskSignals": [
+    {
+      "id": "sig-hbm5-silicon",
+      "category": "반도체·SI",
+      "title": "HBM5·패키징 수율 격차 확대, 2027년 초지능 인프라 공급망 재편",
+      "summary": "차세대 적층 메모리와 초저전력 AI 가속기 결합이 국가 산업 경쟁력의 핵심 분수령으로 부상했다.",
+      "date": "2026-12-08",
+      "url": "antnews_auto/output/index.html"
+    },
+    {
+      "id": "sig-physical-ai",
+      "category": "로봇·제조",
+      "title": "피지컬 AI 자율 파운드리 실전 투입, 제조 생산성 임계점 돌파",
+      "summary": "자율 휴머노이드와 비전-언어-행동(VLA) 모델이 고위험 산업 현장을 빠르게 대체하고 있다.",
+      "date": "2026-12-08",
+      "url": "antnews_auto/output/index.html"
+    },
+    {
+      "id": "sig-solid-state",
+      "category": "2차전지·EV",
+      "title": "전고체 배터리 양산 파일럿 가동, 차세대 모빌리티 에너지 밀도 혁신",
+      "summary": "안정성과 초고속 충전을 동시에 확보한 차세대 셀 기술이 글로벌 전기차 시장 판도를 흔들고 있다.",
+      "date": "2026-12-08",
+      "url": "antnews_auto/output/index.html"
+    }
+  ]
+}
