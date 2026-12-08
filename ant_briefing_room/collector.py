@@ -81,98 +81,215 @@ CATEGORIES = [
 ]
 
 # ──────────────────────────────────────────────────────────
-# 2. 당일(when:1d) 한정 실시간 RSS 피드 소스 정의
+# 2. 당일/최근 실시간 RSS 피드 소스 정의 (국내언론 + 외신 + 정부·국정발표 + 공인기관 광역화)
 # ──────────────────────────────────────────────────────────
 RSS_SOURCES = [
     # 1. 국내 정치 & 국정·정책
     {
         "category": "politics",
-        "sub_tag": "대통령실·국정로드맵",
-        "query": "대통령실 OR 국정기조 OR 국무회의 when:1d",
+        "sub_tag": "정부·정책브리핑(공식)",
+        "source_type": "정부·국정발표",
+        "locale": "ko",
+        "max_age_hours": 48,
+        "query": "site:korea.kr (국정 OR 정책 OR 대통령실 OR 국무회의 OR 확정 OR 발표) when:2d",
         "limit": 3,
+        "angle_prefix": "대한민국 정부·부처 공식 정책브리핑 원문 기반 국정 로드맵 및 민생 파급력 분석"
+    },
+    {
+        "category": "politics",
+        "sub_tag": "대통령실·국정로드맵",
+        "source_type": "국내언론",
+        "locale": "ko",
+        "max_age_hours": 24,
+        "query": "대통령실 OR 국정기조 OR 국무회의 when:1d",
+        "limit": 2,
         "angle_prefix": "국정 최고사령탑의 정책 드라이브 및 헌법적 통치 실효성 심층 분석"
     },
     {
         "category": "politics",
         "sub_tag": "국회·입법예산",
+        "source_type": "국내언론",
+        "locale": "ko",
+        "max_age_hours": 24,
         "query": "국회 입법 OR 법제사법위원회 OR 국가예산안 OR 국정감사 when:1d",
-        "limit": 3,
+        "limit": 2,
         "angle_prefix": "삼권분립 원칙과 국가 본예산·민생 법안의 실질적 입법 동향 진단"
     },
     {
         "category": "politics",
         "sub_tag": "정부부처·공공정책",
+        "source_type": "국내언론",
+        "locale": "ko",
+        "max_age_hours": 24,
         "query": "기획재정부 OR 산업통상자원부 OR 금융위원회 정책 발표 when:1d",
-        "limit": 3,
+        "limit": 2,
         "angle_prefix": "정부 공식 정책 발표의 실효성과 산업·국민 체감도 심층 검증"
     },
 
-    # 2. 국제 정세 & 외교 안보
+    # 2. 국제 정세 & 외교 안보 (외신 비중 대폭 강화)
+    {
+        "category": "world",
+        "sub_tag": "외신·글로벌 지정학",
+        "source_type": "외신",
+        "locale": "en",
+        "max_age_hours": 24,
+        "query": "(Reuters OR BBC OR CNBC OR Bloomberg) (geopolitics OR tariff OR diplomacy OR sanctions OR China OR Ukraine) when:1d",
+        "limit": 3,
+        "angle_prefix": "글로벌 주요 외신 1차 보도 기반 패권 경쟁·통상 관세·지정학 리스크 심층 분석"
+    },
     {
         "category": "world",
         "sub_tag": "미국 대선·글로벌외교",
+        "source_type": "국내언론",
+        "locale": "ko",
+        "max_age_hours": 24,
         "query": "미국 대선 OR 백악관 OR 미 국무부 OR 트럼프 바이든 when:1d",
-        "limit": 3,
-        "angle_prefix": "글로벌 패권 이동과 차기 미국 행정부 대외정책의 지정학적 파급력"
+        "limit": 2,
+        "angle_prefix": "글로벌 패권 이동과 미국 행정부 대외정책의 지정학적 파급력"
     },
     {
         "category": "world",
         "sub_tag": "미·중 패권 & 통상관세",
+        "source_type": "국내언론",
+        "locale": "ko",
+        "max_age_hours": 24,
         "query": "미국 중국 관세 OR 대중국 제재 OR 반도체 통제 when:1d",
-        "limit": 3,
+        "limit": 2,
         "angle_prefix": "미·중 무역 냉전 격화 속 대한민국 전략 수출 산업의 생존로 타진"
     },
     {
         "category": "world",
         "sub_tag": "지정학 리스크 & 물류",
+        "source_type": "국내언론",
+        "locale": "ko",
+        "max_age_hours": 24,
         "query": "중동 분쟁 OR 호르무즈 해협 OR 국제 유가 OR 글로벌 공급망 when:1d",
-        "limit": 3,
+        "limit": 2,
         "angle_prefix": "글로벌 부채·물류 병목 및 지정학 충격에 따른 공급망 리스크 객관 분석"
     },
 
-    # 3. 5대 전략 테크 & 산업
+    # 3. 5대 전략 테크 & 산업 (정부 공식 + 외신 + 국내언론)
+    {
+        "category": "tech",
+        "sub_tag": "외신·글로벌 전략테크",
+        "source_type": "외신",
+        "locale": "en",
+        "max_age_hours": 24,
+        "query": "(Reuters OR Bloomberg OR CNBC OR TechCrunch) (semiconductor OR HBM OR AI OR battery OR EV OR humanoid robot) when:1d",
+        "limit": 3,
+        "angle_prefix": "글로벌 외신 1차 취재 기반 반도체·AI·배터리·전기차·로봇 밸류체인 동향"
+    },
+    {
+        "category": "tech",
+        "sub_tag": "정부·산업부처 테크발표",
+        "source_type": "정부·국정발표",
+        "locale": "ko",
+        "max_age_hours": 72,
+        "query": "site:korea.kr (반도체 OR 배터리 OR AI OR 로봇 OR 전기차 OR R&D) when:3d",
+        "limit": 2,
+        "angle_prefix": "산업부·과기정통부 등 정부 공식 보도자료 기반 국가 전략기술 지원책 분석"
+    },
     {
         "category": "tech",
         "sub_tag": "2차전지·소재혁신",
+        "source_type": "국내언론",
+        "locale": "ko",
+        "max_age_hours": 24,
         "query": "2차전지 OR 실리콘 음극재 OR 전고체 배터리 OR 전기차 when:1d",
-        "limit": 3,
+        "limit": 2,
         "angle_prefix": "2차전지 캐즘 돌파 차세대 소재 혁신 및 핵심 밸류체인 수주 모멘텀"
     },
     {
         "category": "tech",
         "sub_tag": "반도체·초지능(SI)",
+        "source_type": "국내언론",
+        "locale": "ko",
+        "max_age_hours": 24,
         "query": "삼성전자 SK하이닉스 OR HBM 반도체 OR AI 가속기 OR 엔비디아 when:1d",
-        "limit": 3,
+        "limit": 2,
         "angle_prefix": "HBM 및 차세대 초지능(SI) 인프라 데이터센터 슈퍼사이클 분석"
     },
     {
         "category": "tech",
         "sub_tag": "휴머노이드 로봇·피지컬AI",
+        "source_type": "국내언론",
+        "locale": "ko",
+        "max_age_hours": 24,
         "query": "휴머노이드 로봇 OR 테슬라 옵티머스 OR 정부 로봇 구매 OR 피지컬 AI when:1d",
-        "limit": 3,
+        "limit": 2,
         "angle_prefix": "제조 및 서비스 현장 실전 배치와 정밀 감속기·구동계 부품 수혜 점검"
     },
 
-    # 4. 거시 경제 & 글로벌 금융
+    # 4. 거시 경제 & 글로벌 금융 (국내외 공인기관 + 외신 + 국내언론)
+    {
+        "category": "economy",
+        "sub_tag": "국내 공인기관(한은·기재부·금융위)",
+        "source_type": "공인기관",
+        "locale": "ko",
+        "max_age_hours": 72,
+        "query": "(site:bok.or.kr OR site:moef.go.kr OR site:fsc.go.kr OR site:kostat.go.kr) when:3d",
+        "limit": 2,
+        "angle_prefix": "한국은행·기재부·금융위·통계청 공식 통계 및 보도자료 원문 기반 거시경제 진단"
+    },
+    {
+        "category": "economy",
+        "sub_tag": "글로벌 공인기관(Fed·IMF·BIS·OECD)",
+        "source_type": "공인기관",
+        "locale": "en",
+        "max_age_hours": 72,
+        "query": "(site:federalreserve.gov OR site:imf.org OR site:oecd.org OR site:iea.org OR site:bis.org) when:3d",
+        "limit": 2,
+        "angle_prefix": "연준(Fed)·IMF·BIS·OECD·IEA 등 국제 공인기구 1차 공식 보고서·성명 원문 분석"
+    },
+    {
+        "category": "economy",
+        "sub_tag": "미 연준(Fed) 공식 보도자료",
+        "source_type": "공인기관",
+        "locale": "en",
+        "max_age_hours": 120,
+        "direct_rss_url": "https://www.federalreserve.gov/feeds/press_all.xml",
+        "fixed_media_name": "Federal Reserve Board",
+        "limit": 1,
+        "angle_prefix": "미국 연방준비제도이사회(FRB) 공식 웹사이트 직접 발표 성명 원문"
+    },
+    {
+        "category": "economy",
+        "sub_tag": "외신·글로벌 금융시장",
+        "source_type": "외신",
+        "locale": "en",
+        "max_age_hours": 24,
+        "query": "(Reuters OR Bloomberg OR CNBC) (Fed OR rate OR inflation OR treasury OR bitcoin OR gold) when:1d",
+        "limit": 3,
+        "angle_prefix": "외신 글로벌 금융 데스크 속보 기반 금리·달러·국채·디지털자산·금값 흐름 분석"
+    },
     {
         "category": "economy",
         "sub_tag": "증시·수급동향",
+        "source_type": "국내언론",
+        "locale": "ko",
+        "max_age_hours": 24,
         "query": "코스피 OR 코스닥 OR 외국인 기관 순매수 OR 증시 급등락 when:1d",
-        "limit": 3,
+        "limit": 2,
         "angle_prefix": "시장 변동성 속 주도 업종 펀더멘털 및 국고자산 분할 대응 전략"
     },
     {
         "category": "economy",
         "sub_tag": "환율·금리·거시지표",
+        "source_type": "국내언론",
+        "locale": "ko",
+        "max_age_hours": 24,
         "query": "원달러 환율 OR 한국은행 기준금리 OR 미국 국채 금리 when:1d",
-        "limit": 3,
+        "limit": 2,
         "angle_prefix": "고환율·고금리 복합 압박 속 가계·기업 재정 건전성 방어 분석"
     },
     {
         "category": "economy",
         "sub_tag": "디지털 자산·귀금속",
+        "source_type": "국내언론",
+        "locale": "ko",
+        "max_age_hours": 24,
         "query": "비트코인 OR 리플 XRP OR 가상자산 OR 국제 금값 when:1d",
-        "limit": 3,
+        "limit": 1,
         "angle_prefix": "디지털 자산 제도권 편입 및 금·은 대체 안전자산 배분 궤도"
     }
 ]
@@ -322,11 +439,18 @@ def fetch_fresh_live_rss_items(
     for src in RSS_SOURCES:
         cat = src["category"]
         sub_tag = src["sub_tag"]
-        query = src["query"]
+        source_type = src.get("source_type", "국내언론")
+        locale = src.get("locale", "ko")
+        max_age_hours = float(src.get("max_age_hours", 24))
         limit = src["limit"]
         angle_prefix = src["angle_prefix"]
 
-        url = "https://news.google.com/rss/search?q=" + urllib.parse.quote(query) + "&hl=ko&gl=KR&ceid=KR:ko"
+        if src.get("direct_rss_url"):
+            url = src["direct_rss_url"]
+        elif locale == "en":
+            url = "https://news.google.com/rss/search?q=" + urllib.parse.quote(src["query"]) + "&hl=en-US&gl=US&ceid=US:en"
+        else:
+            url = "https://news.google.com/rss/search?q=" + urllib.parse.quote(src["query"]) + "&hl=ko&gl=KR&ceid=KR:ko"
 
         try:
             req = urllib.request.Request(url, headers=headers)
@@ -347,7 +471,7 @@ def fetch_fresh_live_rss_items(
                 pub_date_str = item.findtext("pubDate") or ""
                 desc_raw = clean_html_text(item.findtext("description") or "")
 
-                # 1. 당일(KST 오늘 날짜) 발행 기사만 엄격 필터링 (전날 헤드라인 완전 차단)
+                # 1. 시간대 필터링 (언론사는 당일/24h 이내, 정부·공인기관 공식발표는 설정된 최근 창구 허용)
                 if not pub_date_str:
                     continue
                 try:
@@ -355,13 +479,20 @@ def fetch_fresh_live_rss_items(
                     if pub_dt.tzinfo is None:
                         pub_dt = pub_dt.replace(tzinfo=datetime.timezone.utc)
                     pub_kst = pub_dt.astimezone(kst)
-                    if pub_kst.date() != today_kst_date:
+                    diff_hours = (now_kst - pub_kst).total_seconds() / 3600.0
+                    if diff_hours < -2.0 or diff_hours > max_age_hours:
                         continue
-                    diff_hours = max(0.0, (now_kst - pub_kst).total_seconds() / 3600.0)
+                    if max_age_hours <= 24.0 and locale == "ko" and pub_kst.date() != today_kst_date:
+                        continue
+                    diff_hours = max(0.0, diff_hours)
                 except Exception:
                     continue
 
-                headline, media_name = split_title_and_source(raw_title)
+                if src.get("fixed_media_name"):
+                    headline = raw_title.strip()
+                    media_name = src["fixed_media_name"]
+                else:
+                    headline, media_name = split_title_and_source(raw_title)
                 if not headline or len(headline) < 8:
                     continue
 
@@ -378,26 +509,33 @@ def fetch_fresh_live_rss_items(
                 if desc_raw and len(desc_raw) > 20:
                     desc_clean = desc_raw.replace(headline, "").replace(media_name, "").strip(" -·•")
                     if len(desc_clean) < 15:
-                        summary_text = f"• [{sub_tag}] 주요 현안 팩트: {headline}\n• 관련 정부 부처 및 시장 파급효과 실시간 점검 대상."
+                        summary_text = f"• [{source_type} · {sub_tag}] 주요 현안 팩트: {headline}\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상."
                     else:
-                        summary_text = f"• {desc_clean[:180]}\n• 공식 발표 팩트 및 후속 취재 후보."
+                        summary_text = f"• {desc_clean[:180]}\n• [{source_type}] 공식 발표·원문 팩트 기반 취재 후보."
                 else:
-                    summary_text = f"• [{sub_tag}] {headline}\n• 시장 동향 1차 팩트 확인 및 앤트뉴스 보도기사화 후보."
+                    summary_text = f"• [{source_type} · {sub_tag}] {headline}\n• 원문 1차 팩트 확인 및 앤트뉴스 보도기사화 후보."
 
                 time_label = f"{int(diff_hours)}시간 전 포착" if diff_hours >= 1.0 else "방금 전 실시간 포착"
+                if source_type in ("정부·국정발표", "공인기관"):
+                    angle_suffix = "공공·정부 1차 원문 자료 기반 — 저작권 제약 없이 자유 인용·심층 해설 가능"
+                elif source_type == "외신":
+                    angle_suffix = "글로벌 외신 1차 보도 참고 — 팩트·수치 교차검증 후 앤트뉴스 독자 시각으로 재서술 권장"
+                else:
+                    angle_suffix = "앤트뉴스 독자 서술 및 1차 공식자료 교차검증 권장"
 
                 item_idx += 1
                 collected.append({
                     "id": f"{date_key}_{cat}_{item_idx}",
                     "category": cat,
                     "sub_tag": sub_tag,
+                    "source_type": source_type,
                     "title": headline,
                     "summary": summary_text,
-                    "editorial_angle": f"🎯 [취재 각도] {angle_prefix} (앤트뉴스 독자 서술 및 1차 공식자료 교차검증 권장)",
-                    "source": f"팩트 레이더 ({media_name})",
+                    "editorial_angle": f"🎯 [취재 각도] {angle_prefix} ({angle_suffix})",
+                    "source": f"[{source_type}] {media_name}",
                     "url": link,
                     "time_badge": time_label,
-                    "tags": [sub_tag, cat.upper(), "당일신규원석"]
+                    "tags": [source_type, sub_tag, cat.upper(), "당일신규원석"]
                 })
                 count += 1
         except Exception as e:
