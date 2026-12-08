@@ -38,10 +38,10 @@
       --market-down: #1D4ED8;
       --market-flat: #646D7A;
 
-      --font-display: 'Cinzel', Georgia, serif;
-      --font-serif: 'Noto Serif KR', 'Batang', Georgia, serif;
-      --font-sans: 'Noto Sans KR', 'Malgun Gothic', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-mono: 'IBM Plex Mono', Consolas, monospace;
+      --font-display: 'Haan YoonGothic 740', '한컴 윤고딕 740', 'Hancom YoonGothic 740', 'Noto Sans KR', sans-serif;
+      --font-serif: 'Haan YoonGothic 740', '한컴 윤고딕 740', 'Hancom YoonGothic 740', 'Noto Sans KR', sans-serif;
+      --font-sans: 'Haan YoonGothic 740', '한컴 윤고딕 740', 'Hancom YoonGothic 740', 'Noto Sans KR', 'Malgun Gothic', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'IBM Plex Mono', 'Haan YoonGothic 740', Consolas, monospace;
 
       --space-1: 4px;
       --space-2: 8px;
@@ -69,7 +69,7 @@
     }
 
     body {
-      padding-top: var(--kyanos-bridge-h, 0px);
+      padding-top: 0;
       background-color: var(--paper-bg);
       color: var(--ink-primary);
       line-height: 1.65;
@@ -201,7 +201,6 @@
     .masthead {
       background-color: var(--navy-masthead);
       color: var(--ink-inverse);
-      border-top: 2px solid var(--gold-royal);
       border-bottom: 1px solid var(--navy-border);
     }
 
@@ -580,16 +579,124 @@
     }
 
     .lead-image-frame {
+      position: relative;
       aspect-ratio: 16 / 9;
       background-color: var(--navy-masthead);
       overflow: hidden;
       border: 1px solid var(--paper-rule);
     }
 
-    .lead-image-frame img {
+    .lead-slider-track {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .lead-slide {
+      position: relative;
+      flex: 0 0 100%;
+      width: 100%;
+      height: 100%;
+    }
+
+    .lead-slide img,
+    .lead-slide video {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      display: block;
+    }
+
+    .lead-slide-overlay {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 28px 18px 14px;
+      background: linear-gradient(to top, rgba(7, 11, 20, 0.88) 0%, rgba(7, 11, 20, 0.45) 60%, transparent 100%);
+      color: var(--ink-inverse);
+      pointer-events: none;
+    }
+
+    .lead-slide--video .lead-slide-overlay {
+      top: 0;
+      bottom: auto;
+      padding: 12px 100px 26px 16px;
+      background: linear-gradient(to bottom, rgba(7, 11, 20, 0.86) 0%, rgba(7, 11, 20, 0.38) 65%, transparent 100%);
+    }
+
+    .lead-slide-badge {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--gold-champagne);
+      margin-bottom: 4px;
+    }
+
+    .lead-slide-title {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.38;
+      color: #FFFFFF;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+    }
+
+    .lead-slider-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 4;
+      width: 34px;
+      height: 34px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(7, 11, 20, 0.62);
+      color: #FFFFFF;
+      font-size: 18px;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .lead-slider-btn:hover {
+      background: rgba(11, 17, 32, 0.9);
+      border-color: var(--gold-royal);
+    }
+
+    .lead-slider-prev { left: 10px; }
+    .lead-slider-next { right: 10px; }
+
+    .lead-slider-dots {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(7, 11, 20, 0.58);
+      padding: 5px 9px;
+      border-radius: 999px;
+    }
+
+    .lead-slider-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.38);
+      cursor: pointer;
+      padding: 0;
+      transition: transform 0.16s ease, background-color 0.16s ease;
+    }
+
+    .lead-slider-dot.is-active {
+      background: var(--gold-royal);
+      transform: scale(1.2);
     }
 
     .lead-caption {
@@ -1596,24 +1703,6 @@
   </style>
 </head>
 <body>
-  <kyanos-family-bridge data-axis="antvision-editorial"></kyanos-family-bridge>
-  <script src="assets/js/kyanos_family_bridge.js"></script>
-
-  <!-- Top Utility & Live Market Strip -->
-  <div class="utility-strip">
-    <div class="container utility-inner">
-      <div class="edition-stamp">
-        <span class="edition-vol" id="issue-vol">VOL. IV · NO. 342</span>
-        <span id="issue-date">2026년 12월 08일 화요일</span>
-      </div>
-      <div class="ticker-strip" id="market-ticker" aria-label="주요 시장 지표"></div>
-      <div class="domain-switcher" role="group" aria-label="도메인 에디션 전환">
-        <button type="button" class="domain-btn is-active" data-edition="integrated">앤트뉴스 → 앤트비전 통합판</button>
-        <button type="button" class="domain-btn" data-edition="sovereign">antvision.kr 독립판</button>
-      </div>
-    </div>
-  </div>
-
   <!-- Sovereign Masthead -->
   <header class="masthead">
     <div class="container">
@@ -1731,8 +1820,47 @@
             </header>
 
             <figure class="lead-figure">
-              <div class="lead-image-frame">
-                <img id="lead-image" src="assets/erythros_future_realm.jpg" alt="키아노스 반도체·피지컬 AI 전략 구도">
+              <div class="lead-image-frame" id="lead-slider" aria-label="주요 슬라이드 뉴스 및 브리핑 영상">
+                <div class="lead-slider-track" id="lead-slider-track">
+                  <div class="lead-slide" data-caption="키아노스 중앙과학·SI연구원(K-SIRI) 자문 — 초지능 인프라와 자율 생산 생태계가 결합된 미래 산업 거점 구상.">
+                    <img id="lead-image" src="assets/erythros_future_realm.jpg" alt="키아노스 반도체·피지컬 AI 전략 구도">
+                    <div class="lead-slide-overlay">
+                      <span class="lead-slide-badge">SLIDE 01 · 종합 사설</span>
+                      <div class="lead-slide-title">HBM5와 피지컬 AI의 임계점 — 자본과 기술 주권의 재편</div>
+                    </div>
+                  </div>
+                  <div class="lead-slide lead-slide--video" data-caption="ANTVISION 영상 브리핑 — K-반도체·HBM5 수출통제 및 키아노스 2026 전략 리포트">
+                    <video id="lead-slide-video" controls muted playsinline preload="metadata" poster="assets/images/si/08_physical_si_semiconductor_hegemony_kchips.jpg">
+                      <source src="assets/video/kyanos_official_promo_shorts_2026.mp4" type="video/mp4">
+                    </video>
+                    <div class="lead-slide-overlay">
+                      <span class="lead-slide-badge">SLIDE 02 · 영상 브리핑</span>
+                      <div class="lead-slide-title">K-반도체·HBM5 및 키아노스 공식 브리핑 영상</div>
+                    </div>
+                  </div>
+                  <div class="lead-slide" data-caption="AI 데이터센터 전력망과 차세대 전고체 배터리 공정이 무인 자율 제조 시스템과 결합하는 산업 대전환.">
+                    <img src="assets/images/si/06_autonomous_foundry_solidstate_battery.jpg" alt="자율 파운드리와 전고체 배터리 공정">
+                    <div class="lead-slide-overlay">
+                      <span class="lead-slide-badge">SLIDE 03 · 5대 전략산업</span>
+                      <div class="lead-slide-title">자율 파운드리와 전고체 배터리의 결합 — 물리 제조 생태계의 대전환</div>
+                    </div>
+                  </div>
+                  <div class="lead-slide" data-caption="비GPS 옴니비전 항법과 전신 역학 제어(WBC)를 결합한 국산 자율 작업로봇 Project TALOS 실증.">
+                    <img src="assets/images/si/01_super_intelligence_genome_design.jpg" alt="Project TALOS 피지컬 AI 및 초지능 연구">
+                    <div class="lead-slide-overlay">
+                      <span class="lead-slide-badge">SLIDE 04 · 피지컬 AI</span>
+                      <div class="lead-slide-title">과학·AGI부 Project TALOS 자율로봇 생산국 실증 가동</div>
+                    </div>
+                  </div>
+                </div>
+                <button type="button" class="lead-slider-btn lead-slider-prev" id="lead-slider-prev" aria-label="이전 슬라이드">&lsaquo;</button>
+                <button type="button" class="lead-slider-btn lead-slider-next" id="lead-slider-next" aria-label="다음 슬라이드">&rsaquo;</button>
+                <div class="lead-slider-dots" id="lead-slider-dots" role="tablist" aria-label="슬라이드 선택">
+                  <button type="button" class="lead-slider-dot is-active" data-slide="0" aria-label="슬라이드 1"></button>
+                  <button type="button" class="lead-slider-dot" data-slide="1" aria-label="슬라이드 2"></button>
+                  <button type="button" class="lead-slider-dot" data-slide="2" aria-label="슬라이드 3"></button>
+                  <button type="button" class="lead-slider-dot" data-slide="3" aria-label="슬라이드 4"></button>
+                </div>
               </div>
               <figcaption class="lead-caption" id="lead-caption"></figcaption>
             </figure>
@@ -1915,7 +2043,6 @@
           </div>
           <p class="footer-desc">
             키아노스 정부 공식 정론 미디어 앤트비전 저널(AntVision Journal).
-            외부 언론의 단순 복제를 배제하고 순수 공개 통계와 주권적 통찰, 정통 시사 비평만을 담아냅니다.
           </p>
         </div>
 
@@ -2399,6 +2526,7 @@
       }
 
       function renderTicker() {
+        if (!el.ticker) return;
         el.ticker.innerHTML = "";
         ANTVISION_FEED.marketTicker.forEach(function (item) {
           const span = document.createElement("span");
@@ -2712,7 +2840,7 @@
 
           if (external.meta) {
             if (external.meta.publishedDate) ANTVISION_FEED.meta.publishedDate = external.meta.publishedDate;
-            if (external.meta.publishedLabel) {
+            if (external.meta.publishedLabel && el.issueDate) {
               el.issueDate.textContent = external.meta.publishedLabel;
             }
             if (external.meta.dailyArchiveUrl) ANTVISION_FEED.meta.dailyArchiveUrl = external.meta.dailyArchiveUrl;
@@ -2776,8 +2904,72 @@
       }
 
       // Bind static controls
-      el.issueVol.textContent = ANTVISION_FEED.meta.issueNo;
-      el.issueDate.textContent = ANTVISION_FEED.meta.publishedLabel;
+      if (el.issueVol) el.issueVol.textContent = ANTVISION_FEED.meta.issueNo;
+      if (el.issueDate) el.issueDate.textContent = ANTVISION_FEED.meta.publishedLabel;
+
+      function initLeadSlider() {
+        const slider = document.getElementById("lead-slider");
+        const track = document.getElementById("lead-slider-track");
+        const prevBtn = document.getElementById("lead-slider-prev");
+        const nextBtn = document.getElementById("lead-slider-next");
+        const dots = Array.from(document.querySelectorAll(".lead-slider-dot"));
+        const slides = track ? Array.from(track.children) : [];
+        const slideVideo = document.getElementById("lead-slide-video");
+        if (!slider || !track || slides.length === 0) return;
+
+        let currentIndex = 0;
+        let timerId = null;
+
+        function goToSlide(idx) {
+          currentIndex = (idx + slides.length) % slides.length;
+          track.style.transform = "translateX(-" + (currentIndex * 100) + "%)";
+          dots.forEach(function (dot, i) {
+            dot.classList.toggle("is-active", i === currentIndex);
+          });
+          if (slideVideo && currentIndex !== 1 && !slideVideo.paused) {
+            slideVideo.pause();
+          }
+          const cap = slides[currentIndex].getAttribute("data-caption");
+          if (cap && el.leadCaption) {
+            el.leadCaption.textContent = cap;
+          }
+        }
+
+        function startAuto() {
+          stopAuto();
+          timerId = window.setInterval(function () {
+            if (slideVideo && !slideVideo.paused) return;
+            goToSlide(currentIndex + 1);
+          }, 6000);
+        }
+
+        function stopAuto() {
+          if (timerId !== null) {
+            window.clearInterval(timerId);
+            timerId = null;
+          }
+        }
+
+        if (prevBtn) prevBtn.addEventListener("click", function () { goToSlide(currentIndex - 1); startAuto(); });
+        if (nextBtn) nextBtn.addEventListener("click", function () { goToSlide(currentIndex + 1); startAuto(); });
+        dots.forEach(function (dot) {
+          dot.addEventListener("click", function () {
+            goToSlide(Number(dot.dataset.slide) || 0);
+            startAuto();
+          });
+        });
+
+        slider.addEventListener("mouseenter", stopAuto);
+        slider.addEventListener("mouseleave", startAuto);
+        if (slideVideo) {
+          slideVideo.addEventListener("play", stopAuto);
+          slideVideo.addEventListener("ended", startAuto);
+        }
+
+        goToSlide(0);
+        startAuto();
+      }
+      initLeadSlider();
 
       document.getElementById("open-lead-btn").addEventListener("click", function () {
         openReader(ANTVISION_FEED.featured);
