@@ -1,0 +1,2170 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ANTVISION Broadcast Hub — 앤트비전 시네마틱 미디어 포털</title>
+  <meta name="description" content="키아노스 차세대 통합 방송·미디어 허브 앤트비전(AntVision). 16:9 시네마틱 브리핑, 5대 전략산업 인텔리전스, 사유원 오디오 스튜디오, 만평세상.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23080E1C'/%3E%3Cpath d='M22 14 L21.5 21 C26.6 30.6 31.2 39.6 36.8 50 L37.3 43 C32 33 27.2 23.6 22 14 Z' fill='%23B5871B'/%3E%3Cpath d='M7.5 49 C12.3 35.7 17 24.5 22.4 14 L22.4 20.8 C18.1 29.8 14.9 38.9 12.3 49 Z' fill='%23D4AF37'/%3E%3Cpath d='M36.8 50 L36.8 43.1 C43.7 34.1 50.1 23.4 56 11.7 C51.7 28.8 45.3 40.5 36.8 50 Z' fill='%23E9CD70'/%3E%3Cpath d='M12 37.3 C21 32.5 32 31.7 43.2 30.1 C32.5 34.1 22.4 36.3 12 37.3 Z' fill='%23D4AF37'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Deep Slate Navy Broadcast Tokens */
+      --bg-canvas: #080E1C;
+      --bg-surface: #0D1526;
+      --bg-elevated: #111B30;
+      --bg-inset: #050914;
+      --bg-footer: #050811;
+
+      --line-subtle: #1D2B44;
+      --line-strong: #2A3C5E;
+      --line-gold: rgba(212, 175, 55, 0.32);
+
+      --text-primary: #F1F5F9;
+      --text-secondary: #CBD5E1;
+      --text-muted: #8A99B0;
+
+      --gold-royal: #D4AF37;
+      --gold-champagne: #E8CA6E;
+      --gold-muted: #9D7A22;
+
+      --delta-up: #F87171;
+      --delta-down: #93C5FD;
+      --delta-flat: #8A99B0;
+
+      --font-display: 'Cinzel', Georgia, serif;
+      --font-serif: 'Noto Serif KR', 'Batang', serif;
+      --font-sans: 'Noto Sans KR', 'Malgun Gothic', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'IBM Plex Mono', Consolas, monospace;
+
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-5: 24px;
+      --space-6: 32px;
+      --space-7: 48px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    body {
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      line-height: 1.65;
+      overflow-x: clip;
+    }
+
+    h1, h2, h3, h4,
+    .broadcast-title, .dispatch-title, .snyder-heading,
+    .cartoon-heading, .ch-title, .intel-row-title {
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+
+    img, svg, video {
+      display: block;
+      max-width: 100%;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .container {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding-left: var(--space-6);
+      padding-right: var(--space-6);
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+    }
+
+    /* 1. Sticky Studio Header */
+    .studio-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: #080E1C;
+      border-bottom: 1px solid var(--line-subtle);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-5);
+      padding-top: 14px;
+      padding-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-en {
+      font-family: var(--font-display);
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      color: var(--gold-champagne);
+      line-height: 1.1;
+    }
+
+    .brand-tag {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .studio-nav {
+      display: flex;
+      align-items: center;
+      gap: var(--space-5);
+      list-style: none;
+      flex-wrap: wrap;
+    }
+
+    .studio-nav a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 4px 0;
+      border-bottom: 1px solid transparent;
+      transition: color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .studio-nav a:hover {
+      color: var(--gold-champagne);
+      border-bottom-color: var(--gold-royal);
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+    }
+
+    .edition-pill {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-secondary);
+      border: 1px solid var(--line-strong);
+      background-color: var(--bg-surface);
+      padding: 6px 12px;
+    }
+
+    .btn-studio-gold {
+      background-color: var(--gold-royal);
+      color: #050914;
+      border: 1px solid var(--gold-royal);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 14px;
+      text-decoration: none;
+      transition: background-color 0.16s ease;
+    }
+
+    .btn-studio-gold:hover {
+      background-color: var(--gold-champagne);
+    }
+
+    /* 2. 16:9 Wide Cinematic Briefing Stage */
+    .stage-section {
+      padding-top: var(--space-6);
+      padding-bottom: var(--space-6);
+      border-bottom: 1px solid var(--line-subtle);
+    }
+
+    .stage-top-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+      margin-bottom: var(--space-4);
+      flex-wrap: wrap;
+    }
+
+    .stage-kicker {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      letter-spacing: 0.12em;
+      color: var(--gold-champagne);
+      text-transform: uppercase;
+    }
+
+    .stage-dot {
+      width: 7px;
+      height: 7px;
+      background-color: var(--gold-royal);
+    }
+
+    .stage-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.85fr) minmax(320px, 1fr);
+      gap: var(--space-5);
+      align-items: stretch;
+    }
+
+    .stage-monitor {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--line-subtle);
+      min-width: 0;
+    }
+
+    .monitor-screen {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background-color: var(--bg-inset);
+      border-bottom: 1px solid var(--line-subtle);
+      overflow: hidden;
+    }
+
+    .monitor-screen video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .monitor-statusbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 18px;
+      background-color: var(--bg-inset);
+      border-bottom: 1px solid var(--line-subtle);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .monitor-statusbar strong {
+      color: var(--gold-champagne);
+      font-weight: 600;
+    }
+
+    .monitor-caption-box {
+      padding: var(--space-5);
+    }
+
+    .broadcast-title {
+      font-family: var(--font-serif);
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+    }
+
+    .broadcast-summary {
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      line-height: 1.72;
+      max-width: 74ch;
+      margin-bottom: 14px;
+    }
+
+    .broadcast-credits {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--line-subtle);
+      padding-top: 12px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Chapter Playlist Rail */
+    .chapter-panel {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--line-subtle);
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .chapter-panel-head {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--line-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-color: var(--bg-elevated);
+    }
+
+    .chapter-panel-title {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--text-primary);
+      text-transform: uppercase;
+    }
+
+    .chapter-queue {
+      list-style: none;
+      flex: 1;
+    }
+
+    .chapter-item-btn {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--line-subtle);
+      border-left: 3px solid transparent;
+      padding: 15px 18px;
+      text-align: left;
+      color: var(--text-secondary);
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr) auto;
+      gap: 12px;
+      align-items: start;
+      transition: background-color 0.15s ease, border-left-color 0.15s ease;
+    }
+
+    .chapter-item-btn:hover {
+      background-color: rgba(255, 255, 255, 0.025);
+    }
+
+    .chapter-item-btn.is-active {
+      background-color: var(--bg-elevated);
+      border-left-color: var(--gold-royal);
+    }
+
+    .ch-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--gold-champagne);
+      padding-top: 2px;
+    }
+
+    .ch-cat {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+      text-transform: uppercase;
+    }
+
+    .ch-title {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.45;
+    }
+
+    .ch-dur {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .chapter-transcript-box {
+      padding: 16px 18px;
+      background-color: var(--bg-inset);
+      border-top: 1px solid var(--line-subtle);
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    .chapter-transcript-box strong {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--gold-champagne);
+      margin-bottom: 6px;
+      letter-spacing: 0.08em;
+    }
+
+    /* 3. 5 Strategic Industries Intelligence Bar */
+    .industries-section {
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--line-subtle);
+    }
+
+    .industries-bar {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      border-left: 1px solid var(--line-subtle);
+    }
+
+    .industry-cell {
+      background: transparent;
+      border: none;
+      border-right: 1px solid var(--line-subtle);
+      border-bottom: 2px solid transparent;
+      padding: 16px 18px;
+      text-align: left;
+      color: var(--text-secondary);
+      transition: background-color 0.16s ease, border-bottom-color 0.16s ease;
+    }
+
+    .industry-cell:hover {
+      background-color: rgba(255, 255, 255, 0.02);
+    }
+
+    .industry-cell.is-active {
+      background-color: var(--bg-elevated);
+      border-bottom-color: var(--gold-royal);
+    }
+
+    .ind-code {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--gold-champagne);
+      letter-spacing: 0.08em;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .ind-name {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .ind-metric {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .industry-detail-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+      padding: 12px 0;
+      border-top: 1px solid var(--line-subtle);
+      font-size: 13px;
+      color: var(--text-secondary);
+      flex-wrap: wrap;
+    }
+
+    .industry-detail-strip strong {
+      color: var(--gold-champagne);
+      margin-right: 8px;
+    }
+
+    .market-mini-strip {
+      background-color: var(--bg-inset);
+      border-bottom: 1px solid var(--line-subtle);
+      padding: 9px 0;
+    }
+
+    .ticker-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 11.5px;
+    }
+
+    .ticker-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .t-item {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 7px;
+      white-space: nowrap;
+      font-family: var(--font-mono);
+    }
+
+    .t-name {
+      font-family: var(--font-sans);
+      color: var(--text-muted);
+    }
+
+    .t-val {
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .t-chg.up { color: var(--delta-up); }
+    .t-chg.down { color: var(--delta-down); }
+    .t-chg.flat { color: var(--delta-flat); }
+
+    /* 4. Main Hub Grid (Stream + Studio Rail) */
+    .hub-section {
+      padding-top: var(--space-6);
+      padding-bottom: var(--space-7);
+    }
+
+    .hub-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.7fr) 370px;
+      gap: var(--space-6);
+      align-items: start;
+    }
+
+    .hub-filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+      border-bottom: 1px solid var(--line-subtle);
+      padding-bottom: 12px;
+      margin-bottom: var(--space-5);
+      flex-wrap: wrap;
+    }
+
+    .hub-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .hub-tab {
+      background: transparent;
+      border: 1px solid var(--line-subtle);
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 6px 13px;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .hub-tab:hover {
+      border-color: var(--line-strong);
+      color: var(--text-primary);
+    }
+
+    .hub-tab.is-active {
+      background-color: var(--gold-royal);
+      border-color: var(--gold-royal);
+      color: #050914;
+      font-weight: 700;
+    }
+
+    /* Curated Asymmetric Cards (Not monotonous 3-col identical cards) */
+    .dispatch-feature {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--line-subtle);
+      margin-bottom: var(--space-5);
+    }
+
+    .hub-grid > * {
+      min-width: 0;
+    }
+
+    .dispatch-media {
+      height: 100%;
+      min-height: 240px;
+      overflow: hidden;
+      background-color: var(--bg-inset);
+    }
+
+    .dispatch-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .dispatch-body {
+      padding: var(--space-5);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .item-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--gold-champagne);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .dispatch-title {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+    }
+
+    .dispatch-text {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      margin-bottom: 14px;
+    }
+
+    .dispatch-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--line-subtle);
+      padding-top: 10px;
+    }
+
+    .btn-text-gold {
+      background: none;
+      border: none;
+      color: var(--gold-champagne);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 0;
+    }
+
+    .btn-text-gold:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* Two-Up Split: Intel List + Michael Snyder Dossier */
+    .split-intel-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: var(--space-5);
+      margin-bottom: var(--space-5);
+    }
+
+    .intel-list-panel,
+    .snyder-dossier-panel {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--line-subtle);
+      padding: var(--space-5);
+    }
+
+    .snyder-dossier-panel {
+      border-top: 2px solid var(--gold-royal);
+    }
+
+    .panel-title-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--line-subtle);
+      padding-bottom: 10px;
+      margin-bottom: var(--space-4);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--text-primary);
+    }
+
+    .intel-feed-row {
+      padding-bottom: var(--space-4);
+      margin-bottom: var(--space-4);
+      border-bottom: 1px solid var(--line-subtle);
+    }
+
+    .intel-feed-row:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .intel-row-title {
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.45;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .intel-row-title button {
+      background: none;
+      border: none;
+      padding: 0;
+      font: inherit;
+      color: inherit;
+      text-align: left;
+    }
+
+    .intel-row-title button:hover {
+      color: var(--gold-champagne);
+    }
+
+    .intel-row-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.62;
+    }
+
+    .snyder-heading {
+      font-family: var(--font-serif);
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.42;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+    }
+
+    .snyder-quote {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.75;
+      margin-bottom: 16px;
+    }
+
+    /* Wide Editorial Cartoon Feature */
+    .cartoon-stage-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--line-subtle);
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+    }
+
+    .cartoon-svg-box {
+      aspect-ratio: 16 / 9;
+      background-color: var(--bg-inset);
+      border-right: 1px solid var(--line-subtle);
+      overflow: hidden;
+    }
+
+    .cartoon-copy-box {
+      padding: var(--space-5);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .cartoon-heading {
+      font-family: var(--font-serif);
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+    }
+
+    .cartoon-prose {
+      font-size: 13.5px;
+      line-height: 1.74;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+    }
+
+    /* Right Studio Rail: Sayuwon Audio + Platform Readiness */
+    .studio-rail {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-5);
+    }
+
+    .audio-deck-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--line-subtle);
+      border-top: 2px solid var(--gold-royal);
+      padding: var(--space-5);
+    }
+
+    .deck-album-row {
+      display: grid;
+      grid-template-columns: 84px minmax(0, 1fr);
+      gap: 14px;
+      align-items: center;
+      margin-bottom: var(--space-4);
+    }
+
+    .deck-cover {
+      width: 84px;
+      height: 84px;
+      object-fit: cover;
+      border: 1px solid var(--line-strong);
+    }
+
+    .deck-track-title {
+      font-family: var(--font-serif);
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .deck-track-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .audio-deck-card audio {
+      width: 100%;
+      height: 36px;
+      margin-bottom: var(--space-4);
+    }
+
+    .track-list {
+      list-style: none;
+      border-top: 1px solid var(--line-subtle);
+      margin-bottom: 12px;
+    }
+
+    .track-btn {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--line-subtle);
+      padding: 9px 4px;
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      text-align: left;
+    }
+
+    .track-btn.is-active {
+      color: var(--gold-champagne);
+      font-weight: 600;
+    }
+
+    .poem-drawer {
+      display: none;
+      background-color: var(--bg-inset);
+      border: 1px solid var(--line-subtle);
+      padding: 14px;
+      margin-top: 10px;
+      font-family: var(--font-serif);
+      font-size: 13px;
+      line-height: 1.9;
+      color: var(--text-secondary);
+      white-space: pre-line;
+    }
+
+    .poem-drawer.is-open {
+      display: block;
+    }
+
+    /* Platform Readiness Clean UI Panel */
+    .readiness-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--line-subtle);
+    }
+
+    .readiness-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 1px solid var(--line-subtle);
+    }
+
+    .readiness-tab-btn {
+      background: var(--bg-elevated);
+      border: none;
+      border-bottom: 2px solid transparent;
+      color: var(--text-muted);
+      padding: 12px 10px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .readiness-tab-btn.is-active {
+      background: var(--bg-surface);
+      color: var(--gold-champagne);
+      border-bottom-color: var(--gold-royal);
+    }
+
+    .readiness-body {
+      padding: var(--space-5);
+    }
+
+    .readiness-pane {
+      display: none;
+    }
+
+    .readiness-pane.is-active {
+      display: block;
+    }
+
+    .tier-selector {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .tier-btn {
+      background: var(--bg-inset);
+      border: 1px solid var(--line-subtle);
+      color: var(--text-secondary);
+      padding: 9px 8px;
+      font-size: 12px;
+      text-align: center;
+    }
+
+    .tier-btn.is-active {
+      border-color: var(--gold-royal);
+      color: var(--gold-champagne);
+      background-color: var(--bg-elevated);
+    }
+
+    .studio-input {
+      width: 100%;
+      background-color: var(--bg-inset);
+      border: 1px solid var(--line-strong);
+      color: var(--text-primary);
+      padding: 10px 12px;
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+
+    .studio-submit {
+      width: 100%;
+      background-color: var(--gold-royal);
+      color: #050914;
+      border: none;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .studio-submit:hover {
+      background-color: var(--gold-champagne);
+    }
+
+    .api-endpoints-list {
+      list-style: none;
+      border-top: 1px solid var(--line-subtle);
+      margin-bottom: 14px;
+    }
+
+    .api-endpoints-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--line-subtle);
+      font-size: 11.5px;
+    }
+
+    .api-method {
+      font-family: var(--font-mono);
+      color: var(--gold-champagne);
+      font-weight: 600;
+    }
+
+    .api-path {
+      font-family: var(--font-mono);
+      color: var(--text-secondary);
+    }
+
+    .api-json-output {
+      display: none;
+      margin-top: 10px;
+      background-color: var(--bg-inset);
+      border: 1px solid var(--line-subtle);
+      padding: 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-secondary);
+      max-height: 170px;
+      overflow: auto;
+    }
+
+    .api-json-output.is-open {
+      display: block;
+    }
+
+    /* 5. Footer */
+    .studio-footer {
+      background-color: var(--bg-footer);
+      border-top: 1px solid var(--line-subtle);
+      padding-top: var(--space-6);
+      padding-bottom: var(--space-6);
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .footer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-5);
+      padding-bottom: var(--space-5);
+      border-bottom: 1px solid var(--line-subtle);
+      flex-wrap: wrap;
+    }
+
+    .footer-brand-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .footer-nav-links {
+      display: flex;
+      gap: var(--space-5);
+      list-style: none;
+      flex-wrap: wrap;
+    }
+
+    .footer-nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    .footer-nav-links a:hover {
+      color: var(--gold-champagne);
+    }
+
+    .footer-meta-bottom {
+      display: flex;
+      justify-content: space-between;
+      padding-top: var(--space-4);
+      font-size: 11.5px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Dark Reader Drawer Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background-color: rgba(4, 7, 15, 0.82);
+      padding: var(--space-6) var(--space-4);
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 760px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--line-strong);
+      border-top: 3px solid var(--gold-royal);
+      padding: var(--space-6);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--line-subtle);
+      padding-bottom: 12px;
+      margin-bottom: var(--space-4);
+    }
+
+    .modal-close {
+      background: var(--bg-inset);
+      border: 1px solid var(--line-strong);
+      color: var(--text-primary);
+      padding: 5px 12px;
+      font-size: 12px;
+    }
+
+    .modal-title {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.38;
+      margin-bottom: 14px;
+    }
+
+    .modal-prose {
+      font-size: 15.5px;
+      line-height: 1.88;
+      color: var(--text-secondary);
+    }
+
+    .modal-prose p {
+      margin-bottom: 16px;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1180px) {
+      .stage-grid,
+      .hub-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .industries-bar {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 820px) {
+      .industries-bar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .dispatch-feature,
+      .split-intel-grid,
+      .cartoon-stage-card {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .dispatch-media {
+        aspect-ratio: 16 / 9;
+        min-height: 0;
+      }
+      .cartoon-svg-box {
+        border-right: none;
+        border-bottom: 1px solid var(--line-subtle);
+      }
+      .broadcast-title {
+        font-size: 21px;
+      }
+      .container {
+        padding-left: var(--space-4);
+        padding-right: var(--space-4);
+      }
+    }
+
+    @media (max-width: 560px) {
+      .industries-bar {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .studio-nav {
+        gap: 10px 16px;
+      }
+      .header-controls {
+        width: 100%;
+        justify-content: space-between;
+        flex-wrap: wrap;
+      }
+      .chapter-item-btn {
+        grid-template-columns: 38px minmax(0, 1fr) auto;
+        padding: 13px 14px;
+        gap: 8px;
+      }
+      .stage-kicker {
+        font-size: 10.5px;
+        letter-spacing: 0.06em;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Broadcast Studio Top Bar -->
+  <header class="studio-header">
+    <div class="container header-inner">
+      <a href="#stage" class="brand-lockup" aria-label="ANTVISION Broadcast Hub 홈">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="44" height="44" role="img" aria-label="AntVision Sovereign Monogram AV">
+          <defs>
+            <linearGradient id="bc-hdr-main" x1="15%" y1="90%" x2="85%" y2="10%">
+              <stop offset="0%" stop-color="#966C12"/>
+              <stop offset="28%" stop-color="#D4AF37"/>
+              <stop offset="54%" stop-color="#E9CD70"/>
+              <stop offset="80%" stop-color="#C59722"/>
+              <stop offset="100%" stop-color="#986D13"/>
+            </linearGradient>
+            <linearGradient id="bc-hdr-fold" x1="20%" y1="10%" x2="80%" y2="90%">
+              <stop offset="0%" stop-color="#875E0D"/>
+              <stop offset="45%" stop-color="#B5871B"/>
+              <stop offset="82%" stop-color="#CFA42D"/>
+              <stop offset="100%" stop-color="#855C0C"/>
+            </linearGradient>
+            <linearGradient id="bc-hdr-bar" x1="0%" y1="60%" x2="100%" y2="40%">
+              <stop offset="0%" stop-color="#9A6F14"/>
+              <stop offset="35%" stop-color="#D4AF37"/>
+              <stop offset="68%" stop-color="#E4C463"/>
+              <stop offset="100%" stop-color="#A67A17"/>
+            </linearGradient>
+            <mask id="bc-hdr-mask" maskUnits="userSpaceOnUse">
+              <rect x="0" y="0" width="240" height="240" fill="#ffffff"/>
+              <path d="M 46 139 C 80 123, 120 119, 160 113 C 122 128, 84 136, 46 139 Z" fill="none" stroke="#000000" stroke-width="7.5" stroke-linejoin="round"/>
+            </mask>
+          </defs>
+          <path d="M 84 52 L 82 78 C 101 114, 118 148, 138 188 L 140 162 C 120 124, 102 88, 84 52 Z" fill="url(#bc-hdr-fold)" mask="url(#bc-hdr-mask)"/>
+          <path d="M 28 184 C 46 134, 64 92, 84 52 L 84 78 C 68 112, 56 146, 46 184 Z" fill="url(#bc-hdr-main)"/>
+          <path d="M 138 188 L 138 162 C 164 128, 188 88, 210 44 C 194 108, 170 152, 138 188 Z" fill="url(#bc-hdr-main)"/>
+          <path d="M 45 140 C 79 122, 120 119, 162 113 C 122 128, 84 136, 45 140 Z" fill="url(#bc-hdr-bar)"/>
+        </svg>
+        <div class="brand-text">
+          <span class="brand-en">ANTVISION</span>
+          <span class="brand-tag">BROADCAST &amp; MEDIA HUB · KYANOS</span>
+        </div>
+      </a>
+
+      <nav aria-label="방송 허브 메뉴">
+        <ul class="studio-nav">
+          <li><a href="#stage">브리핑 스테이지</a></li>
+          <li><a href="#industries-strip">5대 전략 산업</a></li>
+          <li><a href="#media-hub">미디어 아카이브</a></li>
+          <li><a href="#sayuwon-audio">사유원 오디오</a></li>
+          <li><a href="#platform-readiness">플랫폼 연동</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-controls">
+        <span class="edition-pill" id="header-edition-pill">2026.12.08 · antvision.kr READY</span>
+        <a href="#platform-readiness" class="btn-studio-gold">구독 · API 연동</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 16:9 Cinematic Briefing Stage -->
+    <section class="stage-section" id="stage">
+      <div class="container">
+        <div class="stage-top-meta">
+          <div class="stage-kicker">
+            <span class="stage-dot" aria-hidden="true"></span>
+            <span>ANTVISION CINEMATIC BRIEFING STAGE · 16:9 MASTER FEED</span>
+          </div>
+          <span class="mono" style="font-size: 11.5px; color: var(--text-muted);" id="stage-edition-tag">앤트뉴스 → 앤트비전 통합 방송 에디션</span>
+        </div>
+
+        <div class="stage-grid">
+          <div class="stage-monitor">
+            <div class="monitor-screen">
+              <video id="stage-video" controls preload="none" poster="assets/images/poincare_conjecture.jpg">
+                <source src="assets/video/kyanos_official_promo_shorts_2026.mp4" type="video/mp4">
+              </video>
+            </div>
+            <div class="monitor-statusbar">
+              <span>ACTIVE PROGRAM · <strong id="stage-ch-code">CH 01</strong></span>
+              <span id="stage-ch-meta">16:9 WIDESCREEN · K-STUDIO MASTER</span>
+            </div>
+            <div class="monitor-caption-box">
+              <h1 class="broadcast-title" id="stage-title"></h1>
+              <p class="broadcast-summary" id="stage-summary"></p>
+              <div class="broadcast-credits">
+                <span id="stage-credits"></span>
+                <span class="mono" id="stage-duration"></span>
+              </div>
+            </div>
+          </div>
+
+          <aside class="chapter-panel" aria-label="방송 챕터 리스트">
+            <div class="chapter-panel-head">
+              <span class="chapter-panel-title">방송 편성 챕터</span>
+              <span class="mono" style="font-size: 11px; color: var(--gold-champagne);" id="chapter-count-tag">4 CHAPTERS</span>
+            </div>
+            <ul class="chapter-queue" id="chapter-queue"></ul>
+            <div class="chapter-transcript-box">
+              <strong>EXECUTIVE TRANSCRIPT NOTE</strong>
+              <p id="chapter-transcript-text"></p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 Strategic Industries Intelligence Bar -->
+    <section class="industries-section" id="industries-strip">
+      <div class="container">
+        <div class="industries-bar" id="industries-bar" role="tablist" aria-label="5대 전략산업 인텔리전스"></div>
+        <div class="industry-detail-strip">
+          <div>
+            <strong id="ind-detail-name"></strong>
+            <span id="ind-detail-summary"></span>
+          </div>
+          <span class="mono" style="font-size: 11.5px; color: var(--text-muted);" id="ind-detail-kpi"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Market Snapshot Mini Ticker -->
+    <div class="market-mini-strip" aria-label="글로벌 금융 및 원자재 스냅샷">
+      <div class="container">
+        <div class="ticker-row" id="broadcast-ticker"></div>
+      </div>
+    </div>
+
+    <!-- Main Media Archive & Studio Rail -->
+    <section class="hub-section" id="media-hub">
+      <div class="container">
+        <div class="hub-grid">
+
+          <!-- Primary Stream -->
+          <div>
+            <div class="hub-filter-bar">
+              <div class="hub-tabs" id="hub-tabs" role="tablist" aria-label="콘텐츠 분류"></div>
+              <span class="mono" style="font-size: 11.5px; color: var(--text-muted);" id="hub-filter-status"></span>
+            </div>
+
+            <!-- Featured Dispatch -->
+            <article class="dispatch-feature" id="featured-dispatch">
+              <div class="dispatch-media">
+                <img id="feat-img" src="assets/erythros_future_realm.jpg" alt="K-반도체 및 피지컬 AI 전략 구도">
+              </div>
+              <div class="dispatch-body">
+                <div>
+                  <span class="item-tag" id="feat-tag"></span>
+                  <h2 class="dispatch-title" id="feat-title"></h2>
+                  <p class="dispatch-text" id="feat-summary"></p>
+                </div>
+                <div class="dispatch-foot">
+                  <span id="feat-byline"></span>
+                  <button type="button" class="btn-text-gold" id="feat-read-btn">리포트 전문 &rarr;</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Split: Intelligence Feed + Michael Snyder Column -->
+            <div class="split-intel-grid">
+              <div class="intel-list-panel">
+                <div class="panel-title-bar">
+                  <span>SECTOR INTELLIGENCE STREAM</span>
+                  <span class="mono" style="color: var(--gold-champagne);">8 GENRES</span>
+                </div>
+                <div id="intel-stream-list"></div>
+              </div>
+
+              <article class="snyder-dossier-panel">
+                <div class="panel-title-bar">
+                  <span>SPECIAL COLUMN</span>
+                  <span class="mono" style="color: var(--gold-champagne);">1ST PERSON</span>
+                </div>
+                <h3 class="snyder-heading" id="bc-snyder-title"></h3>
+                <p class="snyder-quote" id="bc-snyder-excerpt"></p>
+                <div class="dispatch-foot">
+                  <span id="bc-snyder-byline">마이클 스나이더 컬럼</span>
+                  <button type="button" class="btn-text-gold" id="bc-snyder-btn">전문 열람 &rarr;</button>
+                </div>
+              </article>
+            </div>
+
+            <!-- Wide Satire Cartoon 1-Cut -->
+            <article class="cartoon-stage-card" id="cartoon-feature">
+              <div class="cartoon-svg-box" id="bc-cartoon-svg"></div>
+              <div class="cartoon-copy-box">
+                <div>
+                  <span class="item-tag">만평세상 · 1CUT EDITORIAL CARTOON</span>
+                  <h3 class="cartoon-heading" id="bc-cartoon-title"></h3>
+                  <p class="cartoon-prose" id="bc-cartoon-body"></p>
+                </div>
+                <div class="dispatch-foot">
+                  <span id="bc-cartoon-byline"></span>
+                  <span class="mono" id="bc-cartoon-count"></span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Right Studio Rail -->
+          <aside class="studio-rail">
+            <!-- Sayuwon Audio / Music Room -->
+            <section class="audio-deck-card" id="sayuwon-audio">
+              <div class="panel-title-bar">
+                <span>사유원 오디오 · 음악실</span>
+                <span class="mono" style="color: var(--gold-champagne);">LOSSLESS STREAM</span>
+              </div>
+
+              <div class="deck-album-row">
+                <img class="deck-cover" id="deck-cover-img" src="assets/music/autumn_tea_cover.jpg" alt="사유원 오디오 커버">
+                <div>
+                  <div class="deck-track-title" id="deck-track-title"></div>
+                  <div class="deck-track-sub" id="deck-track-sub"></div>
+                </div>
+              </div>
+
+              <audio id="deck-audio-el" controls preload="none">
+                <source src="assets/music/autumn_and_cup_of_tea.mp3" type="audio/mpeg">
+              </audio>
+
+              <ul class="track-list" id="deck-track-list" aria-label="사유원 오디오 트랙 목록"></ul>
+
+              <button type="button" class="btn-text-gold" id="toggle-poem-btn">시문학 낭독 원문 보기 &darr;</button>
+              <div class="poem-drawer" id="poem-drawer"></div>
+            </section>
+
+            <!-- Membership & Independent API Readiness Clean UI -->
+            <section class="readiness-card" id="platform-readiness">
+              <div class="readiness-tabs" role="tablist">
+                <button type="button" class="readiness-tab-btn is-active" data-pane="pane-member">회원 · 구독</button>
+                <button type="button" class="readiness-tab-btn" data-pane="pane-api">API · CMS 연동</button>
+              </div>
+
+              <div class="readiness-body">
+                <!-- Pane 1: Membership & Subscription -->
+                <div class="readiness-pane is-active" id="pane-member">
+                  <span class="item-tag">ANTVISION MEMBERSHIP</span>
+                  <p style="font-size: 13px; color: var(--text-secondary); margin-bottom: 12px; line-height: 1.6;">
+                    독자 도메인(<code>antvision.kr</code>) 정식 가동 시 회원 전용 4K 브리핑 및 5대 산업 리포트 알림이 즉시 연동됩니다.
+                  </p>
+                  <div class="tier-selector" role="group" aria-label="구독 등급 선택">
+                    <button type="button" class="tier-btn is-active" data-tier="데일리 브리프 (무료)">데일리 브리프</button>
+                    <button type="button" class="tier-btn" data-tier="소버린 인텔리전스 (회원)">소버린 멤버십</button>
+                  </div>
+                  <form id="bc-member-form">
+                    <label for="bc-member-email" style="position:absolute;left:-9999px;">이메일 주소</label>
+                    <input id="bc-member-email" type="email" class="studio-input" placeholder="member@antvision.kr" required>
+                    <button type="submit" class="studio-submit">멤버십 사전 등록</button>
+                  </form>
+                  <p id="bc-member-msg" style="margin-top: 10px; font-size: 12px; color: var(--gold-champagne); min-height: 18px;"></p>
+                </div>
+
+                <!-- Pane 2: API / CMS Endpoint Registry -->
+                <div class="readiness-pane" id="pane-api">
+                  <span class="item-tag">CLOUDFLARE WORKERS · R2 READY</span>
+                  <p style="font-size: 12.5px; color: var(--text-secondary); margin-bottom: 12px; line-height: 1.6;">
+                    현재 화면은 <code>ANTVISION_FEED</code> JSON 바인딩으로 렌더링되며, 아래 엔드포인트 연결 시 즉시 동적 CMS로 전환됩니다.
+                  </p>
+                  <ul class="api-endpoints-list">
+                    <li><span class="api-method">GET</span><span class="api-path">/api/v1/feed</span></li>
+                    <li><span class="api-method">GET</span><span class="api-path">/api/v1/broadcast/chapters</span></li>
+                    <li><span class="api-method">GET</span><span class="api-path">/api/v1/industries/5-core</span></li>
+                    <li><span class="api-method">POST</span><span class="api-path">/api/v1/members/subscribe</span></li>
+                    <li><span class="api-method">CDN</span><span class="api-path">r2.antvision.kr/media/</span></li>
+                  </ul>
+                  <button type="button" class="btn-text-gold" id="toggle-api-json-btn">현재 바인딩 페이로드 검사 &rarr;</button>
+                  <pre class="api-json-output" id="api-json-output"></pre>
+                </div>
+              </div>
+            </section>
+          </aside>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Broadcast Hub Footer -->
+  <footer class="studio-footer">
+    <div class="container">
+      <div class="footer-row">
+        <div class="footer-brand-left">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="36" height="36" role="img" aria-label="AntVision Monogram">
+            <defs>
+              <linearGradient id="bc-ftr-main" x1="15%" y1="90%" x2="85%" y2="10%">
+                <stop offset="0%" stop-color="#966C12"/>
+                <stop offset="35%" stop-color="#D4AF37"/>
+                <stop offset="70%" stop-color="#E9CD70"/>
+                <stop offset="100%" stop-color="#986D13"/>
+              </linearGradient>
+              <linearGradient id="bc-ftr-fold" x1="20%" y1="10%" x2="80%" y2="90%">
+                <stop offset="0%" stop-color="#875E0D"/>
+                <stop offset="50%" stop-color="#B5871B"/>
+                <stop offset="100%" stop-color="#855C0C"/>
+              </linearGradient>
+              <mask id="bc-ftr-mask" maskUnits="userSpaceOnUse">
+                <rect x="0" y="0" width="240" height="240" fill="#ffffff"/>
+                <path d="M 46 139 C 80 123, 120 119, 160 113 C 122 128, 84 136, 46 139 Z" fill="none" stroke="#000000" stroke-width="7.5" stroke-linejoin="round"/>
+              </mask>
+            </defs>
+            <path d="M 84 52 L 82 78 C 101 114, 118 148, 138 188 L 140 162 C 120 124, 102 88, 84 52 Z" fill="url(#bc-ftr-fold)" mask="url(#bc-ftr-mask)"/>
+            <path d="M 28 184 C 46 134, 64 92, 84 52 L 84 78 C 68 112, 56 146, 46 184 Z" fill="url(#bc-ftr-main)"/>
+            <path d="M 138 188 L 138 162 C 164 128, 188 88, 210 44 C 194 108, 170 152, 138 188 Z" fill="url(#bc-ftr-main)"/>
+            <path d="M 45 140 C 79 122, 120 119, 162 113 C 122 128, 84 136, 45 140 Z" fill="url(#bc-ftr-main)"/>
+          </svg>
+          <div>
+            <div style="font-family: var(--font-display); font-size: 16px; letter-spacing: 0.18em; color: var(--gold-champagne); font-weight: 700;">ANTVISION</div>
+            <div style="font-size: 11.5px;">키아노스 정부 공식 지성 방송 허브 · 앤트뉴스 통합 미디어 네트워크</div>
+          </div>
+        </div>
+
+        <ul class="footer-nav-links">
+          <li><a href="#stage">시네마틱 스테이지</a></li>
+          <li><a href="#industries-strip">5대 전략 산업</a></li>
+          <li><a href="#media-hub">아카이브</a></li>
+          <li><a href="#sayuwon-audio">사유원 음악실</a></li>
+          <li><a href="assets/brands/antvision_logo.svg">공식 브랜드 에셋</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-meta-bottom">
+        <span>&copy; 2026 ANTVISION · Kianos Media Bureau. 100% Original Sovereign Intelligence.</span>
+        <span class="mono">BROADCAST HUB · MODEL 02</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Article Detail Modal -->
+  <div class="modal-backdrop" id="bc-modal" role="dialog" aria-modal="true" aria-labelledby="bc-modal-title">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <span class="mono" id="bc-modal-tag" style="font-size: 11px; color: var(--gold-champagne); font-weight: 600;"></span>
+        <button type="button" class="modal-close" id="bc-modal-close">닫기</button>
+      </div>
+      <h2 class="modal-title" id="bc-modal-title"></h2>
+      <div class="modal-prose" id="bc-modal-prose"></div>
+      <div style="margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--line-subtle); text-align: right; font-size: 12px; color: var(--text-muted);" id="bc-modal-byline"></div>
+    </div>
+  </div>
+
+  <script>
+    "use strict";
+
+    /**
+     * ANTVISION_FEED (Broadcast Hub Schema v2.0)
+     * 독립 플랫폼(antvision.kr) + Cloudflare Workers/R2 API 전환 시
+     * fetch('https://api.antvision.kr/v1/feed') 응답으로 즉시 교체 가능한 JSON 데이터 계약.
+     */
+    const ANTVISION_FEED = {
+      schemaVersion: "2.0.0",
+      platform: {
+        brandName: "ANTVISION",
+        targetDomain: "antvision.kr",
+        apiBase: "https://api.antvision.kr/v1",
+        logoPath: "assets/brands/antvision_logo.svg"
+      },
+      marketTicker: [
+        { name: "코스피", price: "5,114.70pt", change: "-2.09%", status: "down" },
+        { name: "SK하이닉스", price: "1,234,000원", change: "0.00%", status: "flat" },
+        { name: "삼성전자", price: "180,500원", change: "-2.70%", status: "down" },
+        { name: "엔비디아", price: "$130.87", change: "-5.72%", status: "down" },
+        { name: "테슬라", price: "$368.12", change: "-10.36%", status: "down" },
+        { name: "국제 금(COMEX)", price: "$3,802.50", change: "+0.47%", status: "up" },
+        { name: "원/달러", price: "1,312.50원", change: "-0.04%", status: "down" },
+        { name: "비트코인", price: "64,309,000원", change: "+0.16%", status: "up" }
+      ],
+      broadcast: {
+        chapters: [
+          {
+            id: "bc-ch-01",
+            code: "CH 01",
+            category: "반도체 · 공급망",
+            title: "HBM5 패키징과 미·중 수출통제 정면 돌파 전략",
+            duration: "04:18",
+            videoSrc: "assets/video/kyanos_official_promo_shorts_2026.mp4",
+            posterSrc: "assets/images/poincare_conjecture.jpg",
+            summary: "뉴욕 기술주 조정과 대외 수출통제 압박 속에서도 삼성·SK하이닉스의 초고대역폭 메모리 적층 공정과 맞춤형 AI 칩 패키징 주권을 진단하는 16:9 핵심 브리핑입니다.",
+            credits: "진행: 앤트(Ant) 수석기자 · 제작: 키아노스 영상스튜디오",
+            transcript: "엔비디아의 단기 변동성 이면에는 연산 칩 단일 의존을 넘어 메모리 대역폭과 이종 패키징을 통합 확보하려는 글로벌 산업 지각변동이 자리하고 있습니다."
+          },
+          {
+            id: "bc-ch-02",
+            code: "CH 02",
+            category: "피지컬 AI · 탈로스",
+            title: "Project TALOS — 비GPS 자율로봇·군집드론 실증 보고",
+            duration: "03:45",
+            videoSrc: "assets/video/kyanos_official_promo_shorts_2026.mp4",
+            posterSrc: "assets/images/si/01_super_intelligence_genome_design.jpg",
+            summary: "과학·AGI부 자율로봇·드론 생산기술국(Project TALOS)이 추진 중인 360도 옴니비전 항법과 전신 역학 제어(WBC) 시제품 실증 현장을 정리합니다.",
+            credits: "취재: 과학·AGI부 공동 데스크 · K-SIRI 자문",
+            transcript: "소프트웨어 지능이 물리적 액추에이터와 전고체 에너지원으로 결합할 때, 국가 산업 경쟁력은 복제 불가능한 실물 역량으로 굳건해집니다."
+          },
+          {
+            id: "bc-ch-03",
+            code: "CH 03",
+            category: "글로벌 매크로",
+            title: "마이클 스나이더 특집 — $3,800 금값과 중앙은행의 균열",
+            duration: "05:12",
+            videoSrc: "assets/video/kyanos_autumn_shorts_2026.mp4",
+            posterSrc: "assets/images/bluerose_photo/04_ara_sicheon_bridge.jpg",
+            summary: "국제 금 선물 $3,802.50 돌파와 각국 부채 구조의 이면을 마이클 스나이더의 1인칭 시각으로 담담히 해부한 심층 오디오비주얼 리포트입니다.",
+            credits: "원고: 마이클 스나이더 · 편성: 앤트비전 국제경제국",
+            transcript: "공식 지표가 안정을 말할 때조차 실물 귀금속과 채권 시장의 미세한 간극은 조용히 다른 경고를 기록합니다."
+          },
+          {
+            id: "bc-ch-04",
+            code: "CH 04",
+            category: "사유원 · 인문",
+            title: "사유원 낭독 — 가을 그리고 차 한잔 / 환희의 궤적",
+            duration: "03:06",
+            videoSrc: "assets/video/kyanos_autumn_shorts_2026.mp4",
+            posterSrc: "assets/images/bluerose_photo/07_gimpo_hangang_sunset.jpg",
+            summary: "김포 한강변의 석양과 정서진 낙조를 배경으로 사유원의 대표 시편과 산문을 낭독하는 키아노스 저녁 명상 방송입니다.",
+            credits: "문학: 사유원 문학창작실 · 음원: 블루로즈 문화원",
+            transcript: "선지자의 거창한 예언이 아니라 오늘 하루의 달콤한 환희를 바라는 시인의 태도 속에서 영원의 숨결이 열립니다."
+          }
+        ]
+      },
+      industries: [
+        {
+          id: "ind-semi",
+          code: "CORE 01",
+          name: "반도체",
+          metric: "SK하이닉스 1,234,000원",
+          summary: "HBM5 초고대역폭 메모리 적층 수율과 맞춤형 AI 칩(ASIC) 이종 패키징을 축으로 수출통제 파고를 넘는 자주 공급망을 점검합니다.",
+          kpi: "K-SIRI LAB 02 · HBM5 & CRYO-CMOS"
+        },
+        {
+          id: "ind-si",
+          code: "CORE 02",
+          name: "초지능 (SI)",
+          metric: "1,294 GRAPH NODES",
+          summary: "System 2 심층 추론과 Graphify 지식그래프를 결합해 부처 간 문맥 교차 판단 및 오픈소스 SI 내재화를 가동하고 있습니다.",
+          kpi: "K-SIRI LAB 01 · ARGON MULTI-AGENT"
+        },
+        {
+          id: "ind-robot",
+          code: "CORE 03",
+          name: "로봇 · 드론",
+          metric: "TALOS 실증 가동",
+          summary: "비GPS 양자 관성항법과 360도 옴니비전을 탑재한 탈로스(TALOS) 자율작업 로봇 및 무인 방어 기구 시제품을 고도화 중입니다.",
+          kpi: "K-SIRI LAB 03 · PHYSICAL AI WBC"
+        },
+        {
+          id: "ind-ev",
+          code: "CORE 04",
+          name: "전기차 (EV)",
+          metric: "TSLA $368.12 (-10.36%)",
+          summary: "글로벌 EV 수요 조정기 속에서 차량용 전력반도체 효율과 SDV 자율주행 통합 플랫폼의 원가 구조 재편을 추적합니다.",
+          kpi: "MOBILITY SUPPLY · POWER IC"
+        },
+        {
+          id: "ind-battery",
+          code: "CORE 05",
+          name: "2차전지",
+          metric: "전고체 자율 소결",
+          summary: "실리콘 음극재와 전고체 셀 계면 제어를 자율 파운드리 공정과 결합해 에너지 밀도와 화재 안전성을 동시에 끌어올리고 있습니다.",
+          kpi: "SOLID-STATE · SILICON ANODE"
+        }
+      ],
+      featuredDispatch: {
+        id: "bc-feat-01",
+        tag: "TOP INTELLIGENCE · SEMICONDUCTOR & SI",
+        genre: "경제·5대 산업",
+        industryId: "ind-semi",
+        title: "HBM5와 피지컬 AI의 임계점 — 자본과 기술 주권의 재편",
+        summary: "뉴욕 증시 기술주 투매와 반도체 수출통제 강화 국면에서, K-반도체 패키징과 탈로스 자율 로보틱스가 결합할 때 열리는 실질적 돌파구를 심층 분석합니다.",
+        image: "assets/erythros_future_realm.jpg",
+        byline: "[2026.12.08 | 앤트비전 논설실 @앤트]",
+        paragraphs: [
+          "뉴욕 증시에서 엔비디아가 5.72% 하락하고 코스피가 5,114.70포인트 선에서 조정받는 흐름은 인공지능 산업이 소프트웨어의 기대감에서 물리적 제조 역량의 검증 단계로 진입했음을 뜻한다.",
+          "삼성전자와 SK하이닉스는 단순 범용 메모리 방어를 넘어 HBM5 적층과 맞춤형 AI 칩 패키징 공정에서 독자적 기술 표준을 세워야 하는 기로에 서 있다.",
+          "키아노스 과학·AGI부 Project TALOS와 K-SIRI 미래전략산업 기술실은 초지능(SI) 코어와 자율 로봇·전고체 배터리를 단일 생산 함수로 통합해 외부 변수에 흔들리지 않는 산업 방패를 구축하고 있다."
+        ]
+      },
+      michaelSnyder: {
+        id: "bc-snyder",
+        genre: "마이클 스나이더 컬럼",
+        title: "중앙은행의 숫자와 실물 금고 사이의 간극이 벌어지고 있다",
+        byline: "마이클 스나이더 컬럼",
+        excerpt: "지난 몇 달 동안 나는 주요 선진국의 재정 적자 추이와 실물 귀금속 인도 물량을 나란히 놓고 추적해 왔다. 공식 지표가 안정세를 말할 때조차, 국제 금 선물은 온스당 3,800달러 선을 넘어 조용히 다른 신호를 보내고 있다.",
+        paragraphs: [
+          "지난 몇 달 동안 나는 주요 선진국의 재정 적자 추이와 실물 귀금속 인도 물량을 나란히 놓고 추적해 왔다. 공식 경제 브리핑이 연착륙을 이야기하는 동안에도 실물 시장은 정반대의 궤적을 그리고 있다.",
+          "오늘 국제 금 선물 가격은 온스당 3,802.50달러에 도달했고 국내 순금 매수가 역시 62만8천원 선을 유지하고 있다. 나는 이 흐름을 각국 기관 투자자들이 종이 부채의 실질 구매력에 품은 의구심의 결과로 본다.",
+          "구조적 균열은 언제나 채권 시장의 미세한 왜곡과 실물 자산으로의 조용한 이동에서 먼저 시작된다. 정제된 성명서 너머의 냉엄한 산수를 직시하는 자만이 스스로의 자산을 지킬 수 있다."
+        ]
+      },
+      cartoon: {
+        id: "bc-cartoon",
+        genre: "만평세상",
+        title: "종이 칩 위의 바벨탑과 실물의 저울",
+        byline: "[2026.12.08 | 앤트뉴스 만평세상]",
+        body: "화려한 인공지능 구호만 층층이 쌓아 올린 종이 바벨탑이 구름 위에서 위태롭게 흔들리고 있다. 반면 저울의 반대편 접시에는 묵직한 반도체 웨이퍼와 자율 로봇의 정밀 톱니바퀴, 전고체 배터리 셀, 그리고 차가운 순금 덩어리가 조용히 내려앉았다. 그동안 글로벌 금융 시장은 깃털처럼 가벼운 단기 유동성의 무게를 실물 산업의 가치보다 지나치게 과대평가해 왔다. 밤사이 화면 위 주가 숫자가 몇 퍼센트씩 출렁일 때마다 허공에 세워졌던 거품의 탑은 속절없이 기울지만, 현장의 땀과 초미세 공정으로 빚어낸 실물의 무게추는 미동조차 하지 않는다. 결국 내일의 기술 패권을 가르는 진정한 승부는 누가 더 현란한 약속을 문서로 인쇄하느냐가 아니라, 누가 흔들리지 않는 물리적 제조 기반과 에너지·반도체 주권을 손에 쥐고 있느냐로 판가름 난다. 지금 시대가 마주한 역사의 저울 바늘은 더 이상 어떠한 변명도 허용하지 않은 채 냉혹하고 명백한 판결을 가리키고 있으며, 실물을 외면한 허상은 스스로의 무게를 이기지 못해 조용히 무너져 내릴 뿐이다."
+      },
+      sayuwonAudio: {
+        tracks: [
+          {
+            id: "trk-01",
+            title: "가을 그리고 차 한잔 (원곡 연주)",
+            subtitle: "사유원 제2권 시집 테마 오리지널",
+            duration: "04:57",
+            cover: "assets/music/autumn_tea_cover.jpg",
+            src: "assets/music/autumn_and_cup_of_tea.mp3",
+            poem: "이 아침의 詩: 환희의 궤적(軌跡)\n\n그대는 붓으로 고통을 짓이겨 그 속에 영원히 시들지 않는 꽃을 심었소.\n선지자의 거창한 예언이 아니라 그저 '오늘 하루의 달콤한 환희'를 바라는 그대의 마음이야말로,\n가장 인간적이기에 가장 신성(神聖)한 시인의 태도라 할 수 있겠소.\n현재에 깃든 영원의 순간을 노래하노라."
+          },
+          {
+            id: "trk-02",
+            title: "가을 그리고 차 한잔 (시 낭독)",
+            subtitle: "한국어 시문학 낭송 브리핑",
+            duration: "02:04",
+            cover: "assets/images/bluerose_photo/01_jeongseojin_sunset.jpg",
+            src: "assets/music/autumn_tea_korean_poem.mp3",
+            poem: "꿈 (Dream) — 제2권 제2편\n\n우리는 기다린다.\n세상의 등불을, 세상의 밝음을\n인내하고 기도하며\n저 밝은 내일의 낙원을."
+          },
+          {
+            id: "trk-03",
+            title: "낙원의 여명 (Sunrise Over Paradise)",
+            subtitle: "블루로즈 문화원 힐링 사운드",
+            duration: "05:21",
+            cover: "assets/images/bluerose_photo/07_gimpo_hangang_sunset.jpg",
+            src: "assets/music/sunrise_over_paradise.mp3",
+            poem: "사색의 숲에서 길을 묻다\n\n아침고요 수목원에서 설악 주전골의 가을 단풍까지,\n인생길 위에서 마주하는 것은 결국 '지금 이 순간의 고요한 감사'이다."
+          }
+        ]
+      },
+      hubTabs: ["전체 편성", "경제·5대 산업", "마이클 스나이더 컬럼", "사설·시사", "사유원 문학", "만평세상"],
+      streamItems: [
+        {
+          id: "strm-01",
+          genre: "경제·5대 산업",
+          industryId: "ind-battery",
+          title: "자율 파운드리와 전고체 배터리의 결합 — 물리 제조의 대전환",
+          summary: "초고압 소결 공정과 계면 제어 난제를 무인 자율 센서 피드백으로 돌파하는 2차전지·반도체 융합 생산 체계를 분석합니다.",
+          byline: "[2026.12.08 | 산업경제부 @앤트]",
+          paragraphs: [
+            "전고체 배터리 상용화의 최대 관문이던 계면 제어 문제가 반도체 웨이퍼 공정 수준의 정밀 자율 피드백을 만나 빠르게 풀리고 있다.",
+            "LFP 가격 공세에 맞서 초격차 에너지 밀도와 열안정성을 확보하려는 국내 배터리 연합의 설비 투자 방향을 짚어본다."
+          ]
+        },
+        {
+          id: "strm-02",
+          genre: "경제·5대 산업",
+          industryId: "ind-robot",
+          title: "Project TALOS 자율 군집드론, 비GPS 옴니비전 항법 실증",
+          summary: "위성 신호가 차단된 환경에서도 양자 관성항법과 360도 옴니비전으로 자율 기동하는 피지컬 AI의 실전 배치를 점검합니다.",
+          byline: "[2026.12.08 | 과학·AGI부 공동 브리프]",
+          paragraphs: [
+            "K-SIRI 피지컬 AI·자동화개발실은 외부 GPS 교란 상황에서도 오차 없이 임무를 수행하는 군집드론 제어 엔진 실증에 착수했다.",
+            "하드웨어와 AI 코어를 100% 자체 내재화하여 극한지 산업 현장과 국가 기간망 방어에 투입할 예정이다."
+          ]
+        },
+        {
+          id: "strm-03",
+          genre: "사설·시사",
+          industryId: "ind-si",
+          title: "EVERMORE 럭셔리 경제국과 국부펀드(KSWF) 실물 헤리티지 전략",
+          summary: "화폐 가치 변동성이 확대되는 시대, 희소성과 영속적 가치를 지닌 프라이빗 헤리티지 자산을 제도화하는 경제부의 비전입니다.",
+          byline: "[2026.12.08 | 앤트비전 경제논설실]",
+          paragraphs: [
+            "단기 소비재를 넘어 영구 불변의 헤리티지 자산군을 선점하고 국부펀드와 연계하는 전략은 장기적 자본 주권의 토대가 된다."
+          ]
+        },
+        {
+          id: "strm-04",
+          genre: "사유원 문학",
+          industryId: "ind-si",
+          title: "사색의 숲에서 길을 묻다 — 행복에 관하여",
+          summary: "몽테뉴의 성찰과 동양의 고요한 지혜를 결합하여 오늘 하루의 진실한 행복을 길어 올린 사유원 제3권 대표 산문입니다.",
+          byline: "[2026.12.08 | 사유원 문학창작실 · 파이튼 에세이]",
+          paragraphs: [
+            "우리가 붙잡을 수 있는 생의 유일한 조각은 늘 지금 손바닥 위에 놓인 하루뿐이다. 많이 쌓아 둔 삶이 아니라 불필요한 허식을 씻어낸 삶이 고요히 빛난다."
+          ]
+        }
+      ]
+    };
+
+    function renderDarkCartoonSvg() {
+      return `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="100%" height="100%" role="img" aria-label="종이 칩 위의 바벨탑과 실물의 저울 만평 일러스트">
+          <rect width="1280" height="720" fill="#0A101F"/>
+          <rect x="24" y="24" width="1232" height="672" fill="none" stroke="#2A3C5E" stroke-width="2.5"/>
+          <rect x="34" y="34" width="1212" height="652" fill="none" stroke="#9D7A22" stroke-width="1"/>
+          <line x1="80" y1="600" x2="1200" y2="600" stroke="#475569" stroke-width="3.5"/>
+          <polygon points="600,600 680,600 656,220 624,220" fill="#1E293B" stroke="#475569" stroke-width="2"/>
+          <polygon points="628,220 652,220 640,175" fill="#D4AF37"/>
+          <circle cx="640" cy="222" r="16" fill="#0A101F" stroke="#D4AF37" stroke-width="4.5"/>
+          <g transform="rotate(-11 640 222)">
+            <line x1="250" y1="222" x2="1030" y2="222" stroke="#E2E8F0" stroke-width="8" stroke-linecap="square"/>
+            <circle cx="250" cy="222" r="9" fill="#D4AF37"/>
+            <circle cx="1030" cy="222" r="9" fill="#D4AF37"/>
+          </g>
+          <line x1="268" y1="297" x2="178" y2="470" stroke="#94A3B8" stroke-width="2.5"/>
+          <line x1="268" y1="297" x2="358" y2="470" stroke="#94A3B8" stroke-width="2.5"/>
+          <path d="M 155 470 Q 268 518 381 470 Z" fill="#1E293B" stroke="#D4AF37" stroke-width="2"/>
+          <ellipse cx="268" cy="442" rx="82" ry="26" fill="#111B30" stroke="#D4AF37" stroke-width="2.5"/>
+          <line x1="205" y1="435" x2="331" y2="435" stroke="#E8CA6E" stroke-width="1.2"/>
+          <line x1="200" y1="445" x2="336" y2="445" stroke="#E8CA6E" stroke-width="1.2"/>
+          <polygon points="215,420 265,420 255,392 225,392" fill="#D4AF37"/>
+          <circle cx="305" cy="402" r="24" fill="none" stroke="#CBD5E1" stroke-width="5.5" stroke-dasharray="10 6"/>
+          <circle cx="305" cy="402" r="9" fill="#D4AF37"/>
+          <text x="268" y="550" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="22" font-weight="700" fill="#F1F5F9">실물 자산 · 웨이퍼 · 피지컬 AI</text>
+          <line x1="1012" y1="147" x2="922" y2="330" stroke="#64748B" stroke-width="2.5"/>
+          <line x1="1012" y1="147" x2="1102" y2="330" stroke="#64748B" stroke-width="2.5"/>
+          <path d="M 902 330 Q 1012 374 1122 330 Z" fill="#1E293B" stroke="#64748B" stroke-width="2"/>
+          <g transform="rotate(6 1012 320)">
+            <rect x="945" y="280" width="134" height="36" fill="#111B30" stroke="#94A3B8" stroke-width="2"/>
+            <rect x="955" y="240" width="114" height="36" fill="#0D1526" stroke="#64748B" stroke-width="2"/>
+            <rect x="965" y="200" width="94" height="36" fill="#111B30" stroke="#475569" stroke-width="2"/>
+            <text x="1012" y="305" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="15" font-weight="600" fill="#CBD5E1">PAPER DEBT</text>
+            <text x="1012" y="264" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="600" fill="#94A3B8">LIQUIDITY</text>
+            <text x="1012" y="224" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="600" fill="#D4AF37">HYPE</text>
+          </g>
+          <text x="1012" y="408" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="22" font-weight="700" fill="#8A99B0">종이 유동성 · 공허한 수사</text>
+          <text x="72" y="88" font-family="Noto Serif KR, serif" font-size="28" font-weight="700" fill="#F1F5F9">만평세상 — 저울의 판결</text>
+          <text x="1208" y="86" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="18" fill="#D4AF37">ANTVISION BROADCAST SATIRE</text>
+        </svg>
+      `;
+    }
+
+    (function initBroadcastHub() {
+      const state = {
+        activeChapterId: ANTVISION_FEED.broadcast.chapters[0].id,
+        activeIndustryId: ANTVISION_FEED.industries[0].id,
+        activeTab: "전체 편성",
+        activeTrackId: ANTVISION_FEED.sayuwonAudio.tracks[0].id,
+        selectedTier: "데일리 브리프 (무료)"
+      };
+
+      const el = {
+        stageVideo: document.getElementById("stage-video"),
+        stageChCode: document.getElementById("stage-ch-code"),
+        stageTitle: document.getElementById("stage-title"),
+        stageSummary: document.getElementById("stage-summary"),
+        stageCredits: document.getElementById("stage-credits"),
+        stageDuration: document.getElementById("stage-duration"),
+        chapterQueue: document.getElementById("chapter-queue"),
+        chapterTranscript: document.getElementById("chapter-transcript-text"),
+        industriesBar: document.getElementById("industries-bar"),
+        indDetailName: document.getElementById("ind-detail-name"),
+        indDetailSummary: document.getElementById("ind-detail-summary"),
+        indDetailKpi: document.getElementById("ind-detail-kpi"),
+        ticker: document.getElementById("broadcast-ticker"),
+        hubTabs: document.getElementById("hub-tabs"),
+        hubStatus: document.getElementById("hub-filter-status"),
+        featImg: document.getElementById("feat-img"),
+        featTag: document.getElementById("feat-tag"),
+        featTitle: document.getElementById("feat-title"),
+        featSummary: document.getElementById("feat-summary"),
+        featByline: document.getElementById("feat-byline"),
+        intelList: document.getElementById("intel-stream-list"),
+        snyderTitle: document.getElementById("bc-snyder-title"),
+        snyderExcerpt: document.getElementById("bc-snyder-excerpt"),
+        snyderByline: document.getElementById("bc-snyder-byline"),
+        cartoonSvg: document.getElementById("bc-cartoon-svg"),
+        cartoonTitle: document.getElementById("bc-cartoon-title"),
+        cartoonBody: document.getElementById("bc-cartoon-body"),
+        cartoonByline: document.getElementById("bc-cartoon-byline"),
+        cartoonCount: document.getElementById("bc-cartoon-count"),
+        deckCover: document.getElementById("deck-cover-img"),
+        deckTitle: document.getElementById("deck-track-title"),
+        deckSub: document.getElementById("deck-track-sub"),
+        deckAudio: document.getElementById("deck-audio-el"),
+        deckList: document.getElementById("deck-track-list"),
+        poemDrawer: document.getElementById("poem-drawer"),
+        modal: document.getElementById("bc-modal"),
+        modalTag: document.getElementById("bc-modal-tag"),
+        modalTitle: document.getElementById("bc-modal-title"),
+        modalProse: document.getElementById("bc-modal-prose"),
+        modalByline: document.getElementById("bc-modal-byline")
+      };
+
+      function openModal(item) {
+        el.modalTag.textContent = item.genre || item.tag || "ANTVISION BRIEF";
+        el.modalTitle.textContent = item.title;
+        el.modalProse.innerHTML = "";
+        (item.paragraphs || [item.summary || item.body]).forEach(function (pText) {
+          const p = document.createElement("p");
+          p.textContent = pText;
+          el.modalProse.appendChild(p);
+        });
+        el.modalByline.textContent = item.byline || "";
+        el.modal.classList.add("is-open");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeModal() {
+        el.modal.classList.remove("is-open");
+        document.body.style.overflow = "";
+      }
+
+      function renderStage() {
+        const chapters = ANTVISION_FEED.broadcast.chapters;
+        const active = chapters.find(function (c) { return c.id === state.activeChapterId; }) || chapters[0];
+
+        el.stageChCode.textContent = active.code + " · " + active.category;
+        el.stageTitle.textContent = active.title;
+        el.stageSummary.textContent = active.summary;
+        el.stageCredits.textContent = active.credits;
+        el.stageDuration.textContent = "RUNTIME " + active.duration;
+        el.chapterTranscript.textContent = active.transcript;
+
+        el.stageVideo.poster = active.posterSrc;
+        if (el.stageVideo.getAttribute("src") !== active.videoSrc) {
+          el.stageVideo.src = active.videoSrc;
+        }
+
+        el.chapterQueue.innerHTML = "";
+        chapters.forEach(function (ch) {
+          const li = document.createElement("li");
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "chapter-item-btn" + (ch.id === state.activeChapterId ? " is-active" : "");
+
+          const num = document.createElement("span");
+          num.className = "ch-num";
+          num.textContent = ch.code;
+
+          const body = document.createElement("span");
+          const cat = document.createElement("span");
+          cat.className = "ch-cat";
+          cat.textContent = ch.category;
+          const ttl = document.createElement("span");
+          ttl.className = "ch-title";
+          ttl.textContent = ch.title;
+          body.append(cat, ttl);
+
+          const dur = document.createElement("span");
+          dur.className = "ch-dur";
+          dur.textContent = ch.duration;
+
+          btn.append(num, body, dur);
+          btn.addEventListener("click", function () {
+            state.activeChapterId = ch.id;
+            renderStage();
+          });
+          li.appendChild(btn);
+          el.chapterQueue.appendChild(li);
+        });
+      }
+
+      function renderIndustries() {
+        el.industriesBar.innerHTML = "";
+        ANTVISION_FEED.industries.forEach(function (ind) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "industry-cell" + (ind.id === state.activeIndustryId ? " is-active" : "");
+          btn.setAttribute("role", "tab");
+          btn.setAttribute("aria-selected", ind.id === state.activeIndustryId ? "true" : "false");
+
+          const c = document.createElement("span");
+          c.className = "ind-code";
+          c.textContent = ind.code;
+          const n = document.createElement("span");
+          n.className = "ind-name";
+          n.textContent = ind.name;
+          const m = document.createElement("span");
+          m.className = "ind-metric";
+          m.textContent = ind.metric;
+
+          btn.append(c, n, m);
+          btn.addEventListener("click", function () {
+            state.activeIndustryId = ind.id;
+            renderIndustries();
+          });
+          el.industriesBar.appendChild(btn);
+        });
+
+        const current = ANTVISION_FEED.industries.find(function (i) { return i.id === state.activeIndustryId; });
+        if (current) {
+          el.indDetailName.textContent = "[" + current.name + " 전략 데스크]";
+          el.indDetailSummary.textContent = current.summary;
+          el.indDetailKpi.textContent = current.kpi;
+        }
+      }
+
+      function renderTicker() {
+        el.ticker.innerHTML = "";
+        ANTVISION_FEED.marketTicker.forEach(function (item) {
+          const span = document.createElement("span");
+          span.className = "t-item";
+          const n = document.createElement("span");
+          n.className = "t-name";
+          n.textContent = item.name;
+          const v = document.createElement("span");
+          v.className = "t-val";
+          v.textContent = item.price;
+          const c = document.createElement("span");
+          c.className = "t-chg " + item.status;
+          c.textContent = item.change;
+          span.append(n, v, c);
+          el.ticker.appendChild(span);
+        });
+      }
+
+      function renderHubStream() {
+        el.hubTabs.innerHTML = "";
+        ANTVISION_FEED.hubTabs.forEach(function (tab) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "hub-tab" + (tab === state.activeTab ? " is-active" : "");
+          btn.textContent = tab;
+          btn.addEventListener("click", function () {
+            state.activeTab = tab;
+            renderHubStream();
+          });
+          el.hubTabs.appendChild(btn);
+        });
+
+        const feat = ANTVISION_FEED.featuredDispatch;
+        el.featImg.src = feat.image;
+        el.featTag.textContent = feat.tag;
+        el.featTitle.textContent = feat.title;
+        el.featSummary.textContent = feat.summary;
+        el.featByline.textContent = feat.byline;
+
+        const pool = ANTVISION_FEED.streamItems.concat([
+          {
+            id: "strm-snyder",
+            genre: "마이클 스나이더 컬럼",
+            title: ANTVISION_FEED.michaelSnyder.title,
+            summary: ANTVISION_FEED.michaelSnyder.excerpt,
+            byline: ANTVISION_FEED.michaelSnyder.byline,
+            paragraphs: ANTVISION_FEED.michaelSnyder.paragraphs
+          },
+          {
+            id: "strm-cartoon",
+            genre: "만평세상",
+            title: ANTVISION_FEED.cartoon.title,
+            summary: ANTVISION_FEED.cartoon.body,
+            byline: ANTVISION_FEED.cartoon.byline,
+            paragraphs: [ANTVISION_FEED.cartoon.body]
+          }
+        ]);
+
+        const visible = state.activeTab === "전체 편성"
+          ? ANTVISION_FEED.streamItems
+          : pool.filter(function (i) { return i.genre === state.activeTab; });
+
+        el.hubStatus.textContent = "FILTER: " + state.activeTab + " (" + visible.length + ")";
+        el.intelList.innerHTML = "";
+
+        visible.forEach(function (item) {
+          const row = document.createElement("article");
+          row.className = "intel-feed-row";
+
+          const tag = document.createElement("span");
+          tag.className = "item-tag";
+          tag.textContent = item.genre;
+
+          const h4 = document.createElement("h4");
+          h4.className = "intel-row-title";
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.textContent = item.title;
+          btn.addEventListener("click", function () { openModal(item); });
+          h4.appendChild(btn);
+
+          const p = document.createElement("p");
+          p.className = "intel-row-desc";
+          p.textContent = item.summary;
+
+          row.append(tag, h4, p);
+          el.intelList.appendChild(row);
+        });
+
+        el.snyderTitle.textContent = ANTVISION_FEED.michaelSnyder.title;
+        el.snyderExcerpt.textContent = ANTVISION_FEED.michaelSnyder.excerpt;
+        el.snyderByline.textContent = ANTVISION_FEED.michaelSnyder.byline;
+
+        el.cartoonSvg.innerHTML = renderDarkCartoonSvg();
+        el.cartoonTitle.textContent = ANTVISION_FEED.cartoon.title;
+        el.cartoonBody.textContent = ANTVISION_FEED.cartoon.body;
+        el.cartoonByline.textContent = ANTVISION_FEED.cartoon.byline;
+        el.cartoonCount.textContent = ANTVISION_FEED.cartoon.body.length + "자";
+      }
+
+      function renderAudioDeck() {
+        const tracks = ANTVISION_FEED.sayuwonAudio.tracks;
+        const active = tracks.find(function (t) { return t.id === state.activeTrackId; }) || tracks[0];
+
+        el.deckCover.src = active.cover;
+        el.deckTitle.textContent = active.title;
+        el.deckSub.textContent = active.subtitle + " · " + active.duration;
+        el.poemDrawer.textContent = active.poem;
+
+        if (el.deckAudio.getAttribute("src") !== active.src) {
+          el.deckAudio.src = active.src;
+        }
+
+        el.deckList.innerHTML = "";
+        tracks.forEach(function (trk, idx) {
+          const li = document.createElement("li");
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "track-btn" + (trk.id === state.activeTrackId ? " is-active" : "");
+
+          const left = document.createElement("span");
+          left.textContent = "0" + (idx + 1) + " · " + trk.title;
+          const dur = document.createElement("span");
+          dur.className = "mono";
+          dur.style.fontSize = "11px";
+          dur.textContent = trk.duration;
+
+          btn.append(left, dur);
+          btn.addEventListener("click", function () {
+            state.activeTrackId = trk.id;
+            renderAudioDeck();
+          });
+          li.appendChild(btn);
+          el.deckList.appendChild(li);
+        });
+      }
+
+      // Bindings
+      document.getElementById("feat-read-btn").addEventListener("click", function () {
+        openModal(ANTVISION_FEED.featuredDispatch);
+      });
+      document.getElementById("bc-snyder-btn").addEventListener("click", function () {
+        openModal(ANTVISION_FEED.michaelSnyder);
+      });
+      document.getElementById("bc-modal-close").addEventListener("click", closeModal);
+      el.modal.addEventListener("click", function (ev) {
+        if (ev.target === el.modal) closeModal();
+      });
+      document.addEventListener("keydown", function (ev) {
+        if (ev.key === "Escape") closeModal();
+      });
+
+      document.getElementById("toggle-poem-btn").addEventListener("click", function (ev) {
+        const open = el.poemDrawer.classList.toggle("is-open");
+        ev.target.textContent = open ? "시문학 낭독 원문 닫기 ↑" : "시문학 낭독 원문 보기 ↓";
+      });
+
+      document.querySelectorAll(".readiness-tab-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll(".readiness-tab-btn").forEach(function (b) { b.classList.remove("is-active"); });
+          document.querySelectorAll(".readiness-pane").forEach(function (p) { p.classList.remove("is-active"); });
+          btn.classList.add("is-active");
+          document.getElementById(btn.dataset.pane).classList.add("is-active");
+        });
+      });
+
+      document.querySelectorAll(".tier-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll(".tier-btn").forEach(function (b) { b.classList.remove("is-active"); });
+          btn.classList.add("is-active");
+          state.selectedTier = btn.dataset.tier;
+        });
+      });
+
+      document.getElementById("bc-member-form").addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        const input = document.getElementById("bc-member-email");
+        const msg = document.getElementById("bc-member-msg");
+        const val = input.value.trim();
+        if (!val) return;
+        msg.textContent = "[" + state.selectedTier + "] " + val + " 사전 등록 완료 (antvision.kr 연동 대기).";
+        input.value = "";
+      });
+
+      document.getElementById("toggle-api-json-btn").addEventListener("click", function () {
+        const box = document.getElementById("api-json-output");
+        const open = box.classList.toggle("is-open");
+        if (open && !box.textContent) {
+          box.textContent = JSON.stringify({
+            schemaVersion: ANTVISION_FEED.schemaVersion,
+            platform: ANTVISION_FEED.platform,
+            chaptersCount: ANTVISION_FEED.broadcast.chapters.length,
+            industriesCount: ANTVISION_FEED.industries.length,
+            audioTracksCount: ANTVISION_FEED.sayuwonAudio.tracks.length,
+            streamItemsCount: ANTVISION_FEED.streamItems.length
+          }, null, 2);
+        }
+      });
+
+      renderStage();
+      renderIndustries();
+      renderTicker();
+      renderHubStream();
+      renderAudioDeck();
+    })();
+  </script>
+</body>
+</html>
