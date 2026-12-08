@@ -334,6 +334,27 @@ def normalize_title(title: str) -> str:
     return re.sub(r"\W+", "", cleaned).lower()
 
 
+EXCLUSIVE_TITLE_PATTERN = re.compile(
+    r"(\[\s*(단독|특종|exclusive)\s*\]|\(\s*(단독|특종|exclusive)\s*\)|【\s*(단독|특종)\s*】|^(단독|특종)\s*[:·|\-\]])",
+    re.IGNORECASE,
+)
+
+
+def is_exclusive_copyright_risk(raw_title: str, headline: str, source_type: str) -> bool:
+    """
+    국내외 언론사 '[단독]' / '단독:' 특종 기사는 저작권 및 부정경쟁방지법 분쟁 소지가 있으므로
+    취재원석 수집 단계에서 원천 배제 (정부·공인기관 공식 발표는 제외)
+    """
+    if source_type in ("정부·국정발표", "공인기관"):
+        return False
+    combined = f"{raw_title} {headline}".strip()
+    if EXCLUSIVE_TITLE_PATTERN.search(combined):
+        return True
+    if "[단독]" in combined or "(단독)" in combined or "단독]" in combined:
+        return True
+    return False
+
+
 def load_past_archive_signatures(days: int = 5, current_date_key: str = "") -> List[Tuple[str, Set[str]]]:
     """
     최근 N일간의 아카이브 및 오늘편집/취재원석 리포트에서 이미 수록된 기사 제목 로드
@@ -494,6 +515,10 @@ def fetch_fresh_live_rss_items(
                 else:
                     headline, media_name = split_title_and_source(raw_title)
                 if not headline or len(headline) < 8:
+                    continue
+
+                # 1-1. 저작권 분쟁 위험이 높은 언론사 '[단독]'·특종 보도 원천 차단
+                if is_exclusive_copyright_risk(raw_title, headline, source_type):
                     continue
 
                 # 2. 중복 검증 (과거 5일 아카이브 및 당일 기사 간 중복 차단)
