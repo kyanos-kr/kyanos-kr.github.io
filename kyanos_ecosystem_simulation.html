@@ -1,0 +1,3013 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>키아노스–에리트로스–앤트비전 통합 동기화 시뮬레이션 | KYANOS ECOSYSTEM</title>
+  <meta name="description" content="키아노스 본체, 에리트로스 2050, 앤트비전 저널(모델 1), 앤트비전 TV(모델 2) 4대 축의 영토 불침범 원칙과 단일 원천(Single Source of Truth) 실시간 동기화 및 도메인 이관 청사진을 검증하는 공식 시뮬레이션 관제실." />
+  <link rel="icon" type="image/svg+xml" href="assets/brands/antvision_logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* Sovereign Dark Editorial Control Room Tokens */
+      --bg-canvas: #080E1C;
+      --bg-surface: #0D1526;
+      --bg-elevated: #111B30;
+      --bg-inset: #050914;
+      --bg-row-hover: #142038;
+
+      --line-subtle: #1D2B44;
+      --line-strong: #2A3C5E;
+      --line-gold: rgba(212, 175, 55, 0.36);
+
+      --text-primary: #F1F5F9;
+      --text-secondary: #CBD5E1;
+      --text-muted: #8A99B0;
+
+      --gold-royal: #D4AF37;
+      --gold-champagne: #E8CA6E;
+      --gold-muted: #9D7A22;
+
+      /* Semantic Market & Telemetry Colors */
+      --delta-up: #F87171;
+      --delta-down: #93C5FD;
+      --delta-flat: #8A99B0;
+
+      --font-display: 'Cinzel', Georgia, serif;
+      --font-serif: 'Noto Serif KR', 'Batang', Georgia, serif;
+      --font-sans: 'Noto Sans KR', 'Malgun Gothic', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'IBM Plex Mono', Consolas, monospace;
+
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-5: 24px;
+      --space-6: 32px;
+      --space-7: 48px;
+      --space-8: 64px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    body {
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      line-height: 1.65;
+      overflow-x: clip;
+    }
+
+    h1, h2, h3, h4, p, td, th, li, button, a {
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+
+    img, svg, iframe {
+      display: block;
+      max-width: 100%;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1380px;
+      margin: 0 auto;
+      padding-left: var(--space-6);
+      padding-right: var(--space-6);
+    }
+
+    /* ------------------------------------------------------------
+     * 1. Sticky Command Header
+     * ------------------------------------------------------------ */
+    .cmd-header {
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      background-color: #080E1C;
+      border-bottom: 1px solid var(--line-subtle);
+    }
+
+    .cmd-header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+      padding-top: 12px;
+      padding-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-alliance {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: inherit;
+      min-width: 0;
+    }
+
+    .emblem-pair {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 10px;
+      background-color: var(--bg-inset);
+      border: 1px solid var(--line-subtle);
+      flex-shrink: 0;
+    }
+
+    .emblem-sep {
+      width: 1px;
+      height: 20px;
+      background-color: var(--line-strong);
+    }
+
+    .brand-title-stack {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-kicker {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: var(--gold-champagne);
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .cmd-nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+
+    .cmd-nav a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 4px 0;
+      border-bottom: 1px solid transparent;
+      transition: color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .cmd-nav a:hover {
+      color: var(--gold-champagne);
+      border-bottom-color: var(--gold-royal);
+    }
+
+    .cmd-status-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--gold-champagne);
+      border: 1px solid var(--line-gold);
+      background-color: var(--bg-surface);
+      padding: 5px 10px;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    /* ------------------------------------------------------------
+     * 2. Architectural Hero & 4-Axis Territory Overview
+     * ------------------------------------------------------------ */
+    .hero-dossier {
+      padding-top: var(--space-7);
+      padding-bottom: var(--space-6);
+      border-bottom: 1px solid var(--line-subtle);
+      background-color: var(--bg-canvas);
+    }
+
+    .hero-top-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(260px, 0.85fr);
+      gap: var(--space-6);
+      align-items: end;
+      padding-bottom: var(--space-6);
+      border-bottom: 1px solid var(--line-subtle);
+    }
+
+    .eyebrow-rule {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      color: var(--gold-royal);
+      margin-bottom: var(--space-3);
+    }
+
+    .eyebrow-square {
+      width: 6px;
+      height: 6px;
+      background-color: var(--gold-royal);
+      flex-shrink: 0;
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(26px, 3vw, 38px);
+      font-weight: 700;
+      line-height: 1.28;
+      color: var(--text-primary);
+      letter-spacing: -0.015em;
+    }
+
+    .hero-desc {
+      margin-top: var(--space-4);
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      line-height: 1.75;
+      max-width: 72ch;
+    }
+
+    .hero-meta-box {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--line-subtle);
+      border-top: 2px solid var(--gold-royal);
+      padding: var(--space-4);
+    }
+
+    .meta-kv-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding: 7px 0;
+      border-bottom: 1px solid var(--line-subtle);
+      font-size: 12px;
+    }
+
+    .meta-kv-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .meta-kv-key {
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+
+    .meta-kv-val {
+      color: var(--text-primary);
+      font-weight: 600;
+      text-align: right;
+    }
+
+    /* 4-Axis Boundary Strip (Architectural Ruled Grid) */
+    .axis-matrix {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-left: 1px solid var(--line-subtle);
+      border-right: 1px solid var(--line-subtle);
+      border-bottom: 1px solid var(--line-subtle);
+      background-color: var(--bg-surface);
+    }
+
+    .axis-cell {
+      padding: var(--space-4);
+      border-right: 1px solid var(--line-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .axis-cell:last-child {
+      border-right: none;
+    }
+
+    .axis-cell-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .axis-code {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--gold-champagne);
+      letter-spacing: 0.08em;
+    }
+
+    .axis-swatch {
+      width: 14px;
+      height: 14px;
+      border: 1px solid var(--line-strong);
+      flex-shrink: 0;
+    }
+
+    .axis-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .axis-file {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      overflow-wrap: anywhere;
+    }
+
+    .axis-territory {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      padding-top: 6px;
+      border-top: 1px solid var(--line-subtle);
+    }
+
+    /* ------------------------------------------------------------
+     * Shared Simulation Section Framing
+     * ------------------------------------------------------------ */
+    .sim-section {
+      padding-top: var(--space-7);
+      padding-bottom: var(--space-7);
+      border-bottom: 1px solid var(--line-subtle);
+      scroll-margin-top: 74px;
+    }
+
+    .section-header-bar {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-5);
+      margin-bottom: var(--space-5);
+      flex-wrap: wrap;
+    }
+
+    .section-index {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--gold-royal);
+      letter-spacing: 0.14em;
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(20px, 2.2vw, 26px);
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.3;
+    }
+
+    .section-lead {
+      margin-top: 6px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      max-width: 68ch;
+    }
+
+    /* ------------------------------------------------------------
+     * 3. Section 1 — 4대 축 영토 경계 및 실시간 프리뷰 스위처
+     * ------------------------------------------------------------ */
+    .preview-controls-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      background-color: var(--bg-surface);
+      border: 1px solid var(--line-subtle);
+      padding: 10px 14px;
+      flex-wrap: wrap;
+    }
+
+    .axis-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+
+    .axis-tab-btn {
+      background-color: var(--bg-inset);
+      border: 1px solid var(--line-subtle);
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 8px 14px;
+      transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+      text-align: left;
+    }
+
+    .axis-tab-btn:hover {
+      border-color: var(--line-strong);
+      color: var(--text-primary);
+    }
+
+    .axis-tab-btn.is-active {
+      background-color: var(--bg-elevated);
+      border-color: var(--gold-royal);
+      color: var(--gold-champagne);
+      font-weight: 600;
+    }
+
+    .viewport-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .segmented-group {
+      display: inline-flex;
+      border: 1px solid var(--line-strong);
+      background-color: var(--bg-inset);
+    }
+
+    .seg-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      padding: 7px 11px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .seg-btn.is-active {
+      background-color: var(--gold-royal);
+      color: #050914;
+      font-weight: 600;
+    }
+
+    .btn-ghost-ctrl {
+      background-color: var(--bg-inset);
+      border: 1px solid var(--line-strong);
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 7px 11px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-ghost-ctrl:hover {
+      border-color: var(--gold-royal);
+      color: var(--gold-champagne);
+    }
+
+    .btn-ghost-ctrl.is-on {
+      border-color: var(--gold-royal);
+      color: var(--gold-champagne);
+      background-color: rgba(212, 175, 55, 0.08);
+    }
+
+    /* Sub-entry toggle for Kianos main.html / index.html */
+    .subaxis-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background-color: var(--bg-inset);
+      border-left: 1px solid var(--line-subtle);
+      border-right: 1px solid var(--line-subtle);
+      border-bottom: 1px solid var(--line-subtle);
+      padding: 8px 14px;
+      font-size: 12px;
+      flex-wrap: wrap;
+    }
+
+    .subaxis-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .subaxis-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--gold-champagne);
+    }
+
+    .subfile-chip {
+      background: transparent;
+      border: 1px solid var(--line-subtle);
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 3px 9px;
+    }
+
+    .subfile-chip.is-active {
+      border-color: var(--gold-royal);
+      color: var(--text-primary);
+      background-color: var(--bg-elevated);
+    }
+
+    /* Preview Stage & Responsive Scaler */
+    .preview-stage-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 320px;
+      border-left: 1px solid var(--line-subtle);
+      border-right: 1px solid var(--line-subtle);
+      border-bottom: 1px solid var(--line-subtle);
+      background-color: var(--bg-inset);
+    }
+
+    .preview-monitor-col {
+      padding: var(--space-4);
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background-color: #050913;
+    }
+
+    .preview-stage-outer {
+      width: 100%;
+      position: relative;
+      overflow: clip;
+      contain: layout paint;
+      border: 1px solid var(--line-strong);
+      background-color: #000000;
+      margin: 0 auto;
+    }
+
+    .preview-stage-outer.is-mobile-mode {
+      width: 390px;
+      max-width: 100%;
+      border-color: var(--gold-muted);
+    }
+
+    .preview-scaler {
+      position: absolute;
+      top: 0;
+      left: 0;
+      transform-origin: top left;
+      display: flex;
+      flex-direction: column;
+      background-color: #080E1C;
+    }
+
+    /* Simulated Common Family Bridge Bar inside the Target Viewport */
+    .sim-bridge-bar {
+      width: 100%;
+      min-height: 38px;
+      background-color: #060A14;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.42);
+      color: #F1F5F9;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px;
+      gap: 14px;
+      flex-shrink: 0;
+      font-family: var(--font-sans);
+    }
+
+    .sim-bridge-bar.is-hidden {
+      display: none;
+    }
+
+    .bridge-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .bridge-brand-label {
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--gold-champagne);
+    }
+
+    .bridge-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .bridge-link-btn {
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      color: #94A3B8;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 8px 10px;
+      white-space: nowrap;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .bridge-link-btn:hover {
+      color: #F1F5F9;
+    }
+
+    .bridge-link-btn.is-current {
+      color: var(--gold-champagne);
+      border-bottom-color: var(--gold-royal);
+      font-weight: 700;
+    }
+
+    .bridge-route-pill {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: #CBD5E1;
+      border: 1px solid #1E293B;
+      background-color: #0D1526;
+      padding: 3px 8px;
+      white-space: nowrap;
+    }
+
+    /* Compact mobile bridge bar styling when simulated viewport is 390px */
+    .preview-stage-outer.is-mobile-mode .sim-bridge-bar {
+      padding: 4px 8px;
+      gap: 6px;
+      min-height: 36px;
+    }
+
+    .preview-stage-outer.is-mobile-mode .bridge-brand-label,
+    .preview-stage-outer.is-mobile-mode .bridge-route-pill {
+      display: none;
+    }
+
+    .preview-stage-outer.is-mobile-mode .bridge-links {
+      gap: 2px;
+      flex: 1;
+      justify-content: space-between;
+    }
+
+    .preview-stage-outer.is-mobile-mode .bridge-link-btn {
+      font-size: 10.5px;
+      padding: 6px 4px;
+    }
+
+    .preview-iframe {
+      width: 100%;
+      flex: 1;
+      border: none;
+      background-color: #080E1C;
+    }
+
+    .preview-caption-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+    }
+
+    /* Right Inspector Panel in Section 1 */
+    .territory-inspector {
+      border-left: 1px solid var(--line-subtle);
+      background-color: var(--bg-surface);
+      padding: var(--space-4);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+      min-width: 0;
+    }
+
+    .inspector-head {
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line-subtle);
+    }
+
+    .inspector-tag {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--gold-champagne);
+      letter-spacing: 0.1em;
+      margin-bottom: 4px;
+    }
+
+    .inspector-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .inspector-block-label {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    .inspector-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .inspector-list li {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      padding-left: 10px;
+      border-left: 2px solid var(--line-strong);
+      line-height: 1.5;
+    }
+
+    .inspector-list.is-exclusive li {
+      border-left-color: var(--gold-royal);
+    }
+
+    .inspector-list.is-excluded li {
+      border-left-color: #64748B;
+      color: var(--text-muted);
+    }
+
+    .inspector-audit-note {
+      margin-top: auto;
+      background-color: var(--bg-inset);
+      border: 1px solid var(--line-gold);
+      padding: 12px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .inspector-audit-note strong {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--gold-champagne);
+      margin-bottom: 4px;
+    }
+
+    /* ------------------------------------------------------------
+     * 4. Section 2 — 단일 원천 데이터(Single Source of Truth) 동기화
+     * ------------------------------------------------------------ */
+    .dispatch-console {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--line-subtle);
+      padding: var(--space-4);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+      flex-wrap: wrap;
+    }
+
+    .dispatch-prompt-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .dispatch-prompt-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .dispatch-prompt-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .dispatch-buttons {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-sim-trigger {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--gold-muted);
+      color: var(--gold-champagne);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 9px 15px;
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+
+    .btn-sim-trigger:hover {
+      background-color: var(--gold-royal);
+      border-color: var(--gold-royal);
+      color: #050914;
+    }
+
+    .btn-sim-trigger.is-secondary {
+      border-color: var(--line-strong);
+      color: var(--text-secondary);
+      background-color: var(--bg-inset);
+    }
+
+    .btn-sim-trigger.is-secondary:hover {
+      border-color: var(--text-secondary);
+      color: var(--text-primary);
+      background-color: var(--bg-elevated);
+    }
+
+    /* Central Single Source Hub */
+    .ssot-connector-spine {
+      display: flex;
+      justify-content: center;
+      height: 22px;
+    }
+
+    .ssot-connector-line {
+      width: 1px;
+      height: 100%;
+      background-color: var(--line-gold);
+    }
+
+    .ssot-hub-panel {
+      background-color: var(--bg-inset);
+      border: 1px solid var(--line-gold);
+      padding: var(--space-4);
+      transition: border-color 0.25s ease;
+    }
+
+    .ssot-hub-panel.is-syncing {
+      border-color: var(--gold-champagne);
+    }
+
+    .hub-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line-subtle);
+      flex-wrap: wrap;
+    }
+
+    .hub-id {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--gold-champagne);
+      font-weight: 600;
+    }
+
+    .hub-telemetry {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+    }
+
+    .hub-rev-badge {
+      color: var(--text-primary);
+      border: 1px solid var(--line-strong);
+      background-color: var(--bg-surface);
+      padding: 2px 8px;
+    }
+
+    .hub-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-4);
+      padding-top: var(--space-4);
+    }
+
+    .hub-slot {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--line-subtle);
+      padding: 12px;
+      min-width: 0;
+    }
+
+    .hub-slot-key {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--gold-royal);
+      margin-bottom: 5px;
+      overflow-wrap: anywhere;
+    }
+
+    .hub-slot-val {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.45;
+    }
+
+    .hub-slot-sub {
+      margin-top: 4px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .hub-json-toggle-row {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .hub-json-pre {
+      display: none;
+      margin-top: 10px;
+      background-color: #03060D;
+      border: 1px solid var(--line-subtle);
+      padding: 12px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #CBD5E1;
+      line-height: 1.55;
+      max-height: 240px;
+      overflow: auto;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .hub-json-pre.is-open {
+      display: block;
+    }
+
+    /* 4-Axis Synchronized Output Grid (Asymmetric 2x2 Monitor Matrix) */
+    .sync-monitors-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-4);
+    }
+
+    .sync-card {
+      border: 1px solid var(--line-subtle);
+      background-color: var(--bg-surface);
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      transition: border-color 0.25s ease;
+    }
+
+    .sync-card.is-flashing {
+      border-color: var(--gold-royal);
+    }
+
+    .sync-card-chrome {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 14px;
+      background-color: var(--bg-inset);
+      border-bottom: 1px solid var(--line-subtle);
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+
+    .sync-card-axis {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .sync-card-status {
+      color: var(--gold-champagne);
+    }
+
+    /* Authentic Axis-Native Card Interiors */
+    /* Card 1: Kianos Portal Native */
+    .native-kyanos {
+      background-color: #131C35;
+      color: #F8FAFC;
+      padding: var(--space-4);
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .native-kyanos-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.26);
+      padding-bottom: 8px;
+      font-size: 11.5px;
+      color: #FDE68A;
+    }
+
+    .native-kyanos-headline {
+      font-size: 15px;
+      font-weight: 700;
+      color: #FFFBEB;
+      line-height: 1.45;
+    }
+
+    .native-kyanos-meta {
+      font-size: 12.5px;
+      color: #CBD5E1;
+      line-height: 1.55;
+    }
+
+    .native-market-row {
+      margin-top: auto;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      border-top: 1px solid rgba(148, 163, 184, 0.2);
+      padding-top: 10px;
+    }
+
+    .mini-metric {
+      background-color: rgba(8, 14, 28, 0.55);
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      padding: 6px 8px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+    }
+
+    .mini-metric-name {
+      color: #94A3B8;
+      display: block;
+    }
+
+    .mini-metric-val {
+      color: #F8FAFC;
+      font-weight: 600;
+    }
+
+    /* Card 2: Erythros 2050 Horizon HUD Native */
+    .native-erythros {
+      background-color: #E3F2FD;
+      color: #0F172A;
+      padding: var(--space-4);
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      border-top: 2px solid #0284C7;
+    }
+
+    .erythros-hud-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background-color: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(15, 23, 42, 0.14);
+      padding: 6px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #0F172A;
+    }
+
+    .erythros-hud-code {
+      font-family: var(--font-display);
+      letter-spacing: 0.16em;
+      font-weight: 700;
+    }
+
+    .erythros-vision-box {
+      background-color: rgba(15, 23, 42, 0.92);
+      color: #F8FAFC;
+      padding: 12px 14px;
+      border-left: 3px solid #D4AF37;
+    }
+
+    .erythros-vision-kicker {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: #E8CA6E;
+      letter-spacing: 0.1em;
+      margin-bottom: 4px;
+    }
+
+    .erythros-vision-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    .erythros-sector-strip {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #334155;
+      border-top: 1px solid rgba(15, 23, 42, 0.14);
+      padding-top: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Card 3: AntVision Model 1 Ivory Editorial Native */
+    .native-editorial {
+      background-color: #F8F6F1;
+      color: #141821;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .ed-mini-masthead {
+      background-color: #0B1120;
+      color: #E5C76B;
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid #D4AF37;
+      font-family: var(--font-display);
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      font-weight: 700;
+    }
+
+    .ed-mini-body {
+      padding: var(--space-4);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .ed-mini-kicker {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: #845E0E;
+      font-weight: 600;
+    }
+
+    .ed-mini-title {
+      font-family: var(--font-serif);
+      font-size: 16.5px;
+      font-weight: 700;
+      color: #141821;
+      line-height: 1.4;
+    }
+
+    .ed-mini-copy {
+      font-size: 12.5px;
+      color: #374151;
+      line-height: 1.6;
+    }
+
+    .ed-mini-footer {
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px solid #DDD6C8;
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #646D7A;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Card 4: AntVision Model 2 Broadcast Studio Native */
+    .native-broadcast {
+      background-color: #080E1C;
+      color: #F1F5F9;
+      padding: var(--space-4);
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .bc-mini-stage {
+      display: grid;
+      grid-template-columns: 128px minmax(0, 1fr);
+      gap: 12px;
+      background-color: #050914;
+      border: 1px solid #1D2B44;
+      padding: 10px;
+      align-items: center;
+    }
+
+    .bc-mini-thumb {
+      width: 128px;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border: 1px solid #2A3C5E;
+    }
+
+    .bc-mini-program {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--gold-champagne);
+      margin-bottom: 3px;
+    }
+
+    .bc-mini-title {
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.4;
+      color: #F1F5F9;
+    }
+
+    .bc-mini-queue {
+      margin-top: auto;
+      border-top: 1px solid #1D2B44;
+      padding-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .bc-queue-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: #CBD5E1;
+      gap: 8px;
+    }
+
+    .bc-queue-row .q-code {
+      font-family: var(--font-mono);
+      color: var(--gold-royal);
+      flex-shrink: 0;
+    }
+
+    .delta-up { color: var(--delta-up); }
+    .delta-down { color: var(--delta-down); }
+    .delta-flat { color: var(--delta-flat); }
+
+    /* ------------------------------------------------------------
+     * 5. Section 3 — 현재(GitHub) → 미래(독립 도메인) 라우팅 이관
+     * ------------------------------------------------------------ */
+    .env-switch-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+      background-color: var(--bg-surface);
+      border: 1px solid var(--line-subtle);
+      padding: 14px 18px;
+      margin-bottom: var(--space-4);
+      flex-wrap: wrap;
+    }
+
+    .env-toggle-group {
+      display: inline-flex;
+      border: 1px solid var(--line-gold);
+      background-color: var(--bg-inset);
+    }
+
+    .env-toggle-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 18px;
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+
+    .env-toggle-btn.is-active {
+      background-color: var(--gold-royal);
+      color: #050914;
+    }
+
+    .env-phase-badge {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--gold-champagne);
+    }
+
+    .routing-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: var(--space-4);
+    }
+
+    .route-table-wrap {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--line-subtle);
+      min-width: 0;
+      overflow-x: auto;
+    }
+
+    .route-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 13px;
+    }
+
+    .route-table th {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      background-color: var(--bg-inset);
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line-subtle);
+      font-weight: 600;
+    }
+
+    .route-table td {
+      padding: 14px;
+      border-bottom: 1px solid var(--line-subtle);
+      vertical-align: top;
+      color: var(--text-secondary);
+    }
+
+    .route-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .route-url-cell {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--gold-champagne);
+      overflow-wrap: anywhere;
+    }
+
+    .api-migration-panel {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--line-subtle);
+      padding: var(--space-4);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+      min-width: 0;
+    }
+
+    .api-kv-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .api-kv-item {
+      background-color: var(--bg-inset);
+      border: 1px solid var(--line-subtle);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .api-kv-label {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--text-muted);
+    }
+
+    .api-kv-endpoint {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--gold-champagne);
+      overflow-wrap: anywhere;
+    }
+
+    .config-code-box {
+      margin-top: auto;
+      background-color: #03060D;
+      border: 1px solid var(--line-subtle);
+      padding: 12px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #CBD5E1;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    /* ------------------------------------------------------------
+     * 6. Section 4 — 실제 수정 전 체크리스트 (정제 대상 요약)
+     * ------------------------------------------------------------ */
+    .checklist-status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--line-subtle);
+      border-bottom: none;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      flex-wrap: wrap;
+    }
+
+    .checklist-ledger {
+      border: 1px solid var(--line-subtle);
+      background-color: var(--bg-surface);
+    }
+
+    .ledger-row {
+      display: grid;
+      grid-template-columns: 76px minmax(0, 1fr) 296px;
+      border-bottom: 1px solid var(--line-subtle);
+      transition: background-color 0.16s ease;
+    }
+
+    .ledger-row:last-child {
+      border-bottom: none;
+    }
+
+    .ledger-row.is-checked {
+      background-color: rgba(212, 175, 55, 0.04);
+    }
+
+    .ledger-num-col {
+      padding: var(--space-5) var(--space-3);
+      border-right: 1px solid var(--line-subtle);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 12px;
+      background-color: var(--bg-inset);
+    }
+
+    .ledger-index {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--gold-royal);
+    }
+
+    .ledger-check-btn {
+      width: 24px;
+      height: 24px;
+      border: 1px solid var(--line-strong);
+      background-color: var(--bg-surface);
+      color: transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .ledger-row.is-checked .ledger-check-btn {
+      background-color: var(--gold-royal);
+      border-color: var(--gold-royal);
+      color: #050914;
+    }
+
+    .ledger-main-col {
+      padding: var(--space-5);
+      min-width: 0;
+    }
+
+    .ledger-title {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .ledger-desc {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.65;
+      margin-bottom: 12px;
+    }
+
+    .ledger-diff-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .ledger-diff-list li {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      padding-left: 12px;
+      border-left: 2px solid var(--gold-muted);
+    }
+
+    .ledger-targets-col {
+      padding: var(--space-5) var(--space-4);
+      border-left: 1px solid var(--line-subtle);
+      background-color: var(--bg-inset);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .target-file-tag {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--gold-champagne);
+      border: 1px solid var(--line-subtle);
+      background-color: var(--bg-surface);
+      padding: 6px 8px;
+      overflow-wrap: anywhere;
+    }
+
+    /* ------------------------------------------------------------
+     * 7. Sovereign Footer
+     * ------------------------------------------------------------ */
+    .sim-footer {
+      background-color: #050811;
+      padding: var(--space-6) 0;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+      flex-wrap: wrap;
+    }
+
+    .footer-brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .footer-meta-right {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* ------------------------------------------------------------
+     * 8. Responsive Rules (1024px / 768px / 390px)
+     * ------------------------------------------------------------ */
+    @media (max-width: 1120px) {
+      .hero-top-grid,
+      .preview-stage-layout,
+      .routing-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .territory-inspector {
+        border-left: none;
+        border-top: 1px solid var(--line-subtle);
+      }
+
+      .axis-matrix {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .axis-cell:nth-child(2n) {
+        border-right: none;
+      }
+
+      .axis-cell:nth-child(-n+2) {
+        border-bottom: 1px solid var(--line-subtle);
+      }
+
+      .ledger-row {
+        grid-template-columns: 64px minmax(0, 1fr);
+      }
+
+      .ledger-targets-col {
+        grid-column: 1 / -1;
+        border-left: none;
+        border-top: 1px solid var(--line-subtle);
+        padding: var(--space-3) var(--space-4);
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .sim-section {
+        scroll-margin-top: 116px;
+      }
+
+      .container {
+        padding-left: var(--space-4);
+        padding-right: var(--space-4);
+      }
+
+      .cmd-nav {
+        gap: 10px 14px;
+      }
+
+      .axis-matrix,
+      .hub-summary-grid,
+      .sync-monitors-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .axis-cell {
+        border-right: none;
+        border-bottom: 1px solid var(--line-subtle);
+      }
+
+      .axis-cell:last-child {
+        border-bottom: none;
+      }
+
+      .bc-mini-stage {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .bc-mini-thumb {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .cmd-header-inner {
+        padding-top: 9px;
+        padding-bottom: 9px;
+        gap: 8px;
+      }
+
+      .cmd-nav {
+        gap: 6px 12px;
+      }
+
+      .cmd-nav a {
+        font-size: 11.5px;
+      }
+
+      .cmd-status-tag {
+        display: none;
+      }
+
+      .axis-tabs {
+        width: 100%;
+      }
+
+      .axis-tab-btn {
+        flex: 1 1 100%;
+        font-size: 12px;
+        padding: 8px 10px;
+      }
+
+      .viewport-toolbar {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .preview-monitor-col {
+        padding: 10px;
+      }
+
+      .native-market-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .ledger-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .ledger-num-col {
+        flex-direction: row;
+        justify-content: space-between;
+        padding: 10px 14px;
+        border-right: none;
+        border-bottom: 1px solid var(--line-subtle);
+      }
+
+      .ledger-main-col {
+        padding: 14px;
+      }
+
+      .env-toggle-group {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .env-toggle-btn {
+        padding: 9px 8px;
+        font-size: 11.5px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Control Room Header -->
+  <header class="cmd-header">
+    <div class="container cmd-header-inner">
+      <a href="#top" class="brand-alliance" aria-label="키아노스–앤트비전 통합 시뮬레이션 최상단">
+        <div class="emblem-pair" aria-hidden="true">
+          <!-- Kianos Sovereign Calligraphic Ribbon Crest (Vector Reconstruction) -->
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="28" height="28">
+            <defs>
+              <linearGradient id="hdr-ky-gold" x1="15%" y1="90%" x2="85%" y2="10%">
+                <stop offset="0%" stop-color="#966C12"/>
+                <stop offset="35%" stop-color="#D4AF37"/>
+                <stop offset="68%" stop-color="#E9CD70"/>
+                <stop offset="100%" stop-color="#986D13"/>
+              </linearGradient>
+            </defs>
+            <circle cx="120" cy="120" r="108" fill="none" stroke="#D4AF37" stroke-opacity="0.34" stroke-width="3"/>
+            <path d="M 116 196 C 72 196, 52 158, 68 116 C 84 78, 128 62, 182 32 C 154 74, 128 112, 114 150 C 106 172, 118 186, 140 180 C 166 172, 178 130, 150 98 C 130 76, 94 68, 76 88 C 60 106, 72 140, 96 164 C 84 136, 82 108, 96 94 C 112 78, 136 92, 148 114 C 164 146, 152 180, 116 196 Z" fill="url(#hdr-ky-gold)"/>
+            <path d="M 88 176 C 116 138, 148 96, 198 38 C 172 82, 150 124, 130 162 C 122 178, 102 184, 88 176 Z" fill="url(#hdr-ky-gold)"/>
+          </svg>
+          <span class="emblem-sep"></span>
+          <!-- Official AntVision Sovereign Monogram AV (assets/brands/antvision_logo.svg) -->
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="28" height="28">
+            <defs>
+              <linearGradient id="hdr-av-main" x1="15%" y1="90%" x2="85%" y2="10%">
+                <stop offset="0%" stop-color="#966C12"/>
+                <stop offset="28%" stop-color="#D4AF37"/>
+                <stop offset="54%" stop-color="#E9CD70"/>
+                <stop offset="80%" stop-color="#C59722"/>
+                <stop offset="100%" stop-color="#986D13"/>
+              </linearGradient>
+              <linearGradient id="hdr-av-fold" x1="20%" y1="10%" x2="80%" y2="90%">
+                <stop offset="0%" stop-color="#875E0D"/>
+                <stop offset="45%" stop-color="#B5871B"/>
+                <stop offset="82%" stop-color="#CFA42D"/>
+                <stop offset="100%" stop-color="#855C0C"/>
+              </linearGradient>
+              <mask id="hdr-av-mask" maskUnits="userSpaceOnUse">
+                <rect x="0" y="0" width="240" height="240" fill="#ffffff"/>
+                <path d="M 46 139 C 80 123, 120 119, 160 113 C 122 128, 84 136, 46 139 Z" fill="none" stroke="#000000" stroke-width="7.5" stroke-linejoin="round"/>
+              </mask>
+            </defs>
+            <path d="M 84 52 L 82 78 C 101 114, 118 148, 138 188 L 140 162 C 120 124, 102 88, 84 52 Z" fill="url(#hdr-av-fold)" mask="url(#hdr-av-mask)"/>
+            <path d="M 28 184 C 46 134, 64 92, 84 52 L 84 78 C 68 112, 56 146, 46 184 Z" fill="url(#hdr-av-main)"/>
+            <path d="M 138 188 L 138 162 C 164 128, 188 88, 210 44 C 194 108, 170 152, 138 188 Z" fill="url(#hdr-av-main)"/>
+            <path d="M 45 140 C 79 122, 120 119, 162 113 C 122 128, 84 136, 45 140 Z" fill="url(#hdr-av-main)"/>
+          </svg>
+        </div>
+
+        <div class="brand-title-stack">
+          <span class="brand-kicker">KYANOS &times; ANTVISION</span>
+          <span class="brand-sub">INTEGRATED ECOSYSTEM SIMULATION · 4 SOVEREIGN AXES</span>
+        </div>
+      </a>
+
+      <nav aria-label="시뮬레이션 섹션 바로가기">
+        <ul class="cmd-nav">
+          <li><a href="#sec-territory">01. 영토 경계·프리뷰</a></li>
+          <li><a href="#sec-ssot">02. 단일 원천 동기화</a></li>
+          <li><a href="#sec-routing">03. 도메인 라우팅</a></li>
+          <li><a href="#sec-checklist">04. 정제 체크리스트</a></li>
+        </ul>
+      </nav>
+
+      <div class="cmd-status-tag">PRE-EDIT DRY RUN · ZERO MUTATION</div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Dossier & Territory Matrix -->
+    <section class="hero-dossier">
+      <div class="container">
+        <div class="hero-top-grid">
+          <div>
+            <div class="eyebrow-rule">
+              <span class="eyebrow-square" aria-hidden="true"></span>
+              <span>SOVEREIGN INTEGRATION ARCHITECTURE // BLUEPRINT VERIFICATION</span>
+            </div>
+            <h1 class="hero-title">키아노스–에리트로스–앤트비전 4대 축 통합 동기화 시뮬레이션</h1>
+            <p class="hero-desc">
+              실제 운영 파일 수정에 앞서, 키아노스 본체·에리트로스 2050·앤트비전 저널(모델 1)·앤트비전 TV(모델 2) 네 축이 각자의 고유 영토와 시각 문법을 침범하지 않으면서 단일 JSON 데이터 허브와 공통 패밀리 브리지 바로 유기적 연동되는 구조를 검증하는 관제 시뮬레이터입니다.
+            </p>
+          </div>
+
+          <aside class="hero-meta-box" aria-label="아키텍처 검증 요약">
+            <div class="meta-kv-row">
+              <span class="meta-kv-key">ARCHITECTURE RULE</span>
+              <span class="meta-kv-val">영토 불침범 · 단일 원천 바인딩</span>
+            </div>
+            <div class="meta-kv-row">
+              <span class="meta-kv-key">DATA CONTRACT</span>
+              <span class="meta-kv-val">ANTVISION_FEED + market_snapshot</span>
+            </div>
+            <div class="meta-kv-row">
+              <span class="meta-kv-key">BRIDGE CHROME</span>
+              <span class="meta-kv-val">38px 4-Axis Family Strip</span>
+            </div>
+            <div class="meta-kv-row">
+              <span class="meta-kv-key">DEPLOYMENT STATE</span>
+              <span class="meta-kv-val" id="hero-env-state">GitHub Pages 과도기 검증 중</span>
+            </div>
+          </aside>
+        </div>
+
+        <div class="axis-matrix" aria-label="4대 축 고유 영토 정의">
+          <div class="axis-cell">
+            <div class="axis-cell-head">
+              <span class="axis-code">AXIS 01 · SOVEREIGN CORE</span>
+              <span class="axis-swatch" style="background-color: #19223C;" title="#19223C Deep Royal Navy"></span>
+            </div>
+            <div class="axis-name">키아노스 본체</div>
+            <div class="axis-file">main.html / index.html</div>
+            <p class="axis-territory">정부 7개 부처·덕치사법원·대민 SI·국부펀드 및 사유원·음악실 전속 본영</p>
+          </div>
+
+          <div class="axis-cell">
+            <div class="axis-cell-head">
+              <span class="axis-code">AXIS 02 · 2050 HORIZON</span>
+              <span class="axis-swatch" style="background-color: #7DD3FC;" title="#7DD3FC Erythros Sky"></span>
+            </div>
+            <div class="axis-name">에리트로스 2050</div>
+            <div class="axis-file">erythros.html</div>
+            <p class="axis-territory">2050 미래 문명 파노라마 · 8대 구역 · 월드 빌더 및 비전 전광판(읽기 전용 연동)</p>
+          </div>
+
+          <div class="axis-cell">
+            <div class="axis-cell-head">
+              <span class="axis-code">AXIS 03 · MEDIA MODEL 01</span>
+              <span class="axis-swatch" style="background-color: #F8F6F1;" title="#F8F6F1 Editorial Paper"></span>
+            </div>
+            <div class="axis-name">앤트비전 저널 (모델 1)</div>
+            <div class="axis-file">antvision_template_editorial.html</div>
+            <p class="axis-territory">사설·5대 산업 심층지·마이클 스나이더 컬럼·만평세상·8대 장르 정론 아카이브</p>
+          </div>
+
+          <div class="axis-cell">
+            <div class="axis-cell-head">
+              <span class="axis-code">AXIS 04 · MEDIA MODEL 02</span>
+              <span class="axis-swatch" style="background-color: #080E1C;" title="#080E1C Broadcast Slate"></span>
+            </div>
+            <div class="axis-name">앤트비전 TV (모델 2)</div>
+            <div class="axis-file">antvision_template_broadcast.html</div>
+            <p class="axis-territory">16:9 시네마틱 브리핑 스테이지·편성 챕터 큐·5대 산업 실시간 텔레메트리</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 1: 4대 축 영토 경계 및 실시간 프리뷰 스위처
+         ============================================================ -->
+    <section class="sim-section" id="sec-territory">
+      <div class="container">
+        <div class="section-header-bar">
+          <div>
+            <div class="section-index">SIMULATION SECTION 01 // TERRITORY &amp; LIVE PREVIEW</div>
+            <h2 class="section-title">4대 축 영토 경계 및 실시간 프리뷰 스위처</h2>
+            <p class="section-lead">
+              실제 HTML 원본을 프레임으로 즉시 로드하며, 상단 공통 패밀리 브리지 바(4대 축 원클릭 이동 바) 탑재 후의 실제 화면 밀도와 데스크톱(1440px)·모바일(390px) 반응형 균형을 검증합니다.
+            </p>
+          </div>
+        </div>
+
+        <div class="preview-controls-bar">
+          <div class="axis-tabs" role="tablist" aria-label="4대 축 프리뷰 선택">
+            <button type="button" class="axis-tab-btn is-active" data-axis="kyanos" role="tab" aria-selected="true">① 키아노스 본체 (main.html)</button>
+            <button type="button" class="axis-tab-btn" data-axis="erythros" role="tab" aria-selected="false">② 에리트로스 2050 (erythros.html)</button>
+            <button type="button" class="axis-tab-btn" data-axis="editorial" role="tab" aria-selected="false">③ 앤트비전 저널 (모델 1)</button>
+            <button type="button" class="axis-tab-btn" data-axis="broadcast" role="tab" aria-selected="false">④ 앤트비전 TV (모델 2)</button>
+          </div>
+
+          <div class="viewport-toolbar">
+            <div class="segmented-group" role="group" aria-label="프리뷰 해상도 전환">
+              <button type="button" class="seg-btn is-active" data-vp="1440">1440px 데스크톱</button>
+              <button type="button" class="seg-btn" data-vp="390">390px 모바일</button>
+            </div>
+            <button type="button" class="btn-ghost-ctrl is-on" id="toggle-bridge-btn" aria-pressed="true">브리지 바: ON</button>
+            <a href="main.html" target="_blank" rel="noopener noreferrer" class="btn-ghost-ctrl" id="open-raw-link">새 창 열기 &rarr;</a>
+          </div>
+        </div>
+
+        <div class="subaxis-strip" id="subaxis-strip">
+          <div class="subaxis-left" id="kyanos-subfile-controls">
+            <span class="subaxis-label">AXIS 01 ENTRY SWITCH</span>
+            <button type="button" class="subfile-chip is-active" data-subfile="main.html">main.html (본영 포털)</button>
+            <button type="button" class="subfile-chip" data-subfile="index.html">index.html (인트로 관문)</button>
+          </div>
+          <div class="mono" style="font-size: 11px; color: var(--text-muted);" id="active-file-uri">SOURCE: ./main.html</div>
+        </div>
+
+        <div class="preview-stage-layout">
+          <div class="preview-monitor-col">
+            <div class="preview-stage-outer" id="preview-stage-outer">
+              <div class="preview-scaler" id="preview-scaler">
+                <!-- Simulated Common Family Bridge Bar Overlay -->
+                <div class="sim-bridge-bar" id="sim-bridge-bar" role="navigation" aria-label="공통 패밀리 브리지 바 시뮬레이션">
+                  <div class="bridge-brand">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="16" height="16" aria-hidden="true">
+                      <path d="M 116 196 C 72 196, 52 158, 68 116 C 84 78, 128 62, 182 32 C 154 74, 128 112, 114 150 C 106 172, 118 186, 140 180 C 166 172, 178 130, 150 98 C 130 76, 94 68, 76 88 C 60 106, 72 140, 96 164 C 84 136, 82 108, 96 94 C 112 78, 136 92, 148 114 C 164 146, 152 180, 116 196 Z" fill="#D4AF37"/>
+                      <path d="M 88 176 C 116 138, 148 96, 198 38 C 172 82, 150 124, 130 162 C 122 178, 102 184, 88 176 Z" fill="#E9CD70"/>
+                    </svg>
+                    <span class="bridge-brand-label">KYANOS FAMILY</span>
+                  </div>
+
+                  <div class="bridge-links">
+                    <button type="button" class="bridge-link-btn is-current" data-bridge-axis="kyanos">① 키아노스 본체</button>
+                    <button type="button" class="bridge-link-btn" data-bridge-axis="erythros">② 에리트로스 2050</button>
+                    <button type="button" class="bridge-link-btn" data-bridge-axis="editorial">③ 앤트비전 저널</button>
+                    <button type="button" class="bridge-link-btn" data-bridge-axis="broadcast">④ 앤트비전 TV</button>
+                  </div>
+
+                  <div class="bridge-route-pill" id="bridge-route-pill">kyanos-kr.github.io/main.html</div>
+                </div>
+
+                <!-- Live Target HTML Iframe -->
+                <iframe class="preview-iframe" id="axis-preview-iframe" src="main.html" title="선택된 축 실시간 프리뷰"></iframe>
+              </div>
+            </div>
+
+            <div class="preview-caption-row">
+              <span id="vp-scale-readout">VIEWPORT: 1440 &times; 860 (SCALE 100%)</span>
+              <span>BRIDGE BAR: 상단 38px 공용 원클릭 내비게이션 · 브리지 바 버튼 클릭 시 축 전환</span>
+            </div>
+          </div>
+
+          <aside class="territory-inspector" id="territory-inspector" aria-label="영토 경계 상세 감리">
+            <div class="inspector-head">
+              <div class="inspector-tag" id="insp-tag">AXIS 01 · TERRITORY GUARD</div>
+              <h3 class="inspector-title" id="insp-title">키아노스 본체 (본영 포털)</h3>
+            </div>
+
+            <div>
+              <div class="inspector-block-label">EXCLUSIVE TERRITORY (전속 영토)</div>
+              <ul class="inspector-list is-exclusive" id="insp-exclusive"></ul>
+            </div>
+
+            <div>
+              <div class="inspector-block-label">NON-INTRUSION BOUNDARY (불침범 경계)</div>
+              <ul class="inspector-list is-excluded" id="insp-excluded"></ul>
+            </div>
+
+            <div class="inspector-audit-note" id="insp-audit-note">
+              <strong>REFINEMENT STATUS</strong>
+              <span></span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 2: 단일 원천 데이터(Single Source of Truth) 실시간 동기화
+         ============================================================ -->
+    <section class="sim-section" id="sec-ssot">
+      <div class="container">
+        <div class="section-header-bar">
+          <div>
+            <div class="section-index">SIMULATION SECTION 02 // SINGLE SOURCE OF TRUTH</div>
+            <h2 class="section-title">단일 원천 데이터(Single Source of Truth) 실시간 동기화 데모</h2>
+            <p class="section-lead">
+              가상 콘텐츠 발행이나 시세 변동을 1회 실행하면, 중앙의 <code>ANTVISION_FEED</code>와 <code>market_snapshot.json</code> 허브가 갱신되면서 아래 4대 축의 고유 UI가 동시에 동기화되는 흐름을 시연합니다.
+            </p>
+          </div>
+        </div>
+
+        <div class="dispatch-console">
+          <div class="dispatch-prompt-group">
+            <div class="dispatch-prompt-title">가상 콘텐츠 발행 시뮬레이션</div>
+            <div class="dispatch-prompt-sub">버튼을 눌러 중앙 데이터 허브 갱신 및 4대 축 동시 반영을 확인하십시오.</div>
+          </div>
+
+          <div class="dispatch-buttons">
+            <button type="button" class="btn-sim-trigger" id="sim-btn-editorial">[신규 사설 발행]</button>
+            <button type="button" class="btn-sim-trigger" id="sim-btn-broadcast">[신규 영상 브리핑 송출]</button>
+            <button type="button" class="btn-sim-trigger" id="sim-btn-market">[시장 지표 급변]</button>
+            <button type="button" class="btn-sim-trigger is-secondary" id="sim-btn-reset">[정본 초기화]</button>
+          </div>
+        </div>
+
+        <div class="ssot-connector-spine" aria-hidden="true">
+          <div class="ssot-connector-line"></div>
+        </div>
+
+        <!-- Central JSON Data Hub -->
+        <div class="ssot-hub-panel" id="ssot-hub-panel">
+          <div class="hub-topbar">
+            <div class="hub-id">
+              <span>CENTRAL DATA HUB</span>
+              <span style="color: var(--text-muted);">/</span>
+              <span>ANTVISION_FEED + market_snapshot.json</span>
+            </div>
+            <div class="hub-telemetry">
+              <span class="hub-rev-badge" id="hub-rev-badge">SYNC REV #01</span>
+              <span id="hub-last-event">초기 정본 로드 완료</span>
+              <span id="hub-timestamp">2026-12-08 11:33:14</span>
+            </div>
+          </div>
+
+          <div class="hub-summary-grid">
+            <div class="hub-slot">
+              <div class="hub-slot-key">ANTVISION_FEED.featured</div>
+              <div class="hub-slot-val" id="hub-val-featured"></div>
+              <div class="hub-slot-sub" id="hub-sub-featured"></div>
+            </div>
+            <div class="hub-slot">
+              <div class="hub-slot-key">ANTVISION_FEED.broadcast.chapters[0]</div>
+              <div class="hub-slot-val" id="hub-val-broadcast"></div>
+              <div class="hub-slot-sub" id="hub-sub-broadcast"></div>
+            </div>
+            <div class="hub-slot">
+              <div class="hub-slot-key">market_snapshot.json (KOSPI / NVDA / GC)</div>
+              <div class="hub-slot-val" id="hub-val-market"></div>
+              <div class="hub-slot-sub" id="hub-sub-market"></div>
+            </div>
+          </div>
+
+          <div class="hub-json-toggle-row">
+            <span class="mono" style="font-size: 11px; color: var(--text-muted);">BINDING MODE: 1-TO-4 READ-ONLY SUBSCRIPTION · ZERO CONTENT DUPLICATION</span>
+            <button type="button" class="btn-ghost-ctrl" id="toggle-hub-json-btn">공통 JSON 페이로드 검사 &darr;</button>
+          </div>
+          <pre class="hub-json-pre" id="hub-json-pre"></pre>
+        </div>
+
+        <div class="ssot-connector-spine" aria-hidden="true">
+          <div class="ssot-connector-line"></div>
+        </div>
+
+        <!-- 4 Synchronized Axis Output Monitors -->
+        <div class="sync-monitors-grid">
+          <!-- Monitor 1: Kianos Main Summary Widget -->
+          <article class="sync-card" id="sync-card-kyanos">
+            <div class="sync-card-chrome">
+              <span class="sync-card-axis">01. 키아노스 본체 요약 (main.html)</span>
+              <span class="sync-card-status" id="sync-badge-kyanos">SYNCED #01</span>
+            </div>
+            <div class="native-kyanos">
+              <div class="native-kyanos-top">
+                <span>ANTVISION SOVEREIGN BRIEF · 본영 요약 위젯</span>
+                <span class="mono" id="ky-sync-time">11:33:14</span>
+              </div>
+              <div class="native-kyanos-headline" id="ky-sync-headline"></div>
+              <p class="native-kyanos-meta" id="ky-sync-summary"></p>
+              <div class="native-market-row" id="ky-sync-markets"></div>
+            </div>
+          </article>
+
+          <!-- Monitor 2: Erythros Vision HUD -->
+          <article class="sync-card" id="sync-card-erythros">
+            <div class="sync-card-chrome">
+              <span class="sync-card-axis">02. 에리트로스 비전 전광판 (erythros.html)</span>
+              <span class="sync-card-status" id="sync-badge-erythros">SYNCED #01</span>
+            </div>
+            <div class="native-erythros">
+              <div class="erythros-hud-bar">
+                <span class="erythros-hud-code">ERYTHROS // 2050 HUD</span>
+                <span class="mono" id="er-sync-market-chip"></span>
+              </div>
+              <div class="erythros-vision-box">
+                <div class="erythros-vision-kicker" id="er-sync-kicker">HORIZON INTELLIGENCE TICKER</div>
+                <div class="erythros-vision-title" id="er-sync-headline"></div>
+              </div>
+              <div class="erythros-sector-strip">
+                <span id="er-sync-broadcast-ref"></span>
+                <span id="er-sync-gold-ref"></span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Monitor 3: AntVision Model 1 Editorial Broadsheet -->
+          <article class="sync-card" id="sync-card-editorial">
+            <div class="sync-card-chrome">
+              <span class="sync-card-axis">03. 앤트비전 모델 1 지면 (Editorial)</span>
+              <span class="sync-card-status" id="sync-badge-editorial">SYNCED #01</span>
+            </div>
+            <div class="native-editorial">
+              <div class="ed-mini-masthead">
+                <span>ANTVISION</span>
+                <span class="mono" style="font-size: 10px; letter-spacing: 0.06em;" id="ed-sync-ticker"></span>
+              </div>
+              <div class="ed-mini-body">
+                <div class="ed-mini-kicker" id="ed-sync-kicker"></div>
+                <h3 class="ed-mini-title" id="ed-sync-title"></h3>
+                <p class="ed-mini-copy" id="ed-sync-copy"></p>
+                <div class="ed-mini-footer">
+                  <span id="ed-sync-byline"></span>
+                  <span class="mono" id="ed-sync-video-tag"></span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Monitor 4: AntVision Model 2 Broadcast Queue -->
+          <article class="sync-card" id="sync-card-broadcast">
+            <div class="sync-card-chrome">
+              <span class="sync-card-axis">04. 앤트비전 모델 2 방송 큐 (Broadcast)</span>
+              <span class="sync-card-status" id="sync-badge-broadcast">SYNCED #01</span>
+            </div>
+            <div class="native-broadcast">
+              <div class="bc-mini-stage">
+                <img class="bc-mini-thumb" id="bc-sync-thumb" src="assets/images/poincare_conjecture.jpg" alt="방송 브리핑 썸네일" />
+                <div>
+                  <div class="bc-mini-program" id="bc-sync-active-code">ACTIVE PROGRAM · CH 01</div>
+                  <div class="bc-mini-title" id="bc-sync-active-title"></div>
+                </div>
+              </div>
+              <div class="bc-mini-queue" id="bc-sync-queue"></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 3: 현재(GitHub) → 미래(독립 도메인) 라우팅 이관 시뮬레이션
+         ============================================================ -->
+    <section class="sim-section" id="sec-routing">
+      <div class="container">
+        <div class="section-header-bar">
+          <div>
+            <div class="section-index">SIMULATION SECTION 03 // DOMAIN &amp; API MIGRATION</div>
+            <h2 class="section-title">현재(GitHub Pages) &rarr; 미래(독립 도메인) 라우팅 이관 시뮬레이션</h2>
+            <p class="section-lead">
+              과도기 GitHub 정적 호스팅에서 자체 도메인 및 Cloudflare Workers/R2 아키텍처로 이전할 때, 4대 축의 URL 매핑과 데이터 엔드포인트가 단일 설정 파일 전환만으로 일괄 교체되는 구조를 확인합니다.
+            </p>
+          </div>
+        </div>
+
+        <div class="env-switch-bar">
+          <div class="env-toggle-group" role="group" aria-label="배포 환경 전환">
+            <button type="button" class="env-toggle-btn is-active" data-env="github">현재: GitHub Pages 과도기</button>
+            <button type="button" class="env-toggle-btn" data-env="sovereign">미래: 자체 도메인 독립기</button>
+          </div>
+          <div class="env-phase-badge" id="env-phase-badge">PHASE 01 · STATIC REPOSITORY HOSTING (kyanos-kr.github.io)</div>
+        </div>
+
+        <div class="routing-grid">
+          <div class="route-table-wrap">
+            <table class="route-table" aria-label="4대 축 환경별 URL 매핑">
+              <thead>
+                <tr>
+                  <th>축 구분</th>
+                  <th>진입 대상</th>
+                  <th>활성 URL 매핑</th>
+                  <th>전송/캐시 계층</th>
+                </tr>
+              </thead>
+              <tbody id="route-table-body"></tbody>
+            </table>
+          </div>
+
+          <aside class="api-migration-panel" aria-label="API 및 미디어 엔드포인트 전환">
+            <div class="inspector-block-label" style="margin-bottom: 0;">DATA &amp; MEDIA ENDPOINT MATRIX</div>
+            <ul class="api-kv-list" id="api-kv-list"></ul>
+            <div class="inspector-block-label" style="margin-bottom: 0; margin-top: 4px;">CLIENT BRIDGE CONFIG (routes_config.js)</div>
+            <pre class="config-code-box" id="config-code-box"></pre>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 4: 실제 수정 전 체크리스트 (영토 불침범 & 정제 대상 요약)
+         ============================================================ -->
+    <section class="sim-section" id="sec-checklist" style="border-bottom: none;">
+      <div class="container">
+        <div class="section-header-bar">
+          <div>
+            <div class="section-index">SIMULATION SECTION 04 // PRE-MODIFICATION AUDIT LEDGER</div>
+            <h2 class="section-title">실제 수정 전 체크리스트 (영토 불침범 &amp; 정제 대상 요약)</h2>
+            <p class="section-lead">
+              본 시뮬레이션 승인 직후 실제 파일에 적용할 3대 정제 공정입니다. 현재 시뮬레이션 단계에서는 원본 HTML/JSON을 전혀 변형하지 않았습니다.
+            </p>
+          </div>
+        </div>
+
+        <div class="checklist-status-bar">
+          <span>EXECUTION READINESS TRACKER · 시뮬레이션 승인 후 순차 집행</span>
+          <span style="color: var(--gold-champagne);" id="checklist-progress-label">검토 완료: 0 / 3 항목</span>
+        </div>
+
+        <div class="checklist-ledger" id="checklist-ledger">
+          <!-- Item 01 -->
+          <div class="ledger-row" data-check-item="1">
+            <div class="ledger-num-col">
+              <span class="ledger-index">01</span>
+              <button type="button" class="ledger-check-btn" aria-label="정제 작업 01 검토 완료 표시" aria-pressed="false">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <polyline points="3 8.5 6.5 12 13 4.5"/>
+                </svg>
+              </button>
+            </div>
+            <div class="ledger-main-col">
+              <h3 class="ledger-title">모델 1·2에서 사유원·음악실 영토 덜어내기 (Territory Pruning)</h3>
+              <p class="ledger-desc">
+                현재 앤트비전 모델 1과 모델 2 내부에 혼재되어 있는 사유원 시문학 살롱 및 오디오 음악실 섹션을 제거하여, 사유원과 블루로즈 음악실의 독점적 주권을 키아노스 본체로 온전히 환원합니다.
+              </p>
+              <ul class="ledger-diff-list">
+                <li><strong>모델 1 제거 대상:</strong> <code>#sayuwon-salon</code> 섹션, 상단 내비게이션 <code>사유원 문학</code>, <code>사유원 음성 브리핑</code> 오디오 스트립, 푸터 <code>사유원 문학 살롱</code> 링크</li>
+                <li><strong>모델 2 제거 대상:</strong> <code>#sayuwon-audio</code> 사이드 레일 카드, 내비게이션 <code>사유원 오디오</code>, <code>CH 04 사유원 낭독</code>, 푸터 <code>사유원 음악실</code> 링크</li>
+                <li><strong>본체 귀속 유지:</strong> <code>sayuwon.html</code>·<code>music_player.html</code>·<code>music_studio.html</code>은 키아노스 본체(Axis 01) 전용 영토로 일원화</li>
+              </ul>
+            </div>
+            <div class="ledger-targets-col">
+              <div class="inspector-block-label" style="margin-bottom: 2px;">TARGET FILES</div>
+              <span class="target-file-tag">antvision_template_editorial.html</span>
+              <span class="target-file-tag">antvision_template_broadcast.html</span>
+              <span class="target-file-tag">영토 귀속: sayuwon.html / music_player.html</span>
+            </div>
+          </div>
+
+          <!-- Item 02 -->
+          <div class="ledger-row" data-check-item="2">
+            <div class="ledger-num-col">
+              <span class="ledger-index">02</span>
+              <button type="button" class="ledger-check-btn" aria-label="정제 작업 02 검토 완료 표시" aria-pressed="false">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <polyline points="3 8.5 6.5 12 13 4.5"/>
+                </svg>
+              </button>
+            </div>
+            <div class="ledger-main-col">
+              <h3 class="ledger-title">4대 축 공통 패밀리 브리지 바(Family Bridge Bar) 탑재</h3>
+              <p class="ledger-desc">
+                네 축 상단에 절제된 38px 높이의 공용 브리지 바를 배치하여, 각 페이지 고유의 헤더·파노라마·지면 레이아웃을 해치지 않으면서 원클릭으로 영토 간 이동을 보장합니다.
+              </p>
+              <ul class="ledger-diff-list">
+                <li><strong>공용 경량 모듈화:</strong> <code>assets/js/kyanos_family_bridge.js</code> 단일 스크립트 주입(또는 최소 인라인 마운트)</li>
+                <li><strong>로컬 스토리지 충돌 방지:</strong> 본체(<code>main.html</code>) 진입 시 <code>erythros</code> 테마 잔존 오염을 차단하는 축별 격리 보장</li>
+                <li><strong>환경 자동 적응:</strong> <code>routes_config.js</code> 플래그 하나로 GitHub Pages 경로와 자체 도메인 경로를 자동 스위칭</li>
+              </ul>
+            </div>
+            <div class="ledger-targets-col">
+              <div class="inspector-block-label" style="margin-bottom: 2px;">TARGET FILES</div>
+              <span class="target-file-tag">main.html / index.html</span>
+              <span class="target-file-tag">erythros.html</span>
+              <span class="target-file-tag">antvision_template_editorial.html</span>
+              <span class="target-file-tag">antvision_template_broadcast.html</span>
+            </div>
+          </div>
+
+          <!-- Item 03 -->
+          <div class="ledger-row" data-check-item="3">
+            <div class="ledger-num-col">
+              <span class="ledger-index">03</span>
+              <button type="button" class="ledger-check-btn" aria-label="정제 작업 03 검토 완료 표시" aria-pressed="false">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <polyline points="3 8.5 6.5 12 13 4.5"/>
+                </svg>
+              </button>
+            </div>
+            <div class="ledger-main-col">
+              <h3 class="ledger-title">단일 원천 JSON 피드 분리 및 4대 축 바인딩 완결</h3>
+              <p class="ledger-desc">
+                현재 모델 1·2 HTML 파일 내부에 중복 내장되어 있는 <code>ANTVISION_FEED</code> 하드코딩 객체를 외부 단일 JSON으로 분리하고, 시세 데이터는 기존 <code>assets/market_snapshot.json</code>을 공통 구독하도록 통일합니다.
+              </p>
+              <ul class="ledger-diff-list">
+                <li><strong>피드 외장화:</strong> <code>assets/data/antvision_feed.json</code> 단일 정본 생성 (본체·에리트로스·모델1·모델2 공용 읽기)</li>
+                <li><strong>시세 단일화:</strong> 모델 1·2 내부 정적 <code>marketTicker</code> 제거 후 <code>assets/market_snapshot.json</code> 실시간 패치 바인딩</li>
+                <li><strong>무중단 이관:</strong> 추후 <code>fetch('./assets/data/antvision_feed.json')</code> URL만 <code>https://api.antvision.kr/v1/feed</code>로 전환</li>
+              </ul>
+            </div>
+            <div class="ledger-targets-col">
+              <div class="inspector-block-label" style="margin-bottom: 2px;">DATA CONTRACT</div>
+              <span class="target-file-tag">assets/data/antvision_feed.json (신설)</span>
+              <span class="target-file-tag">assets/market_snapshot.json (공용)</span>
+              <span class="target-file-tag">api.antvision.kr/v1/feed (미래)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="sim-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand-lockup">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="24" height="24" aria-hidden="true">
+          <defs>
+            <linearGradient id="ftr-av-main" x1="15%" y1="90%" x2="85%" y2="10%">
+              <stop offset="0%" stop-color="#966C12"/>
+              <stop offset="50%" stop-color="#D4AF37"/>
+              <stop offset="100%" stop-color="#E9CD70"/>
+            </linearGradient>
+            <linearGradient id="ftr-av-fold" x1="20%" y1="10%" x2="80%" y2="90%">
+              <stop offset="0%" stop-color="#875E0D"/>
+              <stop offset="100%" stop-color="#CFA42D"/>
+            </linearGradient>
+            <mask id="ftr-av-mask" maskUnits="userSpaceOnUse">
+              <rect x="0" y="0" width="240" height="240" fill="#ffffff"/>
+              <path d="M 46 139 C 80 123, 120 119, 160 113 C 122 128, 84 136, 46 139 Z" fill="none" stroke="#000000" stroke-width="7.5" stroke-linejoin="round"/>
+            </mask>
+          </defs>
+          <path d="M 84 52 L 82 78 C 101 114, 118 148, 138 188 L 140 162 C 120 124, 102 88, 84 52 Z" fill="url(#ftr-av-fold)" mask="url(#ftr-av-mask)"/>
+          <path d="M 28 184 C 46 134, 64 92, 84 52 L 84 78 C 68 112, 56 146, 46 184 Z" fill="url(#ftr-av-main)"/>
+          <path d="M 138 188 L 138 162 C 164 128, 188 88, 210 44 C 194 108, 170 152, 138 188 Z" fill="url(#ftr-av-main)"/>
+          <path d="M 45 140 C 79 122, 120 119, 162 113 C 122 128, 84 136, 45 140 Z" fill="url(#ftr-av-main)"/>
+        </svg>
+        <span>&copy; 2026 THE SOVEREIGN REALM OF KYANOS &times; ANTVISION DESIGN BUREAU · CLAIRE</span>
+      </div>
+      <div class="footer-meta-right">UNSLOP VERIFIED · ZERO EXTERNAL DEPENDENCIES · SIMULATION MODE</div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ------------------------------------------------------------
+       * 1. Sovereign Axis Metadata & Routing Blueprint
+       * ------------------------------------------------------------ */
+      const AXIS_METADATA = {
+        kyanos: {
+          code: "AXIS 01 · TERRITORY GUARD",
+          title: "키아노스 본체 (본영 포털)",
+          defaultFile: "main.html",
+          exclusive: [
+            "정부 7대 부처 포털·국정 일정 관제·보안사령부(K-SEF)",
+            "덕치사법원 및 대민 3대 초지능(법률·의료·생활지혜)",
+            "사유원(sayuwon.html)·블루로즈 음악실(music_player.html) 전속 보유",
+            "왕국개요관·국부펀드(KSWF)·이지스 방위 게임"
+          ],
+          excluded: [
+            "앤트뉴스/앤트비전 장문 기사·편성표 본체 직접 내장 금지",
+            "2050 파노라마 HUD 풀스크린 캔버스 혼용 금지"
+          ],
+          auditNote: "현재 상태: 언론 섹션에서 외부/레거시 링크가 혼재되어 있으며, 통합 후에는 브리지 바와 단일 JSON 요약 위젯 1개만 유지합니다."
+        },
+        erythros: {
+          code: "AXIS 02 · TERRITORY GUARD",
+          title: "에리트로스 2050 (미래 문명)",
+          defaultFile: "erythros.html",
+          exclusive: [
+            "2050 유토피아 파노라마·시점 패럴랙스·태양광 입자 캔버스",
+            "8대 미래 구역(SECTOR 01~08) 도크 내비게이션",
+            "AI 2.5D 도시 설계 스튜디오(erythros_world_builder.html)"
+          ],
+          excluded: [
+            "복잡한 뉴스 아카이브·사설 전문 리더·사법/행정 메뉴 직접 수록 금지",
+            "localStorage 테마 오염으로 본체(main.html) 색상을 덮어쓰지 않도록 격리"
+          ],
+          auditNote: "현재 상태: 미려한 창공 파노라마 유지 중. 상단 브리지 바와 경량 비전 헤드라인 전광판 슬롯만 읽기 전용으로 수신하면 완벽합니다."
+        },
+        editorial: {
+          code: "AXIS 03 · TERRITORY GUARD",
+          title: "앤트비전 저널 (모델 1 에디토리얼)",
+          defaultFile: "antvision_template_editorial.html",
+          exclusive: [
+            "아이보리 지면(#F8F6F1) 기반 3단 비대칭 브로드시트 사설",
+            "5대 전략산업 데스크 시그널 & 8대 장르 정론 아카이브",
+            "마이클 스나이더 1인칭 컬럼 & 만평세상 1컷 풍자"
+          ],
+          excluded: [
+            "사유원 시문학 살롱(#sayuwon-salon) 및 음악실 오디오 플레이어 분리 대상",
+            "정부 행정부처·대민 검색 폼 등 국가 포털 기능 혼재 금지"
+          ],
+          auditNote: "정제 대상(체크리스트 01): 현재 1570행 #sayuwon-salon 및 사유원 음성 브리핑 슬롯이 포함되어 있어 승인 후 본체로 환원합니다."
+        },
+        broadcast: {
+          code: "AXIS 04 · TERRITORY GUARD",
+          title: "앤트비전 TV (모델 2 방송 허브)",
+          defaultFile: "antvision_template_broadcast.html",
+          exclusive: [
+            "딥 슬레이트 네이비(#080E1C) 기반 16:9 시네마틱 브리핑 스테이지",
+            "편성 챕터 큐(CH 01~04) 및 5대 산업 실시간 텔레메트리",
+            "영상·리포트 모달 아카이브 및 멤버십/API 연동 준비 패널"
+          ],
+          excluded: [
+            "사유원 오디오·음악실(#sayuwon-audio) 사이드 레일 카드 분리 대상",
+            "CH 04 사유원 낭독 챕터를 본체 음악·문학실로 이관 후 산업 브리핑으로 대체"
+          ],
+          auditNote: "정제 대상(체크리스트 01): 현재 1389행 #sayuwon-audio 카드와 음악실 링크가 포함되어 있어 승인 후 덜어내고 순수 방송 허브로 정제합니다."
+        }
+      };
+
+      const ENVIRONMENTS = {
+        github: {
+          phaseBadge: "PHASE 01 · STATIC REPOSITORY HOSTING (kyanos-kr.github.io)",
+          heroState: "GitHub Pages 과도기 검증 중",
+          routes: [
+            { axis: "① 키아노스 본체", role: "국정·사유원·음악실", url: "https://kyanos-kr.github.io/main.html", tier: "GitHub Pages Static" },
+            { axis: "② 에리트로스 2050", role: "2050 미래 파노라마", url: "https://kyanos-kr.github.io/erythros.html", tier: "GitHub Pages Static" },
+            { axis: "③ 앤트비전 저널", role: "에디토리얼 지면 (M1)", url: "https://kyanos-kr.github.io/antvision_template_editorial.html", tier: "GitHub Pages Static" },
+            { axis: "④ 앤트비전 TV", role: "방송·미디어 허브 (M2)", url: "https://kyanos-kr.github.io/antvision_template_broadcast.html", tier: "GitHub Pages Static" }
+          ],
+          endpoints: [
+            { label: "UNIFIED EDITORIAL & BROADCAST FEED", val: "./assets/data/antvision_feed.json (Static JSON)" },
+            { label: "REAL-TIME MARKET SNAPSHOT", val: "./assets/market_snapshot.json (Auto-Commit)" },
+            { label: "VIDEO / AUDIO / PHOTO CDN", val: "./assets/video/ & ./assets/images/ (Repo)" },
+            { label: "BRIDGE ROUTER TARGET", val: "Relative HTML Paths + Local Fallback" }
+          ],
+          configSnippet:
+`window.KYANOS_ROUTES = {
+  env: "GITHUB_PAGES",
+  main: "./main.html",
+  erythros: "./erythros.html",
+  editorial: "./antvision_template_editorial.html",
+  broadcast: "./antvision_template_broadcast.html",
+  feedApi: "./assets/data/antvision_feed.json",
+  marketApi: "./assets/market_snapshot.json"
+};`
+        },
+        sovereign: {
+          phaseBadge: "PHASE 02 · SOVEREIGN DOMAIN & CLOUDFLARE WORKERS/R2",
+          heroState: "자체 도메인 독립기 청사진 적용",
+          routes: [
+            { axis: "① 키아노스 본체", role: "국정·사유원·음악실", url: "https://kyanos.kr/", tier: "Cloudflare Edge + CNAME" },
+            { axis: "② 에리트로스 2050", role: "2050 미래 파노라마", url: "https://erythros.kyanos.kr/", tier: "Edge Subdomain Routing" },
+            { axis: "③ 앤트비전 저널", role: "에디토리얼 지면 (M1)", url: "https://antvision.kr/", tier: "Workers Edge SSR/JSON" },
+            { axis: "④ 앤트비전 TV", role: "방송·미디어 허브 (M2)", url: "https://tv.antvision.kr/", tier: "Cloudflare R2 Stream" }
+          ],
+          endpoints: [
+            { label: "UNIFIED EDITORIAL & BROADCAST FEED", val: "https://api.antvision.kr/v1/feed (Workers Edge)" },
+            { label: "REAL-TIME MARKET SNAPSHOT", val: "https://api.antvision.kr/v1/market (KV Live Cache)" },
+            { label: "VIDEO / AUDIO / PHOTO CDN", val: "https://r2.antvision.kr/media/ (Zero-Egress R2)" },
+            { label: "BRIDGE ROUTER TARGET", val: "Cross-Origin Sovereign Subdomains (CORS Verified)" }
+          ],
+          configSnippet:
+`window.KYANOS_ROUTES = {
+  env: "SOVEREIGN_DOMAIN",
+  main: "https://kyanos.kr/",
+  erythros: "https://erythros.kyanos.kr/",
+  editorial: "https://antvision.kr/",
+  broadcast: "https://tv.antvision.kr/",
+  feedApi: "https://api.antvision.kr/v1/feed",
+  marketApi: "https://api.antvision.kr/v1/market"
+};`
+        }
+      };
+
+      /* ------------------------------------------------------------
+       * 2. Section 1 State & Interactive Preview Switcher
+       * ------------------------------------------------------------ */
+      const previewState = {
+        axis: "kyanos",
+        kyanosFile: "main.html",
+        viewport: 1440,
+        bridgeVisible: true,
+        env: "github"
+      };
+
+      const el = {
+        axisTabBtns: document.querySelectorAll(".axis-tab-btn"),
+        vpBtns: document.querySelectorAll(".seg-btn[data-vp]"),
+        toggleBridgeBtn: document.getElementById("toggle-bridge-btn"),
+        openRawLink: document.getElementById("open-raw-link"),
+        subfileControls: document.getElementById("kyanos-subfile-controls"),
+        subfileChips: document.querySelectorAll(".subfile-chip"),
+        activeFileUri: document.getElementById("active-file-uri"),
+        stageOuter: document.getElementById("preview-stage-outer"),
+        scaler: document.getElementById("preview-scaler"),
+        bridgeBar: document.getElementById("sim-bridge-bar"),
+        bridgeLinkBtns: document.querySelectorAll(".bridge-link-btn"),
+        bridgeRoutePill: document.getElementById("bridge-route-pill"),
+        iframe: document.getElementById("axis-preview-iframe"),
+        vpScaleReadout: document.getElementById("vp-scale-readout"),
+        inspTag: document.getElementById("insp-tag"),
+        inspTitle: document.getElementById("insp-title"),
+        inspExclusive: document.getElementById("insp-exclusive"),
+        inspExcluded: document.getElementById("insp-excluded"),
+        inspAuditNote: document.getElementById("insp-audit-note")
+      };
+
+      function getTargetFile() {
+        if (previewState.axis === "kyanos") return previewState.kyanosFile;
+        return AXIS_METADATA[previewState.axis].defaultFile;
+      }
+
+      function getActiveRouteDisplay() {
+        const idxMap = { kyanos: 0, erythros: 1, editorial: 2, broadcast: 3 };
+        const envObj = ENVIRONMENTS[previewState.env];
+        let url = envObj.routes[idxMap[previewState.axis]].url;
+        if (previewState.env === "github" && previewState.axis === "kyanos" && previewState.kyanosFile === "index.html") {
+          url = "https://kyanos-kr.github.io/index.html";
+        }
+        return url.replace(/^https?:\/\//, "");
+      }
+
+      function updateViewportScale() {
+        const monitorCol = el.stageOuter.parentElement;
+        if (!monitorCol) return;
+
+        const targetW = previewState.viewport;
+        const targetH = targetW === 1440 ? 860 : 760;
+        const colStyle = window.getComputedStyle(monitorCol);
+        const padX = parseFloat(colStyle.paddingLeft || 0) + parseFloat(colStyle.paddingRight || 0);
+        const availableW = Math.max(260, monitorCol.clientWidth - padX);
+
+        let scale = 1;
+        if (targetW === 1440) {
+          el.stageOuter.classList.remove("is-mobile-mode");
+          scale = Math.min(1, availableW / 1440);
+          el.stageOuter.style.width = "100%";
+        } else {
+          el.stageOuter.classList.add("is-mobile-mode");
+          const frameW = Math.min(390, availableW);
+          scale = frameW / 390;
+          el.stageOuter.style.width = frameW + "px";
+        }
+
+        el.scaler.style.width = targetW + "px";
+        el.scaler.style.height = targetH + "px";
+        el.scaler.style.transform = "scale(" + scale.toFixed(4) + ")";
+        el.stageOuter.style.height = Math.round(targetH * scale) + "px";
+
+        const pct = Math.round(scale * 100);
+        el.vpScaleReadout.textContent = "VIEWPORT: " + targetW + " \u00d7 " + targetH + " (SCALE " + pct + "%)";
+      }
+
+      function renderAxisInspector() {
+        const meta = AXIS_METADATA[previewState.axis];
+        el.inspTag.textContent = meta.code;
+        el.inspTitle.textContent = meta.title;
+
+        el.inspExclusive.innerHTML = "";
+        meta.exclusive.forEach(function (txt) {
+          const li = document.createElement("li");
+          li.textContent = txt;
+          el.inspExclusive.appendChild(li);
+        });
+
+        el.inspExcluded.innerHTML = "";
+        meta.excluded.forEach(function (txt) {
+          const li = document.createElement("li");
+          li.textContent = txt;
+          el.inspExcluded.appendChild(li);
+        });
+
+        el.inspAuditNote.querySelector("span").textContent = meta.auditNote;
+      }
+
+      function switchAxis(axis, reloadFrame) {
+        previewState.axis = axis;
+
+        el.axisTabBtns.forEach(function (btn) {
+          const active = btn.getAttribute("data-axis") === axis;
+          btn.classList.toggle("is-active", active);
+          btn.setAttribute("aria-selected", active ? "true" : "false");
+        });
+
+        el.bridgeLinkBtns.forEach(function (btn) {
+          btn.classList.toggle("is-current", btn.getAttribute("data-bridge-axis") === axis);
+        });
+
+        el.subfileControls.style.display = axis === "kyanos" ? "flex" : "none";
+
+        const file = getTargetFile();
+        el.activeFileUri.textContent = "SOURCE: ./" + file;
+        el.openRawLink.href = file;
+        el.bridgeRoutePill.textContent = getActiveRouteDisplay();
+
+        renderAxisInspector();
+
+        if (reloadFrame !== false) {
+          // Reset theme mode before loading Kianos main so Erythros localStorage does not bleed into Axis 1 preview
+          if (axis === "kyanos") {
+            try { localStorage.setItem("kyanos_theme_mode", "kyanos"); } catch (e) {}
+          }
+          el.iframe.src = file;
+        }
+      }
+
+      el.axisTabBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          switchAxis(btn.getAttribute("data-axis"), true);
+        });
+      });
+
+      el.bridgeLinkBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          switchAxis(btn.getAttribute("data-bridge-axis"), true);
+        });
+      });
+
+      el.subfileChips.forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          previewState.kyanosFile = chip.getAttribute("data-subfile");
+          el.subfileChips.forEach(function (c) {
+            c.classList.toggle("is-active", c === chip);
+          });
+          switchAxis("kyanos", true);
+        });
+      });
+
+      el.vpBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          previewState.viewport = parseInt(btn.getAttribute("data-vp"), 10);
+          el.vpBtns.forEach(function (b) {
+            b.classList.toggle("is-active", b === btn);
+          });
+          updateViewportScale();
+        });
+      });
+
+      el.toggleBridgeBtn.addEventListener("click", function () {
+        previewState.bridgeVisible = !previewState.bridgeVisible;
+        el.bridgeBar.classList.toggle("is-hidden", !previewState.bridgeVisible);
+        el.toggleBridgeBtn.classList.toggle("is-on", previewState.bridgeVisible);
+        el.toggleBridgeBtn.setAttribute("aria-pressed", previewState.bridgeVisible ? "true" : "false");
+        el.toggleBridgeBtn.textContent = "브리지 바: " + (previewState.bridgeVisible ? "ON" : "OFF");
+      });
+
+      if (typeof ResizeObserver !== "undefined") {
+        const ro = new ResizeObserver(function () {
+          updateViewportScale();
+        });
+        ro.observe(el.stageOuter.parentElement);
+      }
+      window.addEventListener("resize", updateViewportScale);
+
+      /* ------------------------------------------------------------
+       * 3. Section 2 State — Single Source of Truth Live Sync
+       * ------------------------------------------------------------ */
+      const BASE_SNAPSHOT = {
+        rev: 1,
+        eventLabel: "초기 정본 데이터 로드 완료",
+        timestamp: "2026-12-08 11:33:14",
+        featured: {
+          code: "ANT-ED-01",
+          genre: "사설·칼럼",
+          title: "HBM5와 피지컬 AI의 임계점 — 자본과 기술 주권의 재편",
+          summary: "뉴욕 기술주 조정과 미·중 통상 압박 속에서 한국형 반도체·자율 로보틱스 연합이 증명해야 할 실물 산업의 해법",
+          byline: "[2026.12.08 | 앤트비전 논설실 @앤트]"
+        },
+        broadcast: {
+          activeCode: "CH 01",
+          title: "HBM5 패키징과 미·중 수출통제 정면 돌파 전략",
+          duration: "04:18",
+          thumb: "assets/images/poincare_conjecture.jpg",
+          queue: [
+            { code: "CH 01", title: "HBM5 패키징과 미·중 수출통제 정면 돌파 전략", dur: "04:18" },
+            { code: "CH 02", title: "Project TALOS — 비GPS 자율로봇·군집드론 실증 보고", dur: "03:45" },
+            { code: "CH 03", title: "마이클 스나이더 특집 — $3,800 금값과 중앙은행의 균열", dur: "05:12" }
+          ]
+        },
+        market: [
+          { symbol: "KOSPI", name: "코스피", price: "5,272.77pt", change: "+0.93%", status: "up" },
+          { symbol: "000660", name: "SK하이닉스", price: "1,240,500원", change: "+0.53%", status: "up" },
+          { symbol: "NVDA", name: "엔비디아", price: "$130.87", change: "-5.72%", status: "down" },
+          { symbol: "GC", name: "COMEX 금", price: "$3,806.70", change: "+0.58%", status: "up" }
+        ]
+      };
+
+      const EDITORIAL_SCENARIOS = [
+        {
+          code: "ANT-ED-02",
+          genre: "긴급 사설 · 국가 SI",
+          title: "전력망과 초지능(SI)의 결합 — 소형 모듈 원전과 자율 파운드리 로드맵",
+          summary: "연산 패권의 진짜 병목은 GPU가 아니라 기가와트급 무탄소 기저 전력과 초고집적 메모리 적층 수율에 있습니다.",
+          byline: "[긴급 사설 발행 | 앤트비전 논설실 @앤트]"
+        },
+        {
+          code: "ANT-ED-03",
+          genre: "경제·국부펀드",
+          title: "실물 헤리티지 자산과 KSWF — 통화 변동성 시대의 자본 방파제",
+          summary: "국부펀드 운용 체계를 순수 실물 제조 역량과 금·희소 자산 포트폴리오에 직결하는 키아노스 경제부의 중장기 해법을 점검합니다.",
+          byline: "[특집 사설 발행 | 앤트비전 논설실 @앤트]"
+        }
+      ];
+
+      const BROADCAST_SCENARIOS = [
+        {
+          code: "CH 05",
+          title: "긴급 브리핑 — TALOS 3세대 비GPS 자율기동 & 전고체 셀 통합 테스트",
+          duration: "06:10",
+          thumb: "assets/images/si/01_super_intelligence_genome_design.jpg"
+        },
+        {
+          code: "CH 06",
+          title: "특집 대담 — 2050 에리트로스 에너지 그리드와 K-반도체 패키징 주권",
+          duration: "05:24",
+          thumb: "assets/erythros_future_realm.jpg"
+        }
+      ];
+
+      const MARKET_SCENARIOS = [
+        {
+          label: "시장 급변: 반도체 반등 · 국제 금 사상 최고치 경신",
+          items: [
+            { symbol: "KOSPI", name: "코스피", price: "5,348.10pt", change: "+1.43%", status: "up" },
+            { symbol: "000660", name: "SK하이닉스", price: "1,288,000원", change: "+3.83%", status: "up" },
+            { symbol: "NVDA", name: "엔비디아", price: "$136.40", change: "+4.23%", status: "up" },
+            { symbol: "GC", name: "COMEX 금", price: "$3,864.20", change: "+1.51%", status: "up" }
+          ]
+        },
+        {
+          label: "시장 급변: 기술주 변동성 확대 · 안전자산 실물 금 강세",
+          items: [
+            { symbol: "KOSPI", name: "코스피", price: "5,184.90pt", change: "-1.67%", status: "down" },
+            { symbol: "000660", name: "SK하이닉스", price: "1,212,000원", change: "-2.30%", status: "down" },
+            { symbol: "NVDA", name: "엔비디아", price: "$126.15", change: "-3.61%", status: "down" },
+            { symbol: "GC", name: "COMEX 금", price: "$3,892.50", change: "+2.25%", status: "up" }
+          ]
+        }
+      ];
+
+      let liveState = JSON.parse(JSON.stringify(BASE_SNAPSHOT));
+      let edStep = 0;
+      let bcStep = 0;
+      let mkStep = 0;
+      let flashTimer = null;
+
+      function nowStamp() {
+        const d = new Date();
+        const pad = function (n) { return String(n).padStart(2, "0"); };
+        return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + " " +
+          pad(d.getHours()) + ":" + pad(d.getMinutes()) + ":" + pad(d.getSeconds());
+      }
+
+      function renderSSOT(animateSync) {
+        const revStr = "SYNC REV #" + String(liveState.rev).padStart(2, "0");
+        const badgeShort = "SYNCED #" + String(liveState.rev).padStart(2, "0");
+        const timeOnly = liveState.timestamp.split(" ")[1] || liveState.timestamp;
+
+        // 1. Central Hub Updates
+        document.getElementById("hub-rev-badge").textContent = revStr;
+        document.getElementById("hub-last-event").textContent = liveState.eventLabel;
+        document.getElementById("hub-timestamp").textContent = liveState.timestamp;
+
+        document.getElementById("hub-val-featured").textContent = liveState.featured.title;
+        document.getElementById("hub-sub-featured").textContent = liveState.featured.code + " · " + liveState.featured.genre;
+
+        document.getElementById("hub-val-broadcast").textContent = liveState.broadcast.title;
+        document.getElementById("hub-sub-broadcast").textContent = liveState.broadcast.activeCode + " · DURATION " + liveState.broadcast.duration;
+
+        const m0 = liveState.market[0];
+        const m2 = liveState.market[2];
+        const m3 = liveState.market[3];
+        document.getElementById("hub-val-market").textContent = m0.name + " " + m0.price + " (" + m0.change + ")";
+        document.getElementById("hub-sub-market").textContent = "NVDA " + m2.price + " (" + m2.change + ") · GOLD " + m3.price + " (" + m3.change + ")";
+
+        document.getElementById("hub-json-pre").textContent = JSON.stringify({
+          schemaVersion: "2.0.0",
+          syncedAt: liveState.timestamp,
+          ANTVISION_FEED: {
+            featured: liveState.featured,
+            broadcastHead: liveState.broadcast.queue[0]
+          },
+          market_snapshot: liveState.market
+        }, null, 2);
+
+        // 2. Monitor 1 — Kianos Main Summary
+        document.getElementById("sync-badge-kyanos").textContent = badgeShort;
+        document.getElementById("ky-sync-time").textContent = timeOnly;
+        document.getElementById("ky-sync-headline").textContent = liveState.featured.title;
+        document.getElementById("ky-sync-summary").textContent = liveState.featured.summary;
+
+        const kyMarkets = document.getElementById("ky-sync-markets");
+        kyMarkets.innerHTML = "";
+        liveState.market.slice(0, 3).forEach(function (item) {
+          const cell = document.createElement("div");
+          cell.className = "mini-metric";
+          const cls = item.status === "up" ? "delta-up" : item.status === "down" ? "delta-down" : "delta-flat";
+          cell.innerHTML = '<span class="mini-metric-name"></span><span class="mini-metric-val"></span>';
+          cell.querySelector(".mini-metric-name").textContent = item.name;
+          cell.querySelector(".mini-metric-val").innerHTML = item.price + ' <span class="' + cls + '">' + item.change + "</span>";
+          kyMarkets.appendChild(cell);
+        });
+
+        // 3. Monitor 2 — Erythros Vision HUD
+        document.getElementById("sync-badge-erythros").textContent = badgeShort;
+        document.getElementById("er-sync-market-chip").textContent = m0.symbol + " " + m0.price + " " + m0.change;
+        document.getElementById("er-sync-headline").textContent = liveState.featured.title;
+        document.getElementById("er-sync-broadcast-ref").textContent = "FEED VIDEO: " + liveState.broadcast.activeCode + " · " + liveState.broadcast.title;
+        document.getElementById("er-sync-gold-ref").textContent = "COMEX GOLD: " + m3.price + " (" + m3.change + ")";
+
+        // 4. Monitor 3 — AntVision Model 1 Ivory Editorial
+        document.getElementById("sync-badge-editorial").textContent = badgeShort;
+        document.getElementById("ed-sync-ticker").textContent = m0.symbol + " " + m0.change + " · GOLD " + m3.price;
+        document.getElementById("ed-sync-kicker").textContent = liveState.featured.code + " · " + liveState.featured.genre;
+        document.getElementById("ed-sync-title").textContent = liveState.featured.title;
+        document.getElementById("ed-sync-copy").textContent = liveState.featured.summary;
+        document.getElementById("ed-sync-byline").textContent = liveState.featured.byline;
+        document.getElementById("ed-sync-video-tag").textContent = "LINKED STAGE: " + liveState.broadcast.activeCode;
+
+        // 5. Monitor 4 — AntVision Model 2 Broadcast Studio Queue
+        document.getElementById("sync-badge-broadcast").textContent = badgeShort;
+        document.getElementById("bc-sync-thumb").src = liveState.broadcast.thumb;
+        document.getElementById("bc-sync-active-code").textContent = "ACTIVE PROGRAM · " + liveState.broadcast.activeCode;
+        document.getElementById("bc-sync-active-title").textContent = liveState.broadcast.title;
+
+        const bcQueue = document.getElementById("bc-sync-queue");
+        bcQueue.innerHTML = "";
+        liveState.broadcast.queue.forEach(function (ch) {
+          const row = document.createElement("div");
+          row.className = "bc-queue-row";
+          row.innerHTML = '<span class="q-code"></span><span class="q-title" style="flex:1;min-width:0;"></span><span class="mono" style="color:#8A99B0;"></span>';
+          row.querySelector(".q-code").textContent = ch.code;
+          row.querySelector(".q-title").textContent = ch.title;
+          row.querySelector("span:last-child").textContent = ch.dur;
+          bcQueue.appendChild(row);
+        });
+
+        // Subtle synchronized visual confirmation flash
+        if (animateSync) {
+          const targets = [
+            document.getElementById("ssot-hub-panel"),
+            document.getElementById("sync-card-kyanos"),
+            document.getElementById("sync-card-erythros"),
+            document.getElementById("sync-card-editorial"),
+            document.getElementById("sync-card-broadcast")
+          ];
+          targets.forEach(function (node) {
+            node.classList.add("is-flashing");
+            node.classList.add("is-syncing");
+          });
+          if (flashTimer) clearTimeout(flashTimer);
+          flashTimer = setTimeout(function () {
+            targets.forEach(function (node) {
+              node.classList.remove("is-flashing");
+              node.classList.remove("is-syncing");
+            });
+          }, 680);
+        }
+      }
+
+      document.getElementById("sim-btn-editorial").addEventListener("click", function () {
+        const nextEd = EDITORIAL_SCENARIOS[edStep % EDITORIAL_SCENARIOS.length];
+        edStep += 1;
+        liveState.rev += 1;
+        liveState.timestamp = nowStamp();
+        liveState.eventLabel = "신규 사설 발행 (" + nextEd.code + ")";
+        liveState.featured = Object.assign({}, nextEd);
+        renderSSOT(true);
+      });
+
+      document.getElementById("sim-btn-broadcast").addEventListener("click", function () {
+        const nextBc = BROADCAST_SCENARIOS[bcStep % BROADCAST_SCENARIOS.length];
+        bcStep += 1;
+        liveState.rev += 1;
+        liveState.timestamp = nowStamp();
+        liveState.eventLabel = "신규 영상 브리핑 송출 (" + nextBc.code + ")";
+        liveState.broadcast.activeCode = nextBc.code;
+        liveState.broadcast.title = nextBc.title;
+        liveState.broadcast.duration = nextBc.duration;
+        liveState.broadcast.thumb = nextBc.thumb;
+        liveState.broadcast.queue = [
+          { code: nextBc.code, title: nextBc.title, dur: nextBc.duration },
+          BASE_SNAPSHOT.broadcast.queue[0],
+          BASE_SNAPSHOT.broadcast.queue[1]
+        ];
+        renderSSOT(true);
+      });
+
+      document.getElementById("sim-btn-market").addEventListener("click", function () {
+        const nextMk = MARKET_SCENARIOS[mkStep % MARKET_SCENARIOS.length];
+        mkStep += 1;
+        liveState.rev += 1;
+        liveState.timestamp = nowStamp();
+        liveState.eventLabel = nextMk.label;
+        liveState.market = nextMk.items.map(function (item) { return Object.assign({}, item); });
+        renderSSOT(true);
+      });
+
+      document.getElementById("sim-btn-reset").addEventListener("click", function () {
+        liveState = JSON.parse(JSON.stringify(BASE_SNAPSHOT));
+        edStep = 0;
+        bcStep = 0;
+        mkStep = 0;
+        renderSSOT(true);
+      });
+
+      document.getElementById("toggle-hub-json-btn").addEventListener("click", function () {
+        const pre = document.getElementById("hub-json-pre");
+        const isOpen = pre.classList.toggle("is-open");
+        this.innerHTML = isOpen ? "공통 JSON 페이로드 접기 &uarr;" : "공통 JSON 페이로드 검사 &darr;";
+      });
+
+      // Optionally hydrate initial seed with live assets/market_snapshot.json when served over HTTP
+      if (window.location.protocol !== "file:") {
+        fetch("assets/market_snapshot.json")
+          .then(function (res) { return res.ok ? res.json() : null; })
+          .then(function (data) {
+            if (!data || !data.domestic || !data.global || !data.metals) return;
+            const kospi = data.domestic.find(function (d) { return d.symbol === "KOSPI"; });
+            const hynix = data.domestic.find(function (d) { return d.symbol === "000660"; });
+            const nvda = data.global.find(function (d) { return d.symbol === "NVDA"; });
+            const gold = data.metals.find(function (d) { return d.symbol === "GC"; });
+            if (kospi && hynix && nvda && gold) {
+              BASE_SNAPSHOT.timestamp = data.timestamp || BASE_SNAPSHOT.timestamp;
+              BASE_SNAPSHOT.market = [
+                { symbol: "KOSPI", name: "코스피", price: kospi.price_str, change: kospi.change_rate_str, status: kospi.status },
+                { symbol: "000660", name: "SK하이닉스", price: hynix.price_str, change: hynix.change_rate_str, status: hynix.status },
+                { symbol: "NVDA", name: "엔비디아", price: nvda.price_str, change: nvda.change_rate_str, status: nvda.status },
+                { symbol: "GC", name: "COMEX 금", price: gold.price_str, change: gold.change_rate_str, status: gold.status }
+              ];
+              liveState.timestamp = BASE_SNAPSHOT.timestamp;
+              liveState.market = JSON.parse(JSON.stringify(BASE_SNAPSHOT.market));
+              renderSSOT(false);
+            }
+          })
+          .catch(function () {});
+      }
+
+      /* ------------------------------------------------------------
+       * 4. Section 3 State — Environment Routing Switch
+       * ------------------------------------------------------------ */
+      const envBtns = document.querySelectorAll(".env-toggle-btn");
+
+      function renderEnvironment(envKey) {
+        previewState.env = envKey;
+        const envObj = ENVIRONMENTS[envKey];
+
+        envBtns.forEach(function (btn) {
+          btn.classList.toggle("is-active", btn.getAttribute("data-env") === envKey);
+        });
+
+        document.getElementById("env-phase-badge").textContent = envObj.phaseBadge;
+        document.getElementById("hero-env-state").textContent = envObj.heroState;
+
+        const tbody = document.getElementById("route-table-body");
+        tbody.innerHTML = "";
+        envObj.routes.forEach(function (row) {
+          const tr = document.createElement("tr");
+          tr.innerHTML =
+            '<td style="font-weight:600;color:var(--text-primary);white-space:nowrap;"></td>' +
+            "<td></td>" +
+            '<td class="route-url-cell"></td>' +
+            '<td class="mono" style="font-size:11px;color:var(--text-muted);"></td>';
+          tr.children[0].textContent = row.axis;
+          tr.children[1].textContent = row.role;
+          tr.children[2].textContent = row.url;
+          tr.children[3].textContent = row.tier;
+          tbody.appendChild(tr);
+        });
+
+        const apiList = document.getElementById("api-kv-list");
+        apiList.innerHTML = "";
+        envObj.endpoints.forEach(function (ep) {
+          const li = document.createElement("li");
+          li.className = "api-kv-item";
+          li.innerHTML = '<span class="api-kv-label"></span><span class="api-kv-endpoint"></span>';
+          li.querySelector(".api-kv-label").textContent = ep.label;
+          li.querySelector(".api-kv-endpoint").textContent = ep.val;
+          apiList.appendChild(li);
+        });
+
+        document.getElementById("config-code-box").textContent = envObj.configSnippet;
+
+        // Also synchronize the Family Bridge Bar route display in Section 1
+        el.bridgeRoutePill.textContent = getActiveRouteDisplay();
+      }
+
+      envBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          renderEnvironment(btn.getAttribute("data-env"));
+        });
+      });
+
+      /* ------------------------------------------------------------
+       * 5. Section 4 State — Pre-Modification Approval Checklist
+       * ------------------------------------------------------------ */
+      const ledgerRows = document.querySelectorAll(".ledger-row");
+      const progressLabel = document.getElementById("checklist-progress-label");
+
+      function updateChecklistCounter() {
+        let count = 0;
+        ledgerRows.forEach(function (row) {
+          if (row.classList.contains("is-checked")) count += 1;
+        });
+        progressLabel.textContent = "검토 완료: " + count + " / " + ledgerRows.length + " 항목" +
+          (count === ledgerRows.length ? " · 실배포 승인 준비 완료" : "");
+      }
+
+      ledgerRows.forEach(function (row) {
+        const btn = row.querySelector(".ledger-check-btn");
+        btn.addEventListener("click", function () {
+          const checked = row.classList.toggle("is-checked");
+          btn.setAttribute("aria-pressed", checked ? "true" : "false");
+          updateChecklistCounter();
+        });
+      });
+
+      /* ------------------------------------------------------------
+       * 6. Initial Boot
+       * ------------------------------------------------------------ */
+      switchAxis("kyanos", false);
+      updateViewportScale();
+      renderSSOT(false);
+      renderEnvironment("github");
+      updateChecklistCounter();
+    })();
+  </script>
+</body>
+</html>
