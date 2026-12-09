@@ -1,25 +1,25 @@
 {
-  "updated_at": "2026-12-09 15:00",
-  "date_key": "20261209",
-  "total_count": 42,
+  "updated_at": "2026-12-10 06:53",
+  "date_key": "20261210",
+  "total_count": 36,
   "market_indicators": [
     {
       "symbol": "BTC",
-      "price": "64,001,000원",
-      "change": "▲0.33%",
+      "price": "67,393,000원",
+      "change": "▲5.65%",
       "is_up": true
     },
     {
       "symbol": "XRP",
-      "price": "1,059원",
-      "change": "▼0.47%",
-      "is_up": false
+      "price": "1,098원",
+      "change": "▲3.20%",
+      "is_up": true
     },
     {
       "symbol": "ETH",
-      "price": "1,912,000원",
-      "change": "▼0.83%",
-      "is_up": false
+      "price": "2,024,000원",
+      "change": "▲4.98%",
+      "is_up": true
     }
   ],
   "categories": [
@@ -61,15 +61,15 @@
   ],
   "items": [
     {
-      "id": "20261209_politics_11",
+      "id": "20261210_politics_11",
       "category": "politics",
       "sub_tag": "정부·정책브리핑(공식)",
       "source_type": "정부·국정발표",
-      "title": "법인택시 운전 경력 6개월 이상 '개인택시 양수교육' 면제",
-      "summary": "• [정부·국정발표 · 정부·정책브리핑(공식)] 주요 현안 팩트: 법인택시 운전 경력 6개월 이상 '개인택시 양수교육' 면제\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
+      "title": "연말 소비에 온기를 더한다... 디지털 온누리상품권 10% 특별 할인",
+      "summary": "• [정부·국정발표 · 정부·정책브리핑(공식)] 주요 현안 팩트: 연말 소비에 온기를 더한다... 디지털 온누리상품권 10% 특별 할인\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
       "editorial_angle": "🎯 [취재 각도] 대한민국 정부·부처 공식 정책브리핑 원문 기반 국정 로드맵 및 민생 파급력 분석 (공공·정부 1차 원문 자료 기반 — 저작권 제약 없이 자유 인용·심층 해설 가능)",
       "source": "[정부·국정발표] 정책브리핑",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5fR0lOZDZHSTdMWkNaZE5Panp5UnZpZExadVRoajRSSmpHQl9rT0l5ZmxQMWlsZ2hpWHdqSHRUZ2dFdTdDQlROajF1TW40WGNycXVCdzRYbnA0QlV4cHdhYk9IRFNFTG8xWjJCbA?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5pSEV4bjFKbGVlYUg1Y1hNR1BVQWhYSzVTMDZ5ZmxfWHo2M2w4bGMxZWUxNUNjUXdvck5kc1lnZVV6dFQwNWtjRnB2Skl6Wkh6YjdHOGZobzJycEl4Slp2NjdSQXppT01kZ2pfV3cxSHdnd05R?oc=5",
       "time_badge": "오늘의 톱뉴스 ★",
       "tags": [
         "정부·국정발표",
@@ -79,16 +79,16 @@
       ]
     },
     {
-      "id": "20261209_politics_12",
+      "id": "20261210_politics_12",
       "category": "politics",
       "sub_tag": "정부·정책브리핑(공식)",
       "source_type": "정부·국정발표",
-      "title": "「투자성 상품 설명 가이드라인」 마련",
-      "summary": "• [정부·국정발표 · 정부·정책브리핑(공식)] 주요 현안 팩트: 「투자성 상품 설명 가이드라인」 마련\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
+      "title": "2026 내가 뽑은 정책소통 K - 4분기 국민심사 시작 - 영상 | 멀티미디어",
+      "summary": "• [정부·국정발표 · 정부·정책브리핑(공식)] 주요 현안 팩트: 2026 내가 뽑은 정책소통 K - 4분기 국민심사 시작 - 영상 | 멀티미디어\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
       "editorial_angle": "🎯 [취재 각도] 대한민국 정부·부처 공식 정책브리핑 원문 기반 국정 로드맵 및 민생 파급력 분석 (공공·정부 1차 원문 자료 기반 — 저작권 제약 없이 자유 인용·심층 해설 가능)",
       "source": "[정부·국정발표] 정책브리핑",
-      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5ncHY3U21XOWVJQmtKcWFWeDJCR01tYjNnVzZUY3lubkZUbU1jcHBXRGxOOXZILTF2OG1keGxZSmw3Tm55d0dTVGJURmNrTlV4YlViOGVRbVVTakpKSEZKWjlhTk1HcXk3WUdiUVhvN2RxRnVK?oc=5",
-      "time_badge": "39시간 전 포착",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBCUzlxMExlR1ZxVWY4dW1YNXBLSkdlUnpOOUlpaWxUNU5kLVBXeFdVeEpuZHNEWmktcElMa2pYMHMyVkxmbDJudXVMN2JVc0s3OGdGWFJaYzh0YU9UNHpFUGctZ3hBUlRLTTZvSw?oc=5",
+      "time_badge": "11시간 전 포착",
       "tags": [
         "정부·국정발표",
         "정부·정책브리핑(공식)",
@@ -97,16 +97,16 @@
       ]
     },
     {
-      "id": "20261209_politics_13",
+      "id": "20261210_politics_13",
       "category": "politics",
       "sub_tag": "정부·정책브리핑(공식)",
       "source_type": "정부·국정발표",
-      "title": "국민권익위 주요 반부패 정책 성과 발표",
-      "summary": "• [정부·국정발표 · 정부·정책브리핑(공식)] 주요 현안 팩트: 국민권익위 주요 반부패 정책 성과 발표\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
+      "title": "2026년 11월 소비자물가동향",
+      "summary": "• [정부·국정발표 · 정부·정책브리핑(공식)] 주요 현안 팩트: 2026년 11월 소비자물가동향\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
       "editorial_angle": "🎯 [취재 각도] 대한민국 정부·부처 공식 정책브리핑 원문 기반 국정 로드맵 및 민생 파급력 분석 (공공·정부 1차 원문 자료 기반 — 저작권 제약 없이 자유 인용·심층 해설 가능)",
       "source": "[정부·국정발표] 정책브리핑",
-      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBCQl85UmVfSlkydV81b0x3cXBDa0w0elRxaExIcGl3cHJsUkFWdExkY1J5dUxZUEZVWTg2QmtTdzNXWkE1b21XU1NMUlRNbWJ0ZFZRRGRSVzFzdTdqblZ1OFJjdWtabDJOM25LSW1PeE1yblFtRmFr?oc=5",
-      "time_badge": "4시간 전 포착",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5zSFJIdF82M09nWGxlWll0SmhqMTAwS2lnQW5FSlJiQnF6NDFEOFRWY1Fsd3pzRWRXbk5menJEMUhuZFR0R2twdkxYZzJTS2VIUVVoNUdjVmt3Ym9VeE9YNzdQTGc?oc=5",
+      "time_badge": "7시간 전 포착",
       "tags": [
         "정부·국정발표",
         "정부·정책브리핑(공식)",
@@ -115,34 +115,16 @@
       ]
     },
     {
-      "id": "20261209_politics_14",
-      "category": "politics",
-      "sub_tag": "대통령실·국정로드맵",
-      "source_type": "국내언론",
-      "title": "李 “촉법소년 연령 한 살 일률적으로 낮추고 2∼3년 뒤 추가 조치 판단” [청와대 24시]",
-      "summary": "• [국내언론 · 대통령실·국정로드맵] 주요 현안 팩트: 李 “촉법소년 연령 한 살 일률적으로 낮추고 2∼3년 뒤 추가 조치 판단” [청와대 24시]\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
-      "editorial_angle": "🎯 [취재 각도] 국정 최고사령탑의 정책 드라이브 및 헌법적 통치 실효성 심층 분석 (앤트뉴스 독자 서술 및 1차 공식자료 교차검증 권장)",
-      "source": "[국내언론] 세계일보",
-      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1OeDJEY1NDQ3VTTG9XS1hxbWRKaW82Z1lvT1I1Q181LU5BSkI4bmpOSEFnRFZJdU4yd2xKRDNWZlRDS1B5cFVURHhuT3hGclhqVFdQdnhR0gFUQVVfeXFMUDVYZVAzUXN5TE5VdzFrRkd3Q0ZZeHVtLWw0ekctZVRSb3FhWjhiUHpkdE1QNm5FTF8xU0RTZW5adXZYU0dYYjBMZFY0OHhhSmZ6OFdt?oc=5",
-      "time_badge": "9시간 전 포착",
-      "tags": [
-        "국내언론",
-        "대통령실·국정로드맵",
-        "POLITICS",
-        "당일신규원석"
-      ]
-    },
-    {
-      "id": "20261209_politics_15",
+      "id": "20261210_politics_14",
       "category": "politics",
       "sub_tag": "국회·입법예산",
       "source_type": "국내언론",
-      "title": "국회 법제사법위원회,제16차 법률안 심의 개최",
-      "summary": "• [국내언론 · 국회·입법예산] 주요 현안 팩트: 국회 법제사법위원회,제16차 법률안 심의 개최\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
+      "title": "건보공단 특사경법, 본회의 상정 ‘보류’",
+      "summary": "• [국내언론 · 국회·입법예산] 주요 현안 팩트: 건보공단 특사경법, 본회의 상정 ‘보류’\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
       "editorial_angle": "🎯 [취재 각도] 삼권분립 원칙과 국가 본예산·민생 법안의 실질적 입법 동향 진단 (앤트뉴스 독자 서술 및 1차 공식자료 교차검증 권장)",
-      "source": "[국내언론] 글로벌뉴스통신GNA",
-      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5wR3R3VkRzYlBVQld4a1ozNmxncUQ5ZTRiNjNfV1NtTDYzM1lvdGF5SFZTME1CWFM2R0JiR1IxNzQxRFNFUWZJYzNEcGFGLTd0b2drajRiSS1pR2Q2NHFvZmRMRjBjTlV4Q2ZfYU95a3FrYW0w?oc=5",
-      "time_badge": "6시간 전 포착",
+      "source": "[국내언론] 데일리메디",
+      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1ER2E1QWM4ZlRCeERVVzM2WDNBRi1udjdJNWZidHdJakNqck9LRnI3dDhSb3FsaEV4NlNZaTN2aS1TRXdFTjRjNW91WHNkYm5UT180M1JkaHRpeDVveU1odDNoM2R5aGxJOVZpc0hwbW16NkhX?oc=5",
+      "time_badge": "방금 전 실시간 포착",
       "tags": [
         "국내언론",
         "국회·입법예산",
@@ -151,16 +133,16 @@
       ]
     },
     {
-      "id": "20261209_politics_16",
+      "id": "20261210_politics_15",
       "category": "politics",
       "sub_tag": "국회·입법예산",
       "source_type": "국내언론",
-      "title": "특사경 법안 법제사법위원회 전체회의 통과 관련 대한의사협회 입장",
-      "summary": "• [국내언론 · 국회·입법예산] 주요 현안 팩트: 특사경 법안 법제사법위원회 전체회의 통과 관련 대한의사협회 입장\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
+      "title": "자대위, 의무공개매수제 비판…‘입법 변수’ 급부상",
+      "summary": "• [국내언론 · 국회·입법예산] 주요 현안 팩트: 자대위, 의무공개매수제 비판…‘입법 변수’ 급부상\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
       "editorial_angle": "🎯 [취재 각도] 삼권분립 원칙과 국가 본예산·민생 법안의 실질적 입법 동향 진단 (앤트뉴스 독자 서술 및 1차 공식자료 교차검증 권장)",
-      "source": "[국내언론] 사이언스엠디뉴스",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9uWHg0bkYwMmNRRXJTZUM4WWZIdG9ETHhUdlg0V2dpZ1VtX3lNMnY3QUZpOFVGaUd1OF9pMlNUZFRzZGZyVEdsc3I2S2d2SzBhNDloOURHOFpkMHc?oc=5",
-      "time_badge": "4시간 전 포착",
+      "source": "[국내언론] 한국금융경제신문",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBscVlDVTF0WWhwVTBhdzN2WmdUZk9lYnlDblJpRVhTcWkzOHl4eW5QMWZHcnZCSmhVNDBQRVluTnhoRkFXc3JIRjgyV3ZvS3pVeWJzNllhWmt6SFBvbzRpa09XUGNaamdSUU5DctIBcEFVX3lxTE1jYWtabjR4RjdOWm54eXktV1E1Z19lNEVOSVRFNWJzTkZNZ2E5WkFlNlFraTZYRDUxVkh0R0o5RXhkcFE5NmFwN3lqZzdFeU9TbmZmalZ4c1ZDQ1llellRU05kT0pnTGE3V2c0Rl9Dd0o?oc=5",
+      "time_badge": "2시간 전 포착",
       "tags": [
         "국내언론",
         "국회·입법예산",
@@ -169,177 +151,177 @@
       ]
     },
     {
-      "id": "20261209_world_17",
-      "category": "world",
-      "sub_tag": "외신·글로벌 지정학",
-      "source_type": "외신",
-      "title": "Chinese experts installed machinery at Iranian factory run by aerospace firm subject to US sanctions, sources say",
-      "summary": "• [외신 · 외신·글로벌 지정학] 주요 현안 팩트: Chinese experts installed machinery at Iranian factory run by aerospace firm subject to US sanctions, sources say\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
-      "editorial_angle": "🎯 [취재 각도] 글로벌 주요 외신 1차 보도 기반 패권 경쟁·통상 관세·지정학 리스크 심층 분석 (글로벌 외신 1차 보도 참고 — 팩트·수치 교차검증 후 앤트뉴스 독자 시각으로 재서술 권장)",
-      "source": "[외신] Reuters",
-      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPSDlqMDdkOVpsS1hxSWNkbjR3R01MYTNqSFo3aXNoTkpsbEZQVnFEVnc4WkdvamVfcjRPSnZYbHRQZ1R4NEIxaS0xY1lBX1NNZHdXdHJ2RG5VRjExYVd6Y1lJb1JJMVhydUl1YmJ4a3NIZWxfVEJCXzRBUUpsVHFrdzBKNjk1dXNPZXhlLXlDeGwwNURNUUVxYklacE9aY0pVQU5mRnlmdTVkVUdmbnpQcllTS1Q?oc=5",
-      "time_badge": "오늘의 톱뉴스 ★",
-      "tags": [
-        "외신",
-        "외신·글로벌 지정학",
-        "WORLD",
-        "당일신규원석"
-      ]
-    },
-    {
-      "id": "20261209_world_18",
-      "category": "world",
-      "sub_tag": "외신·글로벌 지정학",
-      "source_type": "외신",
-      "title": "China secretly tries seismologist ahead of Trump, Xi meeting: Reuters",
-      "summary": "• [외신 · 외신·글로벌 지정학] 주요 현안 팩트: China secretly tries seismologist ahead of Trump, Xi meeting: Reuters\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
-      "editorial_angle": "🎯 [취재 각도] 글로벌 주요 외신 1차 보도 기반 패권 경쟁·통상 관세·지정학 리스크 심층 분석 (글로벌 외신 1차 보도 참고 — 팩트·수치 교차검증 후 앤트뉴스 독자 시각으로 재서술 권장)",
-      "source": "[외신] CNBC",
-      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPQUNEVnN0ZU1yZ2VPb2lzVjNDX2FidDZ3cXhyU2daRVZmenNWN3hZMTNrN1QyOGphVlY4Sjl2ZXp1TjQ3QU96U04tU1NGR0hMWFA0NEF3V01vcFE3Mm5RaWE3VmhXM3dmSzlRM2ZLZTRnTzNJS2F6dXZLcjJRQWx6dVhB0gGHAUFVX3lxTFBtNUVPd2tIUHhuT0NXeS1XZHNQODJidGF2eF91RzlIUlVJSEpyR2xqS193RkY3dWtPdnJ3NlE3VDJtNzJLa3d5SFVHR1lscVJGdElmdDllR3hYcDRhYkdFdmlrbmljaGxmdWVuODE4WEI0TU9wMTl5UG1oWk9ubDlfZU5LNnRxbw?oc=5",
-      "time_badge": "3시간 전 포착",
-      "tags": [
-        "외신",
-        "외신·글로벌 지정학",
-        "WORLD",
-        "당일신규원석"
-      ]
-    },
-    {
-      "id": "20261209_world_19",
-      "category": "world",
-      "sub_tag": "외신·글로벌 지정학",
-      "source_type": "외신",
-      "title": "Watch Schuman on US-China Trade Tensions, Nvidia Scrutiny",
-      "summary": "• [외신 · 외신·글로벌 지정학] 주요 현안 팩트: Watch Schuman on US-China Trade Tensions, Nvidia Scrutiny\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
-      "editorial_angle": "🎯 [취재 각도] 글로벌 주요 외신 1차 보도 기반 패권 경쟁·통상 관세·지정학 리스크 심층 분석 (글로벌 외신 1차 보도 참고 — 팩트·수치 교차검증 후 앤트뉴스 독자 시각으로 재서술 권장)",
-      "source": "[외신] Bloomberg.com",
-      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPNTY2Ml9GVm92VUpFOG1YS2tFLUQ3akhxOVFZX2R6VENzX2pqQ3U4UGRCNzBmNUVIUDRrbTZiMmtXdTZWQzg3emFuZC1sTFY2bUJuUUpXckdYT3dFZHRrb1N4XzJaVUtuUEZaRXEtNmlIeXl2cFY1OHlTdzRkZlpzcWJCQjVUMXBFd09FRHptRmZCTTUzbFd0ZzEtdk5GX2QyRThSajdzWnk?oc=5",
-      "time_badge": "3시간 전 포착",
-      "tags": [
-        "외신",
-        "외신·글로벌 지정학",
-        "WORLD",
-        "당일신규원석"
-      ]
-    },
-    {
-      "id": "20261209_world_20",
-      "category": "world",
-      "sub_tag": "미국 대선·글로벌외교",
+      "id": "20261210_politics_16",
+      "category": "politics",
+      "sub_tag": "정부부처·공공정책",
       "source_type": "국내언론",
-      "title": "'대만 유사시' 경고한 미 사령관...\"중, 야망 커져\" [뉴스UP]",
-      "summary": "• [국내언론 · 미국 대선·글로벌외교] 주요 현안 팩트: '대만 유사시' 경고한 미 사령관...\"중, 야망 커져\" [뉴스UP]\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
-      "editorial_angle": "🎯 [취재 각도] 글로벌 패권 이동과 미국 행정부 대외정책의 지정학적 파급력 (앤트뉴스 독자 서술 및 1차 공식자료 교차검증 권장)",
-      "source": "[국내언론] YTN",
-      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5WRmVxVThkZDI1aWVySjFaSU0zM2h4ZHZYeERfd2ZoY1NicThRcUF2LXJfQTNDem9hQ05hM3RQQVVETDdpS3pEMEhDYktkclZ1QmdCS3k5cEtIZ2lsWV90WlRGWmZ1aFdVRll5blFvNWwzejdkd0E?oc=5",
-      "time_badge": "6시간 전 포착",
-      "tags": [
-        "국내언론",
-        "미국 대선·글로벌외교",
-        "WORLD",
-        "당일신규원석"
-      ]
-    },
-    {
-      "id": "20261209_world_21",
-      "category": "world",
-      "sub_tag": "미국 대선·글로벌외교",
-      "source_type": "국내언론",
-      "title": "펠로시 前하원의장, 고별 연설로 40년 의정 생활 마무리",
-      "summary": "• [국내언론 · 미국 대선·글로벌외교] 주요 현안 팩트: 펠로시 前하원의장, 고별 연설로 40년 의정 생활 마무리\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
-      "editorial_angle": "🎯 [취재 각도] 글로벌 패권 이동과 미국 행정부 대외정책의 지정학적 파급력 (앤트뉴스 독자 서술 및 1차 공식자료 교차검증 권장)",
-      "source": "[국내언론] 조선일보",
-      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPUm1JQ1V2RWp0WDhCTFpfT0VxTDVLQ1k3cDlDLXhmT1Z2WVN2UGNqemt4eVZ2NVY1ZndkaW9CVlNWVEVXSzVVRGFhS2o5TDJBTVZfVHdELTFXa2FTY2xMUWFwLXBjY3RLNVdOR0lBVm83VUZJcGl6ZVhSdHhWVDZ3bTN6c1U?oc=5",
-      "time_badge": "3시간 전 포착",
-      "tags": [
-        "국내언론",
-        "미국 대선·글로벌외교",
-        "WORLD",
-        "당일신규원석"
-      ]
-    },
-    {
-      "id": "20261209_world_22",
-      "category": "world",
-      "sub_tag": "미·중 패권 & 통상관세",
-      "source_type": "국내언론",
-      "title": "미 국방수권법 합의안에 대중 반도체 수출통제 3법 모두 담겼다",
-      "summary": "• [국내언론 · 미·중 패권 & 통상관세] 주요 현안 팩트: 미 국방수권법 합의안에 대중 반도체 수출통제 3법 모두 담겼다\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
-      "editorial_angle": "🎯 [취재 각도] 미·중 무역 냉전 격화 속 대한민국 전략 수출 산업의 생존로 타진 (앤트뉴스 독자 서술 및 1차 공식자료 교차검증 권장)",
-      "source": "[국내언론] 경향신문",
-      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1zdkNQeUFWY1RpVVp2MDZuSXNTd1ZaaUFqWTFfdjhKQ0toZXV3bVo1d2p0MWdwcDlpbENvNzlqSU1fWTN1Wm5qZDBhdVZyeTVyUnpLendTQUFPalZPd3Vj?oc=5",
-      "time_badge": "3시간 전 포착",
-      "tags": [
-        "국내언론",
-        "미·중 패권 & 통상관세",
-        "WORLD",
-        "당일신규원석"
-      ]
-    },
-    {
-      "id": "20261209_world_23",
-      "category": "world",
-      "sub_tag": "미·중 패권 & 통상관세",
-      "source_type": "국내언론",
-      "title": "미 국방수권법에 대중 반도체 규제 3법 담겨…삼성·SK 중국 공장은 예외",
-      "summary": "• [국내언론 · 미·중 패권 & 통상관세] 주요 현안 팩트: 미 국방수권법에 대중 반도체 규제 3법 담겨…삼성·SK 중국 공장은 예외\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
-      "editorial_angle": "🎯 [취재 각도] 미·중 무역 냉전 격화 속 대한민국 전략 수출 산업의 생존로 타진 (앤트뉴스 독자 서술 및 1차 공식자료 교차검증 권장)",
-      "source": "[국내언론] 한겨레",
-      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE53ZG9xSXYtVHFxWDFQTHUyc1lhVXFnWFN3NXpoVmZIV2Fnc1NlS3Y4WFRnLWJqSGdPT1hITktsMWdfOVpqNGlpcnk1MmhyT3I5TDF4eThSNmJBdDJZaUhqNWF2LWNNMGZyc0JMelZVQQ?oc=5",
-      "time_badge": "방금 전 실시간 포착",
-      "tags": [
-        "국내언론",
-        "미·중 패권 & 통상관세",
-        "WORLD",
-        "당일신규원석"
-      ]
-    },
-    {
-      "id": "20261209_world_24",
-      "category": "world",
-      "sub_tag": "지정학 리스크 & 물류",
-      "source_type": "국내언론",
-      "title": "인도, 중동산 원유 수입 위해 중국 유조선 임대 허용",
-      "summary": "• [국내언론 · 지정학 리스크 & 물류] 주요 현안 팩트: 인도, 중동산 원유 수입 위해 중국 유조선 임대 허용\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
-      "editorial_angle": "🎯 [취재 각도] 글로벌 부채·물류 병목 및 지정학 충격에 따른 공급망 리스크 객관 분석 (앤트뉴스 독자 서술 및 1차 공식자료 교차검증 권장)",
-      "source": "[국내언론] 뉴스핌",
-      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1TYVplblZCazJnQUkyMDdwaXdhaV80OXZ5a0tqRGhtNU9scklZYW80YjNUZzRBMWhUNklRVXN3WWh4aEpEOE10OGZkQlFTUy1kbG9SaXVmcTVBeE9E?oc=5",
-      "time_badge": "방금 전 실시간 포착",
-      "tags": [
-        "국내언론",
-        "지정학 리스크 & 물류",
-        "WORLD",
-        "당일신규원석"
-      ]
-    },
-    {
-      "id": "20261209_world_25",
-      "category": "world",
-      "sub_tag": "지정학 리스크 & 물류",
-      "source_type": "국내언론",
-      "title": "[분석] 호르무즈 LNG 운반선·유조선 피격…국제유가 반등·천연가스 공급 불안 확대",
-      "summary": "• [국내언론 · 지정학 리스크 & 물류] 주요 현안 팩트: [분석] 호르무즈 LNG 운반선·유조선 피격…국제유가 반등·천연가스 공급 불안 확대\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
-      "editorial_angle": "🎯 [취재 각도] 글로벌 부채·물류 병목 및 지정학 충격에 따른 공급망 리스크 객관 분석 (앤트뉴스 독자 서술 및 1차 공식자료 교차검증 권장)",
-      "source": "[국내언론] 에너지데일리",
-      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE1TRXd0T2twQ0ZZVG5pWWJWT1FsV2FycDhfYXRGUHR0R1M4TU9FM0RGbFRISkJmR3RiWXJDSDdiTDZtcThKX1BRcVhIV3lheldINlJsQ1ZWTno2T0EwVk8tMTZMQkFzbjFaWUVzMVBkUHc5QQ?oc=5",
+      "title": "금감원 연말 인사·조직개편 본격화…금융위 1급 인사도 '촉각'",
+      "summary": "• [국내언론 · 정부부처·공공정책] 주요 현안 팩트: 금감원 연말 인사·조직개편 본격화…금융위 1급 인사도 '촉각'\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
+      "editorial_angle": "🎯 [취재 각도] 정부 공식 정책 발표의 실효성과 산업·국민 체감도 심층 검증 (앤트뉴스 독자 서술 및 1차 공식자료 교차검증 권장)",
+      "source": "[국내언론] 뉴스1",
+      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1GT3dGWDhMWEhrekNpOHFxSmwxMDBvTkdJdWd2WWFXMmdQdWdFVnJhM2llNV93VGJ4ei01Z3ZObndBNlA2azB5RU5wRUR4RUFlYmptcmJnc3dhZEEzSUNYaGV3?oc=5",
       "time_badge": "1시간 전 포착",
       "tags": [
         "국내언론",
+        "정부부처·공공정책",
+        "POLITICS",
+        "당일신규원석"
+      ]
+    },
+    {
+      "id": "20261210_politics_17",
+      "category": "politics",
+      "sub_tag": "정부부처·공공정책",
+      "source_type": "국내언론",
+      "title": "외부감사인 선임 위반 급증…금감원 '기한·절차 준수' 당부",
+      "summary": "• [국내언론 · 정부부처·공공정책] 주요 현안 팩트: 외부감사인 선임 위반 급증…금감원 '기한·절차 준수' 당부\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
+      "editorial_angle": "🎯 [취재 각도] 정부 공식 정책 발표의 실효성과 산업·국민 체감도 심층 검증 (앤트뉴스 독자 서술 및 1차 공식자료 교차검증 권장)",
+      "source": "[국내언론] www.ebn.co.kr",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBNZU9oU3BSSGdOWU92RGV2UWdrM3VjUTdRY2VtNmc1QWw2MzNSOHZ3MDYydEJieHRKQnU1aDlsZThoamJGT3c0QUVKemNPanctT2RDWDRzVDllclZackhsMlNPUGZMdFJ0?oc=5",
+      "time_badge": "방금 전 실시간 포착",
+      "tags": [
+        "국내언론",
+        "정부부처·공공정책",
+        "POLITICS",
+        "당일신규원석"
+      ]
+    },
+    {
+      "id": "20261210_world_18",
+      "category": "world",
+      "sub_tag": "외신·글로벌 지정학",
+      "source_type": "외신",
+      "title": "EU proposes ban on crypto exchange KuCoin in Russia sanctions package, document shows",
+      "summary": "• [외신 · 외신·글로벌 지정학] 주요 현안 팩트: EU proposes ban on crypto exchange KuCoin in Russia sanctions package, document shows\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
+      "editorial_angle": "🎯 [취재 각도] 글로벌 주요 외신 1차 보도 기반 패권 경쟁·통상 관세·지정학 리스크 심층 분석 (글로벌 외신 1차 보도 참고 — 팩트·수치 교차검증 후 앤트뉴스 독자 시각으로 재서술 권장)",
+      "source": "[외신] Reuters",
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPamdZTlM2NEJOQkNMOGp0a0xtWW1zSmhhVTZuY1dtZEZSSzVhUFUwaWxZSmhKbUxSaXBZV29qOWl3Nld5a0c0bWdFcDBWa0NHNnZxNTVnYklsRHMzRUV5V3QzVmRnYk05SFNaTW1JMkVoTnBXUGRsR2tEUEF5b3lXeE44UzYyTnBMU2x3WG9UQTBWR0FBTFJSTW9VckNjUGFkTV80dnFEMkpUUFVzU192VGdvYks?oc=5",
+      "time_badge": "오늘의 톱뉴스 ★",
+      "tags": [
+        "외신",
+        "외신·글로벌 지정학",
+        "WORLD",
+        "당일신규원석"
+      ]
+    },
+    {
+      "id": "20261210_world_19",
+      "category": "world",
+      "sub_tag": "외신·글로벌 지정학",
+      "source_type": "외신",
+      "title": "Top US diplomat Rubio raps Ukraine's Zelenskiy for \"ungrateful\" comment, urges gratitude",
+      "summary": "• [외신 · 외신·글로벌 지정학] 주요 현안 팩트: Top US diplomat Rubio raps Ukraine's Zelenskiy for \"ungrateful\" comment, urges gratitude\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
+      "editorial_angle": "🎯 [취재 각도] 글로벌 주요 외신 1차 보도 기반 패권 경쟁·통상 관세·지정학 리스크 심층 분석 (글로벌 외신 1차 보도 참고 — 팩트·수치 교차검증 후 앤트뉴스 독자 시각으로 재서술 권장)",
+      "source": "[외신] Reuters",
+      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOLVlwbGdyaXBPMWdyT0JpdFV3a0pBN2hnVGk5QmFpYVg5UUdTRUxhY2NFR3BJMk1nVmxRbVlTd1NfYklMelhPSUJ2VGYwSW1iU0EtVmZ3ZFFWa0dXbGtXSWRyUTJtcGRHLVhXVUo2QndKNmp5S3gta2YtNjBKMlJObTI0eWpMT000ek9yNC1KUEo0NmxZQi04ek9mQ1VPSzRKdWY5RE1mU2hFT0luM1llT3UtVE14N3Y3MXB6SXdVQQ?oc=5",
+      "time_badge": "1시간 전 포착",
+      "tags": [
+        "외신",
+        "외신·글로벌 지정학",
+        "WORLD",
+        "당일신규원석"
+      ]
+    },
+    {
+      "id": "20261210_world_20",
+      "category": "world",
+      "sub_tag": "외신·글로벌 지정학",
+      "source_type": "외신",
+      "title": "ASML warns on US bill that could curb its China sales",
+      "summary": "• [외신 · 외신·글로벌 지정학] 주요 현안 팩트: ASML warns on US bill that could curb its China sales\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
+      "editorial_angle": "🎯 [취재 각도] 글로벌 주요 외신 1차 보도 기반 패권 경쟁·통상 관세·지정학 리스크 심층 분석 (글로벌 외신 1차 보도 참고 — 팩트·수치 교차검증 후 앤트뉴스 독자 시각으로 재서술 권장)",
+      "source": "[외신] Reuters",
+      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOS1B4bXY1ZU5BWldaNzIwczUxSFdMMmxGMHpVckg0Z2tpQkRQWHpVNWtVNTdmUzRlZW1oY1VqTHVQV1EzSUFmT0liZGpRZV95ZGRzUHFzcnlGdDViZkF3MzdYS05Pc09tcmVnNHoxaFRZNzVQZWZjYmM4QUdDRmZaUGdvZXpHTktOQTVoR3ZWSTZnZEVoTDdFd0dTb0NZc3c?oc=5",
+      "time_badge": "3시간 전 포착",
+      "tags": [
+        "외신",
+        "외신·글로벌 지정학",
+        "WORLD",
+        "당일신규원석"
+      ]
+    },
+    {
+      "id": "20261210_world_21",
+      "category": "world",
+      "sub_tag": "미국 대선·글로벌외교",
+      "source_type": "국내언론",
+      "title": "김동석 KAGC 대표 \"2028 잠룡, 민주는 샤피로 주목·공화는 밴스 유력\"",
+      "summary": "• [국내언론 · 미국 대선·글로벌외교] 주요 현안 팩트: 김동석 KAGC 대표 \"2028 잠룡, 민주는 샤피로 주목·공화는 밴스 유력\"\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
+      "editorial_angle": "🎯 [취재 각도] 글로벌 패권 이동과 미국 행정부 대외정책의 지정학적 파급력 (앤트뉴스 독자 서술 및 1차 공식자료 교차검증 권장)",
+      "source": "[국내언론] 뉴스1",
+      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE4yZlJIeWNsTVp5bUYyaDhjWFF5T3dkOGoyS00zUmlwaURQLU1ER2ZIX3E0dllsenhvTWJIakJSQUw3LUVBb2V4MlB4WGpNWWJjT21UenNtS04?oc=5",
+      "time_badge": "2시간 전 포착",
+      "tags": [
+        "국내언론",
+        "미국 대선·글로벌외교",
+        "WORLD",
+        "당일신규원석"
+      ]
+    },
+    {
+      "id": "20261210_world_22",
+      "category": "world",
+      "sub_tag": "미·중 패권 & 통상관세",
+      "source_type": "국내언론",
+      "title": "ASML, 美 반도체 수출통제 확대에 공식 경고…中 사업 타격 우려",
+      "summary": "• [국내언론 · 미·중 패권 & 통상관세] 주요 현안 팩트: ASML, 美 반도체 수출통제 확대에 공식 경고…中 사업 타격 우려\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
+      "editorial_angle": "🎯 [취재 각도] 미·중 무역 냉전 격화 속 대한민국 전략 수출 산업의 생존로 타진 (앤트뉴스 독자 서술 및 1차 공식자료 교차검증 권장)",
+      "source": "[국내언론] 글로벌이코노믹",
+      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQdmJZWXVSMmNsQXhrcW1wUTc2YS1xaXlkYlJDU0hmR25keG9aUDZINTNKbEhEdjRUWW1oUkU4SW9PN2RsRXpiVE5wbHBLQWZ4T1dFdnBTanh5T2Fyb0ZoMWtxY0FaYUNOMHRuS3J4SEZoM01QdWRReTBuWmVWWUxuOGRR?oc=5",
+      "time_badge": "2시간 전 포착",
+      "tags": [
+        "국내언론",
+        "미·중 패권 & 통상관세",
+        "WORLD",
+        "당일신규원석"
+      ]
+    },
+    {
+      "id": "20261210_world_23",
+      "category": "world",
+      "sub_tag": "미·중 패권 & 통상관세",
+      "source_type": "국내언론",
+      "title": "美 의회, 대중 AI 반도체 수출통제 강화…국방수권법에 명시",
+      "summary": "• [국내언론 · 미·중 패권 & 통상관세] 주요 현안 팩트: 美 의회, 대중 AI 반도체 수출통제 강화…국방수권법에 명시\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
+      "editorial_angle": "🎯 [취재 각도] 미·중 무역 냉전 격화 속 대한민국 전략 수출 산업의 생존로 타진 (앤트뉴스 독자 서술 및 1차 공식자료 교차검증 권장)",
+      "source": "[국내언론] 파이낸셜뉴스",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5ZMnUxbmFXalVCaklSaTUyZVdOSTAxVHQxODJhc0VocTJRcGdKZ2JmTTktMGY2TU5BRkFOY2dJOXpVbEtuckJmQ3dXX3hadF9DcERXMl9sdHN4Zw?oc=5",
+      "time_badge": "2시간 전 포착",
+      "tags": [
+        "국내언론",
+        "미·중 패권 & 통상관세",
+        "WORLD",
+        "당일신규원석"
+      ]
+    },
+    {
+      "id": "20261210_world_24",
+      "category": "world",
+      "sub_tag": "지정학 리스크 & 물류",
+      "source_type": "국내언론",
+      "title": "[박규완 칼럼] 명칭 외전",
+      "summary": "• [국내언론 · 지정학 리스크 & 물류] [박규완 칼럼] 명칭 외전\n• 원문 1차 팩트 확인 및 앤트뉴스 보도기사화 후보.",
+      "editorial_angle": "🎯 [취재 각도] 글로벌 부채·물류 병목 및 지정학 충격에 따른 공급망 리스크 객관 분석 (앤트뉴스 독자 서술 및 1차 공식자료 교차검증 권장)",
+      "source": "[국내언론] 영남일보",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE15aGpHdXZDSXJqMHc3YjBNLXR2b1FZTE9La3Bva3pUR2d0TWFGNFN2ZmVPT2tDb3Q0ZFU3TC1MVENhZmpkYnpBRlNtWjN4SC1fbGF3QnIteUhhY1BXa0dCM3pHUQ?oc=5",
+      "time_badge": "방금 전 실시간 포착",
+      "tags": [
+        "국내언론",
         "지정학 리스크 & 물류",
         "WORLD",
         "당일신규원석"
       ]
     },
     {
-      "id": "20261209_tech_26",
+      "id": "20261210_tech_25",
       "category": "tech",
       "sub_tag": "외신·글로벌 전략테크",
       "source_type": "외신",
-      "title": "Apple Pushes to Launch Robotic Version of HomeView Speaker in 2027",
-      "summary": "• [외신 · 외신·글로벌 전략테크] 주요 현안 팩트: Apple Pushes to Launch Robotic Version of HomeView Speaker in 2027\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
+      "title": "World Mechanics launches with $30 million to peer inside the AI that powers robots",
+      "summary": "• [외신 · 외신·글로벌 전략테크] 주요 현안 팩트: World Mechanics launches with $30 million to peer inside the AI that powers robots\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
       "editorial_angle": "🎯 [취재 각도] 글로벌 외신 1차 취재 기반 반도체·AI·배터리·전기차·로봇 밸류체인 동향 (글로벌 외신 1차 보도 참고 — 팩트·수치 교차검증 후 앤트뉴스 독자 시각으로 재서술 권장)",
-      "source": "[외신] Bloomberg.com",
-      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQbXBrVGFfTmRTOWJsWFJtX1ZsQlF6WTFiVGhZVVQzZ1lnSzNIUEJucjk2Zm1wZkJDeXFXTi1kUE5KU2tGbTRhTWp5S3NESDlnelltZmNWeEU2UTA4clVLUVBXeTM3bkNhbTNLYVh2ZVpWZzRyVmNPTTRHdmFMQnBXUHBhbTZYWVN2OFpTMmF3b3BpVndwZ2Z6RGtPelMxUGNUZEMtLTBVTHgtWUwxVWozb1M4NU9odW9mY0k4SlJDQ0NJMnRUTGFBaW9n?oc=5",
+      "source": "[외신] TechCrunch",
+      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQNWlTb2g2VnRFVGRoSnk3TnljV2dvTUxnYzNNNGpPWkl0ZmlONHRwZzlPNGd1MnczN092bDJhLTNQOTRMUzR3eVVKY0pLS3lCUnUxajZhN2wyZkxIVHVLNFFhbEhoa2wwRk5wSnhHa0JJeDAyR1ZNWkhkbTRJblFFZFFieFc4VG95X1BHN3ZRMjRGdndTaUJ3OWpGekNlMTNHVEJtcHRSanRDWHNUd1V3RHR5enAtaFdlVDc0?oc=5",
       "time_badge": "오늘의 톱뉴스 ★",
       "tags": [
         "외신",
@@ -349,34 +331,16 @@
       ]
     },
     {
-      "id": "20261209_tech_27",
+      "id": "20261210_tech_26",
       "category": "tech",
       "sub_tag": "외신·글로벌 전략테크",
       "source_type": "외신",
-      "title": "Robots Are the Latest Casualty in the US-China AI Fight",
-      "summary": "• [외신 · 외신·글로벌 전략테크] 주요 현안 팩트: Robots Are the Latest Casualty in the US-China AI Fight\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
-      "editorial_angle": "🎯 [취재 각도] 글로벌 외신 1차 취재 기반 반도체·AI·배터리·전기차·로봇 밸류체인 동향 (글로벌 외신 1차 보도 참고 — 팩트·수치 교차검증 후 앤트뉴스 독자 시각으로 재서술 권장)",
-      "source": "[외신] Bloomberg.com",
-      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPNW1FeW5CdTRWRGVZZHJHMV9sT0wwTEtReHJ6Skpob1NqQndqRGpTV0d6dkpjNURsSFAwSXkwQ3hEYW81MF9tMjdQWTEwUEdkcjViSVd6NW9UZWFtZ1hxcTNBa1FCcUg0MGFPbURhejZzdDRONWcxNkJJZVdKVmZVUEdmbW93aFJnNGYwdk9XSVk4cXdwNlc1NWdoQnpXWVFKZHo5YU95MEFMSlJFNE1mLWhxX250X05vWEE?oc=5",
-      "time_badge": "18시간 전 포착",
-      "tags": [
-        "외신",
-        "외신·글로벌 전략테크",
-        "TECH",
-        "당일신규원석"
-      ]
-    },
-    {
-      "id": "20261209_tech_28",
-      "category": "tech",
-      "sub_tag": "외신·글로벌 전략테크",
-      "source_type": "외신",
-      "title": "Robotics startup Mecka raises $126M at $1.4B valuation just 2 months after last round",
-      "summary": "• [외신 · 외신·글로벌 전략테크] 주요 현안 팩트: Robotics startup Mecka raises $126M at $1.4B valuation just 2 months after last round\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
+      "title": "Reflection Robotics’ new model aims to one-shot electronics manufacturing",
+      "summary": "• [외신 · 외신·글로벌 전략테크] 주요 현안 팩트: Reflection Robotics’ new model aims to one-shot electronics manufacturing\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
       "editorial_angle": "🎯 [취재 각도] 글로벌 외신 1차 취재 기반 반도체·AI·배터리·전기차·로봇 밸류체인 동향 (글로벌 외신 1차 보도 참고 — 팩트·수치 교차검증 후 앤트뉴스 독자 시각으로 재서술 권장)",
       "source": "[외신] TechCrunch",
-      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOLUNGRVpHV2tYQ0ZUMGdkWWpScE5TaWdHTVozczduMHdkeGctRUw5UU9WeFUydDNyc2dCWkpFNnE1bnR4S253WWN1cUlDaFJ3MERMSzhEOUhmRmdKY0p1dGdrZGlKRnQ2YVk3SVpyUGlQZm1meXJ2WVhoNU84enFHYnB5RFhRZUplSkpLaDdyU2l4U1hyZ2dvdEF1Nl93QVItLTRvY0hvVFg5eHNfQzdZYzBWYU14WTNUZlE?oc=5",
-      "time_badge": "7시간 전 포착",
+      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPa0MyR2lhQ3VFR3d5MjJEUnEyTTFMLVZUNDZranlmejliN2oydWZhWENSSjNFMnFVbmlYQ2NCREFiTjJWMnp0bVdWdW9paHpWTHFDS1NuX1UzV3R0NzloQkQ5N2dlTTdhTWZBNVg0OG5QNy1hR2lBTXNtTVBoT3ZzeC01VzR0anQ0SGFTNDM0ak5ONW16N1hEX3pvX1ZkcGJONm9mOFhyamtrWFU?oc=5",
+      "time_badge": "9시간 전 포착",
       "tags": [
         "외신",
         "외신·글로벌 전략테크",
@@ -385,15 +349,33 @@
       ]
     },
     {
-      "id": "20261209_tech_29",
+      "id": "20261210_tech_27",
+      "category": "tech",
+      "sub_tag": "외신·글로벌 전략테크",
+      "source_type": "외신",
+      "title": "Can a robot clean your house better than a human?",
+      "summary": "• [외신 · 외신·글로벌 전략테크] 주요 현안 팩트: Can a robot clean your house better than a human?\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
+      "editorial_angle": "🎯 [취재 각도] 글로벌 외신 1차 취재 기반 반도체·AI·배터리·전기차·로봇 밸류체인 동향 (글로벌 외신 1차 보도 참고 — 팩트·수치 교차검증 후 앤트뉴스 독자 시각으로 재서술 권장)",
+      "source": "[외신] Reuters",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9XMHFSVWR4dVphOENzMlVYUDgtTjEwUFRQS1ZPS0ZyQ2c1NmtZMWFBbXhha0VNcGV0U3p0dXNkelFrWjVJTmktR0VnWjJBYlF3MzgwTldROUxhcXZ2ZjBaZjVXRm5Hcnc?oc=5",
+      "time_badge": "방금 전 실시간 포착",
+      "tags": [
+        "외신",
+        "외신·글로벌 전략테크",
+        "TECH",
+        "당일신규원석"
+      ]
+    },
+    {
+      "id": "20261210_tech_28",
       "category": "tech",
       "sub_tag": "정부·산업부처 테크발표",
       "source_type": "정부·국정발표",
-      "title": "속도는 로봇에게, 숨 돌릴 틈은 사람에게 - 오피니언 | 뉴스",
-      "summary": "• [정부·국정발표 · 정부·산업부처 테크발표] 주요 현안 팩트: 속도는 로봇에게, 숨 돌릴 틈은 사람에게 - 오피니언 | 뉴스\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
+      "title": "AI·반도체 등 16조 4000억 투자 신속 지원…규제·인프라 걸림돌 푼다",
+      "summary": "• [정부·국정발표 · 정부·산업부처 테크발표] 주요 현안 팩트: AI·반도체 등 16조 4000억 투자 신속 지원…규제·인프라 걸림돌 푼다\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
       "editorial_angle": "🎯 [취재 각도] 산업부·과기정통부 등 정부 공식 보도자료 기반 국가 전략기술 지원책 분석 (공공·정부 1차 원문 자료 기반 — 저작권 제약 없이 자유 인용·심층 해설 가능)",
       "source": "[정부·국정발표] 정책브리핑",
-      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNcEdtX1JIVmVjUDZyZ2Jmc1FhWDRqNUpya1dtT2o4OFAxYXNUWmFvTUpreF9Eb2RwY1FpQnVGakJRVTFDSlNlelI5Umtwa0QxSVpTaW5nNVFUMzZNOW11UGJaNjJPZkVrWWUyNlVGZ2VhejBWZ240R0hFZENFd0czQ3RZTXpORVh0SW1KZHFCTl91QQ?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1wR25uN1ZsajllMENlREpCWlFpWnpvNFVncldsejFYaF9teG1oOEZtU19ZaVc0Mk9KSlBkM0hhcHFrY3JzTDBEb01VbXpkU09vZ1JtcFBXb2YtVDJTRFVrcFd6VEFneWc4Y2h4eA?oc=5",
       "time_badge": "4시간 전 포착",
       "tags": [
         "정부·국정발표",
@@ -403,16 +385,16 @@
       ]
     },
     {
-      "id": "20261209_tech_30",
+      "id": "20261210_tech_29",
       "category": "tech",
       "sub_tag": "정부·산업부처 테크발표",
       "source_type": "정부·국정발표",
-      "title": "로봇 눈에는 컵이 어떻게 보일까?",
-      "summary": "• [정부·국정발표 · 정부·산업부처 테크발표] 주요 현안 팩트: 로봇 눈에는 컵이 어떻게 보일까?\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
+      "title": "AI와 로봇이 만드는 안전하고 스마트한 건설 현장 속으로",
+      "summary": "• [정부·국정발표 · 정부·산업부처 테크발표] 주요 현안 팩트: AI와 로봇이 만드는 안전하고 스마트한 건설 현장 속으로\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
       "editorial_angle": "🎯 [취재 각도] 산업부·과기정통부 등 정부 공식 보도자료 기반 국가 전략기술 지원책 분석 (공공·정부 1차 원문 자료 기반 — 저작권 제약 없이 자유 인용·심층 해설 가능)",
       "source": "[정부·국정발표] 정책브리핑",
-      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9DaGhpN1hWT3pGRlY0NF9Sb1Y4OV8wZlltOEl5WllQMV82dzkzN3k4SmV6YWhZRE5VLXRKczlpWjdWeG9kRzYza0lSbjFFSkQ2cElrT09YaFhXMGt1Sjd6c0lNaEs?oc=5",
-      "time_badge": "5시간 전 포착",
+      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOLWtoakN0REY3VkRlMW9PR1FzVHVFVF9OSXVyOGZYYjVPQ0prX3J6djFSN1N3SG5QMGFCVGEyWHpJWkxJY0RPRzNrZ1JJdEhCMl9xNDJIQVJhUmY3UlNidF8zb1JFcUJvck4yeFFHRXlqaS1xcFFWcEhjT2xPLVhxdGdLZUVUVjQ?oc=5",
+      "time_badge": "14시간 전 포착",
       "tags": [
         "정부·국정발표",
         "정부·산업부처 테크발표",
@@ -421,51 +403,15 @@
       ]
     },
     {
-      "id": "20261209_tech_31",
-      "category": "tech",
-      "sub_tag": "2차전지·소재혁신",
-      "source_type": "국내언론",
-      "title": "삼성SDI, 대한민국 기술대상 대통령상 수상",
-      "summary": "• [국내언론 · 2차전지·소재혁신] 주요 현안 팩트: 삼성SDI, 대한민국 기술대상 대통령상 수상\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
-      "editorial_angle": "🎯 [취재 각도] 2차전지 캐즘 돌파 차세대 소재 혁신 및 핵심 밸류체인 수주 모멘텀 (앤트뉴스 독자 서술 및 1차 공식자료 교차검증 권장)",
-      "source": "[국내언론] 투데이에너지",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5vcGYtTm5zTVVFY3RkLTREeW5RRnh3TjdpNjgyVGxLMnloTzJFMjBWTmV0QVp2MWgwVjNETmM3dVA2TnIxV3ZJZjRDLTQ1ajB6OTNpUGVrckxRd3V3Uzl0YUpOSVBkUzh5WklLQQ?oc=5",
-      "time_badge": "4시간 전 포착",
-      "tags": [
-        "국내언론",
-        "2차전지·소재혁신",
-        "TECH",
-        "당일신규원석"
-      ]
-    },
-    {
-      "id": "20261209_tech_32",
-      "category": "tech",
-      "sub_tag": "2차전지·소재혁신",
-      "source_type": "국내언론",
-      "title": "현대차·기아, '전고체 배터리 음극재' 美 특허 3년 만에 꿰찼다",
-      "summary": "• [국내언론 · 2차전지·소재혁신] 주요 현안 팩트: 현대차·기아, '전고체 배터리 음극재' 美 특허 3년 만에 꿰찼다\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
-      "editorial_angle": "🎯 [취재 각도] 2차전지 캐즘 돌파 차세대 소재 혁신 및 핵심 밸류체인 수주 모멘텀 (앤트뉴스 독자 서술 및 1차 공식자료 교차검증 권장)",
-      "source": "[국내언론] 한국신용신문",
-      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1BX0VGcjJiVGNVNDllZ0VVZF8yaWFPMlRzNDhTemgzTFhVRl9mNUVDaWV1LWwwYWRPTEtiXzZ1RkgwRzdOQVhPNG56dGd5b3E5N1Rya18tdHlLNHpyMXNYeXI1Vm4wWkVQSmJR?oc=5",
-      "time_badge": "11시간 전 포착",
-      "tags": [
-        "국내언론",
-        "2차전지·소재혁신",
-        "TECH",
-        "당일신규원석"
-      ]
-    },
-    {
-      "id": "20261209_tech_33",
+      "id": "20261210_tech_30",
       "category": "tech",
       "sub_tag": "반도체·초지능(SI)",
       "source_type": "국내언론",
-      "title": "수율 40%에도 양산?…中 HBM이 믿는 구석은",
-      "summary": "• [국내언론 · 반도체·초지능(SI)] 주요 현안 팩트: 수율 40%에도 양산?…中 HBM이 믿는 구석은\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
+      "title": "브로드컴 4분기 실적, 월가 예상 웃돌아… AI 반도체 매출 245% 급증",
+      "summary": "• [국내언론 · 반도체·초지능(SI)] 주요 현안 팩트: 브로드컴 4분기 실적, 월가 예상 웃돌아… AI 반도체 매출 245% 급증\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
       "editorial_angle": "🎯 [취재 각도] HBM 및 차세대 초지능(SI) 인프라 데이터센터 슈퍼사이클 분석 (앤트뉴스 독자 서술 및 1차 공식자료 교차검증 권장)",
-      "source": "[국내언론] 비즈워치",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9EV1BIcXBPMzV5LUxTOTQwbG9lTTRfdzgxM19OWk1Rcm9sWU5lRi1jdzlRRVNTWVJjWW41TDNodE9CUU9OVkN3TVIwbWJXc0xYZ0pVR3R5UVNpMUJNQzhNcnhCYmRYUGRiaVdzag?oc=5",
+      "source": "[국내언론] 조선일보",
+      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQS0k5VEE0ZTN2WldaT2piMTVQWXJvUWtQNk9PeUJWRFZSb1NILWp1cmNUMG41amVhTmJIczlmWUM4dzMyQ3FBQWFnLU92V2xLVDVXNFZDLXNnWU5mZm9QLW1CYjRiUDR1R0kwMF9NRUtjaDRwbV9Ib2VrelJLZ2JrR2hHSTNIbWdr?oc=5",
       "time_badge": "방금 전 실시간 포착",
       "tags": [
         "국내언론",
@@ -475,16 +421,16 @@
       ]
     },
     {
-      "id": "20261209_tech_34",
+      "id": "20261210_tech_31",
       "category": "tech",
       "sub_tag": "반도체·초지능(SI)",
       "source_type": "국내언론",
-      "title": "삼성전자·SK하이닉스 장 초반 2% 안팎 하락…하루 만에 약세",
-      "summary": "• [국내언론 · 반도체·초지능(SI)] 주요 현안 팩트: 삼성전자·SK하이닉스 장 초반 2% 안팎 하락…하루 만에 약세\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
+      "title": "엔비디아 반등에도 외국인 나흘째 '팔자'…코스피, FOMC·네 마녀의 날 시험대",
+      "summary": "• [국내언론 · 반도체·초지능(SI)] 주요 현안 팩트: 엔비디아 반등에도 외국인 나흘째 '팔자'…코스피, FOMC·네 마녀의 날 시험대\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
       "editorial_angle": "🎯 [취재 각도] HBM 및 차세대 초지능(SI) 인프라 데이터센터 슈퍼사이클 분석 (앤트뉴스 독자 서술 및 1차 공식자료 교차검증 권장)",
-      "source": "[국내언론] 전남일보|진일보",
-      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE53UmQ3S1NhbDhzc2ZCWld3ZnNiQVhWRjJ5aHdyZ0VYX2MwMXhTNW5iNDZOSEJBeE5DajU1ejBaQ1JUVFkzNHM3ME0zMWdOTmQ4Y3FoN3hXSnZ5N3JHRS1Bcnp2dzhlZ0t5M3BwWGptVQ?oc=5",
-      "time_badge": "5시간 전 포착",
+      "source": "[국내언론] 녹색경제신문",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE15blNZUWpsYVJKdVZKQUl6UmIxT0JucW13NTc4eGpQb0MwYTN0dVpObS1ZVi15MHZ0Y0J3LS1mcXFCNVRaUm1XbUNWOWhXZDFoaF9HdVQ4c29CZjJnWFZEd3k4ZThrakhY?oc=5",
+      "time_badge": "4시간 전 포착",
       "tags": [
         "국내언론",
         "반도체·초지능(SI)",
@@ -493,16 +439,16 @@
       ]
     },
     {
-      "id": "20261209_tech_35",
+      "id": "20261210_tech_32",
       "category": "tech",
       "sub_tag": "휴머노이드 로봇·피지컬AI",
       "source_type": "국내언론",
-      "title": "배경훈 \"6G 기술이 피지컬 AI 시대 주도…투자 늘려야\"",
-      "summary": "• [국내언론 · 휴머노이드 로봇·피지컬AI] 주요 현안 팩트: 배경훈 \"6G 기술이 피지컬 AI 시대 주도…투자 늘려야\"\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
+      "title": "中 지방정부의 파격 지원…도시 전체가 'AI 실험실'로 테크 생태계 구축",
+      "summary": "• [국내언론 · 휴머노이드 로봇·피지컬AI] 주요 현안 팩트: 中 지방정부의 파격 지원…도시 전체가 'AI 실험실'로 테크 생태계 구축\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
       "editorial_angle": "🎯 [취재 각도] 제조 및 서비스 현장 실전 배치와 정밀 감속기·구동계 부품 수혜 점검 (앤트뉴스 독자 서술 및 1차 공식자료 교차검증 권장)",
-      "source": "[국내언론] 연합뉴스",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE43Z0FZZWRrb1QzbVpYd0V2TnNKaFFVTzQzUHpnTDJJOUlvWWFqeTdzUV96VU5mT0lxbHVRa3VTY3NKU3BhVFA5d0h1RkQ2VlRFVE1CakM4RjA0czBxR0ZrVNIBYEFVX3lxTE43Z0FZZWRrb1QzbVpYd0V2TnNKaFFVTzQzUHpnTDJJOUlvWWFqeTdzUV96VU5mT0lxbHVRa3VTY3NKU3BhVFA5d0h1RkQ2VlRFVE1CakM4RjA0czBxR0ZrVA?oc=5",
-      "time_badge": "4시간 전 포착",
+      "source": "[국내언론] 마켓인",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5oa1BEVlVkbkRJM3dnOFlKY1F4Qjh5Unh2ZjhLRkhRLURoZ0QxTy1jeXRuMDFBZGxlNlJCZEpsRW1jeG0yZlVCckNzTVhVV0pVZmROd3FxRzkxSDFwM005TElHY2ZpcjFMOWs3MGd2WnZHNEU?oc=5",
+      "time_badge": "1시간 전 포착",
       "tags": [
         "국내언론",
         "휴머노이드 로봇·피지컬AI",
@@ -511,16 +457,16 @@
       ]
     },
     {
-      "id": "20261209_tech_36",
+      "id": "20261210_tech_33",
       "category": "tech",
       "sub_tag": "휴머노이드 로봇·피지컬AI",
       "source_type": "국내언론",
-      "title": "[로봇 이야기 ⑤] HD현대 정기선 호(號), 로봇과 AI로 제조업 미래 다시 쓴다",
-      "summary": "• [국내언론 · 휴머노이드 로봇·피지컬AI] 주요 현안 팩트: [로봇 이야기 ⑤] HD현대 정기선 호(號), 로봇과 AI로 제조업 미래 다시 쓴다\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
+      "title": "[2027 해외 유망주] 어질리티 로보틱스 ① 엔비디아·아마존이 투자한 휴머노이드 상장 1호",
+      "summary": "• [국내언론 · 휴머노이드 로봇·피지컬AI] 주요 현안 팩트: [2027 해외 유망주] 어질리티 로보틱스 ① 엔비디아·아마존이 투자한 휴머노이드 상장 1호\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
       "editorial_angle": "🎯 [취재 각도] 제조 및 서비스 현장 실전 배치와 정밀 감속기·구동계 부품 수혜 점검 (앤트뉴스 독자 서술 및 1차 공식자료 교차검증 권장)",
-      "source": "[국내언론] 이코노미트리뷴",
-      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5CSEdXVEFzRHR5OE9KbHR3UF91ZFU5cFNqUzFCQ0VwMHN4SnFsNkZGajdmMWk1RkZvelNCelJnbkJ5elNkLW9pdkxhVEZhV0xWd3VycXNrakJJclpDN25Nc2k1ejNncGxOQVdzRWhOZnp2NVlyLXg0?oc=5",
-      "time_badge": "5시간 전 포착",
+      "source": "[국내언론] 뉴스핌",
+      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE0zczJRMElMTWxISE4xcFRmSE1ZMGktclF2QnhDVXREOVpTNTVURjhzVVZFdlBZN3lZZjFQeUd3elVnQmJFN3NibUlYUHU0dmR1OGpzYXhiWDdHbnNp?oc=5",
+      "time_badge": "6시간 전 포착",
       "tags": [
         "국내언론",
         "휴머노이드 로봇·피지컬AI",
@@ -529,15 +475,15 @@
       ]
     },
     {
-      "id": "20261209_economy_37",
+      "id": "20261210_economy_34",
       "category": "economy",
       "sub_tag": "국내 공인기관(한은·기재부·금융위)",
       "source_type": "공인기관",
-      "title": "[공지] 「2027년 동계 어린이 박물관 교실」 개최 안내 | 공지사항(상세) | 뉴스/정보 | 한국은행 홈페이지",
-      "summary": "• [공인기관 · 국내 공인기관(한은·기재부·금융위)] 주요 현안 팩트: [공지] 「2027년 동계 어린이 박물관 교실」 개최 안내 | 공지사항(상세) | 뉴스/정보 | 한국은행 홈페이지\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
+      "title": "제주지역 경제동향(2026.11월호) | 지역경제동향(상세) | 지역연구자료 | 조사연구 | 한국은행 홈페이지",
+      "summary": "• [공인기관 · 국내 공인기관(한은·기재부·금융위)] 주요 현안 팩트: 제주지역 경제동향(2026.11월호) | 지역경제동향(상세) | 지역연구자료 | 조사연구 | 한국은행 홈페이지\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
       "editorial_angle": "🎯 [취재 각도] 한국은행·기재부·금융위·통계청 공식 통계 및 보도자료 원문 기반 거시경제 진단 (공공·정부 1차 원문 자료 기반 — 저작권 제약 없이 자유 인용·심층 해설 가능)",
       "source": "[공인기관] bok.or.kr",
-      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxORFNMUzdtTlgyOHlROE1Dalk0Snc0VjhSc1RVVmEzc0F6OEJ2d3EtTy0wbVBUU2xGRkkzcUtrUVd3VTVIejFwbldUU3lvd0ZkTEhBUVEwbHlqYWdrSnJMT043NV91dlNWSWtUN05yTmRQcVJOQVloeU9jemQ5WGJuMHdSeDkxb0lEX0Q2Y21paklSMUVldFhJdDlkbUtRbWgzaFBJMUZTdVh5VHZhVlp1Uko2Nzh6OC1LSTB2TWR3?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPVGpVb01SY21UQ1ZOX0NNZDd5ZWthUHRWQ3AxUkVvN3Q5a053ZEMwQWVQVXlpbUZCX3dEU3VMVV9aNHZfclJ2REV4QVBoNHM4UmZhNUFlZVFGdUtmTHA0THBva0tiY2R0QWNsb2JyTVBobGZXSXpKWlVENzROdlhiSW1SY25rOGRGNXcySFRHMFJNNGdtMF9COEdZa0ROTFVkeGVUVVBRMHFtYU5PSEJmREhmZHhFNldPMDNJMUdjVkpCdWxYaWt1WXNuYWplZXcxRU9EUg?oc=5",
       "time_badge": "오늘의 톱뉴스 ★",
       "tags": [
         "공인기관",
@@ -547,16 +493,16 @@
       ]
     },
     {
-      "id": "20261209_economy_38",
+      "id": "20261210_economy_35",
       "category": "economy",
       "sub_tag": "국내 공인기관(한은·기재부·금융위)",
       "source_type": "공인기관",
-      "title": "충북지역 주요 금융통계(2026.9월중) | 지역경제통계(상세) | 지역연구자료 | 조사연구 | 한국은행 홈페이지",
-      "summary": "• [공인기관 · 국내 공인기관(한은·기재부·금융위)] 주요 현안 팩트: 충북지역 주요 금융통계(2026.9월중) | 지역경제통계(상세) | 지역연구자료 | 조사연구 | 한국은행 홈페이지\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
+      "title": "2026.12.9(수) 통화안정증권 경쟁입찰 실시 결과 | 공지사항(상세) | 뉴스/정보 | 한국은행 홈페이지",
+      "summary": "• [공인기관 · 국내 공인기관(한은·기재부·금융위)] 주요 현안 팩트: 2026.12.9(수) 통화안정증권 경쟁입찰 실시 결과 | 공지사항(상세) | 뉴스/정보 | 한국은행 홈페이지\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
       "editorial_angle": "🎯 [취재 각도] 한국은행·기재부·금융위·통계청 공식 통계 및 보도자료 원문 기반 거시경제 진단 (공공·정부 1차 원문 자료 기반 — 저작권 제약 없이 자유 인용·심층 해설 가능)",
       "source": "[공인기관] bok.or.kr",
-      "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNZElScHV3dWkxbFBQMkJZeFNaRUJ6TDc0dGY1TTNJbHMzRkVnYlJWRXV4aFlFcHM2eGs4amlkRVczc1FHaWJlamlOS1ljQUFSLU9pQzVTeHk5dkdiUWFSY0ZWYV9nX0Fhc215TXdoSU44bFVWWmNqSUFYT3pMemlGSWk4YmdTRHpoMU4xRkZ1NFFDdDR0VHBoWXp4Ym1DOVlhNEItYWJKR1BUbkN0Q0hzQzVMQUlfVUttcVVXMzZOb1hucU9QUGNvb19Za2lQN3VkUV90cw?oc=5",
-      "time_badge": "18시간 전 포착",
+      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOYlNubmNrT2s3aE1Fd2tmbW1IQjF2dDRCUXZVR0MxZ19IVUphNE9OTWNlc0s4X1VuQVFjbWJRV1VmV2ViN2dLTFJ3MWxaNjdvNDZGVlZ5VW5PdWY4c3JQdkVCYWpwV00zWmJfY2sxX3VUbUNiUjBIa25EMXBlYW5HM2QxSjBkRFlLelZ3VDRKaWhXLTJndTNNT3pVZDdsNE45T0ZHb19hbVd4Z3c2Vnl2eWVzaUo4bzQtNHEyem9R?oc=5",
+      "time_badge": "19시간 전 포착",
       "tags": [
         "공인기관",
         "국내 공인기관(한은·기재부·금융위)",
@@ -565,16 +511,16 @@
       ]
     },
     {
-      "id": "20261209_economy_39",
+      "id": "20261210_economy_36",
       "category": "economy",
       "sub_tag": "글로벌 공인기관(Fed·IMF·BIS·OECD)",
       "source_type": "공인기관",
-      "title": "December 10, 2026 -- Notice of Open Board Meeting",
-      "summary": "• [공인기관 · 글로벌 공인기관(Fed·IMF·BIS·OECD)] 주요 현안 팩트: December 10, 2026 -- Notice of Open Board Meeting\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
+      "title": "The Fed - December 9, 2026: FOMC Projections materials, accessible version",
+      "summary": "• [공인기관 · 글로벌 공인기관(Fed·IMF·BIS·OECD)] 주요 현안 팩트: The Fed - December 9, 2026: FOMC Projections materials, accessible version\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
       "editorial_angle": "🎯 [취재 각도] 연준(Fed)·IMF·BIS·OECD·IEA 등 국제 공인기구 1차 공식 보고서·성명 원문 분석 (공공·정부 1차 원문 자료 기반 — 저작권 제약 없이 자유 인용·심층 해설 가능)",
       "source": "[공인기관] Federal Reserve (.gov)",
-      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE9LYTE5TE54RmNFRWhCaXhvV0M3ZUYtWXhjNGg1a0EySmRoQWJtYzU1VGVkZ2dmMFRVWlUtVm5vS0x2MFplS1M5S1RSRFRzQUxQNU5UR2FYNFVib2tkZFlkY3lvRjgxdW55ZXB4SXpYemYyRER6UEJaTWl4Q2xQdw?oc=5",
-      "time_badge": "12시간 전 포착",
+      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9wUG1HTEc4aXl5bE4wVWFDMGgyNU5xMl9XMnMtRnJJVmZTdUdmZldLcUc4QmtjUmNlYUl4VXdfcFpQVjJLSkk1RXQ4V29RWm5pR2Y3MVRlSHRhZDNULUxzU3lPVG1XMzRIMW5za1FKSnYzVGptUTdhMC13?oc=5",
+      "time_badge": "2시간 전 포착",
       "tags": [
         "공인기관",
         "글로벌 공인기관(Fed·IMF·BIS·OECD)",
@@ -583,16 +529,16 @@
       ]
     },
     {
-      "id": "20261209_economy_40",
+      "id": "20261210_economy_37",
       "category": "economy",
       "sub_tag": "글로벌 공인기관(Fed·IMF·BIS·OECD)",
       "source_type": "공인기관",
-      "title": "Timely and Credible Fiscal Adjustment Can Lower Debt Risks and Protect Durable Economic Growth",
-      "summary": "• [공인기관 · 글로벌 공인기관(Fed·IMF·BIS·OECD)] 주요 현안 팩트: Timely and Credible Fiscal Adjustment Can Lower Debt Risks and Protect Durable Economic Growth\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
+      "title": "Implementation Note issued December 9, 2026",
+      "summary": "• [공인기관 · 글로벌 공인기관(Fed·IMF·BIS·OECD)] 주요 현안 팩트: Implementation Note issued December 9, 2026\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
       "editorial_angle": "🎯 [취재 각도] 연준(Fed)·IMF·BIS·OECD·IEA 등 국제 공인기구 1차 공식 보고서·성명 원문 분석 (공공·정부 1차 원문 자료 기반 — 저작권 제약 없이 자유 인용·심층 해설 가능)",
-      "source": "[공인기관] International Monetary Fund | IMF",
-      "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPR0VJX1dueGxMUGhzWEpmcWdIMVZxNEdqUFctRXRNaGpDaVN5UGptT01HbUFUS2ZTMmR2TkpFdG5mMWNYTHFJSlJXTndWekc1b3FGYmkwZDFfeHlnSFl2eWtRY3NfdUdoZGxlR2NNX1BHZFZ6elZIeHFzdUs0TE51aHdaZkt1a2VKd2hvMmNpVVh4ejA0aEZJdzhCM2JCOEtHeUVvQmNxRHM0dHBYR0lUVFB3aEZqRlN4VlJFWVllUFdTV1RPR0hyeWhTcnV1VUd1c0NmWHNmY1BkREU?oc=5",
-      "time_badge": "18시간 전 포착",
+      "source": "[공인기관] Federal Reserve (.gov)",
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPWVptUnNiaW5wcVR1dl9IaUt3LWlQenJNZ0R0QWVfN3hqRWxYLUxRLXNmWjVhYzF4NjNmNGk1YklxbnpXUHBvWk5CWnF1WGZrYWJ1TEl2NG9YTmNZM0RxZ0xlWng2WkVWdjBldjQtX0ZuZXVZTmFWT1c5bVZVdEJyTVVZd2g?oc=5",
+      "time_badge": "2시간 전 포착",
       "tags": [
         "공인기관",
         "글로벌 공인기관(Fed·IMF·BIS·OECD)",
@@ -601,16 +547,34 @@
       ]
     },
     {
-      "id": "20261209_economy_41",
+      "id": "20261210_economy_38",
       "category": "economy",
       "sub_tag": "외신·글로벌 금융시장",
       "source_type": "외신",
-      "title": "Gold ticks up with Fed rate decision on tap",
-      "summary": "• [외신 · 외신·글로벌 금융시장] 주요 현안 팩트: Gold ticks up with Fed rate decision on tap\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
+      "title": "Fed raises rates by quarter percentage point, sees multiple hikes next year",
+      "summary": "• [외신 · 외신·글로벌 금융시장] 주요 현안 팩트: Fed raises rates by quarter percentage point, sees multiple hikes next year\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
+      "editorial_angle": "🎯 [취재 각도] 외신 글로벌 금융 데스크 속보 기반 금리·달러·국채·디지털자산·금값 흐름 분석 (글로벌 외신 1차 보도 참고 — 팩트·수치 교차검증 후 앤트뉴스 독자 시각으로 재서술 권장)",
+      "source": "[외신] Reuters",
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNa0RHcS00ZkNJeWRWMlpTN1kzUnpYT1U1WHJtLWtmdDVKcEpyVXl0dk1xUllKajVtMjNhbmI1ZGlWX1RIVEpYQmppWGpVaThGaXQ1aEtKVTdnWG1ONDR0UGJfYmhick56NmZXdHd0OTBCbDFLZnU0aS1ZUDZ4OG1PMnFKUjZqMTFzR3oxdU1saU5mOFJZS1cwWnhFd2liVUhtQXBZT3EzQQ?oc=5",
+      "time_badge": "방금 전 실시간 포착",
+      "tags": [
+        "외신",
+        "외신·글로벌 금융시장",
+        "ECONOMY",
+        "당일신규원석"
+      ]
+    },
+    {
+      "id": "20261210_economy_39",
+      "category": "economy",
+      "sub_tag": "외신·글로벌 금융시장",
+      "source_type": "외신",
+      "title": "Gold turns negative as Fed hikes rates, signals more increases in 2027",
+      "summary": "• [외신 · 외신·글로벌 금융시장] 주요 현안 팩트: Gold turns negative as Fed hikes rates, signals more increases in 2027\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
       "editorial_angle": "🎯 [취재 각도] 외신 글로벌 금융 데스크 속보 기반 금리·달러·국채·디지털자산·금값 흐름 분석 (글로벌 외신 1차 보도 참고 — 팩트·수치 교차검증 후 앤트뉴스 독자 시각으로 재서술 권장)",
       "source": "[외신] Reuters",
       "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPdDZnZV9vOHJ6R3l6NXlzZXIwU0dXd2xxRlJWb3MtUDcxWXp6Z1RXck9mUS1kZmJFbXlxcTQ1WDBCR2g4MWVLTEhLajd6aTlOLWd2dk5kZnd6dVdtZ0pDNkhpNk1IcE9pN1NHZ3JzdXJIZFotTnU2Sjk4c0NweTBRa1RkQzFiLXZrbkRoWkowSGs?oc=5",
-      "time_badge": "1시간 전 포착",
+      "time_badge": "2시간 전 포착",
       "tags": [
         "외신",
         "외신·글로벌 금융시장",
@@ -619,16 +583,16 @@
       ]
     },
     {
-      "id": "20261209_economy_42",
+      "id": "20261210_economy_40",
       "category": "economy",
       "sub_tag": "외신·글로벌 금융시장",
       "source_type": "외신",
-      "title": "Trump aide Natalie Harp emailed Fed board members to demand interest-rate cuts",
-      "summary": "• [외신 · 외신·글로벌 금융시장] 주요 현안 팩트: Trump aide Natalie Harp emailed Fed board members to demand interest-rate cuts\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
+      "title": "Here is what changed in the new Fed statement",
+      "summary": "• [외신 · 외신·글로벌 금융시장] 주요 현안 팩트: Here is what changed in the new Fed statement\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
       "editorial_angle": "🎯 [취재 각도] 외신 글로벌 금융 데스크 속보 기반 금리·달러·국채·디지털자산·금값 흐름 분석 (글로벌 외신 1차 보도 참고 — 팩트·수치 교차검증 후 앤트뉴스 독자 시각으로 재서술 권장)",
       "source": "[외신] CNBC",
-      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5BRUstVHctSk5KTGNkMEpFSGZ4c05kSm5KQUNXSU5Fc3B3X3RyNWRkbDZ0N1g0bWZ2NVdmY19DYjNHa0xROWs2eVlZUVA3Z3hadm1PMTRzRHhXQnJPSkN2NHpBRmtRQl90Q2NDSlNVY1FFMjJOZkd1MXpVYUZoM03SAYQBQVVfeXFMTVhDMy1Uck9JQmpjdmhWUXVINGo5d3ZrbFdPQWE3UHAyaXlTcEc2bTRKanlHNWgzemQwQWZtblFGWXhtSmF0emNqcHpzd042d1dlUE5GOVdSS1pzdDRRdUMwRm1Pall5QlNEQ0JQUjdIbnNkMGF6MjQ0cTNRdWxsNVpxX0VG?oc=5",
-      "time_badge": "3시간 전 포착",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBraS1faDNaSlBhTTM2dmhhMEhnMXFNX3ZsTlBGWGw3bXhLT0Ztb0puQ21BSXdXSnlkcmdsZFdWY2pGRlVvWEdHV2hqcG91YzNIdkthSG43el9rdW05bHl4OXRYMTdTWmJS0gFuQVVfeXFMTXdHeU1SQ3drb3hPWklKVnJ1elJQbFVnMmc4TWhLTmphYjN3Z3J5aWFMWFhjallHSDBnZTJNNWdrbWhZZGtNRlJfZzlYRGJnUGluTzZpTU5TR05HdHhWQlhzanEzTlluUTQ1Y3l1eXc?oc=5",
+      "time_badge": "2시간 전 포착",
       "tags": [
         "외신",
         "외신·글로벌 금융시장",
@@ -637,69 +601,15 @@
       ]
     },
     {
-      "id": "20261209_economy_43",
-      "category": "economy",
-      "sub_tag": "외신·글로벌 금융시장",
-      "source_type": "외신",
-      "title": "Gold Trades in Narrow Range Ahead of Fed Interest-Rate Decision",
-      "summary": "• [외신 · 외신·글로벌 금융시장] 주요 현안 팩트: Gold Trades in Narrow Range Ahead of Fed Interest-Rate Decision\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
-      "editorial_angle": "🎯 [취재 각도] 외신 글로벌 금융 데스크 속보 기반 금리·달러·국채·디지털자산·금값 흐름 분석 (글로벌 외신 1차 보도 참고 — 팩트·수치 교차검증 후 앤트뉴스 독자 시각으로 재서술 권장)",
-      "source": "[외신] Bloomberg.com",
-      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPUE9wS19OTDQwQV8yUWJVXzlqdzBHdF85QjE0MGJQZDlJeFd2MVFKS0gtR25IeFJLVU14TlBYNFhKTHEwTFU1X09LMnozN2RQTlhDUFhTTGpXalZNZm5iamVmOWl1MjdoQzk5V3dkaG9FLWhac0lTZkdzSHNMUHRwX3l4N0RycTk3UmQ1V1NST3BLdk5mN2JiVkRaX1M5WlktRXRnVzBaSnJ3eFZQc1FGajZtdHk?oc=5",
-      "time_badge": "4시간 전 포착",
-      "tags": [
-        "외신",
-        "외신·글로벌 금융시장",
-        "ECONOMY",
-        "당일신규원석"
-      ]
-    },
-    {
-      "id": "20261209_economy_44",
-      "category": "economy",
-      "sub_tag": "증시·수급동향",
-      "source_type": "국내언론",
-      "title": "1만피 외치던 해외 IB 후퇴…코스피 목표치 줄줄이 7000대",
-      "summary": "• [국내언론 · 증시·수급동향] 주요 현안 팩트: 1만피 외치던 해외 IB 후퇴…코스피 목표치 줄줄이 7000대\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
-      "editorial_angle": "🎯 [취재 각도] 시장 변동성 속 주도 업종 펀더멘털 및 국고자산 분할 대응 전략 (앤트뉴스 독자 서술 및 1차 공식자료 교차검증 권장)",
-      "source": "[국내언론] 아주경제",
-      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5Ya2NJTnh3QkhGano1dUc5RmxLWXp1dDY1WjB0UnBCbFE5R3ZOYk04WFNHazNXMkJtaS1RSHdxOFAybFdETmJDVm43R3VEekV3R3lzMEFMSWlSd9IBWEFVX3lxTE5GOV84anFJelZJZkp2NS14SHJLZVFrNHJydUZ0Q3d0MGVHZUVWS3J3RF9BUTlRMnV0UkhIN21tYThnOENwTVBPSzJKNGF6aW1rNGZhRTlFakE?oc=5",
-      "time_badge": "방금 전 실시간 포착",
-      "tags": [
-        "국내언론",
-        "증시·수급동향",
-        "ECONOMY",
-        "당일신규원석"
-      ]
-    },
-    {
-      "id": "20261209_economy_45",
-      "category": "economy",
-      "sub_tag": "증시·수급동향",
-      "source_type": "국내언론",
-      "title": "코스닥 '유동성 가뭄'에 IPO 한파…한 달여 새 8곳 공모 철회",
-      "summary": "• [국내언론 · 증시·수급동향] 주요 현안 팩트: 코스닥 '유동성 가뭄'에 IPO 한파…한 달여 새 8곳 공모 철회\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
-      "editorial_angle": "🎯 [취재 각도] 시장 변동성 속 주도 업종 펀더멘털 및 국고자산 분할 대응 전략 (앤트뉴스 독자 서술 및 1차 공식자료 교차검증 권장)",
-      "source": "[국내언론] 뉴스핌",
-      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9mN3RmVHFOZEJhN3p6NWRJYk42U2ZZYmU4bjBkdVBPTU1DcFhDUTJMZzBlUUlNbHpXQjFtTEpUdThiRzV4SDlFQUZfYjQ3QU5MdWl3dmFSZ0ZZTmls?oc=5",
-      "time_badge": "방금 전 실시간 포착",
-      "tags": [
-        "국내언론",
-        "증시·수급동향",
-        "ECONOMY",
-        "당일신규원석"
-      ]
-    },
-    {
-      "id": "20261209_economy_46",
+      "id": "20261210_economy_41",
       "category": "economy",
       "sub_tag": "환율·금리·거시지표",
       "source_type": "국내언론",
-      "title": "미국 10년물 금리 5%, 2002년 이후 최고권… 과거 세 번의 5% 뒤 주가·원달러, 한국 투자자가 볼 것",
-      "summary": "• [국내언론 · 환율·금리·거시지표] 주요 현안 팩트: 미국 10년물 금리 5%, 2002년 이후 최고권… 과거 세 번의 5% 뒤 주가·원달러, 한국 투자자가 볼 것\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
+      "title": "美 기준금리 오늘 새벽 결정…인상 유력, 한국 경제에 어떤 파장 미치나",
+      "summary": "• [국내언론 · 환율·금리·거시지표] 주요 현안 팩트: 美 기준금리 오늘 새벽 결정…인상 유력, 한국 경제에 어떤 파장 미치나\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
       "editorial_angle": "🎯 [취재 각도] 고환율·고금리 복합 압박 속 가계·기업 재정 건전성 방어 분석 (앤트뉴스 독자 서술 및 1차 공식자료 교차검증 권장)",
-      "source": "[국내언론] 네이버 프리미엄콘텐츠",
-      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQQ1pOVlpIWWM4OF9DbWcxT3ItNUZJc2NKcWZtaWVickthMmY0V01ZQnZsR2xfX2IwbDRRZURJSWFVcFBhd3FnZnhEZGFsajkzbHlwNUl3WTlSOXNCMXlQaDViNEFyV0REbHBlNlJlRXlselZ2VUhqa0lPSWZEWC1SMTZtOXl3NzlvbUlETDZNVm9RVFFp?oc=5",
+      "source": "[국내언론] 데일리25",
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1iSFFYeXFfdWdKd0VNM3FVdHZsajZPRGJnTlM5ZzJ5TjVxeThxZVRoTXVwaldITVM4NDdZX0RiZFpNQk9wdjZGNzJMTW5aN3pHSl9TWVZjNEV5WVJUbFVLeGg4anVoMmFWMy1vNGZB?oc=5",
       "time_badge": "5시간 전 포착",
       "tags": [
         "국내언론",
@@ -709,16 +619,16 @@
       ]
     },
     {
-      "id": "20261209_economy_47",
+      "id": "20261210_economy_42",
       "category": "economy",
       "sub_tag": "환율·금리·거시지표",
       "source_type": "국내언론",
-      "title": "[채권/외환] 미 국채 금리 혼조·달러화 강세…연준 금리 결정에 촉각",
-      "summary": "• [국내언론 · 환율·금리·거시지표] 주요 현안 팩트: [채권/외환] 미 국채 금리 혼조·달러화 강세…연준 금리 결정에 촉각\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
+      "title": "캐나다 중앙은행, 금리 25bp 인상…2회 연속으로 2.75%(상보) |",
+      "summary": "• [국내언론 · 환율·금리·거시지표] 주요 현안 팩트: 캐나다 중앙은행, 금리 25bp 인상…2회 연속으로 2.75%(상보) |\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
       "editorial_angle": "🎯 [취재 각도] 고환율·고금리 복합 압박 속 가계·기업 재정 건전성 방어 분석 (앤트뉴스 독자 서술 및 1차 공식자료 교차검증 권장)",
-      "source": "[국내언론] 뉴스핌",
-      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFAtYUkwa0VxSUtOTWg2WC1Ub2pPRzAwbDVJdU81M3FiVC1abHppYkxsZ2lYU0F2M1hmSnJmaVc3cl83UHJ2THZ2Vm1jUEl4MlUtQm9XMF9kcjdqRVpE?oc=5",
-      "time_badge": "7시간 전 포착",
+      "source": "[국내언론] 연합인포맥스",
+      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBKZnRNV2taMnlIcnpiVllmSm1vRElONVVuYVFUUU5HSEItMDBrbEZsYVdRQ3RTY2MtQ19qYlJCSEVYOE8wLUpqeWVZTlBXaE5HUFRpVk5YNEpQVzBvd2FYeXVIa2NWZW5VS1g1anU0djJ1ZWZ5?oc=5",
+      "time_badge": "4시간 전 포착",
       "tags": [
         "국내언론",
         "환율·금리·거시지표",
@@ -727,29 +637,11 @@
       ]
     },
     {
-      "id": "20261209_economy_48",
-      "category": "economy",
-      "sub_tag": "디지털 자산·귀금속",
-      "source_type": "국내언론",
-      "title": "“디지털金 비트코인 못 믿어”… 전세계 金에 투자자금 몰려 [경제 레이더]",
-      "summary": "• [국내언론 · 디지털 자산·귀금속] 주요 현안 팩트: “디지털金 비트코인 못 믿어”… 전세계 金에 투자자금 몰려 [경제 레이더]\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
-      "editorial_angle": "🎯 [취재 각도] 디지털 자산 제도권 편입 및 금·은 대체 안전자산 배분 궤도 (앤트뉴스 독자 서술 및 1차 공식자료 교차검증 권장)",
-      "source": "[국내언론] 세계일보",
-      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBleWRna1JiTElGTmRNZXNTLW5sM1Uxd1ZxVGxnZTdTTFRhejdScmFZMWNDMjFsZkxNSFZad1JwRW5SUldadE5wcWlCajU0VzBIamRnSU1sdUPSAVRBVV95cUxQem9Mc01ZT2dYd3hSUUJqbUhoalNPNXVmTWF5LXZyQnJjRU4zTEU0SzA5VVdRaGRiWmFTWTRiRjR6RmNReG51RS1YSHc0Vk44cnJsZDk?oc=5",
-      "time_badge": "10시간 전 포착",
-      "tags": [
-        "국내언론",
-        "디지털 자산·귀금속",
-        "ECONOMY",
-        "당일신규원석"
-      ]
-    },
-    {
-      "id": "20261209_car_01",
+      "id": "20261210_car_01",
       "category": "cartoons",
       "sub_tag": "만평 01 · 국정·정치",
-      "title": "🎨 [세상만평 #1] 정쟁의 확성기와 ‘법인택시 운전 경력 6개월 이상 ’의 현주소",
-      "summary": "• [풍자 모티브]: 오늘 국정 현안 — '법인택시 운전 경력 6개월 이상 '개인택시 양수교육' 면제'\n• [시각적 구도]: 당일 긴급 현안인 '법인택시 운전 경력 6개월 이상 '개인택시 양수교육' 면제'을 둘러싸고 마이크 볼륨만 키우는 여의도 의사당 앞, 차분하게 장바구니 영수증을 맞춰보는 서민들의 서늘한 침묵.\n• [결정적 한 방 말풍선]: “확성기 소리는 요란한데, 서민들 손에 쥐어지는 해결책은 어디에 있습니까?”",
+      "title": "🎨 [세상만평 #1] 정쟁의 확성기와 ‘연말 소비에 온기를 더한다... ’의 현주소",
+      "summary": "• [풍자 모티브]: 오늘 국정 현안 — '연말 소비에 온기를 더한다... 디지털 온누리상품권 10% 특별 할인'\n• [시각적 구도]: 당일 긴급 현안인 '연말 소비에 온기를 더한다... 디지털 온누리상품권 10% 특별 할인'을 둘러싸고 마이크 볼륨만 키우는 여의도 의사당 앞, 차분하게 장바구니 영수증을 맞춰보는 서민들의 서늘한 침묵.\n• [결정적 한 방 말풍선]: “확성기 소리는 요란한데, 서민들 손에 쥐어지는 해결책은 어디에 있습니까?”",
       "editorial_angle": "📚 [출판·만평 포인트] 단행본 〈정치의 소음, 국민의 심판〉 수록 후보. 한컴 HWPX 표준 만평 기사 및 640px 풍자화 즉시 제작 연동.",
       "source": "앤트뉴스 만평 연구실 (파이튼 출판 컬렉션)",
       "url": "#",
@@ -762,11 +654,11 @@
       ]
     },
     {
-      "id": "20261209_car_02",
+      "id": "20261210_car_02",
       "category": "cartoons",
       "sub_tag": "만평 02 · 글로벌외교",
-      "title": "🎨 [세상만평 #2] 글로벌 패권의 격랑과 ‘Chinese experts in’",
-      "summary": "• [풍자 모티브]: 오늘 국제 정세 — 'Chinese experts installed machinery at Iranian factory run by aerospace firm subject to US sanctions, sources say'\n• [시각적 구도]: 급변하는 국제 질서 속에서 'Chinese experts installed machinery at Iranian factory run by aerospace firm subject to US sanctions, sources say' 이슈를 둘러싸고 주판알을 튕기는 강대국 정상들과 그 사이에서 줄타기하는 글로벌 공급망의 위태로운 항해.\n• [결정적 한 방 말풍선]: “동맹의 악수 뒤편에 숨겨진 청구서 금액을 확인하십시오.”",
+      "title": "🎨 [세상만평 #2] 글로벌 패권의 격랑과 ‘EU proposes ban on’",
+      "summary": "• [풍자 모티브]: 오늘 국제 정세 — 'EU proposes ban on crypto exchange KuCoin in Russia sanctions package, document shows'\n• [시각적 구도]: 급변하는 국제 질서 속에서 'EU proposes ban on crypto exchange KuCoin in Russia sanctions package, document shows' 이슈를 둘러싸고 주판알을 튕기는 강대국 정상들과 그 사이에서 줄타기하는 글로벌 공급망의 위태로운 항해.\n• [결정적 한 방 말풍선]: “동맹의 악수 뒤편에 숨겨진 청구서 금액을 확인하십시오.”",
       "editorial_angle": "📚 [출판·만평 포인트] 단행본 〈글로벌 정글의 생존법칙〉 수록 후보. 글로벌 지정학 패권의 이면을 통찰하는 단행본 챕터.",
       "source": "앤트뉴스 만평 연구실 (파이튼 출판 컬렉션)",
       "url": "#",
@@ -779,11 +671,11 @@
       ]
     },
     {
-      "id": "20261209_car_03",
+      "id": "20261210_car_03",
       "category": "cartoons",
       "sub_tag": "만평 03 · 초지능·로봇",
-      "title": "🎨 [세상만평 #3] 테크 혁신의 질주와 ‘Apple Pushes to La’의 명암",
-      "summary": "• [풍자 모티브]: 오늘 5대 테크 현안 — 'Apple Pushes to Launch Robotic Version of HomeView Speaker in 2027'\n• [시각적 구도]: 'Apple Pushes to Launch Robotic Version of HomeView Speaker in 2027' 기술 드라이브로 화려하게 빛나는 테크 기업 본사 유리창과, 그 기술 변화의 속도를 따라잡지 못해 숨이 가쁜 사회적 인프라의 간극.\n• [결정적 한 방 말풍선]: “속도만 앞세우는 기술 앞에 인간의 삶과 제도는 어디쯤 서 있습니까?”",
+      "title": "🎨 [세상만평 #3] 테크 혁신의 질주와 ‘World Mechanics la’의 명암",
+      "summary": "• [풍자 모티브]: 오늘 5대 테크 현안 — 'World Mechanics launches with $30 million to peer inside the AI that powers robots'\n• [시각적 구도]: 'World Mechanics launches with $30 million to peer inside the AI that powers robots' 기술 드라이브로 화려하게 빛나는 테크 기업 본사 유리창과, 그 기술 변화의 속도를 따라잡지 못해 숨이 가쁜 사회적 인프라의 간극.\n• [결정적 한 방 말풍선]: “속도만 앞세우는 기술 앞에 인간의 삶과 제도는 어디쯤 서 있습니까?”",
       "editorial_angle": "📚 [출판·만평 포인트] 단행본 〈초격차 기술의 명암〉 수록 후보. 초지능(SI)과 반도체 산업의 현실을 조명하는 만평.",
       "source": "앤트뉴스 만평 연구실 (파이튼 출판 컬렉션)",
       "url": "#",
@@ -796,11 +688,11 @@
       ]
     },
     {
-      "id": "20261209_car_04",
+      "id": "20261210_car_04",
       "category": "cartoons",
       "sub_tag": "만평 04 · 증시·자산",
-      "title": "🎨 [세상만평 #4] 시장의 요동과 ‘[공지] 「2027년 동계 어린이’의 통찰",
-      "summary": "• [풍자 모티브]: 오늘 거시경제 현황 — '[공지] 「2027년 동계 어린이 박물관 교실」 개최 안내 | 공지사항(상세) | 뉴스/정보 | 한국은행 홈페이지'\n• [시각적 구도]: 거시경제 지표 변동에 일희일비하며 매도·매수 버튼을 누르느라 넋이 나간 개미 투자자들과, 거시 사이클의 큰 지도를 펼쳐놓고 길을 찾는 현자의 대비.\n• [결정적 한 방 말풍선]: “시장의 파도에 휩쓸리지 마십시오. 나침반을 가진 자만이 목적지에 도달합니다.”",
+      "title": "🎨 [세상만평 #4] 시장의 요동과 ‘제주지역 경제동향(2026.11월’의 통찰",
+      "summary": "• [풍자 모티브]: 오늘 거시경제 현황 — '제주지역 경제동향(2026.11월호) | 지역경제동향(상세) | 지역연구자료 | 조사연구 | 한국은행 홈페이지'\n• [시각적 구도]: 거시경제 지표 변동에 일희일비하며 매도·매수 버튼을 누르느라 넋이 나간 개미 투자자들과, 거시 사이클의 큰 지도를 펼쳐놓고 길을 찾는 현자의 대비.\n• [결정적 한 방 말풍선]: “시장의 파도에 휩쓸리지 마십시오. 나침반을 가진 자만이 목적지에 도달합니다.”",
       "editorial_angle": "📚 [출판·만평 포인트] 단행본 〈시장의 소음을 뚫는 부의 안목〉 수록 후보. 금융 위기와 변동성을 꿰뚫는 가치투자 혜안.",
       "source": "앤트뉴스 만평 연구실 (파이튼 출판 컬렉션)",
       "url": "#",
