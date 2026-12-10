@@ -15,6 +15,7 @@ import json
 import re
 import glob
 import html
+import time
 import base64
 import datetime
 import urllib.request
@@ -82,7 +83,9 @@ CATEGORIES = [
 ]
 
 # ──────────────────────────────────────────────────────────
-# 2. 당일/최근 실시간 RSS 피드 소스 정의 (국내언론 + 외신 + 정부·국정발표 + 공인기관 광역화)
+# 2. 당일/최근 실시간 RSS 피드 소스 정의 (1차 공식·공공·연구·기업공식 중심 + 최소 이슈레이더)
+#    [저작권 원천 보호 원칙] 언론사 문장 인용 소지를 원천 차단하기 위해
+#    저작권 자유(공공·공인기관·국책연구원) 및 1차 공식발표 비중을 80% 이상으로 유지합니다.
 # ──────────────────────────────────────────────────────────
 RSS_SOURCES = [
     # 1. 국내 정치 & 국정·정책
@@ -90,208 +93,184 @@ RSS_SOURCES = [
         "category": "politics",
         "sub_tag": "정부·정책브리핑(공식)",
         "source_type": "정부·국정발표",
+        "copyright_tier": "free",
         "locale": "ko",
         "max_age_hours": 48,
         "query": "site:korea.kr (국정 OR 정책 OR 대통령실 OR 국무회의 OR 확정 OR 발표) when:2d",
-        "limit": 3,
+        "limit": 4,
         "angle_prefix": "대한민국 정부·부처 공식 정책브리핑 원문 기반 국정 로드맵 및 민생 파급력 분석"
     },
     {
         "category": "politics",
-        "sub_tag": "대통령실·국정로드맵",
-        "source_type": "국내언론",
+        "sub_tag": "입법·법제·제도개선",
+        "source_type": "공인기관",
+        "copyright_tier": "free",
         "locale": "ko",
-        "max_age_hours": 24,
-        "query": "대통령실 OR 국정기조 OR 국무회의 when:1d",
-        "limit": 2,
-        "angle_prefix": "국정 최고사령탑의 정책 드라이브 및 헌법적 통치 실효성 심층 분석"
+        "max_age_hours": 72,
+        "query": "(site:assembly.go.kr OR site:moleg.go.kr OR site:acrc.go.kr OR site:korea.kr) (법안 OR 시행령 OR 개정 OR 제도개선 OR 국회) when:3d",
+        "limit": 3,
+        "angle_prefix": "국회·법제처·정부 공식 입법·제도 공표 원문 기반 국가 법치 및 민생 파급 진단"
     },
     {
         "category": "politics",
-        "sub_tag": "국회·입법예산",
-        "source_type": "국내언론",
+        "sub_tag": "국책정책연구(KDI)",
+        "source_type": "국책연구원",
+        "copyright_tier": "free",
         "locale": "ko",
-        "max_age_hours": 24,
-        "query": "국회 입법 OR 법제사법위원회 OR 국가예산안 OR 국정감사 when:1d",
+        "max_age_hours": 168,
+        "query": "(site:kdi.re.kr OR site:stepi.re.kr) when:7d",
         "limit": 2,
-        "angle_prefix": "삼권분립 원칙과 국가 본예산·민생 법안의 실질적 입법 동향 진단"
+        "angle_prefix": "국책연구기관 공식 연구보고서 기반 중장기 국가 정책·노동·산업 구조 심층 해설"
     },
     {
         "category": "politics",
-        "sub_tag": "정부부처·공공정책",
-        "source_type": "국내언론",
+        "sub_tag": "국정·정치 이슈레이더",
+        "source_type": "이슈레이더(국내)",
+        "copyright_tier": "radar",
         "locale": "ko",
         "max_age_hours": 24,
-        "query": "기획재정부 OR 산업통상자원부 OR 금융위원회 정책 발표 when:1d",
-        "limit": 2,
-        "angle_prefix": "정부 공식 정책 발표의 실효성과 산업·국민 체감도 심층 검증"
+        "query": "대통령실 OR 국회 본회의 OR 국무회의 when:1d",
+        "limit": 1,
+        "angle_prefix": "정치권 핵심 동향 포착용 레이더 — 1차 공식 발표·회의록 확인 후 독자 집필"
     },
 
-    # 2. 국제 정세 & 외교 안보 (외신 비중 대폭 강화)
+    # 2. 국제 정세 & 외교 안보
     {
         "category": "world",
-        "sub_tag": "외신·글로벌 지정학",
-        "source_type": "외신",
+        "sub_tag": "외교부·통상교섭(공식)",
+        "source_type": "정부·국정발표",
+        "copyright_tier": "free",
+        "locale": "ko",
+        "max_age_hours": 72,
+        "query": "(site:mofa.go.kr OR site:korea.kr) (외교 OR 통상 OR 관세 OR 정상 OR 안보 OR 수출) when:3d",
+        "limit": 3,
+        "angle_prefix": "대한민국 외교부·통상당국 공식 발표 원문 기반 국익·수출·외교 전략 분석"
+    },
+    {
+        "category": "world",
+        "sub_tag": "글로벌 1차 외교·안보기관",
+        "source_type": "공인기관",
+        "copyright_tier": "free",
+        "locale": "en",
+        "max_age_hours": 72,
+        "query": "(site:state.gov OR site:ustr.gov OR site:commerce.gov OR site:un.org OR site:nato.int) when:3d",
+        "limit": 4,
+        "angle_prefix": "미국 국무부·USTR·상무부·UN·NATO 1차 공식 성명 원문 기반 글로벌 지정학 분석"
+    },
+    {
+        "category": "world",
+        "sub_tag": "대외경제·통상연구(KIEP)",
+        "source_type": "국책연구원",
+        "copyright_tier": "free",
+        "locale": "ko",
+        "max_age_hours": 168,
+        "query": "site:kiep.go.kr when:7d",
+        "limit": 2,
+        "angle_prefix": "대외경제정책연구원(KIEP) 공식 보고서 기반 글로벌 통상·관세·공급망 심층 해설"
+    },
+    {
+        "category": "world",
+        "sub_tag": "글로벌 외신 이슈레이더",
+        "source_type": "이슈레이더(외신)",
+        "copyright_tier": "radar",
         "locale": "en",
         "max_age_hours": 24,
-        "query": "(Reuters OR BBC OR CNBC OR Bloomberg) (geopolitics OR tariff OR diplomacy OR sanctions OR China OR Ukraine) when:1d",
-        "limit": 3,
-        "angle_prefix": "글로벌 주요 외신 1차 보도 기반 패권 경쟁·통상 관세·지정학 리스크 심층 분석"
-    },
-    {
-        "category": "world",
-        "sub_tag": "미국 대선·글로벌외교",
-        "source_type": "국내언론",
-        "locale": "ko",
-        "max_age_hours": 24,
-        "query": "미국 대선 OR 백악관 OR 미 국무부 OR 트럼프 바이든 when:1d",
+        "query": "(Reuters OR BBC OR Bloomberg) (geopolitics OR tariff OR diplomacy OR sanctions OR China OR Ukraine) when:1d",
         "limit": 2,
-        "angle_prefix": "글로벌 패권 이동과 미국 행정부 대외정책의 지정학적 파급력"
-    },
-    {
-        "category": "world",
-        "sub_tag": "미·중 패권 & 통상관세",
-        "source_type": "국내언론",
-        "locale": "ko",
-        "max_age_hours": 24,
-        "query": "미국 중국 관세 OR 대중국 제재 OR 반도체 통제 when:1d",
-        "limit": 2,
-        "angle_prefix": "미·중 무역 냉전 격화 속 대한민국 전략 수출 산업의 생존로 타진"
-    },
-    {
-        "category": "world",
-        "sub_tag": "지정학 리스크 & 물류",
-        "source_type": "국내언론",
-        "locale": "ko",
-        "max_age_hours": 24,
-        "query": "중동 분쟁 OR 호르무즈 해협 OR 국제 유가 OR 글로벌 공급망 when:1d",
-        "limit": 2,
-        "angle_prefix": "글로벌 부채·물류 병목 및 지정학 충격에 따른 공급망 리스크 객관 분석"
+        "angle_prefix": "글로벌 핵심 사건 포착용 레이더 — 각국 정부·국제기구 1차 원문 교차확인 후 독자 서술"
     },
 
-    # 3. 5대 전략 테크 & 산업 (정부 공식 + 외신 + 국내언론)
-    {
-        "category": "tech",
-        "sub_tag": "외신·글로벌 전략테크",
-        "source_type": "외신",
-        "locale": "en",
-        "max_age_hours": 24,
-        "query": "(Reuters OR Bloomberg OR CNBC OR TechCrunch) (semiconductor OR HBM OR AI OR battery OR EV OR humanoid robot) when:1d",
-        "limit": 3,
-        "angle_prefix": "글로벌 외신 1차 취재 기반 반도체·AI·배터리·전기차·로봇 밸류체인 동향"
-    },
+    # 3. 5대 전략 테크 & 산업 (정부 공식 + 선도기업 1차 뉴스룸 + 최소 레이더)
     {
         "category": "tech",
         "sub_tag": "정부·산업부처 테크발표",
         "source_type": "정부·국정발표",
+        "copyright_tier": "free",
         "locale": "ko",
         "max_age_hours": 72,
         "query": "site:korea.kr (반도체 OR 배터리 OR AI OR 로봇 OR 전기차 OR R&D) when:3d",
-        "limit": 2,
+        "limit": 3,
         "angle_prefix": "산업부·과기정통부 등 정부 공식 보도자료 기반 국가 전략기술 지원책 분석"
     },
     {
         "category": "tech",
-        "sub_tag": "2차전지·소재혁신",
-        "source_type": "국내언론",
+        "sub_tag": "국내 선도기업 1차 뉴스룸",
+        "source_type": "기업공식",
+        "copyright_tier": "primary",
         "locale": "ko",
-        "max_age_hours": 24,
-        "query": "2차전지 OR 실리콘 음극재 OR 전고체 배터리 OR 전기차 when:1d",
-        "limit": 2,
-        "angle_prefix": "2차전지 캐즘 돌파 차세대 소재 혁신 및 핵심 밸류체인 수주 모멘텀"
+        "max_age_hours": 120,
+        "query": "(site:news.samsung.com/kr OR site:news.skhynix.com OR site:hyundai.co.kr OR site:lg.co.kr) (반도체 OR AI OR 배터리 OR 로봇 OR 전기차 OR 데이터센터) when:5d",
+        "limit": 3,
+        "angle_prefix": "국내 5대 전략테크 선도기업 공식 뉴스룸 1차 발표 기반 신기술·투자 팩트 분석"
     },
     {
         "category": "tech",
-        "sub_tag": "반도체·초지능(SI)",
-        "source_type": "국내언론",
-        "locale": "ko",
-        "max_age_hours": 24,
-        "query": "삼성전자 SK하이닉스 OR HBM 반도체 OR AI 가속기 OR 엔비디아 when:1d",
-        "limit": 2,
-        "angle_prefix": "HBM 및 차세대 초지능(SI) 인프라 데이터센터 슈퍼사이클 분석"
+        "sub_tag": "글로벌 빅테크 1차 뉴스룸",
+        "source_type": "기업공식",
+        "copyright_tier": "primary",
+        "locale": "en",
+        "max_age_hours": 120,
+        "query": "(site:nvidianews.nvidia.com OR site:blog.google OR site:openai.com) (AI OR chip OR robot OR data center OR model OR semiconductor) when:5d",
+        "limit": 3,
+        "angle_prefix": "글로벌 AI·반도체 선도기업 공식 블로그/뉴스룸 1차 발표 원문 기반 기술 패권 분석"
     },
     {
         "category": "tech",
-        "sub_tag": "휴머노이드 로봇·피지컬AI",
-        "source_type": "국내언론",
-        "locale": "ko",
+        "sub_tag": "글로벌 테크 이슈레이더",
+        "source_type": "이슈레이더(외신)",
+        "copyright_tier": "radar",
+        "locale": "en",
         "max_age_hours": 24,
-        "query": "휴머노이드 로봇 OR 테슬라 옵티머스 OR 정부 로봇 구매 OR 피지컬 AI when:1d",
-        "limit": 2,
-        "angle_prefix": "제조 및 서비스 현장 실전 배치와 정밀 감속기·구동계 부품 수혜 점검"
+        "query": "(Reuters OR Bloomberg OR TechCrunch) (semiconductor OR HBM OR AI OR battery OR EV OR humanoid robot) when:1d",
+        "limit": 1,
+        "angle_prefix": "글로벌 테크 시장 동향 포착용 레이더 — 기업 공식 IR·공시 확인 후 독자 집필"
     },
 
-    # 4. 거시 경제 & 글로벌 금융 (국내외 공인기관 + 외신 + 국내언론)
+    # 4. 거시 경제 & 글로벌 금융 (국내외 공인기관 + 국책연구원 + 최소 레이더)
     {
         "category": "economy",
         "sub_tag": "국내 공인기관(한은·기재부·금융위)",
         "source_type": "공인기관",
+        "copyright_tier": "free",
         "locale": "ko",
         "max_age_hours": 72,
-        "query": "(site:bok.or.kr OR site:moef.go.kr OR site:fsc.go.kr OR site:kostat.go.kr) when:3d",
-        "limit": 2,
-        "angle_prefix": "한국은행·기재부·금융위·통계청 공식 통계 및 보도자료 원문 기반 거시경제 진단"
+        "query": "(site:bok.or.kr OR site:moef.go.kr OR site:fsc.go.kr OR site:fss.or.kr OR site:kostat.go.kr) when:3d",
+        "limit": 4,
+        "angle_prefix": "한국은행·기재부·금융위·금감원·통계청 공식 통계 및 보도자료 원문 기반 거시경제 진단"
     },
     {
         "category": "economy",
         "sub_tag": "글로벌 공인기관(Fed·IMF·BIS·OECD)",
         "source_type": "공인기관",
+        "copyright_tier": "free",
         "locale": "en",
         "max_age_hours": 72,
-        "query": "(site:federalreserve.gov OR site:imf.org OR site:oecd.org OR site:iea.org OR site:bis.org) when:3d",
-        "limit": 2,
-        "angle_prefix": "연준(Fed)·IMF·BIS·OECD·IEA 등 국제 공인기구 1차 공식 보고서·성명 원문 분석"
+        "query": "(site:federalreserve.gov OR site:imf.org OR site:oecd.org OR site:iea.org OR site:bis.org OR site:ecb.europa.eu) when:3d",
+        "limit": 3,
+        "angle_prefix": "연준(Fed)·ECB·IMF·BIS·OECD·IEA 등 국제 공인기구 1차 공식 보고서·성명 원문 분석"
     },
     {
         "category": "economy",
         "sub_tag": "미 연준(Fed) 공식 보도자료",
         "source_type": "공인기관",
+        "copyright_tier": "free",
         "locale": "en",
         "max_age_hours": 120,
         "direct_rss_url": "https://www.federalreserve.gov/feeds/press_all.xml",
         "fixed_media_name": "Federal Reserve Board",
-        "limit": 1,
+        "limit": 2,
         "angle_prefix": "미국 연방준비제도이사회(FRB) 공식 웹사이트 직접 발표 성명 원문"
     },
     {
         "category": "economy",
-        "sub_tag": "외신·글로벌 금융시장",
-        "source_type": "외신",
-        "locale": "en",
-        "max_age_hours": 24,
-        "query": "(Reuters OR Bloomberg OR CNBC) (Fed OR rate OR inflation OR treasury OR bitcoin OR gold) when:1d",
-        "limit": 3,
-        "angle_prefix": "외신 글로벌 금융 데스크 속보 기반 금리·달러·국채·디지털자산·금값 흐름 분석"
-    },
-    {
-        "category": "economy",
-        "sub_tag": "증시·수급동향",
-        "source_type": "국내언론",
+        "sub_tag": "국내 금융시장 이슈레이더",
+        "source_type": "이슈레이더(국내)",
+        "copyright_tier": "radar",
         "locale": "ko",
         "max_age_hours": 24,
-        "query": "코스피 OR 코스닥 OR 외국인 기관 순매수 OR 증시 급등락 when:1d",
-        "limit": 2,
-        "angle_prefix": "시장 변동성 속 주도 업종 펀더멘털 및 국고자산 분할 대응 전략"
-    },
-    {
-        "category": "economy",
-        "sub_tag": "환율·금리·거시지표",
-        "source_type": "국내언론",
-        "locale": "ko",
-        "max_age_hours": 24,
-        "query": "원달러 환율 OR 한국은행 기준금리 OR 미국 국채 금리 when:1d",
-        "limit": 2,
-        "angle_prefix": "고환율·고금리 복합 압박 속 가계·기업 재정 건전성 방어 분석"
-    },
-    {
-        "category": "economy",
-        "sub_tag": "디지털 자산·귀금속",
-        "source_type": "국내언론",
-        "locale": "ko",
-        "max_age_hours": 24,
-        "query": "비트코인 OR 리플 XRP OR 가상자산 OR 국제 금값 when:1d",
+        "query": "코스피 OR 원달러 환율 OR 한국은행 기준금리 when:1d",
         "limit": 1,
-        "angle_prefix": "디지털 자산 제도권 편입 및 금·은 대체 안전자산 배분 궤도"
+        "angle_prefix": "국내 증시·환율 시장 분위기 포착용 레이더 — 한국은행·KRX 공식 수치 확인 후 독자 집필"
     }
 ]
 
@@ -345,54 +324,63 @@ def resolve_google_news_url(url: str, headers: Dict[str, str] = None) -> str:
         pass
 
     # 2차: 신형 암호화 토큰(AU_yqL...) -> batchexecute(Fbv4je) RPC로 실제 원문 URL 해독
-    try:
-        req = urllib.request.Request(url, headers=req_headers)
-        with urllib.request.urlopen(req, timeout=8) as resp:
-            page_html = resp.read().decode("utf-8", errors="replace")
+    for attempt in range(2):
+        try:
+            time.sleep(0.35 if attempt == 0 else 2.2)
+            req = urllib.request.Request(url, headers=req_headers)
+            with urllib.request.urlopen(req, timeout=8) as resp:
+                page_html = resp.read().decode("utf-8", errors="replace")
 
-        m_sg = re.search(r'data-n-a-sg="([^"]+)"', page_html)
-        m_ts = re.search(r'data-n-a-ts="([^"]+)"', page_html)
-        if not (m_sg and m_ts):
-            return url
+            m_sg = re.search(r'data-n-a-sg="([^"]+)"', page_html)
+            m_ts = re.search(r'data-n-a-ts="([^"]+)"', page_html)
+            if not (m_sg and m_ts):
+                return url
 
-        sg, ts = m_sg.group(1), m_ts.group(1)
-        inner = json.dumps([
-            "garturlreq",
-            [["X", "X", ["X", "X"], None, None, 1, 1, "US:en", None, 1, None, None, None, None, None, 0, 1],
-             "X", "X", 1, [1, 1, 1], 1, 1, None, 0, 0, None, 0],
-            art_id,
-            int(ts),
-            sg,
-        ])
-        payload = ["Fbv4je", inner, None, "generic"]
-        body = ("f.req=" + urllib.parse.quote(json.dumps([[payload]]))).encode("utf-8")
+            sg, ts = m_sg.group(1), m_ts.group(1)
+            inner = json.dumps([
+                "garturlreq",
+                [["X", "X", ["X", "X"], None, None, 1, 1, "US:en", None, 1, None, None, None, None, None, 0, 1],
+                 "X", "X", 1, [1, 1, 1], 1, 1, None, 0, 0, None, 0],
+                art_id,
+                int(ts),
+                sg,
+            ])
+            payload = ["Fbv4je", inner, None, "generic"]
+            body = ("f.req=" + urllib.parse.quote(json.dumps([[payload]]))).encode("utf-8")
 
-        rpc_headers = {
-            "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8",
-            "User-Agent": req_headers.get("User-Agent", "Mozilla/5.0"),
-        }
-        rpc_req = urllib.request.Request(
-            "https://news.google.com/_/DotsSplashUi/data/batchexecute",
-            data=body,
-            headers=rpc_headers,
-            method="POST",
-        )
-        with urllib.request.urlopen(rpc_req, timeout=8) as rpc_resp:
-            rpc_text = rpc_resp.read().decode("utf-8", errors="replace")
-
-        cleaned = rpc_text.replace('\\"', '"')
-        m_url = re.search(r'"garturlres","(https?://[^"]+)"', cleaned)
-        if m_url:
-            resolved = (
-                m_url.group(1)
-                .replace("\\u003d", "=")
-                .replace("\\u0026", "&")
-                .replace("\\=", "=")
-                .replace("\\&", "&")
+            rpc_headers = {
+                "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8",
+                "User-Agent": req_headers.get("User-Agent", "Mozilla/5.0"),
+            }
+            rpc_req = urllib.request.Request(
+                "https://news.google.com/_/DotsSplashUi/data/batchexecute",
+                data=body,
+                headers=rpc_headers,
+                method="POST",
             )
-            return resolved
-    except Exception as e:
-        print(f"[WARN] Google News 원문 URL 해독 예외: {e}")
+            with urllib.request.urlopen(rpc_req, timeout=8) as rpc_resp:
+                rpc_text = rpc_resp.read().decode("utf-8", errors="replace")
+
+            cleaned = rpc_text.replace('\\"', '"')
+            m_url = re.search(r'"garturlres","(https?://[^"]+)"', cleaned)
+            if m_url:
+                resolved = (
+                    m_url.group(1)
+                    .replace("\\u003d", "=")
+                    .replace("\\u0026", "&")
+                    .replace("\\=", "=")
+                    .replace("\\&", "&")
+                )
+                return resolved
+            return url
+        except urllib.error.HTTPError as e:
+            if e.code == 429 and attempt == 0:
+                continue
+            print(f"[WARN] Google News 원문 URL 해독 예외: {e}")
+            return url
+        except Exception as e:
+            print(f"[WARN] Google News 원문 URL 해독 예외: {e}")
+            return url
 
     return url
 
@@ -429,7 +417,7 @@ def is_exclusive_copyright_risk(raw_title: str, headline: str, source_type: str)
     국내외 언론사 '[단독]' / '단독:' 특종 기사는 저작권 및 부정경쟁방지법 분쟁 소지가 있으므로
     취재원석 수집 단계에서 원천 배제 (정부·공인기관 공식 발표는 제외)
     """
-    if source_type in ("정부·국정발표", "공인기관"):
+    if source_type in ("정부·국정발표", "공인기관", "국책연구원"):
         return False
     combined = f"{raw_title} {headline}".strip()
     if EXCLUSIVE_TITLE_PATTERN.search(combined):
@@ -544,7 +532,8 @@ def fetch_fresh_live_rss_items(
     for src in RSS_SOURCES:
         cat = src["category"]
         sub_tag = src["sub_tag"]
-        source_type = src.get("source_type", "국내언론")
+        source_type = src.get("source_type", "이슈레이더(국내)")
+        copyright_tier = src.get("copyright_tier", "radar")
         locale = src.get("locale", "ko")
         max_age_hours = float(src.get("max_age_hours", 24))
         limit = src["limit"]
@@ -617,23 +606,28 @@ def fetch_fresh_live_rss_items(
                 # Google News 암호화 링크를 실제 원문 언론사/기관 URL로 해독
                 resolved_link = resolve_google_news_url(link, headers)
 
-                # 요약문 구성 (팩트 중심)
-                if desc_raw and len(desc_raw) > 20:
+                # 요약문 구성 (저작권 등급별 분리: 이슈레이더는 언론사 요약문 원천 미수록)
+                if copyright_tier == "radar":
+                    summary_text = (
+                        f"• [이슈 레이더 · {sub_tag}] 포착 주제: {headline}\n"
+                        f"• ⚠️ 저작권 원천 보호: 언론사 본문 인용 금지 — 1차 공식자료(정부·공시·기관) 확인 후 독자 집필 대상."
+                    )
+                elif desc_raw and len(desc_raw) > 20:
                     desc_clean = desc_raw.replace(headline, "").replace(media_name, "").strip(" -·•")
                     if len(desc_clean) < 15:
                         summary_text = f"• [{source_type} · {sub_tag}] 주요 현안 팩트: {headline}\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상."
                     else:
-                        summary_text = f"• {desc_clean[:180]}\n• [{source_type}] 공식 발표·원문 팩트 기반 취재 후보."
+                        summary_text = f"• {desc_clean[:180]}\n• [{source_type}] 1차 공식 발표·원문 팩트 기반 취재 후보."
                 else:
-                    summary_text = f"• [{source_type} · {sub_tag}] {headline}\n• 원문 1차 팩트 확인 및 앤트뉴스 보도기사화 후보."
+                    summary_text = f"• [{source_type} · {sub_tag}] {headline}\n• 1차 원문 팩트 확인 및 앤트뉴스 보도기사화 후보."
 
                 time_label = f"{int(diff_hours)}시간 전 포착" if diff_hours >= 1.0 else "방금 전 실시간 포착"
-                if source_type in ("정부·국정발표", "공인기관"):
-                    angle_suffix = "공공·정부 1차 원문 자료 기반 — 저작권 제약 없이 자유 인용·심층 해설 가능"
-                elif source_type == "외신":
-                    angle_suffix = "글로벌 외신 1차 보도 참고 — 팩트·수치 교차검증 후 앤트뉴스 독자 시각으로 재서술 권장"
+                if copyright_tier == "free":
+                    angle_suffix = "공공·정부·공인기관 1차 원문 자료 — 저작권 제약 없이 자유 인용·심층 해설 가능"
+                elif copyright_tier == "primary":
+                    angle_suffix = "기업 1차 공식 뉴스룸 발표 — 공식 팩트·수치 확인 후 앤트뉴스 독자 시각으로 해설"
                 else:
-                    angle_suffix = "앤트뉴스 독자 서술 및 1차 공식자료 교차검증 권장"
+                    angle_suffix = "언론사 문장·논조 인용 전면 금지 — 1차 공식 원문 확인 후 순수 독자 서술"
 
                 item_idx += 1
                 collected.append({
@@ -641,6 +635,7 @@ def fetch_fresh_live_rss_items(
                     "category": cat,
                     "sub_tag": sub_tag,
                     "source_type": source_type,
+                    "copyright_tier": copyright_tier,
                     "title": headline,
                     "summary": summary_text,
                     "editorial_angle": f"🎯 [취재 각도] {angle_prefix} ({angle_suffix})",

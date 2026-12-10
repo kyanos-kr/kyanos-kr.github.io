@@ -362,6 +362,16 @@
             border-radius: 5px;
         }
 
+        .tier-badge {
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 5px;
+        }
+        .tier-free { background: rgba(16, 185, 129, 0.16); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.35); }
+        .tier-primary { background: rgba(56, 189, 248, 0.16); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.35); }
+        .tier-radar { background: rgba(245, 158, 11, 0.18); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); }
+
         .time-badge {
             font-size: 0.73rem;
             color: var(--accent-gold);
@@ -846,6 +856,17 @@
                 const cat = catMap[item.category] || { name: item.category, icon: '📰' };
                 const badgeCls = categoryBadgeClass[item.category] || 'badge-politics';
                 const isPicked = pickedItems.some(p => p.id === item.id);
+                const tier = item.copyright_tier || (item.category === 'cartoons' ? 'free' : 'radar');
+                const tierBadgeHtml = item.category === 'cartoons'
+                    ? `<span class="tier-badge tier-free">✅ 자체 창작 소재</span>`
+                    : tier === 'free'
+                        ? `<span class="tier-badge tier-free">✅ 저작권 자유 · 1차 공식원문</span>`
+                        : tier === 'primary'
+                            ? `<span class="tier-badge tier-primary">🏢 기업 1차 공식발표</span>`
+                            : `<span class="tier-badge tier-radar">⚠️ 이슈 레이더 (인용 금지·1차 확인)</span>`;
+                const primarySearchUrl = tier === 'radar'
+                    ? `https://www.google.com/search?q=${encodeURIComponent(item.title + ' (site:korea.kr OR site:go.kr OR site:gov OR site:bok.or.kr OR site:dart.fss.or.kr)')}`
+                    : '';
 
                 return `
                     <article class="feed-card cat-${item.category}">
@@ -853,6 +874,7 @@
                             <div class="badge-group">
                                 <span class="cat-badge ${badgeCls}">${cat.icon} ${cat.short_name || cat.name}</span>
                                 ${item.sub_tag ? `<span class="sub-badge">${item.sub_tag}</span>` : ''}
+                                ${tierBadgeHtml}
                                 ${item.time_badge ? `<span class="time-badge">⚡ ${item.time_badge}</span>` : ''}
                             </div>
                             <span class="source-label">출처: ${item.source}</span>
@@ -866,6 +888,7 @@
                             </div>
                             <div class="action-group">
                                 ${item.url && item.url !== '#' ? `<a href="${item.url}" target="_blank" rel="noopener" class="btn-action">🔗 원문/출처 확인</a>` : ''}
+                                ${primarySearchUrl ? `<a href="${primarySearchUrl}" target="_blank" rel="noopener" class="btn-action">🔍 1차 공식자료 찾기</a>` : ''}
                                 <button class="btn-action btn-copy-prompt" onclick="copySinglePrompt('${item.id}')">
                                     📋 기사화 지시문 복사
                                 </button>
@@ -892,6 +915,7 @@
                     id: item.id,
                     category: item.category,
                     sub_tag: item.sub_tag || '',
+                    copyright_tier: item.copyright_tier || 'radar',
                     title: item.title,
                     summary: item.summary,
                     editorial_angle: item.editorial_angle || '',
@@ -934,9 +958,13 @@
             if (!item) return;
 
             const isCartoon = item.category === 'cartoons';
+            const isRadar = (item.copyright_tier || '') === 'radar';
+            const safetyNote = isRadar
+                ? `\n- [저작권 원천 보호]: 본 항목은 언론사 이슈 레이더입니다. 언론사 문장·논조 인용을 전면 금지하며, 반드시 1차 공식자료(정부·공시·기관)에서 팩트만 확인해 순수 독자 집필할 것.`
+                : '';
             const cmdText = isCartoon
                 ? `앤트, 브리핑 룸의 다음 만평 소재로 한컴 표준 만평 기사(HWPX)와 풍자 만평 이미지를 제작해 오늘편집에 저장하세:\n- 제목: ${item.title}\n- 풍자 구도: ${item.summary}`
-                : `앤트, 브리핑 룸의 다음 이슈를 취재하여 한컴 윤고딕 740 (11pt) 규격의 정식 보도기사(HWPX)로 작성해 오늘편집에 대기시키세:\n- 헤드라인 주제: ${item.title}\n- 핵심 팩트: ${item.summary}\n- 취재 각도: ${item.editorial_angle}`;
+                : `앤트, 브리핑 룸의 다음 이슈를 취재하여 한컴 윤고딕 740 (11pt) 규격의 정식 보도기사(HWPX)로 작성해 오늘편집에 대기시키세:\n- 헤드라인 주제: ${item.title}\n- 핵심 팩트: ${item.summary}\n- 취재 각도: ${item.editorial_angle}${safetyNote}`;
 
             navigator.clipboard.writeText(cmdText).then(() => {
                 showToast('📋 앤트 기사작성 지시문이 복사되었습니다! 채팅창에 붙여넣기만 하십시오.');
