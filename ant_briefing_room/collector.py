@@ -383,7 +383,13 @@ def resolve_google_news_url(url: str, headers: Dict[str, str] = None) -> str:
         cleaned = rpc_text.replace('\\"', '"')
         m_url = re.search(r'"garturlres","(https?://[^"]+)"', cleaned)
         if m_url:
-            resolved = m_url.group(1).replace("\\u003d", "=").replace("\\u0026", "&")
+            resolved = (
+                m_url.group(1)
+                .replace("\\u003d", "=")
+                .replace("\\u0026", "&")
+                .replace("\\=", "=")
+                .replace("\\&", "&")
+            )
             return resolved
     except Exception as e:
         print(f"[WARN] Google News 원문 URL 해독 예외: {e}")

@@ -70,7 +70,7 @@ window.ANT_BRIEFING_DATA = {
       "summary": "• [정부·국정발표 · 정부·정책브리핑(공식)] 주요 현안 팩트: 내년 공공임대 농지 6220ha 매입…청년·후계농 7500명에 공급\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
       "editorial_angle": "🎯 [취재 각도] 대한민국 정부·부처 공식 정책브리핑 원문 기반 국정 로드맵 및 민생 파급력 분석 (공공·정부 1차 원문 자료 기반 — 저작권 제약 없이 자유 인용·심층 해설 가능)",
       "source": "[정부·국정발표] 정책브리핑",
-      "url": "https://www.korea.kr/news/policyNewsView.do?newsId\\=148977583",
+      "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148977583",
       "time_badge": "오늘의 톱뉴스 ★",
       "tags": [
         "정부·국정발표",
@@ -88,7 +88,7 @@ window.ANT_BRIEFING_DATA = {
       "summary": "• [정부·국정발표 · 정부·정책브리핑(공식)] 주요 현안 팩트: [정책 바로보기] 풍수해 보험, 우박은 보상 안 된다? - 정책뉴스 | 뉴스\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
       "editorial_angle": "🎯 [취재 각도] 대한민국 정부·부처 공식 정책브리핑 원문 기반 국정 로드맵 및 민생 파급력 분석 (공공·정부 1차 원문 자료 기반 — 저작권 제약 없이 자유 인용·심층 해설 가능)",
       "source": "[정부·국정발표] 정책브리핑",
-      "url": "https://www.korea.kr/news/policyNewsView.do?newsId\\=148977650",
+      "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148977650",
       "time_badge": "방금 전 실시간 포착",
       "tags": [
         "정부·국정발표",
@@ -106,7 +106,7 @@ window.ANT_BRIEFING_DATA = {
       "summary": "• [정부·국정발표 · 정부·정책브리핑(공식)] 주요 현안 팩트: 2,792억 원 확정, 계획을 넘어 실행으로! - 영상 | 멀티미디어\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
       "editorial_angle": "🎯 [취재 각도] 대한민국 정부·부처 공식 정책브리핑 원문 기반 국정 로드맵 및 민생 파급력 분석 (공공·정부 1차 원문 자료 기반 — 저작권 제약 없이 자유 인용·심층 해설 가능)",
       "source": "[정부·국정발표] 정책브리핑",
-      "url": "https://www.korea.kr/multi/mediaNewsView.do?newsId\\=148977640",
+      "url": "https://www.korea.kr/multi/mediaNewsView.do?newsId=148977640",
       "time_badge": "1시간 전 포착",
       "tags": [
         "정부·국정발표",
@@ -124,7 +124,7 @@ window.ANT_BRIEFING_DATA = {
       "summary": "• [국내언론 · 대통령실·국정로드맵] 주요 현안 팩트: 李 대통령, 방위사업청장에 김일동 현 차장 승진 임명\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
       "editorial_angle": "🎯 [취재 각도] 국정 최고사령탑의 정책 드라이브 및 헌법적 통치 실효성 심층 분석 (앤트뉴스 독자 서술 및 1차 공식자료 교차검증 권장)",
       "source": "[국내언론] SPN 서울평양뉴스",
-      "url": "https://www.spnews.co.kr/news/articleView.html?idxno\\=113392",
+      "url": "https://www.spnews.co.kr/news/articleView.html?idxno=113392",
       "time_badge": "3시간 전 포착",
       "tags": [
         "국내언론",
@@ -196,7 +196,7 @@ window.ANT_BRIEFING_DATA = {
       "summary": "• [국내언론 · 정부부처·공공정책] 주요 현안 팩트: 2027년 금융위원회 예산 ② 청년 자산형성 지원 - 전체 | 카드/한컷 | 멀티미디어\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
       "editorial_angle": "🎯 [취재 각도] 정부 공식 정책 발표의 실효성과 산업·국민 체감도 심층 검증 (앤트뉴스 독자 서술 및 1차 공식자료 교차검증 권장)",
       "source": "[국내언론] 정책브리핑",
-      "url": "https://www.korea.kr/multi/visualNewsView.do?newsId\\=148977620\\&pWise\\=sub\\&pWiseSub\\=R5",
+      "url": "https://www.korea.kr/multi/visualNewsView.do?newsId=148977620&pWise=sub&pWiseSub=R5",
       "time_badge": "3시간 전 포착",
       "tags": [
         "국내언론",
@@ -286,7 +286,7 @@ window.ANT_BRIEFING_DATA = {
       "summary": "• [국내언론 · 미국 대선·글로벌외교] 주요 현안 팩트: 중국차 막겠다고 뭉친 美 의회…트럼프의 선택은 [이슈+]\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
       "editorial_angle": "🎯 [취재 각도] 글로벌 패권 이동과 미국 행정부 대외정책의 지정학적 파급력 (앤트뉴스 독자 서술 및 1차 공식자료 교차검증 권장)",
       "source": "[국내언론] 에너지경제신문",
-      "url": "https://www.ekn.kr/web/view.php?key\\=20261210026251428",
+      "url": "https://www.ekn.kr/web/view.php?key=20261210026251428",
       "time_badge": "방금 전 실시간 포착",
       "tags": [
         "국내언론",
@@ -412,7 +412,7 @@ window.ANT_BRIEFING_DATA = {
       "summary": "• [정부·국정발표 · 정부·산업부처 테크발표] 주요 현안 팩트: 의료기기도 AI 가짜 전문가 추천 광고 금지!\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
       "editorial_angle": "🎯 [취재 각도] 산업부·과기정통부 등 정부 공식 보도자료 기반 국가 전략기술 지원책 분석 (공공·정부 1차 원문 자료 기반 — 저작권 제약 없이 자유 인용·심층 해설 가능)",
       "source": "[정부·국정발표] 정책브리핑",
-      "url": "https://www.korea.kr/video/index.html?newsId\\=148977638",
+      "url": "https://www.korea.kr/video/index.html?newsId=148977638",
       "time_badge": "방금 전 실시간 포착",
       "tags": [
         "정부·국정발표",
@@ -430,7 +430,7 @@ window.ANT_BRIEFING_DATA = {
       "summary": "• [정부·국정발표 · 정부·산업부처 테크발표] 주요 현안 팩트: 과목 선택부터 진로 설계까지 AI 진로쌤과 함께! - 카드/한컷 | 멀티미디어\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
       "editorial_angle": "🎯 [취재 각도] 산업부·과기정통부 등 정부 공식 보도자료 기반 국가 전략기술 지원책 분석 (공공·정부 1차 원문 자료 기반 — 저작권 제약 없이 자유 인용·심층 해설 가능)",
       "source": "[정부·국정발표] 정책브리핑",
-      "url": "https://www.korea.kr/multi/visualNewsView.do?newsId\\=148977632\\&pWise\\=sub\\&pWiseSub\\=R5",
+      "url": "https://www.korea.kr/multi/visualNewsView.do?newsId=148977632&pWise=sub&pWiseSub=R5",
       "time_badge": "방금 전 실시간 포착",
       "tags": [
         "정부·국정발표",
@@ -448,7 +448,7 @@ window.ANT_BRIEFING_DATA = {
       "summary": "• [국내언론 · 2차전지·소재혁신] 주요 현안 팩트: 2차전지 전고체 관련주 혼조세…삼성전기·삼성SDI·한농화성 상승 커브\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
       "editorial_angle": "🎯 [취재 각도] 2차전지 캐즘 돌파 차세대 소재 혁신 및 핵심 밸류체인 수주 모멘텀 (앤트뉴스 독자 서술 및 1차 공식자료 교차검증 권장)",
       "source": "[국내언론] CBC뉴스",
-      "url": "https://www.cbci.co.kr/news/articleView.html?idxno\\=635133",
+      "url": "https://www.cbci.co.kr/news/articleView.html?idxno=635133",
       "time_badge": "3시간 전 포착",
       "tags": [
         "국내언론",
@@ -466,7 +466,7 @@ window.ANT_BRIEFING_DATA = {
       "summary": "• [국내언론 · 2차전지·소재혁신] 주요 현안 팩트: 삼성SDI, 전기차 각형 배터리 기술로 대통령상...저항 30% 이상 낮춰\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
       "editorial_angle": "🎯 [취재 각도] 2차전지 캐즘 돌파 차세대 소재 혁신 및 핵심 밸류체인 수주 모멘텀 (앤트뉴스 독자 서술 및 1차 공식자료 교차검증 권장)",
       "source": "[국내언론] 코리아리포트",
-      "url": "https://www.koreareport.co.kr/news/articleView.html?idxno\\=55765",
+      "url": "https://www.koreareport.co.kr/news/articleView.html?idxno=55765",
       "time_badge": "1시간 전 포착",
       "tags": [
         "국내언론",
@@ -484,7 +484,7 @@ window.ANT_BRIEFING_DATA = {
       "summary": "• [국내언론 · 반도체·초지능(SI)] 주요 현안 팩트: [2026 IT결산③] 젠슨황 ‘역대급 불륜’ 후폭풍···삼성전자·SK하이닉스도 ‘촉각’\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
       "editorial_angle": "🎯 [취재 각도] HBM 및 차세대 초지능(SI) 인프라 데이터센터 슈퍼사이클 분석 (앤트뉴스 독자 서술 및 1차 공식자료 교차검증 권장)",
       "source": "[국내언론] 시사저널e",
-      "url": "https://www.sisajournal-e.com/news/articleView.html?idxno\\=425692",
+      "url": "https://www.sisajournal-e.com/news/articleView.html?idxno=425692",
       "time_badge": "3시간 전 포착",
       "tags": [
         "국내언론",
@@ -520,7 +520,7 @@ window.ANT_BRIEFING_DATA = {
       "summary": "• [국내언론 · 휴머노이드 로봇·피지컬AI] 주요 현안 팩트: [테마시황] 10일 오전장…휴머노이드 로봇·반도체·우주항공 동반 강세\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
       "editorial_angle": "🎯 [취재 각도] 제조 및 서비스 현장 실전 배치와 정밀 감속기·구동계 부품 수혜 점검 (앤트뉴스 독자 서술 및 1차 공식자료 교차검증 권장)",
       "source": "[국내언론] 인포스탁데일리",
-      "url": "https://www.infostockdaily.co.kr/news/articleView.html?idxno\\=219381",
+      "url": "https://www.infostockdaily.co.kr/news/articleView.html?idxno=219381",
       "time_badge": "3시간 전 포착",
       "tags": [
         "국내언론",
@@ -538,7 +538,7 @@ window.ANT_BRIEFING_DATA = {
       "summary": "• [국내언론 · 휴머노이드 로봇·피지컬AI] 주요 현안 팩트: 구형 설비 안 바꿔도 로봇이 직접 조작… “산단 제조 AX, 피지컬 AI가 해법”\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
       "editorial_angle": "🎯 [취재 각도] 제조 및 서비스 현장 실전 배치와 정밀 감속기·구동계 부품 수혜 점검 (앤트뉴스 독자 서술 및 1차 공식자료 교차검증 권장)",
       "source": "[국내언론] 기계신문",
-      "url": "http://www.mtnews.net/news/articleView.html?idxno\\=26788",
+      "url": "http://www.mtnews.net/news/articleView.html?idxno=26788",
       "time_badge": "3시간 전 포착",
       "tags": [
         "국내언론",
@@ -556,7 +556,7 @@ window.ANT_BRIEFING_DATA = {
       "summary": "• [공인기관 · 국내 공인기관(한은·기재부·금융위)] 주요 현안 팩트: [제2026-34호] 기업저축 관점에서 본 최근 경상수지 흑자 평가\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
       "editorial_angle": "🎯 [취재 각도] 한국은행·기재부·금융위·통계청 공식 통계 및 보도자료 원문 기반 거시경제 진단 (공공·정부 1차 원문 자료 기반 — 저작권 제약 없이 자유 인용·심층 해설 가능)",
       "source": "[공인기관] bok.or.kr",
-      "url": "https://www.bok.or.kr/portal/bbs/P0002353/view.do?nttId\\=11067656\\&oldMenuNo\\=201150\\&menuNo\\=200433\\&programType\\=newsData\\&depth\\=200433\\&relate\\=Y",
+      "url": "https://www.bok.or.kr/portal/bbs/P0002353/view.do?nttId=11067656&oldMenuNo=201150&menuNo=200433&programType=newsData&depth=200433&relate=Y",
       "time_badge": "오늘의 톱뉴스 ★",
       "tags": [
         "공인기관",
@@ -574,7 +574,7 @@ window.ANT_BRIEFING_DATA = {
       "summary": "• [공인기관 · 국내 공인기관(한은·기재부·금융위)] 주요 현안 팩트: 2026년 11월 금융시장 동향 | 기타 보도자료(상세) | 보도자료 | 뉴스 및 의사록 | 뉴스/정보 | 한국은행 홈페이지\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
       "editorial_angle": "🎯 [취재 각도] 한국은행·기재부·금융위·통계청 공식 통계 및 보도자료 원문 기반 거시경제 진단 (공공·정부 1차 원문 자료 기반 — 저작권 제약 없이 자유 인용·심층 해설 가능)",
       "source": "[공인기관] bok.or.kr",
-      "url": "https://www.bok.or.kr/portal/bbs/B0000502/view.do?nttId\\=11067639\\&menuNo\\=201265\\&programType\\=newsData\\&relate\\=Y\\&depth\\=201265",
+      "url": "https://www.bok.or.kr/portal/bbs/B0000502/view.do?nttId=11067639&menuNo=201265&programType=newsData&relate=Y&depth=201265",
       "time_badge": "2시간 전 포착",
       "tags": [
         "공인기관",
@@ -700,7 +700,7 @@ window.ANT_BRIEFING_DATA = {
       "summary": "• [국내언론 · 환율·금리·거시지표] 주요 현안 팩트: [곽세연의 프리즘] 채권·외환 당국 잘했다 |\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
       "editorial_angle": "🎯 [취재 각도] 고환율·고금리 복합 압박 속 가계·기업 재정 건전성 방어 분석 (앤트뉴스 독자 서술 및 1차 공식자료 교차검증 권장)",
       "source": "[국내언론] 연합인포맥스",
-      "url": "https://news.einfomax.co.kr/news/articleViewAmp.html?idxno\\=4448868",
+      "url": "https://news.einfomax.co.kr/news/articleViewAmp.html?idxno=4448868",
       "time_badge": "6시간 전 포착",
       "tags": [
         "국내언론",
