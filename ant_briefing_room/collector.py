@@ -15,6 +15,7 @@ import json
 import re
 import glob
 import html
+import base64
 import datetime
 import urllib.request
 import urllib.parse
@@ -313,6 +314,83 @@ def clean_html_text(raw: str) -> str:
     return text
 
 
+def resolve_google_news_url(url: str, headers: Dict[str, str] = None) -> str:
+    """
+    Google News RSS의 암호화된 리다이렉트 링크(news.google.com/rss/articles/...)를
+    실제 원문 언론사/공인기관 URL로 해독하여 반환합니다.
+    (해독 실패 시 원본 URL 그대로 반환)
+    """
+    if not url or "news.google.com/rss/articles/" not in url:
+        return url
+
+    req_headers = headers or {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36 Edg/130.0.0.0"
+    }
+
+    m_id = re.search(r"articles/([^?]+)", url)
+    if not m_id:
+        return url
+    art_id = m_id.group(1)
+
+    # 1차: 구형 Base64 직렬화 포맷 확인 (네트워크 요청 없이 즉시 추출)
+    try:
+        padded = art_id + "=" * (-len(art_id) % 4)
+        decoded_bytes = base64.urlsafe_b64decode(padded)
+        m_legacy = re.search(rb"https?://[^\x00-\x1f\x7f-\xff\"'<>\\]+", decoded_bytes)
+        if m_legacy:
+            candidate = m_legacy.group(0).decode("utf-8", errors="ignore")
+            if "news.google.com" not in candidate:
+                return candidate
+    except Exception:
+        pass
+
+    # 2차: 신형 암호화 토큰(AU_yqL...) -> batchexecute(Fbv4je) RPC로 실제 원문 URL 해독
+    try:
+        req = urllib.request.Request(url, headers=req_headers)
+        with urllib.request.urlopen(req, timeout=8) as resp:
+            page_html = resp.read().decode("utf-8", errors="replace")
+
+        m_sg = re.search(r'data-n-a-sg="([^"]+)"', page_html)
+        m_ts = re.search(r'data-n-a-ts="([^"]+)"', page_html)
+        if not (m_sg and m_ts):
+            return url
+
+        sg, ts = m_sg.group(1), m_ts.group(1)
+        inner = json.dumps([
+            "garturlreq",
+            [["X", "X", ["X", "X"], None, None, 1, 1, "US:en", None, 1, None, None, None, None, None, 0, 1],
+             "X", "X", 1, [1, 1, 1], 1, 1, None, 0, 0, None, 0],
+            art_id,
+            int(ts),
+            sg,
+        ])
+        payload = ["Fbv4je", inner, None, "generic"]
+        body = ("f.req=" + urllib.parse.quote(json.dumps([[payload]]))).encode("utf-8")
+
+        rpc_headers = {
+            "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8",
+            "User-Agent": req_headers.get("User-Agent", "Mozilla/5.0"),
+        }
+        rpc_req = urllib.request.Request(
+            "https://news.google.com/_/DotsSplashUi/data/batchexecute",
+            data=body,
+            headers=rpc_headers,
+            method="POST",
+        )
+        with urllib.request.urlopen(rpc_req, timeout=8) as rpc_resp:
+            rpc_text = rpc_resp.read().decode("utf-8", errors="replace")
+
+        cleaned = rpc_text.replace('\\"', '"')
+        m_url = re.search(r'"garturlres","(https?://[^"]+)"', cleaned)
+        if m_url:
+            resolved = m_url.group(1).replace("\\u003d", "=").replace("\\u0026", "&")
+            return resolved
+    except Exception as e:
+        print(f"[WARN] Google News 원문 URL 해독 예외: {e}")
+
+    return url
+
+
 def split_title_and_source(full_title: str) -> Tuple[str, str]:
     """구글 뉴스 RSS의 '제목 - 언론사명' 구조에서 핵심 헤드라인과 언론사를 분리"""
     if " - " in full_title:
@@ -530,6 +608,9 @@ def fetch_fresh_live_rss_items(
                 # 신규 등록
                 today_registered.append((normalize_title(headline), tokens))
 
+                # Google News 암호화 링크를 실제 원문 언론사/기관 URL로 해독
+                resolved_link = resolve_google_news_url(link, headers)
+
                 # 요약문 구성 (팩트 중심)
                 if desc_raw and len(desc_raw) > 20:
                     desc_clean = desc_raw.replace(headline, "").replace(media_name, "").strip(" -·•")
@@ -558,7 +639,7 @@ def fetch_fresh_live_rss_items(
                     "summary": summary_text,
                     "editorial_angle": f"🎯 [취재 각도] {angle_prefix} ({angle_suffix})",
                     "source": f"[{source_type}] {media_name}",
-                    "url": link,
+                    "url": resolved_link,
                     "time_badge": time_label,
                     "tags": [source_type, sub_tag, cat.upper(), "당일신규원석"]
                 })
