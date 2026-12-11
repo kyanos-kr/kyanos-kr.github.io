@@ -324,7 +324,7 @@ def generate_report(articles: List[Dict]) -> str:
             {"id": "culture", "label": "문화컬럼", "subcategories": ["팝스토리", "성어세상"]},
             {"id": "cartoon", "label": "만평", "subcategories": ["만평세상"]},
             {"id": "si", "label": "SI", "subcategories": []},
-            {"id": "literature", "label": "인문·문학", "subcategories": ["에세이", "시", "단편소설"]},
+            {"id": "literature", "label": "인문·문학", "subcategories": ["인문단상", "에세이", "시", "단편소설"]},
         ])
         existing["revision"] = {
             "updatedAt": now.strftime("%Y-%m-%dT%H:%M:%S+09:00"),

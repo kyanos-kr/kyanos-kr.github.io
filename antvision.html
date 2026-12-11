@@ -3149,7 +3149,23 @@
             renderCartoonAndDailyDesk();
           }
 
-          if (updatedSignals || updatedBrief) {
+          let updatedArticles = false;
+          if (Array.isArray(external.articles) && external.articles.length > 0) {
+            const seenIds = new Set();
+            const merged = [];
+            external.articles.concat(ANTVISION_FEED.articles || []).forEach(function (art) {
+              if (!art || !art.title) return;
+              const key = art.id || art.title;
+              if (seenIds.has(key)) return;
+              seenIds.add(key);
+              merged.push(art);
+            });
+            ANTVISION_FEED.articles = merged;
+            renderGenreExplorer();
+            updatedArticles = true;
+          }
+
+          if (updatedSignals || updatedBrief || updatedArticles) {
             state.feedSource = "LIVE_JSON";
             el.deskBadge.textContent = "LIVE JSON";
             el.feedSyncBadge.textContent = "LIVE JSON SYNCED · data/antvision_feed.json";
