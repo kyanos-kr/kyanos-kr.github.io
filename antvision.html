@@ -341,19 +341,76 @@
       flex-wrap: wrap;
     }
 
+    .nav-item {
+      position: relative;
+    }
+
     .nav-links a {
       color: var(--ink-inverse);
       text-decoration: none;
       font-size: 13.5px;
       font-weight: 500;
-      padding: 4px 0;
+      padding: 6px 0;
       border-bottom: 1px solid transparent;
       transition: color 0.16s ease, border-color 0.16s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
     }
 
-    .nav-links a:hover {
+    .nav-links a:hover,
+    .nav-item:hover > a {
       color: var(--gold-champagne);
       border-bottom-color: var(--gold-royal);
+    }
+
+    .nav-caret {
+      font-size: 9px;
+      opacity: 0.72;
+      transition: transform 0.16s ease;
+    }
+
+    .nav-item:hover .nav-caret {
+      transform: rotate(180deg);
+    }
+
+    .nav-dropdown {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      min-width: 170px;
+      background-color: var(--navy-masthead);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      box-shadow: 0 10px 28px rgba(10, 14, 24, 0.35);
+      padding: 6px 0;
+      list-style: none;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(4px);
+      transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s ease;
+      z-index: 90;
+    }
+
+    .nav-item:hover .nav-dropdown,
+    .nav-item:focus-within .nav-dropdown {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .nav-dropdown a {
+      display: block;
+      padding: 7px 14px;
+      font-size: 12.5px;
+      color: var(--ink-inverse);
+      border-bottom: none;
+      white-space: nowrap;
+    }
+
+    .nav-dropdown a:hover {
+      background-color: rgba(212, 175, 55, 0.14);
+      color: var(--gold-champagne);
+      border-bottom: none;
     }
 
     .charter-note {
@@ -1835,13 +1892,49 @@
 
       <nav class="masthead-nav" aria-label="주 메뉴">
         <ul class="nav-links">
-          <li><a href="#briefing-archive-desk" data-nav-section="매일뉴스">매일뉴스</a></li>
-          <li><a href="#top-editorial" data-nav-section="시사저널">시사저널</a></li>
-          <li><a href="#archive-explorer" data-nav-section="문화컬럼">문화컬럼</a></li>
-          <li><a href="#cartoon-desk" data-nav-section="만평">만평</a></li>
-          <li><a href="#archive-explorer" data-nav-section="SI">SI</a></li>
-          <li><a href="#archive-explorer" data-nav-section="인문·문학">인문·문학</a></li>
-          <li><a href="#av-briefing-module">영상 브리핑</a></li>
+          <li class="nav-item has-dropdown">
+            <a href="#archive-explorer" data-nav-section="매일뉴스">매일뉴스 <span class="nav-caret" aria-hidden="true">▾</span></a>
+            <ul class="nav-dropdown" aria-label="매일뉴스 세부 메뉴">
+              <li><a href="#archive-explorer" data-nav-section="매일뉴스" data-nav-sub="정치">정치</a></li>
+              <li><a href="#archive-explorer" data-nav-section="매일뉴스" data-nav-sub="경제">경제</a></li>
+              <li><a href="#archive-explorer" data-nav-section="매일뉴스" data-nav-sub="사회">사회</a></li>
+              <li><a href="#archive-explorer" data-nav-section="매일뉴스" data-nav-sub="국제">국제</a></li>
+              <li><a href="#archive-explorer" data-nav-section="매일뉴스" data-nav-sub="환경">환경</a></li>
+            </ul>
+          </li>
+          <li class="nav-item has-dropdown">
+            <a href="#archive-explorer" data-nav-section="시사저널">시사저널 <span class="nav-caret" aria-hidden="true">▾</span></a>
+            <ul class="nav-dropdown" aria-label="시사저널 세부 메뉴">
+              <li><a href="#archive-explorer" data-nav-section="시사저널" data-nav-sub="비전사설">비전사설</a></li>
+              <li><a href="#archive-explorer" data-nav-section="시사저널" data-nav-sub="스토리텔링">스토리텔링</a></li>
+              <li><a href="#archive-explorer" data-nav-section="시사저널" data-nav-sub="국제저널">국제저널</a></li>
+            </ul>
+          </li>
+          <li class="nav-item has-dropdown">
+            <a href="#archive-explorer" data-nav-section="문화컬럼">문화컬럼 <span class="nav-caret" aria-hidden="true">▾</span></a>
+            <ul class="nav-dropdown" aria-label="문화컬럼 세부 메뉴">
+              <li><a href="#archive-explorer" data-nav-section="문화컬럼" data-nav-sub="팝스토리">팝스토리</a></li>
+              <li><a href="#archive-explorer" data-nav-section="문화컬럼" data-nav-sub="성어세상">성어세상</a></li>
+            </ul>
+          </li>
+          <li class="nav-item has-dropdown">
+            <a href="#cartoon-desk" data-nav-section="만평">만평 <span class="nav-caret" aria-hidden="true">▾</span></a>
+            <ul class="nav-dropdown" aria-label="만평 세부 메뉴">
+              <li><a href="#cartoon-desk" data-nav-section="만평" data-nav-sub="만평세상">만평세상</a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <a href="#archive-explorer" data-nav-section="SI">SI</a>
+          </li>
+          <li class="nav-item has-dropdown">
+            <a href="#archive-explorer" data-nav-section="인문·문학">인문·문학 <span class="nav-caret" aria-hidden="true">▾</span></a>
+            <ul class="nav-dropdown" aria-label="인문·문학 세부 메뉴">
+              <li><a href="#archive-explorer" data-nav-section="인문·문학" data-nav-sub="에세이">에세이</a></li>
+              <li><a href="#archive-explorer" data-nav-section="인문·문학" data-nav-sub="시">시</a></li>
+              <li><a href="#archive-explorer" data-nav-section="인문·문학" data-nav-sub="단편소설">단편소설</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a href="#av-briefing-module">영상 브리핑</a></li>
         </ul>
         <div class="charter-note" id="charter-note">100% ORIGINAL SOVEREIGN JOURNALISM · ZERO PLAGIARISM</div>
       </nav>
@@ -3213,9 +3306,10 @@
       document.querySelectorAll("[data-nav-section]").forEach(function (link) {
         link.addEventListener("click", function () {
           const targetSection = link.getAttribute("data-nav-section");
+          const targetSub = link.getAttribute("data-nav-sub") || "전체";
           if (targetSection) {
             state.activeGenre = targetSection;
-            state.activeSubgenre = "전체";
+            state.activeSubgenre = targetSub;
             renderGenreExplorer();
           }
         });
