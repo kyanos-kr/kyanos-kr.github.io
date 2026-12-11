@@ -291,17 +291,41 @@ def generate_report(articles: List[Dict]) -> str:
         if os.path.exists(feed_path):
             with open(feed_path, "r", encoding="utf-8") as ff:
                 existing = json.load(ff)
+        def _map_daily_subcat(raw_cat: str, title: str) -> str:
+            text = f"{raw_cat} {title}".lower()
+            if any(k in text for k in ("환경", "에너지", "탄소", "기후", "smr", "전력")):
+                return "환경"
+            if any(k in text for k in ("경제", "금융", "자산", "증시", "금", "은", "evermore", "rwa", "배터리", "반도체")):
+                return "경제"
+            if any(k in text for k in ("국제", "글로벌", "외교", "지정학", "미국", "유럽", "중국")):
+                return "국제"
+            if any(k in text for k in ("정치", "국정", "헌장", "거버넌스", "법", "국방", "talos")):
+                return "정치"
+            return "사회"
+
         signals = []
         for idx, a in enumerate(articles[:5], 1):
+            raw_cat = a.get("category", "데일리 브리핑")
+            subcat = _map_daily_subcat(raw_cat, a.get("title", ""))
             signals.append({
                 "id": f"daily-{date_file}-{idx}",
-                "category": a.get("category", "데일리 브리핑"),
+                "section": "매일뉴스",
+                "subcategory": subcat,
+                "category": f"{subcat} · {raw_cat}",
                 "title": a.get("title", "키아노스 인텔리전스 브리핑"),
                 "summary": a.get("summary", ""),
                 "date": now.strftime("%Y-%m-%d"),
                 "url": f"antnews_auto/output/antnews_{date_file}.html",
             })
-        existing.setdefault("schemaVersion", "2.1.0")
+        existing["schemaVersion"] = "2.2.0"
+        existing.setdefault("categorySchema", [
+            {"id": "daily", "label": "매일뉴스", "subcategories": ["정치", "경제", "사회", "국제", "환경"]},
+            {"id": "journal", "label": "시사저널", "subcategories": ["비전사설", "스토리텔링", "국제저널"]},
+            {"id": "culture", "label": "문화컬럼", "subcategories": ["팝스토리", "성어세상"]},
+            {"id": "cartoon", "label": "만평", "subcategories": ["만평세상"]},
+            {"id": "si", "label": "SI", "subcategories": []},
+            {"id": "literature", "label": "인문·문학", "subcategories": ["에세이", "시", "단편소설"]},
+        ])
         existing["revision"] = {
             "updatedAt": now.strftime("%Y-%m-%dT%H:%M:%S+09:00"),
             "ttlSeconds": 60,

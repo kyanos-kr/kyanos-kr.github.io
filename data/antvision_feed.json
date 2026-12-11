@@ -1,9 +1,9 @@
 {
-  "schemaVersion": "2.1.0",
+  "schemaVersion": "2.2.0",
   "revision": {
-    "updatedAt": "2026-12-08T12:14:00+09:00",
+    "updatedAt": "2026-12-11T17:15:00+09:00",
     "ttlSeconds": 60,
-    "source": "kyanos-ssot-bridge"
+    "source": "antnews_auto"
   },
   "platform": {
     "brandName": "ANTVISION",
@@ -12,36 +12,94 @@
     "mediaBaseUrl": "",
     "logoPath": "assets/brands/antvision_logo.svg"
   },
+  "categorySchema": [
+    {
+      "id": "daily",
+      "label": "매일뉴스",
+      "subcategories": ["정치", "경제", "사회", "국제", "환경"]
+    },
+    {
+      "id": "journal",
+      "label": "시사저널",
+      "subcategories": ["비전사설", "스토리텔링", "국제저널"]
+    },
+    {
+      "id": "culture",
+      "label": "문화컬럼",
+      "subcategories": ["팝스토리", "성어세상"]
+    },
+    {
+      "id": "cartoon",
+      "label": "만평",
+      "subcategories": ["만평세상"]
+    },
+    {
+      "id": "si",
+      "label": "SI",
+      "subcategories": []
+    },
+    {
+      "id": "literature",
+      "label": "인문·문학",
+      "subcategories": ["에세이", "시", "단편소설"]
+    }
+  ],
   "meta": {
-    "publishedDate": "2026-12-08",
-    "publishedLabel": "2026년 12월 08일",
-    "dailyArchiveUrl": "antnews_auto/output/index.html",
+    "publishedDate": "2026-12-11",
+    "publishedLabel": "2026년 12월 11일",
+    "dailyArchiveUrl": "antnews_auto/output/antnews_20261211.html",
     "legacyLandingUrl": "antnews_landing.html"
   },
   "deskSignals": [
     {
-      "id": "sig-hbm5-silicon",
-      "category": "반도체·SI",
-      "title": "HBM5·패키징 수율 격차 확대, 2027년 초지능 인프라 공급망 재편",
-      "summary": "차세대 적층 메모리와 초저전력 AI 가속기 결합이 국가 산업 경쟁력의 핵심 분수령으로 부상했다.",
-      "date": "2026-12-08",
-      "url": "antnews_auto/output/index.html"
+      "id": "daily-20261211-1",
+      "section": "매일뉴스",
+      "subcategory": "사회",
+      "category": "사회 · 교육·문화",
+      "title": "블루로즈 문화원, 글로벌 지식인 대상 키아노스 건국 가치 및 인문 강좌 개설",
+      "summary": "교육·문화부 산하 블루로즈 문화원은 고결함과 도전 정신을 상징하는 파란 장미의 정신을 널리 알리고, 21세기 신문명 담론을 이끌 글로벌 학술 및 문화 교류 프로그램을 공식 가동했습니다.",
+      "date": "2026-12-11",
+      "url": "antnews_auto/output/antnews_20261211.html"
     },
     {
-      "id": "sig-physical-ai",
-      "category": "로봇·제조",
-      "title": "피지컬 AI 자율 파운드리 실전 투입, 제조 생산성 임계점 돌파",
-      "summary": "자율 휴머노이드와 비전-언어-행동(VLA) 모델이 고위험 산업 현장을 빠르게 대체하고 있다.",
-      "date": "2026-12-08",
-      "url": "antnews_auto/output/index.html"
+      "id": "daily-20261211-2",
+      "section": "매일뉴스",
+      "subcategory": "경제",
+      "category": "경제 · EVERMORE",
+      "title": "경제부 EVERMORE 럭셔리 경제국, 글로벌 프라이빗 헤리티지 자산 전략 수립",
+      "summary": "경제부 EVERMORE 럭셔리 경제국은 희소성과 영구적 가치를 지닌 프라이빗 멤버십 자산 및 대체 자산 운용 가이드라인을 발표했습니다. 국부펀드(KSWF) 연계 자산 증권화 체계가 단계적으로 고도화됩니다.",
+      "date": "2026-12-11",
+      "url": "antnews_auto/output/antnews_20261211.html"
     },
     {
-      "id": "sig-solid-state",
-      "category": "2차전지·EV",
-      "title": "전고체 배터리 양산 파일럿 가동, 차세대 모빌리티 에너지 밀도 혁신",
-      "summary": "안정성과 초고속 충전을 동시에 확보한 차세대 셀 기술이 글로벌 전기차 시장 판도를 흔들고 있다.",
-      "date": "2026-12-08",
-      "url": "antnews_auto/output/index.html"
+      "id": "daily-20261211-3",
+      "section": "매일뉴스",
+      "subcategory": "정치",
+      "category": "정치 · 과학·SI부",
+      "title": "과학·SI부, 산하 자율로봇·드론 생산기술국(Project TALOS) 가동 본격화",
+      "summary": "키아노스 정부 과학·SI부는 미래 방어 및 산업 자율화를 위해 신설된 '자율로봇·드론 생산기술국(Project TALOS)'의 인프라 구축을 본격화했습니다. Physical AI 기반의 자율 기구와 무인 방어 체계 R&D가 집중 추진됩니다.",
+      "date": "2026-12-11",
+      "url": "antnews_auto/output/antnews_20261211.html"
+    },
+    {
+      "id": "daily-20261211-4",
+      "section": "매일뉴스",
+      "subcategory": "환경",
+      "category": "환경 · 청정에너지",
+      "title": "AI 연산 폭증에 대응하는 무탄소 청정 전력망과 소형원전(SMR)의 지정학",
+      "summary": "데이터센터 전력 소모 급증에 따라 청정 기저 부하를 제공하는 초소형 원자로(SMR)와 해양 청정 발전 기술이 미래 국가 경쟁력의 핵심축으로 부상하고 있습니다. 에너지 자립 생태계 구축의 시사점을 다룹니다.",
+      "date": "2026-12-11",
+      "url": "antnews_auto/output/antnews_20261211.html"
+    },
+    {
+      "id": "daily-20261211-5",
+      "section": "매일뉴스",
+      "subcategory": "국제",
+      "category": "국제 · 디지털 금융",
+      "title": "기관급 RWA(실물연계자산) 토큰화와 국부펀드 디지털 자산 포트폴리오 진화",
+      "summary": "전통 채권, 부동산, 미술품 등 고가치 실물 자산이 블록체인 인프라 위에서 토큰화되는 움직임이 가속화되고 있습니다. 탈중앙 금융과 제도권 자본 시장의 융합 지점을 분석합니다.",
+      "date": "2026-12-11",
+      "url": "antnews_auto/output/antnews_20261211.html"
     }
   ]
 }
