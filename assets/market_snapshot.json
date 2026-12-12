@@ -1,16 +1,16 @@
 {
-  "timestamp": "2026-12-12 11:20:43",
+  "timestamp": "2026-12-12 11:25:55",
   "crypto": [
     {
       "category": "crypto",
       "symbol": "BTC",
       "name": "비트코인",
-      "price": 64157000.0,
-      "price_str": "64,157,000원",
-      "change": 441000.0,
-      "change_str": "+441,000원",
-      "change_rate": 0.69213384,
-      "change_rate_str": "+0.69%",
+      "price": 64181000.0,
+      "price_str": "64,181,000원",
+      "change": 465000.0,
+      "change_str": "+465,000원",
+      "change_rate": 0.72980099,
+      "change_rate_str": "+0.73%",
       "high_str": "64,534,000원",
       "low_str": "63,624,000원",
       "status": "up"
@@ -33,15 +33,15 @@
       "category": "crypto",
       "symbol": "XRP",
       "name": "리플",
-      "price": 1052.0,
-      "price_str": "1,052원",
-      "change": 1.0,
-      "change_str": "+1.00원",
-      "change_rate": 0.09514747999999999,
-      "change_rate_str": "+0.10%",
+      "price": 1051.0,
+      "price_str": "1,051원",
+      "change": 0,
+      "change_str": "+0.00원",
+      "change_rate": 0,
+      "change_rate_str": "+0.00%",
       "high_str": "1,057원",
       "low_str": "1,050원",
-      "status": "up"
+      "status": "flat"
     },
     {
       "category": "crypto",
@@ -61,15 +61,15 @@
       "category": "crypto",
       "symbol": "DOGE",
       "name": "도지코인",
-      "price": 64.2,
-      "price_str": "64.20원",
-      "change": 0,
-      "change_str": "+0.00원",
-      "change_rate": 0,
-      "change_rate_str": "+0.00%",
+      "price": 64.3,
+      "price_str": "64.30원",
+      "change": 0.1,
+      "change_str": "+0.10원",
+      "change_rate": 0.15576324,
+      "change_rate_str": "+0.16%",
       "high_str": "65원",
       "low_str": "64원",
-      "status": "flat"
+      "status": "up"
     }
   ],
   "domestic": [
