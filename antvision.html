@@ -359,9 +359,62 @@
     }
 
     .nav-links a:hover,
-    .nav-item:hover > a {
+    .nav-links a.is-active,
+    .nav-item:hover > a,
+    .nav-item > a.is-active {
       color: var(--gold-champagne);
       border-bottom-color: var(--gold-royal);
+    }
+
+    .nav-dropdown a.is-active {
+      background-color: rgba(212, 175, 55, 0.2);
+      color: var(--gold-champagne);
+      font-weight: 600;
+    }
+
+    .is-section-hidden {
+      display: none !important;
+    }
+
+    .section-breadcrumb-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      padding: 10px 16px;
+      margin-bottom: var(--space-5);
+      background-color: var(--paper-ivory);
+      border: 1px solid var(--paper-rule-strong);
+      border-left: 3px solid var(--gold-royal);
+      flex-wrap: wrap;
+    }
+
+    .section-breadcrumb-bar.is-visible {
+      display: flex;
+    }
+
+    .section-breadcrumb-path {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-secondary);
+      letter-spacing: 0.04em;
+    }
+
+    .btn-back-home {
+      background: transparent;
+      border: 1px solid var(--paper-rule-strong);
+      color: var(--ink-primary);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 5px 12px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-back-home:hover {
+      background-color: var(--navy-masthead);
+      color: var(--ink-inverse);
+      border-color: var(--navy-masthead);
     }
 
     .nav-caret {
@@ -1846,7 +1899,7 @@
           </div>
         </div>
 
-        <a href="#top" class="masthead-brand" aria-label="ANTVISION 저널 홈">
+        <a href="#top" class="masthead-brand" data-nav-home="true" aria-label="ANTVISION 저널 홈">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="22 40 194 152" width="80" height="62" role="img" aria-label="AntVision Sovereign Monogram AV">
             <defs>
               <linearGradient id="ed-hdr-main" x1="15%" y1="90%" x2="85%" y2="10%">
@@ -1892,6 +1945,9 @@
 
       <nav class="masthead-nav" aria-label="주 메뉴">
         <ul class="nav-links">
+          <li class="nav-item">
+            <a href="#top" data-nav-home="true" class="is-active">1면 홈</a>
+          </li>
           <li class="nav-item has-dropdown">
             <a href="#archive-explorer" data-nav-section="매일뉴스">매일뉴스 <span class="nav-caret" aria-hidden="true">▾</span></a>
             <ul class="nav-dropdown" aria-label="매일뉴스 세부 메뉴">
@@ -2127,10 +2183,14 @@
     <!-- Press & Commentary Archive Explorer -->
     <section class="archive-section" id="archive-explorer">
       <div class="container">
+        <div class="section-breadcrumb-bar" id="section-breadcrumb-bar">
+          <div class="section-breadcrumb-path" id="section-breadcrumb-path">홈 › 전체</div>
+          <button type="button" class="btn-back-home" id="btn-back-home">&larr; 1면 홈으로 돌아가기</button>
+        </div>
         <div class="archive-header">
           <div>
-            <h2 class="archive-heading">앤트비전 통합 아카이브</h2>
-            <p class="archive-sub">매일뉴스(정치·경제·사회·국제·환경) · 시사저널 · 문화컬럼(팝스토리·성어세상) · 만평 · SI · 인문·문학을 분야별로 탐색합니다.</p>
+            <h2 class="archive-heading" id="archive-heading">앤트비전 통합 아카이브</h2>
+            <p class="archive-sub" id="archive-sub">매일뉴스(정치·경제·사회·국제·환경) · 시사저널 · 문화컬럼(팝스토리·성어세상) · 만평 · SI · 인문·문학을 분야별로 탐색합니다.</p>
           </div>
           <div class="mono" style="font-size: 12px; color: var(--ink-muted);" id="archive-count-label"></div>
         </div>
@@ -2598,6 +2658,7 @@
 
     (function initEditorialApp() {
       const state = {
+        viewMode: "home",
         activeGenre: "전체",
         activeSubgenre: "전체",
         activeEdition: "integrated",
@@ -2644,6 +2705,14 @@
         subgenreTabs: document.getElementById("subgenre-tabs"),
         archiveList: document.getElementById("archive-list"),
         archiveCount: document.getElementById("archive-count-label"),
+        archiveHeading: document.getElementById("archive-heading"),
+        archiveSub: document.getElementById("archive-sub"),
+        breadcrumbBar: document.getElementById("section-breadcrumb-bar"),
+        breadcrumbPath: document.getElementById("section-breadcrumb-path"),
+        btnBackHome: document.getElementById("btn-back-home"),
+        topEditorial: document.getElementById("top-editorial"),
+        avBriefingModule: document.getElementById("av-briefing-module"),
+        briefingArchiveDesk: document.getElementById("briefing-archive-desk"),
         cmsModeVal: document.getElementById("cms-mode-val"),
         jsonBox: document.getElementById("json-preview-box"),
         readerOverlay: document.getElementById("reader-overlay"),
@@ -2696,6 +2765,15 @@
         });
         if (article.url) {
           el.readerSourceLink.href = article.url;
+          if (/^https?:\/\//i.test(article.url)) {
+            el.readerSourceLink.target = "_blank";
+            el.readerSourceLink.rel = "noopener noreferrer";
+            el.readerSourceLink.textContent = "앤트뉴스 원문 보기 \u2197";
+          } else {
+            el.readerSourceLink.removeAttribute("target");
+            el.readerSourceLink.removeAttribute("rel");
+            el.readerSourceLink.textContent = "일일 브리핑 정본으로 이동 \u2192";
+          }
           el.readerSourceLink.style.display = "inline-flex";
         } else {
           el.readerSourceLink.style.display = "none";
@@ -3319,17 +3397,132 @@
         }
       });
 
+      const SECTION_DESCRIPTIONS = {
+        "매일뉴스": "앤트뉴스(antnews.org) 5대 뉴스 섹션(정치 · 경제 · 사회 · 국제 · 환경)과 실시간 연동되는 일일 종합 보도입니다.",
+        "시사저널": "비전사설, 스토리텔링, 마이클 스나이더 국제저널 등 깊이 있는 통찰과 논평을 담은 정론 저널입니다.",
+        "문화컬럼": "음악과 시대의 이야기를 담은 팝스토리, 동양 고전의 지혜를 오늘에 비추는 성어세상 컬럼입니다.",
+        "만평": "시대의 단면을 날카롭게 풍자하고 성찰하는 앤트비전 만평세상입니다.",
+        "SI": "초지능(SI), 물리 AI, 로보틱스, 차세대 반도체와 에너지 등 미래 문명 핵심 데이터 섹션입니다.",
+        "인문·문학": "인문단상, 에세이, 시, 단편소설 등 인간과 삶의 본질을 탐구하는 문학·사유 아카이브입니다."
+      };
+
+      function updateNavigationChrome() {
+        const isSection = state.viewMode === "section" && state.activeGenre !== "전체";
+        [el.topEditorial, el.avBriefingModule, el.briefingArchiveDesk].forEach(function (secEl) {
+          if (secEl) secEl.classList.toggle("is-section-hidden", isSection);
+        });
+
+        if (el.breadcrumbBar) {
+          el.breadcrumbBar.classList.toggle("is-visible", isSection);
+        }
+        if (el.breadcrumbPath && isSection) {
+          el.breadcrumbPath.textContent = "1면 홈 \u203A " + state.activeGenre + (state.activeSubgenre !== "전체" ? " \u203A " + state.activeSubgenre : "");
+        }
+        if (el.archiveHeading && el.archiveSub) {
+          if (isSection) {
+            el.archiveHeading.textContent = state.activeGenre + (state.activeSubgenre !== "전체" ? " \u00B7 " + state.activeSubgenre : "");
+            el.archiveSub.textContent = SECTION_DESCRIPTIONS[state.activeGenre] || "선택하신 분야의 최신 정본 기사 목록입니다.";
+          } else {
+            el.archiveHeading.textContent = "앤트비전 통합 아카이브";
+            el.archiveSub.textContent = "매일뉴스(정치·경제·사회·국제·환경) · 시사저널 · 문화컬럼(팝스토리·성어세상) · 만평 · SI · 인문·문학을 분야별로 탐색합니다.";
+          }
+        }
+
+        document.querySelectorAll("[data-nav-home]").forEach(function (a) {
+          if (a.classList.contains("masthead-brand")) return;
+          a.classList.toggle("is-active", !isSection);
+        });
+        document.querySelectorAll("[data-nav-section]").forEach(function (a) {
+          const sec = a.getAttribute("data-nav-section");
+          const sub = a.getAttribute("data-nav-sub");
+          if (sub) {
+            a.classList.toggle("is-active", isSection && sec === state.activeGenre && sub === state.activeSubgenre);
+          } else {
+            a.classList.toggle("is-active", isSection && sec === state.activeGenre);
+          }
+        });
+      }
+
+      function navigateToHome(pushHash) {
+        state.viewMode = "home";
+        state.activeGenre = "전체";
+        state.activeSubgenre = "전체";
+        updateNavigationChrome();
+        renderGenreExplorer();
+        if (pushHash !== false && window.location.hash) {
+          try {
+            history.pushState(null, "", window.location.pathname + window.location.search);
+          } catch (_e) {
+            window.location.hash = "";
+          }
+        }
+        window.scrollTo({ top: 0, behavior: "instant" });
+      }
+
+      function navigateToSection(section, sub, pushHash) {
+        if (!section || section === "전체") {
+          navigateToHome(pushHash);
+          return;
+        }
+        state.viewMode = "section";
+        state.activeGenre = section;
+        state.activeSubgenre = sub || "전체";
+        updateNavigationChrome();
+        renderGenreExplorer();
+        if (pushHash !== false) {
+          const nextHash = "#sec=" + encodeURIComponent(section) + "&sub=" + encodeURIComponent(state.activeSubgenre);
+          if (window.location.hash !== nextHash) {
+            try {
+              history.pushState(null, "", nextHash);
+            } catch (_e) {
+              window.location.hash = nextHash;
+            }
+          }
+        }
+        window.scrollTo({ top: 0, behavior: "instant" });
+      }
+
+      function applyRouteFromHash() {
+        const raw = window.location.hash || "";
+        if (raw.startsWith("#sec=")) {
+          const params = new URLSearchParams(raw.slice(1));
+          const sec = params.get("sec") || "";
+          const sub = params.get("sub") || "전체";
+          if (sec) {
+            navigateToSection(sec, sub, false);
+            return;
+          }
+        }
+        state.viewMode = "home";
+        updateNavigationChrome();
+      }
+
+      document.querySelectorAll("[data-nav-home]").forEach(function (link) {
+        link.addEventListener("click", function (ev) {
+          ev.preventDefault();
+          navigateToHome(true);
+        });
+      });
+
+      if (el.btnBackHome) {
+        el.btnBackHome.addEventListener("click", function () {
+          navigateToHome(true);
+        });
+      }
+
       document.querySelectorAll("[data-nav-section]").forEach(function (link) {
-        link.addEventListener("click", function () {
+        link.addEventListener("click", function (ev) {
+          ev.preventDefault();
           const targetSection = link.getAttribute("data-nav-section");
           const targetSub = link.getAttribute("data-nav-sub") || "전체";
           if (targetSection) {
-            state.activeGenre = targetSection;
-            state.activeSubgenre = targetSub;
-            renderGenreExplorer();
+            navigateToSection(targetSection, targetSub, true);
           }
         });
       });
+
+      window.addEventListener("hashchange", applyRouteFromHash);
+      window.addEventListener("popstate", applyRouteFromHash);
 
       applyArchiveLinks();
       renderTicker();
@@ -3337,6 +3530,7 @@
       renderLeadAndSnyder();
       renderMediaModule();
       renderCartoonAndDailyDesk();
+      applyRouteFromHash();
       renderGenreExplorer();
       hydrateFromExternalFeed();
     })();

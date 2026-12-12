@@ -338,6 +338,12 @@ def generate_report(articles: List[Dict]) -> str:
         existing["deskSignals"] = signals
         with open(feed_path, "w", encoding="utf-8") as ff:
             json.dump(existing, ff, ensure_ascii=False, indent=2)
+
+        sync_script = os.path.join(root_dir, "scripts", "antnews_to_antvision.py")
+        if os.path.exists(sync_script):
+            import subprocess
+            import sys
+            subprocess.run([sys.executable, sync_script], check=False, timeout=90)
     except Exception as sync_err:
         print(f"[WARN] antvision_feed.json sync skipped: {sync_err}")
 
