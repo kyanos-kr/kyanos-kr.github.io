@@ -23,20 +23,24 @@ def publish_to_github():
     """
     today = datetime.now().strftime("%Y-%m-%d %H:%M")
 
-    # output 폴더의 변경사항 확인
-    status = run_git(["git", "status", "--porcelain", OUTPUT_REL], REPO_ROOT)
+    # antnews_auto/output 및 AntVision 피드/이미지 변경사항 확인
+    targets = [OUTPUT_REL, "data/antvision_feed.json", "assets/images/antvision"]
+    status = run_git(["git", "status", "--porcelain", "--"] + targets, REPO_ROOT)
     if not status:
         print("  변경사항 없음. 발행 건너뜀.")
         return
 
-    # 스테이징 → 커밋 → 리베이스 풀 → 푸시
-    run_git(["git", "add", OUTPUT_REL], REPO_ROOT)
+    # 스테이징 → 커밋 → 안전 푸시 (충돌 시에만 rebase)
+    run_git(["git", "add", "--"] + targets, REPO_ROOT)
     run_git(["git", "commit", "-m", f"📰 AntNews 자동 업데이트 - {today}"], REPO_ROOT)
     try:
-        run_git(["git", "pull", "--rebase", "--autostash"], REPO_ROOT)
-    except Exception as e:
-        print(f"  [Notice] git pull rebase 알림: {e}")
-    run_git(["git", "push", "origin", "main"], REPO_ROOT)
+        run_git(["git", "push", "origin", "main"], REPO_ROOT)
+    except Exception:
+        try:
+            run_git(["git", "pull", "--rebase"], REPO_ROOT)
+        except Exception as e:
+            print(f"  [Notice] git pull rebase 알림: {e}")
+        run_git(["git", "push", "origin", "main"], REPO_ROOT)
     print(f"  GitHub 푸시 완료: {today}")
 
 if __name__ == "__main__":

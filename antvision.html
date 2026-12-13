@@ -1311,6 +1311,51 @@
       margin-bottom: var(--space-3);
     }
 
+    .genre-tab-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .genre-dropdown {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      min-width: 150px;
+      background-color: var(--paper-cream);
+      border: 1px solid var(--paper-rule-strong);
+      box-shadow: 0 10px 24px rgba(17, 24, 39, 0.14);
+      padding: 6px 0;
+      display: none;
+      flex-direction: column;
+      z-index: 60;
+      list-style: none;
+    }
+
+    .genre-tab-wrap:hover .genre-dropdown,
+    .genre-tab-wrap:focus-within .genre-dropdown {
+      display: flex;
+    }
+
+    .genre-dropdown button {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 0;
+      padding: 7px 14px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      cursor: pointer;
+    }
+
+    .genre-dropdown button:hover,
+    .genre-dropdown button.is-active {
+      background-color: var(--paper-ivory);
+      color: var(--navy-masthead);
+      font-weight: 700;
+    }
+
     .subgenre-tabs {
       display: none;
       flex-wrap: wrap;
@@ -1949,46 +1994,46 @@
             <a href="#top" data-nav-home="true" class="is-active">1면 홈</a>
           </li>
           <li class="nav-item has-dropdown">
-            <a href="#archive-explorer" data-nav-section="매일뉴스">매일뉴스 <span class="nav-caret" aria-hidden="true">▾</span></a>
+            <a href="#sec=%EB%A7%A4%EC%9D%BC%EB%89%B4%EC%8A%A4&sub=%EC%A0%84%EC%B2%B4" data-nav-section="매일뉴스">매일뉴스 <span class="nav-caret" aria-hidden="true">▾</span></a>
             <ul class="nav-dropdown" aria-label="매일뉴스 세부 메뉴">
-              <li><a href="#archive-explorer" data-nav-section="매일뉴스" data-nav-sub="정치">정치</a></li>
-              <li><a href="#archive-explorer" data-nav-section="매일뉴스" data-nav-sub="경제">경제</a></li>
-              <li><a href="#archive-explorer" data-nav-section="매일뉴스" data-nav-sub="사회">사회</a></li>
-              <li><a href="#archive-explorer" data-nav-section="매일뉴스" data-nav-sub="국제">국제</a></li>
-              <li><a href="#archive-explorer" data-nav-section="매일뉴스" data-nav-sub="환경">환경</a></li>
+              <li><a href="#sec=%EB%A7%A4%EC%9D%BC%EB%89%B4%EC%8A%A4&sub=%EC%A0%95%EC%B9%98" data-nav-section="매일뉴스" data-nav-sub="정치">정치</a></li>
+              <li><a href="#sec=%EB%A7%A4%EC%9D%BC%EB%89%B4%EC%8A%A4&sub=%EA%B2%BD%EC%A0%9C" data-nav-section="매일뉴스" data-nav-sub="경제">경제</a></li>
+              <li><a href="#sec=%EB%A7%A4%EC%9D%BC%EB%89%B4%EC%8A%A4&sub=%EC%82%AC%ED%9A%8C" data-nav-section="매일뉴스" data-nav-sub="사회">사회</a></li>
+              <li><a href="#sec=%EB%A7%A4%EC%9D%BC%EB%89%B4%EC%8A%A4&sub=%EA%B5%AD%EC%A0%9C" data-nav-section="매일뉴스" data-nav-sub="국제">국제</a></li>
+              <li><a href="#sec=%EB%A7%A4%EC%9D%BC%EB%89%B4%EC%8A%A4&sub=%ED%99%98%EA%B2%BD" data-nav-section="매일뉴스" data-nav-sub="환경">환경</a></li>
             </ul>
           </li>
           <li class="nav-item has-dropdown">
-            <a href="#archive-explorer" data-nav-section="시사저널">시사저널 <span class="nav-caret" aria-hidden="true">▾</span></a>
+            <a href="#sec=%EC%8B%9C%EC%82%AC%EC%A0%80%EB%84%90&sub=%EC%A0%84%EC%B2%B4" data-nav-section="시사저널">시사저널 <span class="nav-caret" aria-hidden="true">▾</span></a>
             <ul class="nav-dropdown" aria-label="시사저널 세부 메뉴">
-              <li><a href="#archive-explorer" data-nav-section="시사저널" data-nav-sub="비전사설">비전사설</a></li>
-              <li><a href="#archive-explorer" data-nav-section="시사저널" data-nav-sub="스토리텔링">스토리텔링</a></li>
-              <li><a href="#archive-explorer" data-nav-section="시사저널" data-nav-sub="국제저널">국제저널</a></li>
+              <li><a href="#sec=%EC%8B%9C%EC%82%AC%EC%A0%80%EB%84%90&sub=%EB%B9%84%EC%A0%84%EC%82%AC%EC%84%A4" data-nav-section="시사저널" data-nav-sub="비전사설">비전사설</a></li>
+              <li><a href="#sec=%EC%8B%9C%EC%82%AC%EC%A0%80%EB%84%90&sub=%EC%8A%A4%ED%86%A0%EB%A6%AC%ED%85%94%EB%A7%81" data-nav-section="시사저널" data-nav-sub="스토리텔링">스토리텔링</a></li>
+              <li><a href="#sec=%EC%8B%9C%EC%82%AC%EC%A0%80%EB%84%90&sub=%EA%B5%AD%EC%A0%9C%EC%A0%80%EB%84%90" data-nav-section="시사저널" data-nav-sub="국제저널">국제저널</a></li>
             </ul>
           </li>
           <li class="nav-item has-dropdown">
-            <a href="#archive-explorer" data-nav-section="문화컬럼">문화컬럼 <span class="nav-caret" aria-hidden="true">▾</span></a>
+            <a href="#sec=%EB%AC%B8%ED%99%94%EC%BB%AC%EB%9F%BC&sub=%EC%A0%84%EC%B2%B4" data-nav-section="문화컬럼">문화컬럼 <span class="nav-caret" aria-hidden="true">▾</span></a>
             <ul class="nav-dropdown" aria-label="문화컬럼 세부 메뉴">
-              <li><a href="#archive-explorer" data-nav-section="문화컬럼" data-nav-sub="팝스토리">팝스토리</a></li>
-              <li><a href="#archive-explorer" data-nav-section="문화컬럼" data-nav-sub="성어세상">성어세상</a></li>
+              <li><a href="#sec=%EB%AC%B8%ED%99%94%EC%BB%AC%EB%9F%BC&sub=%ED%8C%9D%EC%8A%A4%ED%86%A0%EB%A6%AC" data-nav-section="문화컬럼" data-nav-sub="팝스토리">팝스토리</a></li>
+              <li><a href="#sec=%EB%AC%B8%ED%99%94%EC%BB%AC%EB%9F%BC&sub=%EC%84%B1%EC%96%B4%EC%84%B8%EC%83%81" data-nav-section="문화컬럼" data-nav-sub="성어세상">성어세상</a></li>
             </ul>
           </li>
           <li class="nav-item has-dropdown">
-            <a href="#cartoon-desk" data-nav-section="만평">만평 <span class="nav-caret" aria-hidden="true">▾</span></a>
+            <a href="#sec=%EB%A7%8C%ED%8F%89&sub=%EC%A0%84%EC%B2%B4" data-nav-section="만평">만평 <span class="nav-caret" aria-hidden="true">▾</span></a>
             <ul class="nav-dropdown" aria-label="만평 세부 메뉴">
-              <li><a href="#cartoon-desk" data-nav-section="만평" data-nav-sub="만평세상">만평세상</a></li>
+              <li><a href="#sec=%EB%A7%8C%ED%8F%89&sub=%EB%A7%8C%ED%8F%89%EC%84%B8%EC%83%81" data-nav-section="만평" data-nav-sub="만평세상">만평세상</a></li>
             </ul>
           </li>
           <li class="nav-item">
-            <a href="#archive-explorer" data-nav-section="SI">SI</a>
+            <a href="#sec=SI&sub=%EC%A0%84%EC%B2%B4" data-nav-section="SI">SI</a>
           </li>
           <li class="nav-item has-dropdown">
-            <a href="#archive-explorer" data-nav-section="인문·문학">인문·문학 <span class="nav-caret" aria-hidden="true">▾</span></a>
+            <a href="#sec=%EC%9D%B8%EB%AC%B8%C2%B7%EB%AC%B8%ED%95%99&sub=%EC%A0%84%EC%B2%B4" data-nav-section="인문·문학">인문·문학 <span class="nav-caret" aria-hidden="true">▾</span></a>
             <ul class="nav-dropdown" aria-label="인문·문학 세부 메뉴">
-              <li><a href="#archive-explorer" data-nav-section="인문·문학" data-nav-sub="인문단상">인문단상</a></li>
-              <li><a href="#archive-explorer" data-nav-section="인문·문학" data-nav-sub="에세이">에세이</a></li>
-              <li><a href="#archive-explorer" data-nav-section="인문·문학" data-nav-sub="시">시</a></li>
-              <li><a href="#archive-explorer" data-nav-section="인문·문학" data-nav-sub="단편소설">단편소설</a></li>
+              <li><a href="#sec=%EC%9D%B8%EB%AC%B8%C2%B7%EB%AC%B8%ED%95%99&sub=%EC%9D%B8%EB%AC%B8%EB%8B%A8%EC%83%81" data-nav-section="인문·문학" data-nav-sub="인문단상">인문단상</a></li>
+              <li><a href="#sec=%EC%9D%B8%EB%AC%B8%C2%B7%EB%AC%B8%ED%95%99&sub=%EC%97%90%EC%84%B8%EC%9D%B4" data-nav-section="인문·문학" data-nav-sub="에세이">에세이</a></li>
+              <li><a href="#sec=%EC%9D%B8%EB%AC%B8%C2%B7%EB%AC%B8%ED%95%99&sub=%EC%8B%9C" data-nav-section="인문·문학" data-nav-sub="시">시</a></li>
+              <li><a href="#sec=%EC%9D%B8%EB%AC%B8%C2%B7%EB%AC%B8%ED%95%99&sub=%EB%8B%A8%ED%8E%B8%EC%86%8C%EC%84%A4" data-nav-section="인문·문학" data-nav-sub="단편소설">단편소설</a></li>
             </ul>
           </li>
         </ul>
@@ -2991,18 +3036,67 @@
 
         el.genreTabs.innerHTML = "";
         categories.forEach(function (catLabel) {
+          const catObj = schema.find(function (c) { return c.label === catLabel; });
+          const subs = (catObj && Array.isArray(catObj.subcategories)) ? catObj.subcategories : [];
+
+          const wrap = document.createElement("div");
+          wrap.className = "genre-tab-wrap";
+
           const btn = document.createElement("button");
           btn.type = "button";
           btn.className = "genre-tab" + (catLabel === state.activeGenre ? " is-active" : "");
-          btn.textContent = catLabel;
+          btn.textContent = catLabel + (subs.length > 0 ? " ▾" : "");
           btn.setAttribute("role", "tab");
           btn.setAttribute("aria-selected", catLabel === state.activeGenre ? "true" : "false");
           btn.addEventListener("click", function () {
-            state.activeGenre = catLabel;
-            state.activeSubgenre = "전체";
-            renderGenreExplorer();
+            btn.blur();
+            if (catLabel === "전체") {
+              state.activeGenre = "전체";
+              state.activeSubgenre = "전체";
+              if (state.viewMode === "section") {
+                navigateToHome(true);
+              } else {
+                renderGenreExplorer();
+              }
+            } else if (state.viewMode === "section") {
+              navigateToSection(catLabel, "전체", true);
+            } else {
+              state.activeGenre = catLabel;
+              state.activeSubgenre = "전체";
+              renderGenreExplorer();
+            }
           });
-          el.genreTabs.appendChild(btn);
+          wrap.appendChild(btn);
+
+          if (subs.length > 0) {
+            const drop = document.createElement("ul");
+            drop.className = "genre-dropdown";
+            ["전체"].concat(subs).forEach(function (subName) {
+              const li = document.createElement("li");
+              const sItem = document.createElement("button");
+              sItem.type = "button";
+              sItem.textContent = subName === "전체" ? (catLabel + " 전체") : subName;
+              if (state.activeGenre === catLabel && state.activeSubgenre === subName) {
+                sItem.classList.add("is-active");
+              }
+              sItem.addEventListener("click", function (ev) {
+                ev.stopPropagation();
+                sItem.blur();
+                if (state.viewMode === "section") {
+                  navigateToSection(catLabel, subName, true);
+                } else {
+                  state.activeGenre = catLabel;
+                  state.activeSubgenre = subName;
+                  renderGenreExplorer();
+                }
+              });
+              li.appendChild(sItem);
+              drop.appendChild(li);
+            });
+            wrap.appendChild(drop);
+          }
+
+          el.genreTabs.appendChild(wrap);
         });
 
         const activeSchema = schema.find(function (c) { return c.label === state.activeGenre; });
@@ -3513,6 +3607,7 @@
       document.querySelectorAll("[data-nav-section]").forEach(function (link) {
         link.addEventListener("click", function (ev) {
           ev.preventDefault();
+          link.blur();
           const targetSection = link.getAttribute("data-nav-section");
           const targetSub = link.getAttribute("data-nav-sub") || "전체";
           if (targetSection) {

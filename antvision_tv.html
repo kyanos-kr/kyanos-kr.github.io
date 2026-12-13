@@ -575,6 +575,155 @@
       gap: 6px;
     }
 
+    .hub-tab-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .hub-dropdown {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      min-width: 148px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--line-strong);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+      padding: 6px 0;
+      display: none;
+      flex-direction: column;
+      z-index: 60;
+      list-style: none;
+    }
+
+    .hub-tab-wrap:hover .hub-dropdown,
+    .hub-tab-wrap:focus-within .hub-dropdown {
+      display: flex;
+    }
+
+    .hub-dropdown button {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 0;
+      padding: 7px 14px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .hub-dropdown button:hover,
+    .hub-dropdown button.is-active {
+      background-color: var(--bg-inset);
+      color: var(--gold-royal);
+      font-weight: 700;
+    }
+
+    .hub-subtabs {
+      display: none;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: var(--space-4);
+      padding-bottom: 10px;
+      border-bottom: 1px dashed var(--line-subtle);
+    }
+
+    .hub-subtabs.is-visible {
+      display: flex;
+    }
+
+    .hub-subtab {
+      background: transparent;
+      border: 1px solid var(--line-subtle);
+      color: var(--text-secondary);
+      font-size: 11.5px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .hub-subtab:hover {
+      border-color: var(--line-strong);
+      color: var(--text-primary);
+    }
+
+    .hub-subtab.is-active {
+      background-color: rgba(212, 175, 55, 0.16);
+      border-color: var(--gold-royal);
+      color: var(--gold-royal);
+      font-weight: 700;
+    }
+
+    .studio-category-bar {
+      background-color: rgba(7, 12, 24, 0.94);
+      border-top: 1px solid var(--line-subtle);
+      border-bottom: 1px solid var(--line-subtle);
+    }
+
+    .studio-cat-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 18px;
+      list-style: none;
+      padding: 8px 0;
+      margin: 0;
+    }
+
+    .studio-cat-item {
+      position: relative;
+    }
+
+    .studio-cat-item > a {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-decoration: none;
+      padding: 3px 2px;
+    }
+
+    .studio-cat-item > a:hover {
+      color: var(--gold-royal);
+    }
+
+    .tv-cat-dropdown {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      min-width: 148px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--line-strong);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+      padding: 6px 0;
+      display: none;
+      flex-direction: column;
+      z-index: 70;
+      list-style: none;
+    }
+
+    .studio-cat-item:hover .tv-cat-dropdown,
+    .studio-cat-item:focus-within .tv-cat-dropdown {
+      display: flex;
+    }
+
+    .tv-cat-dropdown a {
+      display: block;
+      padding: 7px 14px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+
+    .tv-cat-dropdown a:hover {
+      background-color: var(--bg-inset);
+      color: var(--gold-royal);
+    }
+
     .hub-tab {
       background: transparent;
       border: 1px solid var(--line-subtle);
@@ -1306,6 +1455,54 @@
         <a href="#platform-readiness" class="btn-studio-gold">구독 · API 연동</a>
       </div>
     </div>
+    <nav class="studio-category-bar" aria-label="앤트비전 저널 카테고리 바로가기">
+      <div class="container">
+        <ul class="studio-cat-links">
+          <li class="studio-cat-item"><a href="antvision.html">1면 홈</a></li>
+          <li class="studio-cat-item">
+            <a href="antvision.html#sec=%EB%A7%A4%EC%9D%BC%EB%89%B4%EC%8A%A4&sub=%EC%A0%84%EC%B2%B4">매일뉴스 ▾</a>
+            <ul class="tv-cat-dropdown">
+              <li><a href="antvision.html#sec=%EB%A7%A4%EC%9D%BC%EB%89%B4%EC%8A%A4&sub=%EC%A0%95%EC%B9%98">정치</a></li>
+              <li><a href="antvision.html#sec=%EB%A7%A4%EC%9D%BC%EB%89%B4%EC%8A%A4&sub=%EA%B2%BD%EC%A0%9C">경제</a></li>
+              <li><a href="antvision.html#sec=%EB%A7%A4%EC%9D%BC%EB%89%B4%EC%8A%A4&sub=%EC%82%AC%ED%9A%8C">사회</a></li>
+              <li><a href="antvision.html#sec=%EB%A7%A4%EC%9D%BC%EB%89%B4%EC%8A%A4&sub=%EA%B5%AD%EC%A0%9C">국제</a></li>
+              <li><a href="antvision.html#sec=%EB%A7%A4%EC%9D%BC%EB%89%B4%EC%8A%A4&sub=%ED%99%98%EA%B2%BD">환경</a></li>
+            </ul>
+          </li>
+          <li class="studio-cat-item">
+            <a href="antvision.html#sec=%EC%8B%9C%EC%82%AC%EC%A0%80%EB%84%90&sub=%EC%A0%84%EC%B2%B4">시사저널 ▾</a>
+            <ul class="tv-cat-dropdown">
+              <li><a href="antvision.html#sec=%EC%8B%9C%EC%82%AC%EC%A0%80%EB%84%90&sub=%EB%B9%84%EC%A0%84%EC%82%AC%EC%84%A4">비전사설</a></li>
+              <li><a href="antvision.html#sec=%EC%8B%9C%EC%82%AC%EC%A0%80%EB%84%90&sub=%EC%8A%A4%ED%86%A0%EB%A6%AC%ED%85%94%EB%A7%81">스토리텔링</a></li>
+              <li><a href="antvision.html#sec=%EC%8B%9C%EC%82%AC%EC%A0%80%EB%84%90&sub=%EA%B5%AD%EC%A0%9C%EC%A0%80%EB%84%90">국제저널</a></li>
+            </ul>
+          </li>
+          <li class="studio-cat-item">
+            <a href="antvision.html#sec=%EB%AC%B8%ED%99%94%EC%BB%AC%EB%9F%BC&sub=%EC%A0%84%EC%B2%B4">문화컬럼 ▾</a>
+            <ul class="tv-cat-dropdown">
+              <li><a href="antvision.html#sec=%EB%AC%B8%ED%99%94%EC%BB%AC%EB%9F%BC&sub=%ED%8C%9D%EC%8A%A4%ED%86%A0%EB%A6%AC">팝스토리</a></li>
+              <li><a href="antvision.html#sec=%EB%AC%B8%ED%99%94%EC%BB%AC%EB%9F%BC&sub=%EC%84%B1%EC%96%B4%EC%84%B8%EC%83%81">성어세상</a></li>
+            </ul>
+          </li>
+          <li class="studio-cat-item">
+            <a href="antvision.html#sec=%EB%A7%8C%ED%8F%89&sub=%EC%A0%84%EC%B2%B4">만평 ▾</a>
+            <ul class="tv-cat-dropdown">
+              <li><a href="antvision.html#sec=%EB%A7%8C%ED%8F%89&sub=%EB%A7%8C%ED%8F%89%EC%84%B8%EC%83%81">만평세상</a></li>
+            </ul>
+          </li>
+          <li class="studio-cat-item"><a href="antvision.html#sec=SI&sub=%EC%A0%84%EC%B2%B4">SI</a></li>
+          <li class="studio-cat-item">
+            <a href="antvision.html#sec=%EC%9D%B8%EB%AC%B8%C2%B7%EB%AC%B8%ED%95%99&sub=%EC%A0%84%EC%B2%B4">인문·문학 ▾</a>
+            <ul class="tv-cat-dropdown">
+              <li><a href="antvision.html#sec=%EC%9D%B8%EB%AC%B8%C2%B7%EB%AC%B8%ED%95%99&sub=%EC%9D%B8%EB%AC%B8%EB%8B%A8%EC%83%81">인문단상</a></li>
+              <li><a href="antvision.html#sec=%EC%9D%B8%EB%AC%B8%C2%B7%EB%AC%B8%ED%95%99&sub=%EC%97%90%EC%84%B8%EC%9D%B4">에세이</a></li>
+              <li><a href="antvision.html#sec=%EC%9D%B8%EB%AC%B8%C2%B7%EB%AC%B8%ED%95%99&sub=%EC%8B%9C">시</a></li>
+              <li><a href="antvision.html#sec=%EC%9D%B8%EB%AC%B8%C2%B7%EB%AC%B8%ED%95%99&sub=%EB%8B%A8%ED%8E%B8%EC%86%8C%EC%84%A4">단편소설</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </nav>
   </header>
 
   <main>
@@ -1386,6 +1583,7 @@
           <div>
             <div class="hub-filter-bar">
               <div class="hub-tabs" id="hub-tabs" role="tablist" aria-label="방송 보도 분류"></div>
+              <div class="hub-subtabs" id="hub-subtabs" role="tablist" aria-label="세부 방송 분류"></div>
               <span class="mono" style="font-size: 11.5px; color: var(--text-muted);" id="hub-filter-status"></span>
             </div>
 
@@ -1793,6 +1991,14 @@
         byline: "[2026.12.08 | 앤트뉴스 만평세상]",
         body: "화려한 인공지능 구호만 층층이 쌓아 올린 종이 바벨탑이 구름 위에서 위태롭게 흔들리고 있다. 반면 저울의 반대편 접시에는 묵직한 반도체 웨이퍼와 자율 로봇의 정밀 톱니바퀴, 전고체 배터리 셀, 그리고 차가운 순금 덩어리가 조용히 내려앉았다. 그동안 글로벌 금융 시장은 깃털처럼 가벼운 단기 유동성의 무게를 실물 산업의 가치보다 지나치게 과대평가해 왔다. 밤사이 화면 위 주가 숫자가 몇 퍼센트씩 출렁일 때마다 허공에 세워졌던 거품의 탑은 속절없이 기울지만, 현장의 땀과 초미세 공정으로 빚어낸 실물의 무게추는 미동조차 하지 않는다. 결국 내일의 기술 패권을 가르는 진정한 승부는 누가 더 현란한 약속을 문서로 인쇄하느냐가 아니라, 누가 흔들리지 않는 물리적 제조 기반과 에너지·반도체 주권을 손에 쥐고 있느냐로 판가름 난다. 지금 시대가 마주한 역사의 저울 바늘은 더 이상 어떠한 변명도 허용하지 않은 채 냉혹하고 명백한 판결을 가리키고 있으며, 실물을 외면한 허상은 스스로의 무게를 이기지 못해 조용히 무너져 내릴 뿐이다."
       },
+      hubSubMap: {
+        "매일뉴스": ["정치", "경제", "사회", "국제", "환경"],
+        "시사저널": ["비전사설", "스토리텔링", "국제저널"],
+        "문화컬럼": ["팝스토리", "성어세상"],
+        "만평": ["만평세상"],
+        "SI": [],
+        "인문·문학": ["인문단상", "에세이", "시", "단편소설"]
+      },
       hubTabs: ["전체 편성", "매일뉴스", "시사저널", "문화컬럼", "만평", "SI", "인문·문학"],
       streamItems: [
         {
@@ -1897,6 +2103,7 @@
         activeChapterId: ANTVISION_FEED.broadcast.chapters[0].id,
         activeIndustryId: ANTVISION_FEED.industries[0].id,
         activeTab: "전체 편성",
+        activeSubTab: "전체",
         selectedTier: "데일리 브리프 (무료)",
         feedSource: "STATIC_SEED"
       };
@@ -1917,6 +2124,7 @@
         indDetailKpi: document.getElementById("ind-detail-kpi"),
         ticker: document.getElementById("broadcast-ticker"),
         hubTabs: document.getElementById("hub-tabs"),
+        hubSubtabs: document.getElementById("hub-subtabs"),
         hubStatus: document.getElementById("hub-filter-status"),
         featImg: document.getElementById("feat-img"),
         featTag: document.getElementById("feat-tag"),
@@ -2089,17 +2297,71 @@
 
       function renderHubStream() {
         el.hubTabs.innerHTML = "";
+        const subMap = ANTVISION_FEED.hubSubMap || {};
         ANTVISION_FEED.hubTabs.forEach(function (tab) {
+          const subs = subMap[tab] || [];
+          const wrap = document.createElement("div");
+          wrap.className = "hub-tab-wrap";
+
           const btn = document.createElement("button");
           btn.type = "button";
           btn.className = "hub-tab" + (tab === state.activeTab ? " is-active" : "");
-          btn.textContent = tab;
+          btn.textContent = tab + (subs.length > 0 ? " ▾" : "");
           btn.addEventListener("click", function () {
+            btn.blur();
             state.activeTab = tab;
+            state.activeSubTab = "전체";
             renderHubStream();
           });
-          el.hubTabs.appendChild(btn);
+          wrap.appendChild(btn);
+
+          if (subs.length > 0) {
+            const drop = document.createElement("ul");
+            drop.className = "hub-dropdown";
+            ["전체"].concat(subs).forEach(function (subName) {
+              const li = document.createElement("li");
+              const sItem = document.createElement("button");
+              sItem.type = "button";
+              sItem.textContent = subName === "전체" ? (tab + " 전체") : subName;
+              if (state.activeTab === tab && state.activeSubTab === subName) {
+                sItem.classList.add("is-active");
+              }
+              sItem.addEventListener("click", function (ev) {
+                ev.stopPropagation();
+                sItem.blur();
+                state.activeTab = tab;
+                state.activeSubTab = subName;
+                renderHubStream();
+              });
+              li.appendChild(sItem);
+              drop.appendChild(li);
+            });
+            wrap.appendChild(drop);
+          }
+
+          el.hubTabs.appendChild(wrap);
         });
+
+        const activeSubs = subMap[state.activeTab] || [];
+        if (el.hubSubtabs) {
+          el.hubSubtabs.innerHTML = "";
+          if (activeSubs.length > 0) {
+            el.hubSubtabs.classList.add("is-visible");
+            ["전체"].concat(activeSubs).forEach(function (subName) {
+              const sbtn = document.createElement("button");
+              sbtn.type = "button";
+              sbtn.className = "hub-subtab" + (subName === state.activeSubTab ? " is-active" : "");
+              sbtn.textContent = subName;
+              sbtn.addEventListener("click", function () {
+                state.activeSubTab = subName;
+                renderHubStream();
+              });
+              el.hubSubtabs.appendChild(sbtn);
+            });
+          } else {
+            el.hubSubtabs.classList.remove("is-visible");
+          }
+        }
 
         const feat = ANTVISION_FEED.featuredDispatch;
         el.featImg.src = feat.image;
@@ -2131,9 +2393,15 @@
 
         const visible = state.activeTab === "전체 편성"
           ? ANTVISION_FEED.streamItems
-          : pool.filter(function (i) { return i.genre === state.activeTab; });
+          : pool.filter(function (i) {
+              if (i.genre !== state.activeTab) return false;
+              if (state.activeSubTab && state.activeSubTab !== "전체") {
+                return i.subgenre === state.activeSubTab;
+              }
+              return true;
+            });
 
-        el.hubStatus.textContent = "FILTER: " + state.activeTab + " (" + visible.length + ")";
+        el.hubStatus.textContent = "FILTER: " + state.activeTab + (state.activeSubTab !== "전체" ? " · " + state.activeSubTab : "") + " (" + visible.length + ")";
         el.intelList.innerHTML = "";
 
         if (visible.length === 0) {
