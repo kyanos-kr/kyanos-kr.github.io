@@ -481,7 +481,7 @@
 
     .broadsheet-grid {
       display: grid;
-      grid-template-columns: 270px minmax(0, 1fr) 340px;
+      grid-template-columns: 290px minmax(0, 1fr) 340px;
       gap: var(--space-6);
       align-items: start;
     }
@@ -585,11 +585,40 @@
       line-height: 1.6;
     }
 
+    .desk-cat-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: var(--space-4);
+    }
+
+    .desk-cat-tab {
+      background: var(--paper-card);
+      border: 1px solid var(--paper-rule);
+      color: var(--ink-secondary);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .desk-cat-tab:hover {
+      border-color: var(--gold-ink);
+      color: var(--ink-primary);
+    }
+
+    .desk-cat-tab.is-active {
+      background-color: var(--navy-masthead);
+      border-color: var(--navy-masthead);
+      color: var(--gold-champagne);
+    }
+
     .snyder-box {
       background-color: var(--paper-elevated);
       border-left: 3px solid var(--gold-ink);
-      padding: var(--space-4);
-      margin-top: var(--space-3);
+      padding: var(--space-4) var(--space-5);
+      margin-top: 0;
+      margin-bottom: var(--space-5);
     }
 
     .snyder-tag {
@@ -859,6 +888,149 @@
       flex-wrap: wrap;
     }
 
+    /* Wide Showcase Band (Plan B): SI, Literature & Culture */
+    .center-showcase-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-5);
+      margin-top: var(--space-6);
+      padding-top: var(--space-6);
+      border-top: 1px solid var(--paper-rule-strong);
+      align-items: stretch;
+    }
+
+    .showcase-card {
+      display: flex;
+      flex-direction: column;
+      background-color: var(--paper-card);
+      border: 1px solid var(--paper-rule-strong);
+      border-top: 2px solid var(--navy-masthead);
+      padding: var(--space-4);
+      min-width: 0;
+    }
+
+    .showcase-card--lit {
+      border-top-color: var(--gold-ink);
+    }
+
+    .showcase-kicker {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--gold-ink);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .showcase-thumb {
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      border: 1px solid var(--paper-rule);
+      background-color: var(--navy-masthead);
+      margin-bottom: 10px;
+    }
+
+    .showcase-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .showcase-title {
+      font-family: var(--font-serif);
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--ink-primary);
+      margin-bottom: 6px;
+    }
+
+    .showcase-excerpt {
+      font-size: 13px;
+      color: var(--ink-secondary);
+      line-height: 1.62;
+      margin-bottom: 12px;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .lit-mini-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .lit-mini-item {
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--paper-rule);
+    }
+
+    .lit-mini-item:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .lit-mini-tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--gold-ink);
+      margin-bottom: 3px;
+    }
+
+    .lit-mini-title {
+      font-family: var(--font-serif);
+      font-size: 14.5px;
+      font-weight: 700;
+      line-height: 1.38;
+      color: var(--ink-primary);
+      margin-bottom: 3px;
+    }
+
+    .lit-mini-title button {
+      background: none;
+      border: none;
+      padding: 0;
+      font: inherit;
+      color: inherit;
+      text-align: left;
+    }
+
+    .lit-mini-title button:hover {
+      color: var(--gold-ink);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .lit-mini-excerpt {
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      line-height: 1.55;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .showcase-footer {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--paper-rule);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--ink-muted);
+    }
+
     .lead-keywords {
       display: flex;
       gap: 8px;
@@ -1036,6 +1208,10 @@
       line-height: 1.72;
       color: var(--ink-secondary);
       margin-bottom: 10px;
+      display: -webkit-box;
+      -webkit-line-clamp: 5;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
 
     .cartoon-meta {
@@ -1060,10 +1236,12 @@
       display: grid;
       grid-template-columns: 1.2fr 1fr;
       gap: var(--space-7);
-      align-items: start;
+      align-items: stretch;
     }
 
     .daily-desk-card {
+      display: flex;
+      flex-direction: column;
       background-color: var(--paper-card);
       border: 1px solid var(--paper-rule-strong);
       border-top: 2px solid var(--ink-primary);
@@ -1161,7 +1339,7 @@
     }
 
     .archive-gateway-row {
-      margin-top: var(--space-4);
+      margin-top: auto;
       padding-top: var(--space-4);
       border-top: 1px solid var(--paper-rule-strong);
       display: flex;
@@ -1370,6 +1548,11 @@
       display: flex;
     }
 
+    .genre-tabs.is-section-hidden + .subgenre-tabs.is-visible {
+      border-top: 1px solid var(--paper-rule);
+      padding-top: 12px;
+    }
+
     .subgenre-label {
       font-family: var(--font-mono);
       font-size: 11px;
@@ -1395,9 +1578,10 @@
     }
 
     .subgenre-tab.is-active {
-      background-color: var(--gold-muted);
-      color: #ffffff;
-      border-color: var(--gold-muted);
+      background-color: var(--navy-masthead);
+      color: var(--gold-champagne);
+      border-color: var(--navy-masthead);
+      font-weight: 600;
     }
 
     .archive-empty-card {
@@ -1450,7 +1634,13 @@
       gap: var(--space-4);
       padding-bottom: var(--space-5);
       border-bottom: 1px solid var(--paper-rule);
-      align-items: start;
+      align-items: stretch;
+    }
+
+    .archive-entry > div:last-child {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
     }
 
     .archive-entry.no-thumb {
@@ -1511,6 +1701,7 @@
     }
 
     .entry-meta {
+      margin-top: auto;
       font-family: var(--font-mono);
       font-size: 11.5px;
       color: var(--ink-muted);
@@ -1531,11 +1722,13 @@
       display: grid;
       grid-template-columns: 1.1fr 1fr;
       gap: var(--space-6);
-      align-items: start;
+      align-items: stretch;
     }
 
     .subscribe-panel,
     .cms-panel {
+      display: flex;
+      flex-direction: column;
       background-color: var(--paper-card);
       border: 1px solid var(--paper-rule-strong);
       padding: var(--space-5);
@@ -1567,6 +1760,7 @@
     }
 
     .subscribe-form {
+      margin-top: auto;
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
@@ -1851,6 +2045,9 @@
       .col-left .section-kicker {
         grid-column: 1 / -1;
       }
+      .center-showcase-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
     }
 
     @media (max-width: 860px) {
@@ -1871,6 +2068,7 @@
       }
       .broadsheet-grid,
       .dispatch-grid,
+      .center-showcase-grid,
       .archive-list,
       .platform-grid,
       .footer-grid {
@@ -1998,6 +2196,8 @@
         </a>
 
         <div class="masthead-right">
+          <!-- [TEMP TESTING MENU: 내일 실제 기사 업로드 후 삭제 또는 대체] -->
+          <button type="button" class="btn-masthead-outline" id="btn-testing-menu">테스팅 점검</button>
           <a href="antnews_auto/output/index.html" class="btn-masthead-outline" data-archive-link="daily">일일 브리핑 정본</a>
           <a href="#subscribe-section" class="btn-masthead-solid">독자 구독</a>
         </div>
@@ -2019,11 +2219,18 @@
             </ul>
           </li>
           <li class="nav-item has-dropdown">
-            <a href="#sec=%EC%8B%9C%EC%82%AC%EC%A0%80%EB%84%90&sub=%EC%A0%84%EC%B2%B4" data-nav-section="시사저널">시사저널 <span class="nav-caret" aria-hidden="true">▾</span></a>
-            <ul class="nav-dropdown" aria-label="시사저널 세부 메뉴">
-              <li><a href="#sec=%EC%8B%9C%EC%82%AC%EC%A0%80%EB%84%90&sub=%EB%B9%84%EC%A0%84%EC%82%AC%EC%84%A4" data-nav-section="시사저널" data-nav-sub="비전사설">비전사설</a></li>
-              <li><a href="#sec=%EC%8B%9C%EC%82%AC%EC%A0%80%EB%84%90&sub=%EC%8A%A4%ED%86%A0%EB%A6%AC%ED%85%94%EB%A7%81" data-nav-section="시사저널" data-nav-sub="스토리텔링">스토리텔링</a></li>
-              <li><a href="#sec=%EC%8B%9C%EC%82%AC%EC%A0%80%EB%84%90&sub=%EA%B5%AD%EC%A0%9C%EC%A0%80%EB%84%90" data-nav-section="시사저널" data-nav-sub="국제저널">국제저널</a></li>
+            <a href="#sec=%EB%A7%8C%ED%8F%89&sub=%EC%A0%84%EC%B2%B4" data-nav-section="만평">만평 <span class="nav-caret" aria-hidden="true">▾</span></a>
+            <ul class="nav-dropdown" aria-label="만평 세부 메뉴">
+              <li><a href="#sec=%EB%A7%8C%ED%8F%89&sub=%EB%A7%8C%ED%8F%89%EC%84%B8%EC%83%81" data-nav-section="만평" data-nav-sub="만평세상">만평세상</a></li>
+            </ul>
+          </li>
+          <li class="nav-item has-dropdown">
+            <a href="#sec=%EC%9D%B8%EB%AC%B8%C2%B7%EB%AC%B8%ED%95%99&sub=%EC%A0%84%EC%B2%B4" data-nav-section="인문·문학">인문·문학 <span class="nav-caret" aria-hidden="true">▾</span></a>
+            <ul class="nav-dropdown" aria-label="인문·문학 세부 메뉴">
+              <li><a href="#sec=%EC%9D%B8%EB%AC%B8%C2%B7%EB%AC%B8%ED%95%99&sub=%EC%97%90%EC%84%B8%EC%9D%B4" data-nav-section="인문·문학" data-nav-sub="에세이">에세이</a></li>
+              <li><a href="#sec=%EC%9D%B8%EB%AC%B8%C2%B7%EB%AC%B8%ED%95%99&sub=%EC%8B%9C" data-nav-section="인문·문학" data-nav-sub="시">시</a></li>
+              <li><a href="#sec=%EC%9D%B8%EB%AC%B8%C2%B7%EB%AC%B8%ED%95%99&sub=%EC%9D%B8%EB%AC%B8%EB%8B%A8%EC%83%81" data-nav-section="인문·문학" data-nav-sub="인문단상">인문단상</a></li>
+              <li><a href="#sec=%EC%9D%B8%EB%AC%B8%C2%B7%EB%AC%B8%ED%95%99&sub=%EB%8B%A8%ED%8E%B8%EC%86%8C%EC%84%A4" data-nav-section="인문·문학" data-nav-sub="단편소설">단편소설</a></li>
             </ul>
           </li>
           <li class="nav-item has-dropdown">
@@ -2034,22 +2241,15 @@
             </ul>
           </li>
           <li class="nav-item has-dropdown">
-            <a href="#sec=%EB%A7%8C%ED%8F%89&sub=%EC%A0%84%EC%B2%B4" data-nav-section="만평">만평 <span class="nav-caret" aria-hidden="true">▾</span></a>
-            <ul class="nav-dropdown" aria-label="만평 세부 메뉴">
-              <li><a href="#sec=%EB%A7%8C%ED%8F%89&sub=%EB%A7%8C%ED%8F%89%EC%84%B8%EC%83%81" data-nav-section="만평" data-nav-sub="만평세상">만평세상</a></li>
+            <a href="#sec=%EC%8B%9C%EC%82%AC%EC%A0%80%EB%84%90&sub=%EC%A0%84%EC%B2%B4" data-nav-section="시사저널">시사저널 <span class="nav-caret" aria-hidden="true">▾</span></a>
+            <ul class="nav-dropdown" aria-label="시사저널 세부 메뉴">
+              <li><a href="#sec=%EC%8B%9C%EC%82%AC%EC%A0%80%EB%84%90&sub=%EB%B9%84%EC%A0%84%EC%82%AC%EC%84%A4" data-nav-section="시사저널" data-nav-sub="비전사설">비전사설</a></li>
+              <li><a href="#sec=%EC%8B%9C%EC%82%AC%EC%A0%80%EB%84%90&sub=%EC%8A%A4%ED%86%A0%EB%A6%AC%ED%85%94%EB%A7%81" data-nav-section="시사저널" data-nav-sub="스토리텔링">스토리텔링</a></li>
+              <li><a href="#sec=%EC%8B%9C%EC%82%AC%EC%A0%80%EB%84%90&sub=%EA%B5%AD%EC%A0%9C%EC%A0%80%EB%84%90" data-nav-section="시사저널" data-nav-sub="국제저널">국제저널</a></li>
             </ul>
           </li>
           <li class="nav-item">
             <a href="#sec=SI&sub=%EC%A0%84%EC%B2%B4" data-nav-section="SI">SI</a>
-          </li>
-          <li class="nav-item has-dropdown">
-            <a href="#sec=%EC%9D%B8%EB%AC%B8%C2%B7%EB%AC%B8%ED%95%99&sub=%EC%A0%84%EC%B2%B4" data-nav-section="인문·문학">인문·문학 <span class="nav-caret" aria-hidden="true">▾</span></a>
-            <ul class="nav-dropdown" aria-label="인문·문학 세부 메뉴">
-              <li><a href="#sec=%EC%9D%B8%EB%AC%B8%C2%B7%EB%AC%B8%ED%95%99&sub=%EC%9D%B8%EB%AC%B8%EB%8B%A8%EC%83%81" data-nav-section="인문·문학" data-nav-sub="인문단상">인문단상</a></li>
-              <li><a href="#sec=%EC%9D%B8%EB%AC%B8%C2%B7%EB%AC%B8%ED%95%99&sub=%EC%97%90%EC%84%B8%EC%9D%B4" data-nav-section="인문·문학" data-nav-sub="에세이">에세이</a></li>
-              <li><a href="#sec=%EC%9D%B8%EB%AC%B8%C2%B7%EB%AC%B8%ED%95%99&sub=%EC%8B%9C" data-nav-section="인문·문학" data-nav-sub="시">시</a></li>
-              <li><a href="#sec=%EC%9D%B8%EB%AC%B8%C2%B7%EB%AC%B8%ED%95%99&sub=%EB%8B%A8%ED%8E%B8%EC%86%8C%EC%84%A4" data-nav-section="인문·문학" data-nav-sub="단편소설">단편소설</a></li>
-            </ul>
           </li>
         </ul>
         <div class="charter-note" id="charter-note">100% ORIGINAL SOVEREIGN JOURNALISM · ZERO PLAGIARISM</div>
@@ -2063,29 +2263,20 @@
       <div class="container">
         <div class="broadsheet-grid">
 
-          <!-- Column 1: Rapid Desk Signals + Michael Snyder -->
-          <aside class="col-left" aria-label="데스크 시그널 및 스나이더 컬럼">
+          <!-- Column 1: 일일 실시간 카테고리별 뉴스 -->
+          <aside class="col-left" aria-label="일일 실시간 카테고리별 뉴스">
             <div class="section-kicker">
               <span>DESK SIGNALS</span>
               <span class="mono" id="desk-signal-badge">TODAY</span>
             </div>
+            <div class="desk-cat-tabs" id="desk-cat-tabs" role="tablist" aria-label="실시간 뉴스 카테고리"></div>
             <ul class="brief-list" id="desk-brief-list"></ul>
-
-            <article class="snyder-box" id="snyder-column">
-              <div class="snyder-tag">THE ECONOMIC COLLAPSE · COLUMN</div>
-              <h2 class="snyder-headline" id="snyder-title"></h2>
-              <p class="snyder-copy" id="snyder-excerpt"></p>
-              <div class="snyder-footer">
-                <span id="snyder-byline">마이클 스나이더 컬럼</span>
-                <button type="button" class="link-editorial" id="open-snyder-btn">전문 읽기 &rarr;</button>
-              </div>
-            </article>
           </aside>
 
-          <!-- Column 2: Lead Sovereign Editorial -->
+          <!-- Column 2: 비전 사설 -> 주요 뉴스 슬라이드 -->
           <article class="col-center" id="lead-editorial-article">
             <div class="section-kicker">
-              <span>SOVEREIGN LEAD EDITORIAL</span>
+              <span>SOVEREIGN LEAD · 비전 사설</span>
               <span class="mono" id="lead-kicker-code">ANT-ED-01</span>
             </div>
             <header class="lead-header">
@@ -2099,35 +2290,33 @@
             </header>
 
             <figure class="lead-figure">
-              <div class="lead-image-frame" id="lead-slider" aria-label="주요 슬라이드 뉴스 및 브리핑 영상">
+              <div class="lead-image-frame" id="lead-slider" aria-label="주요 뉴스 이미지 슬라이드">
                 <div class="lead-slider-track" id="lead-slider-track">
                   <div class="lead-slide" data-caption="키아노스 중앙과학·SI연구원(K-SIRI) 자문 — 초지능 인프라와 자율 생산 생태계가 결합된 미래 산업 거점 구상.">
                     <img id="lead-image" src="assets/erythros_future_realm.jpg" alt="키아노스 반도체·피지컬 AI 전략 구도">
                     <div class="lead-slide-overlay">
-                      <span class="lead-slide-badge">SLIDE 01 · 종합 사설</span>
+                      <span class="lead-slide-badge">NEWS 01 · 종합 사설</span>
                       <div class="lead-slide-title">HBM5와 피지컬 AI의 임계점 — 자본과 기술 주권의 재편</div>
                     </div>
                   </div>
-                  <div class="lead-slide lead-slide--video" data-caption="ANTVISION 영상 브리핑 — K-반도체·HBM5 수출통제 및 키아노스 2026 전략 리포트">
-                    <video id="lead-slide-video" controls muted playsinline preload="metadata" poster="assets/images/si/08_physical_si_semiconductor_hegemony_kchips.jpg">
-                      <source src="assets/video/kyanos_official_promo_shorts_2026.mp4" type="video/mp4">
-                    </video>
+                  <div class="lead-slide" data-caption="미·중 반도체 수출통제 국면에서 K-반도체 패키징 주권과 HBM5 차세대 메모리 병목 해소 전략.">
+                    <img src="assets/images/si/08_physical_si_semiconductor_hegemony_kchips.jpg" alt="K-반도체 HBM5 패키징 주권">
                     <div class="lead-slide-overlay">
-                      <span class="lead-slide-badge">SLIDE 02 · 영상 브리핑</span>
-                      <div class="lead-slide-title">K-반도체·HBM5 및 키아노스 공식 브리핑 영상</div>
+                      <span class="lead-slide-badge">NEWS 02 · 반도체 주권</span>
+                      <div class="lead-slide-title">K-반도체·HBM5 수출통제 돌파와 이종 집적 패키징</div>
                     </div>
                   </div>
                   <div class="lead-slide" data-caption="AI 데이터센터 전력망과 차세대 전고체 배터리 공정이 무인 자율 제조 시스템과 결합하는 산업 대전환.">
                     <img src="assets/images/si/06_autonomous_foundry_solidstate_battery.jpg" alt="자율 파운드리와 전고체 배터리 공정">
                     <div class="lead-slide-overlay">
-                      <span class="lead-slide-badge">SLIDE 03 · 5대 전략산업</span>
+                      <span class="lead-slide-badge">NEWS 03 · 5대 전략산업</span>
                       <div class="lead-slide-title">자율 파운드리와 전고체 배터리의 결합 — 물리 제조 생태계의 대전환</div>
                     </div>
                   </div>
                   <div class="lead-slide" data-caption="비GPS 옴니비전 항법과 전신 역학 제어(WBC)를 결합한 국산 자율 작업로봇 Project TALOS 실증.">
                     <img src="assets/images/si/01_super_intelligence_genome_design.jpg" alt="Project TALOS 피지컬 AI 및 초지능 연구">
                     <div class="lead-slide-overlay">
-                      <span class="lead-slide-badge">SLIDE 04 · 피지컬 AI</span>
+                      <span class="lead-slide-badge">NEWS 04 · 피지컬 AI</span>
                       <div class="lead-slide-title">과학·AGI부 Project TALOS 자율로봇 생산국 실증 가동</div>
                     </div>
                   </div>
@@ -2196,6 +2385,49 @@
           </aside>
 
         </div>
+
+        <!-- Plan B Wide Showcase Band: SI / 인문·문학(시·에세이) / 문화컬럼 -->
+        <section class="center-showcase-grid" id="center-showcase" aria-label="SI, 인문문학 및 문화컬럼 요약">
+          <article class="showcase-card" id="si-showcase-card">
+            <div class="showcase-kicker">
+              <span>SI · 전략기술 브리프</span>
+              <span class="mono" id="si-showcase-code">SI DESK</span>
+            </div>
+            <div class="showcase-thumb" id="si-showcase-thumb-wrap">
+              <img id="si-showcase-img" src="assets/images/si/06_autonomous_foundry_solidstate_battery.jpg" alt="SI 전략기술 브리프">
+            </div>
+            <h3 class="showcase-title" id="si-showcase-title"></h3>
+            <p class="showcase-excerpt" id="si-showcase-excerpt"></p>
+            <div class="showcase-footer">
+              <span id="si-showcase-byline"></span>
+              <button type="button" class="link-editorial" id="open-si-showcase-btn">전문 열람 &rarr;</button>
+            </div>
+          </article>
+
+          <article class="showcase-card showcase-card--lit" id="lit-showcase-card">
+            <div class="showcase-kicker">
+              <span>인문·문학 · 시·에세이 요약</span>
+              <span class="mono">LITERATURE</span>
+            </div>
+            <ul class="lit-mini-list" id="lit-showcase-list"></ul>
+            <div class="showcase-footer">
+              <span>시 · 에세이 · 인문단상</span>
+              <a href="#sec=%EC%9D%B8%EB%AC%B8%C2%B7%EB%AC%B8%ED%95%99&sub=%EC%A0%84%EC%B2%B4" class="link-editorial" id="open-lit-section-btn">문학관 전체 보기 &rarr;</a>
+            </div>
+          </article>
+
+          <article class="showcase-card showcase-card--lit" id="culture-showcase-card">
+            <div class="showcase-kicker">
+              <span>문화컬럼 · 성어세상·팝스토리</span>
+              <span class="mono">CULTURE</span>
+            </div>
+            <ul class="lit-mini-list" id="culture-showcase-list"></ul>
+            <div class="showcase-footer">
+              <span>성어세상 · 팝스토리</span>
+              <a href="#sec=%EB%AC%B8%ED%99%94%EC%BB%AC%EB%9F%BC&sub=%EC%A0%84%EC%B2%B4" class="link-editorial" id="open-culture-section-btn">컬럼 전체 보기 &rarr;</a>
+            </div>
+          </article>
+        </section>
       </div>
     </section>
 
@@ -2427,28 +2659,61 @@
         {
           id: "sig-hbm5",
           code: "01",
-          tag: "반도체 · 수출통제",
+          cat: "경제",
+          tag: "경제 · 반도체",
           title: "미 수출통제 칼날과 K-반도체 패키징 주권 점검",
           excerpt: "엔비디아 5.72% 조정 속에서도 HBM5 차세대 메모리와 맞춤형 AI 칩 패키징 병목 해소가 전략 과제로 부상했습니다.",
-          date: "2026-12-08",
+          date: "2026-12-13",
           url: "antnews_auto/output/index.html"
         },
         {
           id: "sig-talos",
           code: "02",
-          tag: "피지컬 AI · 탈로스",
+          cat: "SI",
+          tag: "SI · 피지컬 AI",
           title: "과학·AGI부 Project TALOS 자율로봇 생산국 실증 가동",
           excerpt: "비GPS 옴니비전 항법과 전신 역학 제어(WBC)를 결합한 국산 자율 작업로봇의 산업 현장 배치가 본격화되었습니다.",
-          date: "2026-12-08",
+          date: "2026-12-13",
           url: "antnews_auto/output/index.html"
         },
         {
           id: "sig-evermore",
           code: "03",
-          tag: "국부펀드 · 헤리티지",
+          cat: "경제",
+          tag: "경제 · 국부펀드",
           title: "EVERMORE 럭셔리 경제국, 실물 헤리티지 자산 가이드라인",
           excerpt: "통화 변동성이 확대되는 국면에서 영속적 희소 실물자산과 국부펀드 연계 운용 체계가 주목받고 있습니다.",
-          date: "2026-12-08",
+          date: "2026-12-13",
+          url: "antnews_auto/output/index.html"
+        },
+        {
+          id: "sig-welfare",
+          code: "04",
+          cat: "사회",
+          tag: "사회 · 복지",
+          title: "AGI시대 인간보호국, 시민 생애 안전망 및 기술 윤리 헌장",
+          excerpt: "자율 기계 보편화 국면에서 시민의 심리적·물리적 안전을 영구 보장하는 'AGI 인간 보호 헌장'이 본궤도에 올랐습니다.",
+          date: "2026-12-13",
+          url: "antnews_auto/output/index.html"
+        },
+        {
+          id: "sig-smr",
+          code: "05",
+          cat: "환경",
+          tag: "환경 · 에너지",
+          title: "AI 데이터센터 전력 폭증 대응 소형원전(SMR) 청정망 구축",
+          excerpt: "무탄소 기저 부하를 담당할 초소형 원자로(SMR)와 해양 청정 발전망이 국가 핵심 전략 축으로 부상했습니다.",
+          date: "2026-12-13",
+          url: "antnews_auto/output/index.html"
+        },
+        {
+          id: "sig-diplomacy",
+          code: "06",
+          cat: "국제",
+          tag: "국제 · 통상",
+          title: "동북아 공급망 재편과 초정밀 기술 안보 동맹 점검",
+          excerpt: "주요국 기술 패권 경쟁이 심화되는 가운데 반도체·배터리 핵심 광물 공급선 다변화 협의가 가속화되고 있습니다.",
+          date: "2026-12-13",
           url: "antnews_auto/output/index.html"
         }
       ],
@@ -2633,6 +2898,7 @@
         viewMode: "home",
         activeGenre: "전체",
         activeSubgenre: "전체",
+        activeDeskCat: "전체",
         activeEdition: "integrated",
         activeChapterId: ANTVISION_FEED.broadcast.chapters[0].id,
         modalLargeFont: false,
@@ -2644,11 +2910,19 @@
         issueDate: document.getElementById("issue-date"),
         mastheadNote: document.getElementById("masthead-edition-note"),
         ticker: document.getElementById("market-ticker"),
+        deskCatTabs: document.getElementById("desk-cat-tabs"),
         deskList: document.getElementById("desk-brief-list"),
         deskBadge: document.getElementById("desk-signal-badge"),
         snyderTitle: document.getElementById("snyder-title"),
         snyderExcerpt: document.getElementById("snyder-excerpt"),
         snyderByline: document.getElementById("snyder-byline"),
+        siShowcaseImg: document.getElementById("si-showcase-img"),
+        siShowcaseTitle: document.getElementById("si-showcase-title"),
+        siShowcaseExcerpt: document.getElementById("si-showcase-excerpt"),
+        siShowcaseByline: document.getElementById("si-showcase-byline"),
+        siShowcaseBtn: document.getElementById("open-si-showcase-btn"),
+        litShowcaseList: document.getElementById("lit-showcase-list"),
+        cultureShowcaseList: document.getElementById("culture-showcase-list"),
         leadCode: document.getElementById("lead-kicker-code"),
         leadCategory: document.getElementById("lead-category"),
         leadTitle: document.getElementById("lead-title"),
@@ -2699,10 +2973,13 @@
       };
 
       function normalizeSignal(item, idx, fallbackDate) {
+        const tag = item.tag || item.category || "DESK SIGNAL";
+        const cat = item.cat || item.subcategory || String(tag).split("·")[0].trim() || "기타";
         return {
           id: item.id || ("sig-" + idx),
           code: item.code || String(idx + 1).padStart(2, "0"),
-          tag: item.tag || item.category || "DESK SIGNAL",
+          cat: cat,
+          tag: tag,
           title: item.title || "",
           excerpt: item.excerpt || item.summary || "",
           date: item.date || fallbackDate || ANTVISION_FEED.meta.publishedDate,
@@ -2801,9 +3078,36 @@
       }
 
       function renderDeskSignals() {
+        const allSignals = ANTVISION_FEED.deskSignals.map(function (raw, idx) {
+          return normalizeSignal(raw, idx);
+        });
+
+        if (el.deskCatTabs) {
+          const cats = ["전체"];
+          allSignals.forEach(function (sig) {
+            if (sig.cat && cats.indexOf(sig.cat) === -1) cats.push(sig.cat);
+          });
+          if (cats.indexOf(state.activeDeskCat) === -1) state.activeDeskCat = "전체";
+          el.deskCatTabs.innerHTML = "";
+          cats.forEach(function (cat) {
+            const tab = document.createElement("button");
+            tab.type = "button";
+            tab.className = "desk-cat-tab" + (state.activeDeskCat === cat ? " is-active" : "");
+            tab.textContent = cat;
+            tab.addEventListener("click", function () {
+              state.activeDeskCat = cat;
+              renderDeskSignals();
+            });
+            el.deskCatTabs.appendChild(tab);
+          });
+        }
+
+        const filtered = state.activeDeskCat === "전체"
+          ? allSignals
+          : allSignals.filter(function (sig) { return sig.cat === state.activeDeskCat; });
+
         el.deskList.innerHTML = "";
-        ANTVISION_FEED.deskSignals.forEach(function (raw, idx) {
-          const sig = normalizeSignal(raw, idx);
+        filtered.forEach(function (sig) {
           const li = document.createElement("li");
           li.className = "brief-item";
 
@@ -2847,9 +3151,9 @@
 
       function renderLeadAndSnyder() {
         const s = ANTVISION_FEED.michaelSnyder;
-        el.snyderTitle.textContent = s.title;
-        el.snyderExcerpt.textContent = s.excerpt;
-        el.snyderByline.textContent = s.byline;
+        if (el.snyderTitle) el.snyderTitle.textContent = s.title;
+        if (el.snyderExcerpt) el.snyderExcerpt.textContent = s.excerpt;
+        if (el.snyderByline) el.snyderByline.textContent = s.byline;
 
         const lead = ANTVISION_FEED.featured;
         el.leadCode.textContent = lead.code;
@@ -2862,7 +3166,7 @@
         el.leadCaption.textContent = lead.caption;
 
         el.leadProse.innerHTML = "";
-        lead.paragraphs.slice(0, 3).forEach(function (para, idx) {
+        lead.paragraphs.slice(0, 2).forEach(function (para, idx) {
           const p = document.createElement("p");
           if (idx === 0) p.className = "has-dropcap";
           p.textContent = para;
@@ -2876,6 +3180,126 @@
           span.textContent = kw;
           el.leadKeywords.appendChild(span);
         });
+      }
+
+      function renderCenterShowcase() {
+        const articles = ANTVISION_FEED.articles || [];
+        const siItem = articles.find(function (a) { return a.section === "SI"; }) || ANTVISION_FEED.spotlight;
+        if (siItem && el.siShowcaseTitle) {
+          if (el.siShowcaseImg) {
+            el.siShowcaseImg.src = siItem.image || "assets/images/si/06_autonomous_foundry_solidstate_battery.jpg";
+            el.siShowcaseImg.alt = siItem.title || "SI 전략기술 브리프";
+          }
+          el.siShowcaseTitle.textContent = siItem.title || "";
+          el.siShowcaseExcerpt.textContent = siItem.summary || siItem.excerpt || "";
+          el.siShowcaseByline.textContent = siItem.byline || "[SI DESK]";
+          if (el.siShowcaseBtn) {
+            el.siShowcaseBtn.onclick = function () { openReader(siItem); };
+          }
+        }
+
+        if (el.litShowcaseList) {
+          let litItems = articles.filter(function (a) {
+            return a.section === "인문·문학" && (a.subcategory === "시" || a.subcategory === "에세이" || a.subcategory === "인문단상");
+          });
+          if (litItems.length === 0) {
+            litItems = articles.filter(function (a) { return a.section === "인문·문학"; });
+          }
+          if (litItems.length === 0) {
+            litItems = [
+              {
+                genre: "인문·문학 · 시",
+                subcategory: "시",
+                title: "단가행(短歌行)",
+                summary: "세월의 유수 앞에서 인간이 붙잡아야 할 사유와 뜻의 깊이를 노래한 고전 시선.",
+                byline: "[앤트비전 · 문학서고]",
+                paragraphs: ["세월의 유수 앞에서 인간이 붙잡아야 할 사유와 뜻의 깊이를 노래한 고전 시선입니다."]
+              },
+              {
+                genre: "인문·문학 · 에세이",
+                subcategory: "에세이",
+                title: "버스를 몇 대 보내고서야 알게 된 것",
+                summary: "서두름을 내려놓고 기다림 속에서 비로소 보이는 삶의 결을 기록한 일상 인문 에세이.",
+                byline: "[앤트비전 · 인문·문학]",
+                paragraphs: ["서두름을 내려놓고 기다림 속에서 비로소 보이는 삶의 결을 기록한 일상 인문 에세이입니다."]
+              }
+            ];
+          }
+          el.litShowcaseList.innerHTML = "";
+          litItems.slice(0, 3).forEach(function (item) {
+            const li = document.createElement("li");
+            li.className = "lit-mini-item";
+
+            const tag = document.createElement("span");
+            tag.className = "lit-mini-tag";
+            tag.textContent = item.subcategory || item.genre || "인문·문학";
+
+            const h4 = document.createElement("h4");
+            h4.className = "lit-mini-title";
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.textContent = item.title;
+            btn.addEventListener("click", function () { openReader(item); });
+            h4.appendChild(btn);
+
+            const p = document.createElement("p");
+            p.className = "lit-mini-excerpt";
+            p.textContent = item.summary || (item.paragraphs && item.paragraphs[0]) || "";
+
+            li.append(tag, h4, p);
+            el.litShowcaseList.appendChild(li);
+          });
+        }
+
+        if (el.cultureShowcaseList) {
+          let cultureItems = articles.filter(function (a) {
+            return a.section === "문화컬럼";
+          });
+          if (cultureItems.length === 0) {
+            cultureItems = [
+              {
+                genre: "문화컬럼 · 성어세상",
+                subcategory: "성어세상",
+                title: "계주방미, 한 잔의 술과 역사의 교훈",
+                summary: "보이지 않는 미세한 조짐을 경계하던 고대 현자들의 통찰을 오늘의 문명과 삶에 비추어 봅니다.",
+                byline: "[앤트비전 · 성어세상]",
+                paragraphs: ["보이지 않는 미세한 조짐을 경계하던 고대 현자들의 통찰을 오늘의 문명과 삶에 비추어 봅니다."]
+              },
+              {
+                genre: "문화컬럼 · 팝스토리",
+                subcategory: "팝스토리",
+                title: "구원의 종소리",
+                summary: "시대의 격랑 속에서 사람들의 영혼을 위로하던 명곡과 그 뒤에 얽힌 인생의 이야기.",
+                byline: "[앤트비전 · 팝스토리]",
+                paragraphs: ["시대의 격랑 속에서 사람들의 영혼을 위로하던 명곡과 그 뒤에 얽힌 인생의 이야기입니다."]
+              }
+            ];
+          }
+          el.cultureShowcaseList.innerHTML = "";
+          cultureItems.slice(0, 3).forEach(function (item) {
+            const li = document.createElement("li");
+            li.className = "lit-mini-item";
+
+            const tag = document.createElement("span");
+            tag.className = "lit-mini-tag";
+            tag.textContent = item.subcategory || item.genre || "문화컬럼";
+
+            const h4 = document.createElement("h4");
+            h4.className = "lit-mini-title";
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.textContent = item.title;
+            btn.addEventListener("click", function () { openReader(item); });
+            h4.appendChild(btn);
+
+            const p = document.createElement("p");
+            p.className = "lit-mini-excerpt";
+            p.textContent = item.summary || (item.paragraphs && item.paragraphs[0]) || "";
+
+            li.append(tag, h4, p);
+            el.cultureShowcaseList.appendChild(li);
+          });
+        }
       }
 
       function renderMediaModule() {
@@ -3084,8 +3508,12 @@
             sbtn.setAttribute("role", "tab");
             sbtn.setAttribute("aria-selected", sub === state.activeSubgenre ? "true" : "false");
             sbtn.addEventListener("click", function () {
-              state.activeSubgenre = sub;
-              renderGenreExplorer();
+              if (state.viewMode === "section") {
+                navigateToSection(state.activeGenre, sub, true);
+              } else {
+                state.activeSubgenre = sub;
+                renderGenreExplorer();
+              }
             });
             el.subgenreTabs.appendChild(sbtn);
           });
@@ -3274,6 +3702,7 @@
               merged.push(art);
             });
             ANTVISION_FEED.articles = merged;
+            renderCenterShowcase();
             renderGenreExplorer();
             updatedArticles = true;
           }
@@ -3305,7 +3734,6 @@
         const nextBtn = document.getElementById("lead-slider-next");
         const dots = Array.from(document.querySelectorAll(".lead-slider-dot"));
         const slides = track ? Array.from(track.children) : [];
-        const slideVideo = document.getElementById("lead-slide-video");
         if (!slider || !track || slides.length === 0) return;
 
         let currentIndex = 0;
@@ -3317,9 +3745,6 @@
           dots.forEach(function (dot, i) {
             dot.classList.toggle("is-active", i === currentIndex);
           });
-          if (slideVideo && currentIndex !== 1 && !slideVideo.paused) {
-            slideVideo.pause();
-          }
           const cap = slides[currentIndex].getAttribute("data-caption");
           if (cap && el.leadCaption) {
             el.leadCaption.textContent = cap;
@@ -3329,9 +3754,8 @@
         function startAuto() {
           stopAuto();
           timerId = window.setInterval(function () {
-            if (slideVideo && !slideVideo.paused) return;
             goToSlide(currentIndex + 1);
-          }, 6000);
+          }, 5500);
         }
 
         function stopAuto() {
@@ -3352,10 +3776,6 @@
 
         slider.addEventListener("mouseenter", stopAuto);
         slider.addEventListener("mouseleave", startAuto);
-        if (slideVideo) {
-          slideVideo.addEventListener("play", stopAuto);
-          slideVideo.addEventListener("ended", startAuto);
-        }
 
         goToSlide(0);
         startAuto();
@@ -3365,9 +3785,49 @@
       document.getElementById("open-lead-btn").addEventListener("click", function () {
         openReader(ANTVISION_FEED.featured);
       });
-      document.getElementById("open-snyder-btn").addEventListener("click", function () {
-        openReader(ANTVISION_FEED.michaelSnyder);
-      });
+      const openSnyderBtn = document.getElementById("open-snyder-btn");
+      if (openSnyderBtn) {
+        openSnyderBtn.addEventListener("click", function () {
+          openReader(ANTVISION_FEED.michaelSnyder);
+        });
+      }
+      /* [TEMP TESTING MENU: 내일 실제 기사 업로드 후 삭제 또는 대체] */
+      const testingMenuBtn = document.getElementById("btn-testing-menu");
+      if (testingMenuBtn) {
+        testingMenuBtn.addEventListener("click", function () {
+          const articles = ANTVISION_FEED.articles || [];
+          const sectionCounts = {};
+          articles.forEach(function (a) {
+            const sec = a.section || "기타";
+            sectionCounts[sec] = (sectionCounts[sec] || 0) + 1;
+          });
+          const countSummary = Object.keys(sectionCounts).map(function (k) {
+            return k + " " + sectionCounts[k] + "건";
+          }).join(" · ") || "시드 기사만 활성";
+
+          const imgs = Array.from(document.querySelectorAll("img"));
+          const brokenImgs = imgs.filter(function (img) {
+            return img.getAttribute("src") && img.complete && img.naturalWidth === 0;
+          }).length;
+          const slidesCount = document.querySelectorAll("#lead-slider-track .lead-slide").length;
+          const showcaseCount = document.querySelectorAll("#center-showcase .showcase-card").length;
+
+          openReader({
+            genre: "QA · ANTVISION 테스팅 점검",
+            title: "앤트비전 메인 화면 실시간 점검 리포트",
+            subtitle: "내일 실제 기사 업로드 후 상단 '테스팅 점검' 버튼과 테스트 시드는 삭제·대체하실 수 있습니다.",
+            paragraphs: [
+              "1. 피드 동기화 상태: " + state.feedSource + " (기준일: " + (ANTVISION_FEED.meta.publishedDate || "-") + ")",
+              "2. 수록 기사 현황: 총 " + articles.length + "건 (" + countSummary + ")",
+              "3. 데스크 시그널: " + (ANTVISION_FEED.deskSignals || []).length + "건 · 중앙 슬라이드: " + slidesCount + "장 · 하단 와이드 밴드: " + showcaseCount + "열",
+              "4. 이미지 로딩 점검: 전체 " + imgs.length + "개 중 깨진 이미지 " + brokenImgs + "건",
+              "5. 연결 페이지: 앤트비전 TV(antvision_tv.html) · 일일 브리핑 정본(antnews_auto/output/index.html) · 키아노스 본체(main.html)"
+            ],
+            url: ANTVISION_FEED.meta.dailyArchiveUrl || "antnews_auto/output/index.html",
+            byline: "[QA TESTING DESK · ANTVISION]"
+          });
+        });
+      }
       document.getElementById("open-spot-btn").addEventListener("click", function () {
         openReader(ANTVISION_FEED.spotlight);
       });
@@ -3443,9 +3903,12 @@
 
       function updateNavigationChrome() {
         const isSection = state.viewMode === "section" && state.activeGenre !== "전체";
-        [el.topEditorial, el.avBriefingModule, el.briefingArchiveDesk].forEach(function (secEl) {
+        [el.topEditorial, el.avBriefingModule, el.briefingArchiveDesk, el.genreTabs].forEach(function (secEl) {
           if (secEl) secEl.classList.toggle("is-section-hidden", isSection);
         });
+        if (el.genreTabs) {
+          el.genreTabs.hidden = isSection;
+        }
 
         if (el.breadcrumbBar) {
           el.breadcrumbBar.classList.toggle("is-visible", isSection);
@@ -3564,6 +4027,7 @@
       renderTicker();
       renderDeskSignals();
       renderLeadAndSnyder();
+      renderCenterShowcase();
       renderMediaModule();
       renderCartoonAndDailyDesk();
       applyRouteFromHash();
