@@ -41,7 +41,8 @@ IDIOM_KEYWORDS = (
     "유언비어", "화복", "새옹지마", "호사다마", "인과응보", "군자", "사필귀정",
 )
 NOVEL_KEYWORDS = ("단편소설", "[소설]", "소설 ", "단편 ", "소설·")
-POEM_KEYWORDS = ("[시]", "시·", "시선", "시집", "詩", "자작시", "현대시", "열반송", "무제", "난초", "심진")
+POEM_KEYWORDS = ("[시]", "시·", "시선", "시집", "詩", "자작시", "현대시", "열반송", "무제", "난초", "심진", "단가행", "한시", "악부시")
+OFFICIAL_LAUNCH_DATE = "2026-12-13"
 SI_KEYWORDS = ("인공지능", "AI", "초지능", "SI", "로봇", "드론", "에너지", "양자", "우주", "과학", "두뇌", "반도체", "SMR")
 
 # (게시판 코드, 게시판명, 검사 건수, 분류 타입) — 정예 섹션을 먼저 순회하여 중복 기사 우선 배정
@@ -304,6 +305,8 @@ def sync(
                 continue
 
             section, subcat = mapped
+            if pub_iso < OFFICIAL_LAUNCH_DATE and subcat != "팝스토리":
+                continue
             genre = f"{section} · {subcat}" if subcat else section
             summary = paragraphs[0][:180] if paragraphs else title
 
