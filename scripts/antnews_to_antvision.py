@@ -305,7 +305,7 @@ def sync(
                 continue
 
             section, subcat = mapped
-            if pub_iso < OFFICIAL_LAUNCH_DATE and subcat != "팝스토리":
+            if pub_iso < OFFICIAL_LAUNCH_DATE and subcat not in ("팝스토리", "만평세상"):
                 continue
             genre = f"{section} · {subcat}" if subcat else section
             summary = paragraphs[0][:180] if paragraphs else title
