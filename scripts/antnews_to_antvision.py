@@ -13,6 +13,7 @@ import json
 import os
 import re
 import subprocess
+import time
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime
@@ -21,6 +22,7 @@ from typing import Dict, List, Optional, Tuple
 ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 FEED_PATH = os.path.join(ROOT_DIR, "data", "antvision_feed.json")
 IMG_DIR = os.path.join(ROOT_DIR, "assets", "images", "antvision")
+LOCK_PATH = os.path.join(ROOT_DIR, "logs", "antvision_sync.lock")
 BASE_BOARD_URL = "https://www.antnews.org/?r=s135331&c="
 RSS_URL = "https://www.antnews.org/rss"
 HEADERS = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"}
@@ -40,7 +42,15 @@ IDIOM_KEYWORDS = (
     "사자성어", "고사성어", "성어세상", "한자성어", "고사(故事)", "성어 ",
     "유언비어", "화복", "새옹지마", "호사다마", "인과응보", "군자", "사필귀정",
 )
-NOVEL_KEYWORDS = ("단편소설", "[소설]", "소설 ", "단편 ", "소설·")
+NOVEL_KEYWORDS = ("단편소설", "[소설]", "소설 ", "단편 ", "소설·", "short novel")
+LOCAL_NOVEL_DIRS = (
+    r"F:\봉민관\파이튼 문학·인문\파이튼_문학_창작서고\단편소설",
+    r"F:\봉민관\파이튼 문학·인문\파이튼_문학_출판연계시스템\단편소설",
+)
+LOCAL_IDIOM_DIRS = (
+    r"D:\DATA CENTER\RPT DB\인문예술\파이튼의문화컬럼\사자성어",
+    r"F:\혜민각\국정 기록·언론\보도기사_데이터아카이브\ANT DB\앤트월드\스토리텔링\성어세상",
+)
 POEM_KEYWORDS = ("[시]", "시·", "시선", "시집", "詩", "자작시", "현대시", "열반송", "무제", "난초", "심진", "단가행", "한시", "악부시")
 OFFICIAL_LAUNCH_DATE = "2026-12-13"
 SI_KEYWORDS = ("인공지능", "AI", "초지능", "SI", "로봇", "드론", "에너지", "양자", "우주", "과학", "두뇌", "반도체", "SMR")
@@ -169,6 +179,88 @@ def extract_article_detail(url: str) -> Tuple[str, str, str, str, str, List[str]
     return title, section, pub_iso, pub_dot, og_image, paragraphs
 
 
+def _normalize_title_key(text: str) -> str:
+    return re.sub(r"[\s_\-·.,!?\"'“”‘’()\[\]]+", "", text).lower()
+
+
+def load_local_novel_titles() -> set:
+    titles = set()
+    for base_dir in LOCAL_NOVEL_DIRS:
+        if not os.path.isdir(base_dir):
+            continue
+        for root, dirs, files in os.walk(base_dir):
+            for d in dirs:
+                key = _normalize_title_key(d)
+                if key:
+                    titles.add(key)
+            for fname in files:
+                stem, ext = os.path.splitext(fname)
+                if ext.lower() in (".hwpx", ".hwp", ".txt", ".docx"):
+                    key = _normalize_title_key(stem)
+                    if key:
+                        titles.add(key)
+    return titles
+
+
+LOCAL_NOVEL_TITLE_KEYS = load_local_novel_titles()
+
+
+def load_local_idiom_titles() -> set:
+    titles = set()
+    for base_dir in LOCAL_IDIOM_DIRS:
+        if not os.path.isdir(base_dir):
+            continue
+        for root, dirs, files in os.walk(base_dir):
+            for d in dirs:
+                key = _normalize_title_key(d)
+                if key:
+                    titles.add(key)
+            for fname in files:
+                stem, ext = os.path.splitext(fname)
+                if ext.lower() in (".hwpx", ".hwp", ".txt", ".docx"):
+                    key = _normalize_title_key(stem)
+                    if key:
+                        titles.add(key)
+    return titles
+
+
+LOCAL_IDIOM_TITLE_KEYS = load_local_idiom_titles()
+
+
+def _is_idiom(title: str, head_text: str, paragraphs: List[str]) -> bool:
+    tail_short = " ".join(p.strip() for p in paragraphs[-3:] if p.strip() and len(p.strip()) <= 60)
+    if re.search(r"(?:성어이야기|성어세상|사자성어|고사성어|한자성어)", tail_short):
+        return True
+    if any(k in head_text for k in IDIOM_KEYWORDS):
+        return True
+    if re.search(r"[가-힣]{4}\s*\(\s*[\u4e00-\u9fff]{4}\s*\)", head_text):
+        return True
+    title_key = _normalize_title_key(title)
+    if title_key and (
+        title_key in LOCAL_IDIOM_TITLE_KEYS
+        or any(len(k) >= 3 and (k in title_key or title_key in k) for k in LOCAL_IDIOM_TITLE_KEYS)
+    ):
+        return True
+    return False
+
+
+def _is_short_novel(title: str, head_text: str, paragraphs: List[str]) -> bool:
+    if any(k in head_text for k in NOVEL_KEYWORDS):
+        return True
+    title_key = _normalize_title_key(title)
+    if title_key and (
+        title_key in LOCAL_NOVEL_TITLE_KEYS
+        or any(len(k) >= 4 and (k in title_key or title_key in k) for k in LOCAL_NOVEL_TITLE_KEYS)
+    ):
+        return True
+    dialogue_lines = sum(
+        1 for p in paragraphs if p.lstrip().startswith(('"', "“", "'", "‘"))
+    )
+    if dialogue_lines >= 2:
+        return True
+    return False
+
+
 def classify_by_board(kind: str, title: str, paragraphs: List[str]) -> Optional[Tuple[str, str]]:
     head_text = f"{title} " + " ".join(paragraphs[:3])
     full_head = f"{title} " + " ".join(paragraphs[:5])
@@ -192,6 +284,8 @@ def classify_by_board(kind: str, title: str, paragraphs: List[str]) -> Optional[
         return ("만평", "만평세상")
 
     if kind == "storytelling_or_pop":
+        if _is_idiom(title, head_text, paragraphs):
+            return ("문화컬럼", "성어세상")
         pop_scope = f"{title} " + " ".join(paragraphs[:8])
         if not any(k in pop_scope for k in POP_EXCLUDE_KEYWORDS) and any(
             k in pop_scope for k in POP_KEYWORDS
@@ -200,12 +294,27 @@ def classify_by_board(kind: str, title: str, paragraphs: List[str]) -> Optional[
         return ("시사저널", "스토리텔링")
 
     if kind == "humanities_or_idiom":
-        if any(k in head_text for k in IDIOM_KEYWORDS):
+        if _is_idiom(title, head_text, paragraphs):
             return ("문화컬럼", "성어세상")
         return ("인문·문학", "인문단상")
 
     if kind == "literature":
-        if any(k in head_text for k in NOVEL_KEYWORDS):
+        tail_lines = [p.strip() for p in paragraphs[-3:] if p.strip()]
+        tail_short = " ".join(p for p in tail_lines if len(p) <= 60)
+        tail_text = " ".join(tail_lines)
+        if re.search(r"(?:단편소설|소설\s*$|(?:앤트뉴스|파이튼|작가)\s*[·|/]\s*소설)", tail_text):
+            return ("인문·문학", "단편소설")
+        if re.search(r"(?:에세이|수필)", tail_short):
+            return ("인문·문학", "에세이")
+        if re.search(r"(?:^|[\s·|/\[\(])시(?:\s*$|[\s\]\)])", tail_short):
+            return ("인문·문학", "시")
+        if re.match(r"^\s*\[(?:단편소설|소설)\]", title):
+            return ("인문·문학", "단편소설")
+        if re.match(r"^\s*\[(?:에세이|수필)\]", title):
+            return ("인문·문학", "에세이")
+        if re.match(r"^\s*\[시\]", title):
+            return ("인문·문학", "시")
+        if _is_short_novel(title, head_text, paragraphs):
             return ("인문·문학", "단편소설")
         avg_len = (sum(len(p) for p in paragraphs) / len(paragraphs)) if paragraphs else 0
         if any(k in head_text for k in POEM_KEYWORDS) or (
@@ -252,127 +361,180 @@ def download_image(og_image: str, uid: str) -> str:
     return ""
 
 
+def acquire_lock(stale_seconds: int = 180) -> bool:
+    os.makedirs(os.path.dirname(LOCK_PATH), exist_ok=True)
+    if os.path.exists(LOCK_PATH):
+        try:
+            age = time.time() - os.path.getmtime(LOCK_PATH)
+            if age < stale_seconds:
+                return False
+        except OSError:
+            pass
+    try:
+        with open(LOCK_PATH, "w", encoding="utf-8") as f:
+            f.write(f"{os.getpid()}\n{datetime.now().isoformat()}\n")
+        return True
+    except OSError:
+        return False
+
+
+def release_lock() -> None:
+    try:
+        if os.path.exists(LOCK_PATH):
+            os.remove(LOCK_PATH)
+    except OSError:
+        pass
+
+
+def push_to_github(added_count: int) -> None:
+    subprocess.run(
+        ["git", "-C", ROOT_DIR, "add", "data/antvision_feed.json", "assets/images/antvision"],
+        check=True,
+    )
+    diff = subprocess.run(["git", "-C", ROOT_DIR, "diff", "--cached", "--quiet"])
+    if diff.returncode == 0:
+        print("GIT_NO_CHANGES")
+        return
+
+    subprocess.run(
+        [
+            "git", "-C", ROOT_DIR, "commit", "-m",
+            f"chore(antvision): 실시간 기사 동기화 ({added_count}건 신규)",
+        ],
+        check=True,
+    )
+    for attempt in range(1, 4):
+        subprocess.run(
+            ["git", "-C", ROOT_DIR, "pull", "--rebase", "--autostash", "origin", "main"],
+            check=False,
+        )
+        res = subprocess.run(["git", "-C", ROOT_DIR, "push", "origin", "main"])
+        if res.returncode == 0:
+            print("GIT_PUSH_DONE")
+            return
+        print(f"[WARN] git push retry {attempt}/3")
+        time.sleep(2)
+    raise RuntimeError("git push origin main failed after 3 attempts")
+
+
 def sync(
     include_daily: bool = True,
     max_articles: int = 120,
     refresh: bool = False,
     push: bool = False,
 ) -> int:
-    with open(FEED_PATH, "r", encoding="utf-8") as f:
-        feed = json.load(f)
+    if not acquire_lock():
+        print("SYNC_SKIPPED: another sync instance is running")
+        return 0
 
-    existing_articles: List[Dict] = feed.get("articles", [])
-    existing_by_id = {a.get("id"): a for a in existing_articles if a.get("id")}
+    try:
+        with open(FEED_PATH, "r", encoding="utf-8") as f:
+            feed = json.load(f)
 
-    synced_by_id: Dict[str, Dict] = {}
-    added_count = 0
+        existing_articles: List[Dict] = feed.get("articles", [])
+        existing_by_id = {a.get("id"): a for a in existing_articles if a.get("id")}
 
-    for board_code, board_name, limit, kind in BOARD_TARGETS:
-        if not include_daily and kind.startswith("daily_"):
-            continue
-        try:
-            links = fetch_board_links(board_code, limit)
-        except Exception as exc:
-            print(f"[WARN] board fetch failed ({board_code} {board_name}): {exc}")
-            continue
+        synced_by_id: Dict[str, Dict] = {}
+        added_count = 0
 
-        for link, uid in links:
-            art_id = f"antnews-{uid}"
-            if art_id in synced_by_id:
+        for board_code, board_name, limit, kind in BOARD_TARGETS:
+            if not include_daily and kind.startswith("daily_"):
+                continue
+            try:
+                links = fetch_board_links(board_code, limit)
+            except Exception as exc:
+                print(f"[WARN] board fetch failed ({board_code} {board_name}): {exc}")
                 continue
 
-            cached = existing_by_id.get(art_id)
-            if cached and not refresh and cached.get("paragraphs"):
-                title = cached.get("title", "")
-                paragraphs = cached.get("paragraphs", [])
-                pub_iso = cached.get("date", datetime.now().strftime("%Y-%m-%d"))
-                pub_dot = pub_iso.replace("-", ".")
-                img_rel = cached.get("image", "")
-                raw_sec = board_name
-            else:
-                try:
-                    title, raw_sec, pub_iso, pub_dot, og_image, paragraphs = extract_article_detail(link)
-                except Exception as exc:
-                    print(f"[WARN] article fetch failed ({uid}): {exc}")
+            for link, uid in links:
+                art_id = f"antnews-{uid}"
+                if art_id in synced_by_id:
                     continue
-                if not title:
+
+                cached = existing_by_id.get(art_id)
+                if cached and not refresh and cached.get("paragraphs"):
+                    title = cached.get("title", "")
+                    paragraphs = cached.get("paragraphs", [])
+                    pub_iso = cached.get("date", datetime.now().strftime("%Y-%m-%d"))
+                    pub_dot = pub_iso.replace("-", ".")
+                    img_rel = cached.get("image", "")
+                    raw_sec = board_name
+                else:
+                    try:
+                        title, raw_sec, pub_iso, pub_dot, og_image, paragraphs = extract_article_detail(link)
+                    except Exception as exc:
+                        print(f"[WARN] article fetch failed ({uid}): {exc}")
+                        continue
+                    if not title:
+                        continue
+                    img_rel = download_image(og_image, uid)
+                    raw_sec = raw_sec or board_name
+
+                mapped = classify_by_board(kind, title, paragraphs)
+                if mapped is None:
                     continue
-                img_rel = download_image(og_image, uid)
-                raw_sec = raw_sec or board_name
 
-            mapped = classify_by_board(kind, title, paragraphs)
-            if mapped is None:
-                continue
+                section, subcat = mapped
+                if pub_iso < OFFICIAL_LAUNCH_DATE and subcat not in ("팝스토리", "만평세상"):
+                    continue
+                clean_title = re.sub(r"^\s*\[(?:단편소설|소설|에세이|수필|시)\]\s*", "", title).strip() or title
+                genre = f"{section} · {subcat}" if subcat else section
+                summary = paragraphs[0][:180] if paragraphs else clean_title
 
-            section, subcat = mapped
-            if pub_iso < OFFICIAL_LAUNCH_DATE and subcat not in ("팝스토리", "만평세상"):
-                continue
-            genre = f"{section} · {subcat}" if subcat else section
-            summary = paragraphs[0][:180] if paragraphs else title
+                if subcat == "국제저널" and "스나이더" in (" ".join(paragraphs[:3]) + clean_title):
+                    byline = "마이클 스나이더 컬럼"
+                else:
+                    byline = f"[{pub_dot} | 앤트비전 · {board_name}]"
 
-            if subcat == "국제저널" and "스나이더" in (" ".join(paragraphs[:3]) + title):
-                byline = "마이클 스나이더 컬럼"
-            else:
-                byline = f"[{pub_dot} | 앤트비전 · {board_name}]"
+                if art_id not in existing_by_id:
+                    added_count += 1
+                    print(f"[NEW] {art_id} | {genre} | {clean_title}")
 
-            if art_id not in existing_by_id:
-                added_count += 1
-                print(f"[NEW] {art_id} | {genre} | {title}")
+                synced_by_id[art_id] = {
+                    "id": art_id,
+                    "section": section,
+                    "subcategory": subcat,
+                    "genre": genre,
+                    "title": clean_title,
+                    "summary": summary,
+                    "byline": byline,
+                    "date": pub_iso,
+                    "image": img_rel,
+                    "url": link,
+                    "paragraphs": paragraphs[:20] if paragraphs else [summary],
+                }
 
-            synced_by_id[art_id] = {
-                "id": art_id,
-                "section": section,
-                "subcategory": subcat,
-                "genre": genre,
-                "title": title,
-                "summary": summary,
-                "byline": byline,
-                "date": pub_iso,
-                "image": img_rel,
-                "url": link,
-                "paragraphs": paragraphs[:20] if paragraphs else [summary],
-            }
+        # 동기화된 정예 기사 + 기존 비-antnews 수동 기사 병합 후 최신 날짜순 정렬
+        synced_list = list(synced_by_id.values())
+        manual_legacy = [
+            a for a in existing_articles
+            if a.get("id") not in synced_by_id and not str(a.get("id", "")).startswith("antnews-")
+        ]
+        merged = synced_list + manual_legacy
+        merged.sort(key=lambda x: str(x.get("date", "")), reverse=True)
+        new_articles = merged[:max_articles]
 
-    # 동기화된 정예 기사 + 기존 비-antnews 수동 기사 병합 후 최신 날짜순 정렬
-    synced_list = list(synced_by_id.values())
-    manual_legacy = [
-        a for a in existing_articles
-        if a.get("id") not in synced_by_id and not str(a.get("id", "")).startswith("antnews-")
-    ]
-    merged = synced_list + manual_legacy
-    merged.sort(key=lambda x: str(x.get("date", "")), reverse=True)
+        if new_articles == existing_articles and added_count == 0:
+            print(f"SYNC_NO_CHANGES: total_stored={len(existing_articles)}")
+            return 0
 
-    feed["articles"] = merged[:max_articles]
-    feed.setdefault("revision", {})
-    feed["revision"]["updatedAt"] = datetime.now().strftime("%Y-%m-%dT%H:%M:%S+09:00")
+        feed["articles"] = new_articles
+        feed.setdefault("revision", {})
+        feed["revision"]["updatedAt"] = datetime.now().strftime("%Y-%m-%dT%H:%M:%S+09:00")
 
-    with open(FEED_PATH, "w", encoding="utf-8") as f:
-        json.dump(feed, f, ensure_ascii=False, indent=2)
+        with open(FEED_PATH, "w", encoding="utf-8") as f:
+            json.dump(feed, f, ensure_ascii=False, indent=2)
 
-    print(
-        f"SYNC_DONE: synced={len(synced_list)}, new={added_count}, total_stored={len(feed['articles'])}"
-    )
-
-    if push:
-        subprocess.run(
-            ["git", "-C", ROOT_DIR, "add", "data/antvision_feed.json", "assets/images/antvision"],
-            check=True,
+        print(
+            f"SYNC_DONE: synced={len(synced_list)}, new={added_count}, total_stored={len(feed['articles'])}"
         )
-        diff = subprocess.run(["git", "-C", ROOT_DIR, "diff", "--cached", "--quiet"])
-        if diff.returncode != 0:
-            subprocess.run(
-                [
-                    "git", "-C", ROOT_DIR, "commit", "-m",
-                    f"chore(antvision): 카테고리별 정밀 기사 동기화 ({added_count}건 신규)",
-                ],
-                check=True,
-            )
-            subprocess.run(["git", "-C", ROOT_DIR, "push", "origin", "main"], check=True)
-            print("GIT_PUSH_DONE")
-        else:
-            print("GIT_NO_CHANGES")
 
-    return added_count
+        if push:
+            push_to_github(added_count)
+
+        return added_count
+    finally:
+        release_lock()
 
 
 def main() -> None:

@@ -1786,6 +1786,21 @@
       margin-bottom: 16px;
     }
 
+    .reader-media {
+      margin: 14px 0 20px;
+      border: 1px solid var(--paper-rule);
+      background: var(--paper-card);
+      overflow: hidden;
+    }
+
+    .reader-media img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 520px;
+      object-fit: contain;
+    }
+
     .reader-body {
       font-family: var(--font-serif);
       font-size: 16.5px;
@@ -2358,6 +2373,9 @@
       </div>
       <h2 class="reader-title" id="reader-title"></h2>
       <p class="reader-subtitle" id="reader-subtitle"></p>
+      <figure class="reader-media" id="reader-media" style="display:none;">
+        <img id="reader-image" alt="">
+      </figure>
       <div class="reader-body" id="reader-body"></div>
       <div class="reader-footer-row">
         <a href="antnews_auto/output/index.html" class="link-editorial" id="reader-source-link" style="display:none;">일일 브리핑 정본으로 이동 &rarr;</a>
@@ -2673,6 +2691,8 @@
         readerGenre: document.getElementById("reader-genre-badge"),
         readerTitle: document.getElementById("reader-title"),
         readerSubtitle: document.getElementById("reader-subtitle"),
+        readerMedia: document.getElementById("reader-media"),
+        readerImage: document.getElementById("reader-image"),
         readerBody: document.getElementById("reader-body"),
         readerSourceLink: document.getElementById("reader-source-link"),
         readerByline: document.getElementById("reader-byline")
@@ -2706,10 +2726,24 @@
       }
 
       function openReader(article) {
+        const isCartoon = article.section === "만평" || article.subcategory === "만평세상";
         el.readerGenre.textContent = article.genre || article.category || "ANTVISION JOURNAL";
         el.readerTitle.textContent = article.title;
-        el.readerSubtitle.textContent = article.subtitle || article.summary || "";
-        el.readerSubtitle.style.display = (article.subtitle || article.summary) ? "block" : "none";
+        if (isCartoon) {
+          el.readerSubtitle.textContent = "";
+          el.readerSubtitle.style.display = "none";
+        } else {
+          el.readerSubtitle.textContent = article.subtitle || article.summary || "";
+          el.readerSubtitle.style.display = (article.subtitle || article.summary) ? "block" : "none";
+        }
+        if (article.image) {
+          el.readerImage.src = article.image;
+          el.readerImage.alt = article.title || "";
+          el.readerMedia.style.display = "block";
+        } else {
+          el.readerImage.removeAttribute("src");
+          el.readerMedia.style.display = "none";
+        }
         el.readerBody.innerHTML = "";
         (article.paragraphs || [article.summary || article.excerpt || ""]).forEach(function (para) {
           if (!para) return;
@@ -2717,7 +2751,7 @@
           p.textContent = para;
           el.readerBody.appendChild(p);
         });
-        if (article.url) {
+        if (article.url && !isCartoon) {
           el.readerSourceLink.href = article.url;
           if (/^https?:\/\//i.test(article.url)) {
             el.readerSourceLink.target = "_blank";
@@ -2876,12 +2910,35 @@
       }
 
       function renderCartoonAndDailyDesk() {
-        const c = ANTVISION_FEED.cartoon;
-        el.cartoonSlot.innerHTML = renderCartoonSvg();
-        el.cartoonTitle.textContent = c.title;
-        el.cartoonBody.textContent = c.body;
-        el.cartoonByline.textContent = c.byline;
-        el.cartoonCount.textContent = c.body.length + "자";
+        const syncedCartoon = (ANTVISION_FEED.articles || []).find(function (a) {
+          return a.section === "만평" && a.image;
+        });
+        if (syncedCartoon) {
+          el.cartoonSlot.innerHTML = "";
+          const img = document.createElement("img");
+          img.src = syncedCartoon.image;
+          img.alt = syncedCartoon.title || "만평세상 일러스트";
+          img.style.width = "100%";
+          img.style.height = "auto";
+          img.style.display = "block";
+          img.style.cursor = "pointer";
+          img.addEventListener("click", function () { openReader(syncedCartoon); });
+          el.cartoonSlot.appendChild(img);
+          const bodyText = (syncedCartoon.paragraphs && syncedCartoon.paragraphs[0]) || syncedCartoon.summary || "";
+          el.cartoonTitle.textContent = syncedCartoon.title;
+          el.cartoonTitle.style.cursor = "pointer";
+          el.cartoonTitle.onclick = function () { openReader(syncedCartoon); };
+          el.cartoonBody.textContent = bodyText;
+          el.cartoonByline.textContent = syncedCartoon.byline || "";
+          el.cartoonCount.textContent = bodyText.length + "자";
+        } else {
+          const c = ANTVISION_FEED.cartoon;
+          el.cartoonSlot.innerHTML = renderCartoonSvg();
+          el.cartoonTitle.textContent = c.title;
+          el.cartoonBody.textContent = c.body;
+          el.cartoonByline.textContent = c.byline;
+          el.cartoonCount.textContent = c.body.length + "자";
+        }
 
         el.dailyList.innerHTML = "";
         const items = (ANTVISION_FEED.dailyBrief || []).map(function (item, idx) {
