@@ -35,6 +35,7 @@ POP_KEYWORDS = (
     "뮤지션", "보컬", "싱글", "히트곡", "사운드트랙", "작곡", "작사", "레코드",
     "비틀즈", "비지스", "로빈 기브", "포크", "발라드", "디스코", "기타리스트",
 )
+POP_EXCLUDE_KEYWORDS = ("이층에서 온 목소리", "파바로티", "오페라", "푸치니", "라 보엠")
 IDIOM_KEYWORDS = (
     "사자성어", "고사성어", "성어세상", "한자성어", "고사(故事)", "성어 ",
     "유언비어", "화복", "새옹지마", "호사다마", "인과응보", "군자", "사필귀정",
@@ -191,7 +192,9 @@ def classify_by_board(kind: str, title: str, paragraphs: List[str]) -> Optional[
 
     if kind == "storytelling_or_pop":
         pop_scope = f"{title} " + " ".join(paragraphs[:8])
-        if any(k in pop_scope for k in POP_KEYWORDS):
+        if not any(k in pop_scope for k in POP_EXCLUDE_KEYWORDS) and any(
+            k in pop_scope for k in POP_KEYWORDS
+        ):
             return ("문화컬럼", "팝스토리")
         return ("시사저널", "스토리텔링")
 
