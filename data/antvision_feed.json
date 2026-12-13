@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.2.0",
   "revision": {
-    "updatedAt": "2026-12-13T18:45:48+09:00",
+    "updatedAt": "2026-12-13T20:51:13+09:00",
     "ttlSeconds": 60,
     "source": "antnews_auto"
   },
@@ -74,9 +74,9 @@
   "articles": [
     {
       "id": "antnews-579444",
-      "section": "시사저널",
-      "subcategory": "스토리텔링",
-      "genre": "시사저널 · 스토리텔링",
+      "section": "문화컬럼",
+      "subcategory": "성어세상",
+      "genre": "문화컬럼 · 성어세상",
       "title": "계주방미, 한 잔의 술과 역사의 교훈",
       "summary": "해 질 녘 어스름이 창호지 너머로 스며드는 시간이면 , 문득 아주 오래된 시간의 강물 위로 작은 잔 하나가 떠다니는 풍경이 떠오르곤 한다 . 세상의 모든 거대한 사건들은 언제나 요란한 북소리나 천둥 같은 굉음으로 시작되지 않는다 . 오히려 우리가 무심코 지나치는 가장 고요하고 달콤한 순간 , 입술 끝에 닿는 서늘하고도 향",
       "byline": "[2026.12.13 | 앤트비전 · 스토리텔링]",
@@ -172,8 +172,8 @@
     {
       "id": "antnews-579448",
       "section": "인문·문학",
-      "subcategory": "에세이",
-      "genre": "인문·문학 · 에세이",
+      "subcategory": "단편소설",
+      "genre": "인문·문학 · 단편소설",
       "title": "흰 눈 위에 핀 붉은 꽃",
       "summary": "(A Flower on the White Snow)",
       "byline": "[2026.12.13 | 앤트비전 · 문학]",
