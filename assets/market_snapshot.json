@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-13 13:02:19",
+  "timestamp": "2026-12-13 13:07:31",
   "crypto": [
     {
       "category": "crypto",
@@ -47,12 +47,12 @@
       "category": "crypto",
       "symbol": "SOL",
       "name": "솔라나",
-      "price": 77750.0,
-      "price_str": "77,750원",
-      "change": 450.0,
-      "change_str": "+450원",
-      "change_rate": 0.58214748,
-      "change_rate_str": "+0.58%",
+      "price": 77900.0,
+      "price_str": "77,900원",
+      "change": 600.0,
+      "change_str": "+600원",
+      "change_rate": 0.77619664,
+      "change_rate_str": "+0.78%",
       "high_str": "78,050원",
       "low_str": "77,150원",
       "status": "up"
