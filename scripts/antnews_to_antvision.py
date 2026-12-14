@@ -423,6 +423,73 @@ def push_to_github(added_count: int) -> None:
     raise RuntimeError("git push origin main failed after 3 attempts")
 
 
+def build_frontpage_blocks(articles: List[Dict]) -> Tuple[Optional[Dict], Optional[Dict]]:
+    """최신 기사 목록에서 1면 리드 기사(featured)와 마이클 스나이더 컬럼(michaelSnyder)을 추출한다."""
+    if not articles:
+        return None, None
+
+    # 1면 리드 기사: 정식 오픈일 이후 + 이미지 보유 + 정론/주요 섹션 우선
+    preferred_sections = ("시사저널", "SI/과학", "매일뉴스", "인문/문학")
+    lead_candidates = [
+        a for a in articles
+        if a.get("image") and a.get("subcategory") != "만평세상"
+    ]
+    if not lead_candidates:
+        lead_candidates = [a for a in articles if a.get("subcategory") != "만평세상"]
+    lead_candidates.sort(
+        key=lambda a: (
+            str(a.get("date", "")) >= OFFICIAL_LAUNCH_DATE,
+            str(a.get("date", "")),
+            a.get("section") in preferred_sections,
+        ),
+        reverse=True,
+    )
+    featured_block = None
+    if lead_candidates:
+        top = lead_candidates[0]
+        paras = top.get("paragraphs") or [top.get("summary", "")]
+        featured_block = {
+            "id": top.get("id", "lead-01"),
+            "code": "ANT-LEAD",
+            "genre": top.get("genre", "주요 보도"),
+            "category": f"{top.get('section', 'ANTVISION')} · {top.get('subcategory', 'HEADLINE')}",
+            "title": top.get("title", ""),
+            "subtitle": top.get("summary", ""),
+            "byline": top.get("byline", ""),
+            "readTime": f"READ TIME {max(2, len(paras)):02d} MIN",
+            "image": top.get("image") or "assets/erythros_future_realm.jpg",
+            "caption": f"{top.get('genre', '앤트비전')} — {top.get('title', '')}",
+            "keywords": [
+                k for k in (top.get("section"), top.get("subcategory"), "앤트비전 정론") if k
+            ],
+            "paragraphs": paras,
+            "url": top.get("url", ""),
+            "date": top.get("date", ""),
+        }
+
+    # 마이클 스나이더 컬럼: 바이라인이 마이클 스나이더 컬럼이거나 국제저널 최신 기사
+    snyder_candidates = [
+        a for a in articles
+        if a.get("byline") == "마이클 스나이더 컬럼" or a.get("subcategory") == "국제저널"
+    ]
+    snyder_block = None
+    if snyder_candidates:
+        s_top = snyder_candidates[0]
+        s_paras = s_top.get("paragraphs") or [s_top.get("summary", "")]
+        snyder_block = {
+            "id": s_top.get("id", "snyder-latest"),
+            "genre": "마이클 스나이더 컬럼",
+            "title": s_top.get("title", ""),
+            "byline": s_top.get("byline", "마이클 스나이더 컬럼"),
+            "excerpt": s_top.get("summary", s_paras[0] if s_paras else ""),
+            "paragraphs": s_paras,
+            "url": s_top.get("url", ""),
+            "date": s_top.get("date", ""),
+        }
+
+    return featured_block, snyder_block
+
+
 def sync(
     include_daily: bool = True,
     max_articles: int = 120,
@@ -481,8 +548,21 @@ def sync(
                     continue
 
                 section, subcat = mapped
-                if pub_iso < OFFICIAL_LAUNCH_DATE and subcat not in ("팝스토리", "만평세상"):
+                if pub_iso < OFFICIAL_LAUNCH_DATE and subcat not in (
+                    "팝스토리",
+                    "만평세상",
+                    "비전사설",
+                    "국제저널",
+                    "스토리텔링",
+                ):
                     continue
+                if pub_iso < OFFICIAL_LAUNCH_DATE and subcat in ("비전사설", "국제저널", "스토리텔링"):
+                    # 정식 오픈 이전 기사 중 정예 섹션은 섹션당 최신 2건까지만 보충
+                    existing_sub_cnt = sum(
+                        1 for a in synced_by_id.values() if a.get("subcategory") == subcat
+                    )
+                    if existing_sub_cnt >= 2:
+                        continue
                 clean_title = re.sub(r"^\s*\[(?:단편소설|소설|에세이|수필|시)\]\s*", "", title).strip() or title
                 genre = f"{section} · {subcat}" if subcat else section
                 summary = paragraphs[0][:180] if paragraphs else clean_title
@@ -520,11 +600,21 @@ def sync(
         merged.sort(key=lambda x: str(x.get("date", "")), reverse=True)
         new_articles = merged[:max_articles]
 
-        if new_articles == existing_articles and added_count == 0:
+        featured_block, snyder_block = build_frontpage_blocks(new_articles)
+        frontpage_changed = (
+            (featured_block is not None and featured_block != feed.get("featured"))
+            or (snyder_block is not None and snyder_block != feed.get("michaelSnyder"))
+        )
+
+        if new_articles == existing_articles and added_count == 0 and not frontpage_changed:
             print(f"SYNC_NO_CHANGES: total_stored={len(existing_articles)}")
             return 0
 
         feed["articles"] = new_articles
+        if featured_block is not None:
+            feed["featured"] = featured_block
+        if snyder_block is not None:
+            feed["michaelSnyder"] = snyder_block
         feed.setdefault("revision", {})
         feed["revision"]["updatedAt"] = datetime.now().strftime("%Y-%m-%dT%H:%M:%S+09:00")
 

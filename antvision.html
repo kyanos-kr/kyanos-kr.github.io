@@ -3698,6 +3698,19 @@
             renderCartoonAndDailyDesk();
           }
 
+          let updatedFrontpage = false;
+          if (external.featured && typeof external.featured === "object" && external.featured.title) {
+            ANTVISION_FEED.featured = Object.assign({}, ANTVISION_FEED.featured, external.featured);
+            updatedFrontpage = true;
+          }
+          if (external.michaelSnyder && typeof external.michaelSnyder === "object" && external.michaelSnyder.title) {
+            ANTVISION_FEED.michaelSnyder = Object.assign({}, ANTVISION_FEED.michaelSnyder, external.michaelSnyder);
+            updatedFrontpage = true;
+          }
+          if (updatedFrontpage) {
+            renderLeadAndSnyder();
+          }
+
           let updatedArticles = false;
           if (Array.isArray(external.articles)) {
             const seenIds = new Set();
@@ -3715,7 +3728,7 @@
             updatedArticles = true;
           }
 
-          if (updatedSignals || updatedBrief || updatedArticles) {
+          if (updatedSignals || updatedBrief || updatedArticles || updatedFrontpage) {
             state.feedSource = "LIVE_JSON";
             el.deskBadge.textContent = "LIVE JSON";
             el.feedSyncBadge.textContent = "LIVE JSON SYNCED · data/antvision_feed.json";
