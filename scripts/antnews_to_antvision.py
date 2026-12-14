@@ -548,21 +548,8 @@ def sync(
                     continue
 
                 section, subcat = mapped
-                if pub_iso < OFFICIAL_LAUNCH_DATE and subcat not in (
-                    "팝스토리",
-                    "만평세상",
-                    "비전사설",
-                    "국제저널",
-                    "스토리텔링",
-                ):
+                if pub_iso < OFFICIAL_LAUNCH_DATE:
                     continue
-                if pub_iso < OFFICIAL_LAUNCH_DATE and subcat in ("비전사설", "국제저널", "스토리텔링"):
-                    # 정식 오픈 이전 기사 중 정예 섹션은 섹션당 최신 2건까지만 보충
-                    existing_sub_cnt = sum(
-                        1 for a in synced_by_id.values() if a.get("subcategory") == subcat
-                    )
-                    if existing_sub_cnt >= 2:
-                        continue
                 clean_title = re.sub(r"^\s*\[(?:단편소설|소설|에세이|수필|시)\]\s*", "", title).strip() or title
                 genre = f"{section} · {subcat}" if subcat else section
                 summary = paragraphs[0][:180] if paragraphs else clean_title
@@ -590,11 +577,13 @@ def sync(
                     "paragraphs": paragraphs[:20] if paragraphs else [summary],
                 }
 
-        # 동기화된 정예 기사 + 기존 비-antnews 수동 기사 병합 후 최신 날짜순 정렬
+        # 동기화된 정예 기사 + 기존 비-antnews 수동 기사(정식 오픈일 이후만) 병합 후 최신 날짜순 정렬
         synced_list = list(synced_by_id.values())
         manual_legacy = [
             a for a in existing_articles
-            if a.get("id") not in synced_by_id and not str(a.get("id", "")).startswith("antnews-")
+            if a.get("id") not in synced_by_id
+            and not str(a.get("id", "")).startswith("antnews-")
+            and str(a.get("date", "")) >= OFFICIAL_LAUNCH_DATE
         ]
         merged = synced_list + manual_legacy
         merged.sort(key=lambda x: str(x.get("date", "")), reverse=True)
@@ -602,8 +591,8 @@ def sync(
 
         featured_block, snyder_block = build_frontpage_blocks(new_articles)
         frontpage_changed = (
-            (featured_block is not None and featured_block != feed.get("featured"))
-            or (snyder_block is not None and snyder_block != feed.get("michaelSnyder"))
+            featured_block != feed.get("featured")
+            or snyder_block != feed.get("michaelSnyder")
         )
 
         if new_articles == existing_articles and added_count == 0 and not frontpage_changed:
@@ -611,10 +600,13 @@ def sync(
             return 0
 
         feed["articles"] = new_articles
-        if featured_block is not None:
-            feed["featured"] = featured_block
-        if snyder_block is not None:
-            feed["michaelSnyder"] = snyder_block
+        feed["featured"] = featured_block
+        feed["michaelSnyder"] = snyder_block
+        feed.setdefault("meta", {})
+        today_dt = datetime.now()
+        weekdays = ["월", "화", "수", "목", "금", "토", "일"]
+        feed["meta"]["publishedDate"] = today_dt.strftime("%Y-%m-%d")
+        feed["meta"]["publishedLabel"] = f"{today_dt.year}년 {today_dt.month}월 {today_dt.day}일 {weekdays[today_dt.weekday()]}요일"
         feed.setdefault("revision", {})
         feed["revision"]["updatedAt"] = datetime.now().strftime("%Y-%m-%dT%H:%M:%S+09:00")
 

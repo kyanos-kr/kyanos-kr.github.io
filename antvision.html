@@ -854,6 +854,74 @@
       padding-bottom: 10px;
     }
 
+    .center-sub-categories {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin: 18px 0 14px;
+      padding-top: 16px;
+      border-top: 1px solid var(--paper-rule-strong);
+    }
+
+    .center-sub-cat-card {
+      padding: 12px 14px;
+      background: var(--paper-cream);
+      border: 1px solid var(--paper-rule);
+      border-top: 2px solid var(--gold-ink);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .center-sub-cat-kicker {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      color: var(--gold-ink);
+      text-transform: uppercase;
+    }
+
+    .center-sub-cat-title {
+      font-family: var(--font-serif);
+      font-size: 14.5px;
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--ink-primary);
+      margin: 0;
+    }
+
+    .center-sub-cat-title button {
+      background: none;
+      border: none;
+      padding: 0;
+      font: inherit;
+      color: inherit;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .center-sub-cat-title button:hover {
+      color: var(--gold-ink);
+      text-decoration: underline;
+    }
+
+    .center-sub-cat-excerpt {
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--ink-secondary);
+      margin: 0;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    @media (max-width: 860px) {
+      .center-sub-categories {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
     .lead-prose {
       max-width: 68ch;
       font-family: var(--font-serif);
@@ -2341,11 +2409,11 @@
               <figcaption class="lead-caption" id="lead-caption"></figcaption>
             </figure>
 
-            <div class="lead-prose" id="lead-prose"></div>
+            <section class="center-sub-categories" id="center-sub-categories" aria-label="중앙 주요 카테고리 요약"></section>
 
             <div class="lead-actions">
               <div class="lead-keywords" id="lead-keywords"></div>
-              <button type="button" class="link-editorial" id="open-lead-btn">리더 모드로 전체 사설 보기 &rarr;</button>
+              <button type="button" class="link-editorial" id="open-lead-btn">기사 전문 보기 &rarr;</button>
             </div>
           </article>
 
@@ -2771,19 +2839,7 @@
           "변동성의 계절일수록 시장은 화려한 수사보다 냉정한 실물을 기억한다. 단기 유동성이 출렁일 때 실물 금 가격이 온스당 3,808달러 선을 지켜내듯, 기술 산업에서도 끝내 살아남는 것은 웨이퍼 위에 새겨진 물리적 공정 능력과 인간의 존엄을 지키는 절제된 거버넌스다."
         ]
       },
-      michaelSnyder: {
-        id: "snyder-20261208",
-        genre: "마이클 스나이더 컬럼",
-        title: "중앙은행의 숫자와 실물 금고 사이의 간극이 벌어지고 있다",
-        byline: "마이클 스나이더 컬럼",
-        excerpt: "지난 몇 달 동안 나는 주요 선진국의 재정 적자 추이와 실물 귀금속 인도 물량을 나란히 놓고 추적해 왔다. 공식 지표가 안정세를 말할 때조차, 국제 금 선물은 온스당 3,800달러 선을 넘어 조용히 다른 신호를 보내고 있다.",
-        paragraphs: [
-          "지난 몇 달 동안 나는 주요 선진국의 재정 적자 추이와 실물 귀금속 인도 물량을 나란히 놓고 추적해 왔다. 공식 경제 브리핑이 연착륙과 물가 안정을 이야기하는 동안에도, 실물 시장의 움직임은 전혀 다른 방향을 가리키고 있다.",
-          "가장 먼저 내 시선을 붙잡은 것은 국제 금 선물 가격과 금·은 교환비율(GSR)의 흐름이다. 오늘 기준 국제 금 선물은 온스당 3,808.20달러를 기록했고 국내 순금 한 돈 매수가 역시 63만원 선을 넘어섰다. 나는 이 숫자를 단순한 원자재 시세로 보지 않는다. 각국 중앙은행과 기관 투자자들이 종이 부채의 실질 구매력에 대해 품고 있는 의구심이 가격표로 드러난 결과다.",
-          "사람들은 흔히 금융 위기가 어느 날 아침 단 하나의 사건으로 갑자기 찾아온다고 믿는다. 그러나 내가 지난 십여 년간 관찰해 온 바에 따르면, 구조적 균열은 언제나 가장 먼저 채권 금리의 미세한 왜곡과 실물 자산으로의 조용한 이동에서 시작된다. 우리가 화면 위에서 보는 주가 지수가 하루에 몇 퍼센트씩 오르내리는 사이, 그 아래에 깔린 부채의 무게는 단 하루도 줄어든 적이 없다.",
-          "나는 독자들에게 공포를 권하려는 것이 아니다. 다만 스스로의 가계와 자산을 지키려면, 중앙은행이 발표하는 정제된 문장 너머에 존재하는 실물 경제의 냉엄한 산수를 직시해야 한다는 점을 말하고자 한다. 준비된 자에게는 위기의 징후조차 냉철한 판단의 근거가 된다."
-        ]
-      },
+      michaelSnyder: null,
       cartoon: {
         id: "cartoon-20261208",
         genre: "만평세상",
@@ -2939,7 +2995,7 @@
         leadReadtime: document.getElementById("lead-readtime"),
         leadImage: document.getElementById("lead-image"),
         leadCaption: document.getElementById("lead-caption"),
-        leadProse: document.getElementById("lead-prose"),
+        centerSubCategories: document.getElementById("center-sub-categories"),
         leadKeywords: document.getElementById("lead-keywords"),
         videoPlayer: document.getElementById("av-video-player"),
         chapterList: document.getElementById("av-chapter-list"),
@@ -3159,11 +3215,21 @@
 
       function renderLeadAndSnyder() {
         const s = ANTVISION_FEED.michaelSnyder;
-        if (el.snyderTitle) el.snyderTitle.textContent = s.title;
-        if (el.snyderExcerpt) el.snyderExcerpt.textContent = s.excerpt;
-        if (el.snyderByline) el.snyderByline.textContent = s.byline;
+        const snyderBtn = document.getElementById("open-snyder-btn");
+        if (s && s.title) {
+          if (el.snyderTitle) el.snyderTitle.textContent = s.title;
+          if (el.snyderExcerpt) el.snyderExcerpt.textContent = s.excerpt || "";
+          if (el.snyderByline) el.snyderByline.textContent = s.byline || "마이클 스나이더 컬럼";
+          if (snyderBtn) snyderBtn.style.display = "";
+        } else {
+          if (el.snyderTitle) el.snyderTitle.textContent = "정식 오픈 이후 신규 컬럼 준비 중";
+          if (el.snyderExcerpt) el.snyderExcerpt.textContent = "2026년 12월 13일 정식 오픈 이후 업로드되는 마이클 스나이더 컬럼이 이곳에 자동 편성됩니다.";
+          if (el.snyderByline) el.snyderByline.textContent = "마이클 스나이더 컬럼";
+          if (snyderBtn) snyderBtn.style.display = "none";
+        }
 
         const lead = ANTVISION_FEED.featured;
+        if (!lead) return;
         el.leadCode.textContent = lead.code;
         el.leadCategory.textContent = lead.category;
         el.leadTitle.textContent = lead.title;
@@ -3173,20 +3239,97 @@
         el.leadImage.src = lead.image;
         el.leadCaption.textContent = lead.caption;
 
-        el.leadProse.innerHTML = "";
-        lead.paragraphs.slice(0, 2).forEach(function (para, idx) {
-          const p = document.createElement("p");
-          if (idx === 0) p.className = "has-dropcap";
-          p.textContent = para;
-          el.leadProse.appendChild(p);
-        });
+        renderCenterSubCategories();
 
         el.leadKeywords.innerHTML = "";
-        lead.keywords.forEach(function (kw) {
+        (lead.keywords || []).forEach(function (kw) {
           const span = document.createElement("span");
           span.className = "keyword-tag";
           span.textContent = kw;
           el.leadKeywords.appendChild(span);
+        });
+      }
+
+      function renderCenterSubCategories() {
+        if (!el.centerSubCategories) return;
+        const articles = ANTVISION_FEED.articles || [];
+        const leadId = ANTVISION_FEED.featured ? ANTVISION_FEED.featured.id : "";
+        const targetSections = [
+          { section: "매일뉴스", label: "DAILY · 매일뉴스" },
+          { section: "SI/과학", label: "SI · 과학탐구" },
+          { section: "인문/문학", label: "LITERATURE · 인문/문학", altSection: "문화컬럼" }
+        ];
+
+        el.centerSubCategories.innerHTML = "";
+        targetSections.forEach(function (cfg) {
+          let item = articles.find(function (a) {
+            return a.section === cfg.section && a.id !== leadId;
+          });
+          if (!item && cfg.altSection) {
+            item = articles.find(function (a) {
+              return a.section === cfg.altSection && a.id !== leadId;
+            });
+          }
+          if (!item) {
+            item = articles.find(function (a) { return a.section === cfg.section; });
+          }
+
+          const card = document.createElement("article");
+          card.className = "center-sub-cat-card";
+
+          const kicker = document.createElement("span");
+          kicker.className = "center-sub-cat-kicker";
+          kicker.textContent = item ? ((item.section || cfg.section) + (item.subcategory ? " · " + item.subcategory : "")) : cfg.label;
+
+          const h4 = document.createElement("h4");
+          h4.className = "center-sub-cat-title";
+
+          const p = document.createElement("p");
+          p.className = "center-sub-cat-excerpt";
+
+          if (item) {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.textContent = item.title || "";
+            btn.addEventListener("click", function () { openReader(item); });
+            h4.appendChild(btn);
+            p.textContent = item.summary || (item.paragraphs && item.paragraphs[0]) || "";
+          } else {
+            h4.textContent = cfg.label + " 준비 중";
+            p.textContent = "정식 기사가 업로드되면 이곳에 요약이 표시됩니다.";
+          }
+
+          card.append(kicker, h4, p);
+          el.centerSubCategories.appendChild(card);
+        });
+      }
+
+      function syncLeadSliderWithArticles() {
+        const track = document.getElementById("lead-slider-track");
+        if (!track) return;
+        const articles = (ANTVISION_FEED.articles || []).filter(function (a) {
+          return a && a.image && a.subcategory !== "만평세상";
+        });
+        if (articles.length === 0) return;
+
+        const slides = Array.from(track.children);
+        slides.forEach(function (slideEl, idx) {
+          const art = articles[idx % articles.length];
+          if (!art) return;
+          slideEl.setAttribute("data-caption", (art.genre || art.section || "앤트비전") + " — " + (art.title || ""));
+          const img = slideEl.querySelector("img");
+          if (img && art.image) {
+            img.src = art.image;
+            img.alt = art.title || "앤트비전 주요 기사";
+          }
+          const badge = slideEl.querySelector(".lead-slide-badge");
+          if (badge) {
+            badge.textContent = "NEWS 0" + (idx + 1) + " · " + (art.subcategory || art.section || "주요 보도");
+          }
+          const titleEl = slideEl.querySelector(".lead-slide-title");
+          if (titleEl) {
+            titleEl.textContent = art.title || "";
+          }
         });
       }
 
@@ -3704,7 +3847,10 @@
             updatedFrontpage = true;
           }
           if (external.michaelSnyder && typeof external.michaelSnyder === "object" && external.michaelSnyder.title) {
-            ANTVISION_FEED.michaelSnyder = Object.assign({}, ANTVISION_FEED.michaelSnyder, external.michaelSnyder);
+            ANTVISION_FEED.michaelSnyder = Object.assign({}, ANTVISION_FEED.michaelSnyder || {}, external.michaelSnyder);
+            updatedFrontpage = true;
+          } else if (Object.prototype.hasOwnProperty.call(external, "michaelSnyder")) {
+            ANTVISION_FEED.michaelSnyder = null;
             updatedFrontpage = true;
           }
           if (updatedFrontpage) {
@@ -3723,6 +3869,8 @@
               merged.push(art);
             });
             ANTVISION_FEED.articles = merged;
+            syncLeadSliderWithArticles();
+            renderCenterSubCategories();
             renderCenterShowcase();
             renderGenreExplorer();
             updatedArticles = true;
@@ -3809,7 +3957,9 @@
       const openSnyderBtn = document.getElementById("open-snyder-btn");
       if (openSnyderBtn) {
         openSnyderBtn.addEventListener("click", function () {
-          openReader(ANTVISION_FEED.michaelSnyder);
+          if (ANTVISION_FEED.michaelSnyder) {
+            openReader(ANTVISION_FEED.michaelSnyder);
+          }
         });
       }
       /* [TEMP TESTING MENU: 내일 실제 기사 업로드 후 삭제 또는 대체] */
