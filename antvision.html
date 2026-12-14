@@ -580,9 +580,64 @@
     }
 
     .brief-excerpt {
-      font-size: 13px;
+      font-size: 12.5px;
       color: var(--ink-secondary);
-      line-height: 1.6;
+      line-height: 1.5;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin: 0;
+    }
+
+    .brief-item-foot {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 4px;
+    }
+
+    .brief-more-link {
+      background: none;
+      border: none;
+      padding: 0;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--gold-ink);
+      cursor: pointer;
+    }
+
+    .brief-more-link:hover {
+      text-decoration: underline;
+    }
+
+    .desk-more-row {
+      margin-top: var(--space-3);
+      padding-top: var(--space-3);
+      border-top: 1px solid var(--paper-rule-strong);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .desk-more-btn {
+      background: var(--paper-cream);
+      border: 1px solid var(--paper-rule-strong);
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      cursor: pointer;
+      width: 100%;
+      text-align: center;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .desk-more-btn:hover {
+      background: var(--gold-ink);
+      border-color: var(--gold-ink);
+      color: #fff;
     }
 
     .desk-cat-tabs {
@@ -855,39 +910,63 @@
     }
 
     .center-sub-categories {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
+      display: flex;
+      flex-direction: column;
       margin: 18px 0 14px;
-      padding-top: 16px;
+      padding-top: 12px;
       border-top: 1px solid var(--paper-rule-strong);
     }
 
-    .center-sub-cat-card {
-      padding: 12px 14px;
-      background: var(--paper-cream);
-      border: 1px solid var(--paper-rule);
-      border-top: 2px solid var(--gold-ink);
+    .center-sub-list-head {
       display: flex;
-      flex-direction: column;
-      gap: 6px;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--gold-ink);
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--paper-rule);
+    }
+
+    .center-sub-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 2px;
+      border-bottom: 1px solid var(--paper-rule);
+    }
+
+    .center-sub-row:last-child {
+      border-bottom: none;
+    }
+
+    .center-sub-row-main {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
     }
 
     .center-sub-cat-kicker {
       font-family: var(--font-mono);
       font-size: 10.5px;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.05em;
       color: var(--gold-ink);
-      text-transform: uppercase;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .center-sub-cat-title {
       font-family: var(--font-serif);
       font-size: 14.5px;
       font-weight: 700;
-      line-height: 1.4;
+      line-height: 1.45;
       color: var(--ink-primary);
       margin: 0;
+      min-width: 0;
     }
 
     .center-sub-cat-title button {
@@ -905,21 +984,18 @@
       text-decoration: underline;
     }
 
-    .center-sub-cat-excerpt {
-      font-size: 12.5px;
-      line-height: 1.55;
-      color: var(--ink-secondary);
-      margin: 0;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
+    .center-sub-row-date {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
-    @media (max-width: 860px) {
-      .center-sub-categories {
-        grid-template-columns: minmax(0, 1fr);
-      }
+    .center-sub-empty {
+      padding: 14px 4px;
+      font-size: 13px;
+      color: var(--ink-muted);
     }
 
     .lead-prose {
@@ -2340,13 +2416,16 @@
         <div class="broadsheet-grid">
 
           <!-- Column 1: 일일 실시간 카테고리별 뉴스 -->
-          <aside class="col-left" aria-label="일일 실시간 카테고리별 뉴스">
+          <aside class="col-left" aria-label="매일뉴스 실시간 카테고리별 뉴스">
             <div class="section-kicker">
-              <span>DESK SIGNALS</span>
+              <span>매일뉴스 · REALTIME</span>
               <span class="mono" id="desk-signal-badge">TODAY</span>
             </div>
-            <div class="desk-cat-tabs" id="desk-cat-tabs" role="tablist" aria-label="실시간 뉴스 카테고리"></div>
+            <div class="desk-cat-tabs" id="desk-cat-tabs" role="tablist" aria-label="매일뉴스 서브메뉴"></div>
             <ul class="brief-list" id="desk-brief-list"></ul>
+            <div class="desk-more-row" id="desk-more-row">
+              <button type="button" class="desk-more-btn" id="desk-more-btn">매일뉴스 더보기 &rarr;</button>
+            </div>
           </aside>
 
           <!-- Column 2: 비전 사설 -> 주요 뉴스 슬라이드 -->
@@ -2461,49 +2540,6 @@
           </aside>
 
         </div>
-
-        <!-- Plan B Wide Showcase Band: SI / 인문·문학(시·에세이) / 문화컬럼 -->
-        <section class="center-showcase-grid" id="center-showcase" aria-label="SI, 인문문학 및 문화컬럼 요약">
-          <article class="showcase-card" id="si-showcase-card">
-            <div class="showcase-kicker">
-              <span>SI · 전략기술 브리프</span>
-              <span class="mono" id="si-showcase-code">SI DESK</span>
-            </div>
-            <div class="showcase-thumb" id="si-showcase-thumb-wrap">
-              <img id="si-showcase-img" src="assets/images/si/06_autonomous_foundry_solidstate_battery.jpg" alt="SI 전략기술 브리프">
-            </div>
-            <h3 class="showcase-title" id="si-showcase-title"></h3>
-            <p class="showcase-excerpt" id="si-showcase-excerpt"></p>
-            <div class="showcase-footer">
-              <span id="si-showcase-byline"></span>
-              <button type="button" class="link-editorial" id="open-si-showcase-btn">전문 열람 &rarr;</button>
-            </div>
-          </article>
-
-          <article class="showcase-card showcase-card--lit" id="lit-showcase-card">
-            <div class="showcase-kicker">
-              <span>인문/문학 · 시·에세이 요약</span>
-              <span class="mono">LITERATURE</span>
-            </div>
-            <ul class="lit-mini-list" id="lit-showcase-list"></ul>
-            <div class="showcase-footer">
-              <span>시 · 에세이 · 인문단상</span>
-              <a href="#sec=%EC%9D%B8%EB%AC%B8%C2%B7%EB%AC%B8%ED%95%99&sub=%EC%A0%84%EC%B2%B4" class="link-editorial" id="open-lit-section-btn">문학관 전체 보기 &rarr;</a>
-            </div>
-          </article>
-
-          <article class="showcase-card showcase-card--lit" id="culture-showcase-card">
-            <div class="showcase-kicker">
-              <span>문화컬럼 · 성어세상·팝스토리</span>
-              <span class="mono">CULTURE</span>
-            </div>
-            <ul class="lit-mini-list" id="culture-showcase-list"></ul>
-            <div class="showcase-footer">
-              <span>성어세상 · 팝스토리</span>
-              <a href="#sec=%EB%AC%B8%ED%99%94%EC%BB%AC%EB%9F%BC&sub=%EC%A0%84%EC%B2%B4" class="link-editorial" id="open-culture-section-btn">컬럼 전체 보기 &rarr;</a>
-            </div>
-          </article>
-        </section>
       </div>
     </section>
 
@@ -2716,8 +2752,8 @@
       },
       meta: {
         issueNo: "VOL. IV · NO. 342",
-        publishedDate: "2026-12-13",
-        publishedLabel: "2026년 12월 13일 일요일",
+        publishedDate: "2026-12-14",
+        publishedLabel: "2026년 12월 14일 월요일",
         editionNote: "앤트비전 저널 · 100% 독자 집필 정론 보도 에디션",
         dailyArchiveUrl: "antnews_auto/output/index.html",
         legacyLandingUrl: "antnews_landing.html"
@@ -3142,15 +3178,57 @@
       }
 
       function renderDeskSignals() {
-        const allSignals = ANTVISION_FEED.deskSignals.map(function (raw, idx) {
+        const dailySubs = ["정치", "경제", "사회", "국제", "환경"];
+        const liveDailyArticles = (ANTVISION_FEED.articles || []).filter(function (a) {
+          return a && a.section === "매일뉴스" && a.title;
+        });
+        const fallbackSignals = (ANTVISION_FEED.deskSignals || []).map(function (raw, idx) {
           return normalizeSignal(raw, idx);
         });
 
-        if (el.deskCatTabs) {
-          const cats = ["전체"];
-          allSignals.forEach(function (sig) {
-            if (sig.cat && cats.indexOf(sig.cat) === -1) cats.push(sig.cat);
+        // 각 서브메뉴(정치·경제·사회·국제·환경)별 최신 기사 1건씩 선별 (없으면 기존 시그널 유지)
+        const perCategoryItems = [];
+        dailySubs.forEach(function (sub, idx) {
+          const matchedArt = liveDailyArticles.find(function (a) {
+            return a.subcategory === sub;
           });
+          if (matchedArt) {
+            perCategoryItems.push({
+              code: "0" + (idx + 1),
+              cat: sub,
+              tag: "매일뉴스 · " + sub,
+              title: matchedArt.title,
+              excerpt: matchedArt.summary || (matchedArt.paragraphs && matchedArt.paragraphs[0]) || "",
+              date: matchedArt.date || ANTVISION_FEED.meta.publishedDate,
+              article: matchedArt
+            });
+            return;
+          }
+          const matchedSig = fallbackSignals.find(function (s) {
+            return s.cat === sub || (sub === "국제" && s.cat === "외교");
+          });
+          if (matchedSig) {
+            perCategoryItems.push({
+              code: "0" + (idx + 1),
+              cat: sub,
+              tag: "매일뉴스 · " + sub,
+              title: matchedSig.title,
+              excerpt: matchedSig.excerpt || "",
+              date: matchedSig.date || ANTVISION_FEED.meta.publishedDate,
+              article: {
+                genre: "매일뉴스 · " + sub,
+                title: matchedSig.title,
+                subtitle: matchedSig.excerpt,
+                paragraphs: [matchedSig.excerpt],
+                url: matchedSig.url || ANTVISION_FEED.meta.dailyArchiveUrl,
+                byline: "[" + matchedSig.date + " | 앤트비전 · " + sub + "]"
+              }
+            });
+          }
+        });
+
+        if (el.deskCatTabs) {
+          const cats = ["전체"].concat(dailySubs);
           if (cats.indexOf(state.activeDeskCat) === -1) state.activeDeskCat = "전체";
           el.deskCatTabs.innerHTML = "";
           cats.forEach(function (cat) {
@@ -3167,50 +3245,69 @@
         }
 
         const filtered = state.activeDeskCat === "전체"
-          ? allSignals
-          : allSignals.filter(function (sig) { return sig.cat === state.activeDeskCat; });
+          ? perCategoryItems
+          : perCategoryItems.filter(function (item) { return item.cat === state.activeDeskCat; });
 
         el.deskList.innerHTML = "";
-        filtered.forEach(function (sig) {
-          const li = document.createElement("li");
-          li.className = "brief-item";
+        if (filtered.length === 0) {
+          const emptyLi = document.createElement("li");
+          emptyLi.className = "brief-item";
+          emptyLi.textContent = "해당 카테고리의 최신 기사를 준비 중입니다.";
+          el.deskList.appendChild(emptyLi);
+        } else {
+          filtered.forEach(function (item) {
+            const li = document.createElement("li");
+            li.className = "brief-item";
 
-          const meta = document.createElement("div");
-          meta.className = "brief-meta";
-          const num = document.createElement("span");
-          num.className = "brief-num";
-          num.textContent = sig.code;
-          const tag = document.createElement("span");
-          tag.textContent = sig.tag;
-          meta.append(num, tag);
+            const meta = document.createElement("div");
+            meta.className = "brief-meta";
+            const num = document.createElement("span");
+            num.className = "brief-num";
+            num.textContent = item.code;
+            const tag = document.createElement("span");
+            tag.textContent = item.tag;
+            const dt = document.createElement("span");
+            dt.textContent = item.date;
+            meta.append(num, tag, dt);
 
-          const h3 = document.createElement("h3");
-          h3.className = "brief-title";
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.textContent = sig.title;
-          btn.addEventListener("click", function () {
-            openReader({
-              genre: sig.tag,
-              title: sig.title,
-              subtitle: sig.excerpt,
-              paragraphs: [
-                sig.excerpt,
-                "본 항목은 키아노스 중앙과학·SI연구원 및 앤트 취재 브리핑 룸 실시간 원석을 바탕으로 앤트(@앤트)가 교차 검증한 데스크 시그널입니다."
-              ],
-              url: sig.url || ANTVISION_FEED.meta.dailyArchiveUrl,
-              byline: "[" + sig.date + " | 앤트비전 취재데스크 @앤트]"
+            const h3 = document.createElement("h3");
+            h3.className = "brief-title";
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.textContent = item.title;
+            btn.addEventListener("click", function () {
+              openReader(item.article);
             });
+            h3.appendChild(btn);
+
+            const p = document.createElement("p");
+            p.className = "brief-excerpt";
+            p.textContent = item.excerpt;
+
+            const foot = document.createElement("div");
+            foot.className = "brief-item-foot";
+            const moreBtn = document.createElement("button");
+            moreBtn.type = "button";
+            moreBtn.className = "brief-more-link";
+            moreBtn.textContent = item.cat + " 더보기 →";
+            moreBtn.addEventListener("click", function () {
+              navigateToSection("매일뉴스", item.cat, true);
+            });
+            foot.appendChild(moreBtn);
+
+            li.append(meta, h3, p, foot);
+            el.deskList.appendChild(li);
           });
-          h3.appendChild(btn);
+        }
 
-          const p = document.createElement("p");
-          p.className = "brief-excerpt";
-          p.textContent = sig.excerpt;
-
-          li.append(meta, h3, p);
-          el.deskList.appendChild(li);
-        });
+        const deskMoreBtn = document.getElementById("desk-more-btn");
+        if (deskMoreBtn) {
+          const targetSub = state.activeDeskCat === "전체" ? "전체" : state.activeDeskCat;
+          deskMoreBtn.textContent = (targetSub === "전체" ? "매일뉴스 전체 더보기" : "매일뉴스 · " + targetSub + " 더보기") + " →";
+          deskMoreBtn.onclick = function () {
+            navigateToSection("매일뉴스", targetSub, true);
+          };
+        }
       }
 
       function renderLeadAndSnyder() {
@@ -3223,7 +3320,7 @@
           if (snyderBtn) snyderBtn.style.display = "";
         } else {
           if (el.snyderTitle) el.snyderTitle.textContent = "정식 오픈 이후 신규 컬럼 준비 중";
-          if (el.snyderExcerpt) el.snyderExcerpt.textContent = "2026년 12월 13일 정식 오픈 이후 업로드되는 마이클 스나이더 컬럼이 이곳에 자동 편성됩니다.";
+          if (el.snyderExcerpt) el.snyderExcerpt.textContent = "2026년 12월 14일 정식 오픈 이후 업로드되는 마이클 스나이더 컬럼이 이곳에 자동 편성됩니다.";
           if (el.snyderByline) el.snyderByline.textContent = "마이클 스나이더 컬럼";
           if (snyderBtn) snyderBtn.style.display = "none";
         }
@@ -3253,84 +3350,120 @@
       function renderCenterSubCategories() {
         if (!el.centerSubCategories) return;
         const articles = ANTVISION_FEED.articles || [];
-        const leadId = ANTVISION_FEED.featured ? ANTVISION_FEED.featured.id : "";
-        const targetSections = [
-          { section: "매일뉴스", label: "DAILY · 매일뉴스" },
-          { section: "SI/과학", label: "SI · 과학탐구" },
-          { section: "인문/문학", label: "LITERATURE · 인문/문학", altSection: "문화컬럼" }
-        ];
+        const targetItems = articles.filter(function (a) {
+          if (!a || !a.title) return false;
+          if (a.section === "인문/문학" && (a.subcategory === "시" || a.subcategory === "인문단상")) return true;
+          if (a.section === "문화컬럼" && a.subcategory === "성어세상") return true;
+          if (a.section === "시사저널" && a.subcategory === "스토리텔링") return true;
+          return false;
+        });
 
         el.centerSubCategories.innerHTML = "";
-        targetSections.forEach(function (cfg) {
-          let item = articles.find(function (a) {
-            return a.section === cfg.section && a.id !== leadId;
-          });
-          if (!item && cfg.altSection) {
-            item = articles.find(function (a) {
-              return a.section === cfg.altSection && a.id !== leadId;
-            });
-          }
-          if (!item) {
-            item = articles.find(function (a) { return a.section === cfg.section; });
-          }
 
-          const card = document.createElement("article");
-          card.className = "center-sub-cat-card";
+        const head = document.createElement("div");
+        head.className = "center-sub-list-head";
+        const headLeft = document.createElement("span");
+        headLeft.textContent = "인문/문학(시·인문단상) · 문화컬럼(성어세상) · 시사저널(스토리텔링)";
+        const headRight = document.createElement("span");
+        headRight.textContent = targetItems.length + " ITEMS";
+        head.append(headLeft, headRight);
+        el.centerSubCategories.appendChild(head);
+
+        if (targetItems.length === 0) {
+          const empty = document.createElement("div");
+          empty.className = "center-sub-empty";
+          empty.textContent = "앤트뉴스에 해당 카테고리 기사가 업로드되면 즉각 연동되어 순서대로 배열됩니다.";
+          el.centerSubCategories.appendChild(empty);
+          return;
+        }
+
+        targetItems.forEach(function (item) {
+          const row = document.createElement("div");
+          row.className = "center-sub-row";
+
+          const main = document.createElement("div");
+          main.className = "center-sub-row-main";
 
           const kicker = document.createElement("span");
           kicker.className = "center-sub-cat-kicker";
-          kicker.textContent = item ? ((item.section || cfg.section) + (item.subcategory ? " · " + item.subcategory : "")) : cfg.label;
+          kicker.textContent = "[" + (item.section || "") + " · " + (item.subcategory || "") + "]";
 
           const h4 = document.createElement("h4");
           h4.className = "center-sub-cat-title";
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.textContent = item.title || "";
+          btn.addEventListener("click", function () { openReader(item); });
+          h4.appendChild(btn);
 
-          const p = document.createElement("p");
-          p.className = "center-sub-cat-excerpt";
+          main.append(kicker, h4);
 
-          if (item) {
-            const btn = document.createElement("button");
-            btn.type = "button";
-            btn.textContent = item.title || "";
-            btn.addEventListener("click", function () { openReader(item); });
-            h4.appendChild(btn);
-            p.textContent = item.summary || (item.paragraphs && item.paragraphs[0]) || "";
-          } else {
-            h4.textContent = cfg.label + " 준비 중";
-            p.textContent = "정식 기사가 업로드되면 이곳에 요약이 표시됩니다.";
-          }
+          const dt = document.createElement("span");
+          dt.className = "center-sub-row-date";
+          dt.textContent = item.date || "";
 
-          card.append(kicker, h4, p);
-          el.centerSubCategories.appendChild(card);
+          row.append(main, dt);
+          el.centerSubCategories.appendChild(row);
         });
       }
 
       function syncLeadSliderWithArticles() {
         const track = document.getElementById("lead-slider-track");
+        const dotsWrap = document.getElementById("lead-slider-dots");
         if (!track) return;
-        const articles = (ANTVISION_FEED.articles || []).filter(function (a) {
-          return a && a.image && a.subcategory !== "만평세상";
-        });
-        if (articles.length === 0) return;
 
-        const slides = Array.from(track.children);
-        slides.forEach(function (slideEl, idx) {
-          const art = articles[idx % articles.length];
-          if (!art) return;
-          slideEl.setAttribute("data-caption", (art.genre || art.section || "앤트비전") + " — " + (art.title || ""));
-          const img = slideEl.querySelector("img");
-          if (img && art.image) {
-            img.src = art.image;
-            img.alt = art.title || "앤트비전 주요 기사";
-          }
-          const badge = slideEl.querySelector(".lead-slide-badge");
-          if (badge) {
-            badge.textContent = "NEWS 0" + (idx + 1) + " · " + (art.subcategory || art.section || "주요 보도");
-          }
-          const titleEl = slideEl.querySelector(".lead-slide-title");
-          if (titleEl) {
-            titleEl.textContent = art.title || "";
+        const siPattern = /(초지능|SI|인공지능|AI|양자|로봇|반도체|드론|SMR|에너지|우주)/i;
+        const allArticles = ANTVISION_FEED.articles || [];
+        let siArticles = allArticles.filter(function (a) {
+          if (!a || !a.image || a.section !== "SI/과학") return false;
+          return a.subcategory === "초지능·SI" || siPattern.test((a.title || "") + " " + (a.summary || ""));
+        });
+        if (siArticles.length === 0) {
+          siArticles = allArticles.filter(function (a) {
+            return a && a.image && a.section === "SI/과학";
+          });
+        }
+        if (siArticles.length === 0) return;
+
+        track.innerHTML = "";
+        if (dotsWrap) dotsWrap.innerHTML = "";
+
+        siArticles.slice(0, 6).forEach(function (art, idx) {
+          const slide = document.createElement("div");
+          slide.className = "lead-slide";
+          slide.style.cursor = "pointer";
+          slide.setAttribute("data-caption", (art.genre || "SI/과학") + " — " + (art.title || ""));
+          slide.addEventListener("click", function () { openReader(art); });
+
+          const img = document.createElement("img");
+          if (idx === 0) img.id = "lead-image";
+          img.src = art.image;
+          img.alt = art.title || "SI 전략기술 브리프";
+
+          const overlay = document.createElement("div");
+          overlay.className = "lead-slide-overlay";
+          const badge = document.createElement("span");
+          badge.className = "lead-slide-badge";
+          badge.textContent = "SI 0" + (idx + 1) + " · " + (art.subcategory || "SI/과학");
+          const titleEl = document.createElement("div");
+          titleEl.className = "lead-slide-title";
+          titleEl.textContent = art.title || "";
+
+          overlay.append(badge, titleEl);
+          slide.append(img, overlay);
+          track.appendChild(slide);
+
+          if (dotsWrap) {
+            const dot = document.createElement("button");
+            dot.type = "button";
+            dot.className = "lead-slider-dot" + (idx === 0 ? " is-active" : "");
+            dot.setAttribute("data-slide", String(idx));
+            dot.setAttribute("aria-label", "슬라이드 " + (idx + 1));
+            dotsWrap.appendChild(dot);
           }
         });
+
+        initLeadSlider();
       }
 
       function renderCenterShowcase() {
@@ -3869,9 +4002,9 @@
               merged.push(art);
             });
             ANTVISION_FEED.articles = merged;
+            renderDeskSignals();
             syncLeadSliderWithArticles();
             renderCenterSubCategories();
-            renderCenterShowcase();
             renderGenreExplorer();
             updatedArticles = true;
           }
@@ -3905,8 +4038,11 @@
         const slides = track ? Array.from(track.children) : [];
         if (!slider || !track || slides.length === 0) return;
 
+        if (slider._timerId) {
+          window.clearInterval(slider._timerId);
+          slider._timerId = null;
+        }
         let currentIndex = 0;
-        let timerId = null;
 
         function goToSlide(idx) {
           currentIndex = (idx + slides.length) % slides.length;
@@ -3922,29 +4058,30 @@
 
         function startAuto() {
           stopAuto();
-          timerId = window.setInterval(function () {
+          if (slides.length <= 1) return;
+          slider._timerId = window.setInterval(function () {
             goToSlide(currentIndex + 1);
           }, 5500);
         }
 
         function stopAuto() {
-          if (timerId !== null) {
-            window.clearInterval(timerId);
-            timerId = null;
+          if (slider._timerId) {
+            window.clearInterval(slider._timerId);
+            slider._timerId = null;
           }
         }
 
-        if (prevBtn) prevBtn.addEventListener("click", function () { goToSlide(currentIndex - 1); startAuto(); });
-        if (nextBtn) nextBtn.addEventListener("click", function () { goToSlide(currentIndex + 1); startAuto(); });
+        if (prevBtn) prevBtn.onclick = function () { goToSlide(currentIndex - 1); startAuto(); };
+        if (nextBtn) nextBtn.onclick = function () { goToSlide(currentIndex + 1); startAuto(); };
         dots.forEach(function (dot) {
-          dot.addEventListener("click", function () {
+          dot.onclick = function () {
             goToSlide(Number(dot.dataset.slide) || 0);
             startAuto();
-          });
+          };
         });
 
-        slider.addEventListener("mouseenter", stopAuto);
-        slider.addEventListener("mouseleave", startAuto);
+        slider.onmouseenter = stopAuto;
+        slider.onmouseleave = startAuto;
 
         goToSlide(0);
         startAuto();
@@ -3981,7 +4118,7 @@
             return img.getAttribute("src") && img.complete && img.naturalWidth === 0;
           }).length;
           const slidesCount = document.querySelectorAll("#lead-slider-track .lead-slide").length;
-          const showcaseCount = document.querySelectorAll("#center-showcase .showcase-card").length;
+          const subRowsCount = document.querySelectorAll("#center-sub-categories .center-sub-row").length;
 
           openReader({
             genre: "QA · ANTVISION 테스팅 점검",
@@ -3990,7 +4127,7 @@
             paragraphs: [
               "1. 피드 동기화 상태: " + state.feedSource + " (기준일: " + (ANTVISION_FEED.meta.publishedDate || "-") + ")",
               "2. 수록 기사 현황: 총 " + articles.length + "건 (" + countSummary + ")",
-              "3. 데스크 시그널: " + (ANTVISION_FEED.deskSignals || []).length + "건 · 중앙 슬라이드: " + slidesCount + "장 · 하단 와이드 밴드: " + showcaseCount + "열",
+              "3. 데스크 시그널: " + (ANTVISION_FEED.deskSignals || []).length + "건 · 중앙 슬라이드: " + slidesCount + "장 · 슬라이드 하단 목록: " + subRowsCount + "건",
               "4. 이미지 로딩 점검: 전체 " + imgs.length + "개 중 깨진 이미지 " + brokenImgs + "건",
               "5. 연결 페이지: 앤트비전 TV(antvision_tv.html) · 일일 브리핑 정본(antnews_auto/output/index.html) · 키아노스 본체(main.html)"
             ],
@@ -4198,7 +4335,6 @@
       renderTicker();
       renderDeskSignals();
       renderLeadAndSnyder();
-      renderCenterShowcase();
       renderMediaModule();
       renderCartoonAndDailyDesk();
       applyRouteFromHash();

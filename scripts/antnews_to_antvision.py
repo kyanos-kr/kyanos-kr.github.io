@@ -52,7 +52,16 @@ LOCAL_IDIOM_DIRS = (
     r"F:\혜민각\국정 기록·언론\보도기사_데이터아카이브\ANT DB\앤트월드\스토리텔링\성어세상",
 )
 POEM_KEYWORDS = ("[시]", "시·", "시선", "시집", "詩", "자작시", "현대시", "열반송", "무제", "난초", "심진", "단가행", "한시", "악부시")
-OFFICIAL_LAUNCH_DATE = "2026-12-13"
+OFFICIAL_LAUNCH_DATE = "2026-12-14"
+PRESERVED_13_IDS = {
+    "antnews-579444",  # 문화컬럼 · 성어세상: 계주방미, 한 잔의 술과 역사의 교훈
+    "antnews-579220",  # 문화컬럼 · 팝스토리: 구원의 종소리
+    "antnews-579439",  # 인문/문학 · 에세이: 버스를 몇 대 보내고서야 알게 된 것
+    "antnews-579448",  # 인문/문학 · 단편소설: 흰 눈 위에 핀 붉은 꽃
+    "antnews-579218",  # 인문/문학 · 시: 단가행(短歌行)
+    "antnews-579451",  # SI/과학 · 초지능·SI: 놀라운 힘을 가진 미래 컴퓨터, 양자컴퓨터
+}
+DAILY_SUBCATEGORIES = ("정치", "경제", "사회", "국제", "환경")
 SI_KEYWORDS = ("인공지능", "AI", "초지능", "SI", "로봇", "드론", "에너지", "양자", "우주", "과학", "두뇌", "반도체", "SMR")
 
 # (게시판 코드, 게시판명, 검사 건수, 분류 타입) — 정예 섹션을 먼저 순회하여 중복 기사 우선 배정
@@ -428,8 +437,8 @@ def build_frontpage_blocks(articles: List[Dict]) -> Tuple[Optional[Dict], Option
     if not articles:
         return None, None
 
-    # 1면 리드 기사: 정식 오픈일 이후 + 이미지 보유 + 정론/주요 섹션 우선
-    preferred_sections = ("시사저널", "SI/과학", "매일뉴스", "인문/문학")
+    # 1면 리드 기사: SI/과학 중 SI 관련 기사(초지능·SI) 최우선 + 이미지 보유 + 최신순
+    preferred_sections = ("SI/과학", "시사저널", "매일뉴스", "인문/문학")
     lead_candidates = [
         a for a in articles
         if a.get("image") and a.get("subcategory") != "만평세상"
@@ -438,6 +447,8 @@ def build_frontpage_blocks(articles: List[Dict]) -> Tuple[Optional[Dict], Option
         lead_candidates = [a for a in articles if a.get("subcategory") != "만평세상"]
     lead_candidates.sort(
         key=lambda a: (
+            a.get("section") == "SI/과학" and a.get("subcategory") == "초지능·SI",
+            a.get("section") == "SI/과학",
             str(a.get("date", "")) >= OFFICIAL_LAUNCH_DATE,
             str(a.get("date", "")),
             a.get("section") in preferred_sections,
@@ -548,7 +559,7 @@ def sync(
                     continue
 
                 section, subcat = mapped
-                if pub_iso < OFFICIAL_LAUNCH_DATE:
+                if pub_iso < OFFICIAL_LAUNCH_DATE and art_id not in PRESERVED_13_IDS:
                     continue
                 clean_title = re.sub(r"^\s*\[(?:단편소설|소설|에세이|수필|시)\]\s*", "", title).strip() or title
                 genre = f"{section} · {subcat}" if subcat else section
@@ -576,6 +587,29 @@ def sync(
                     "url": link,
                     "paragraphs": paragraphs[:20] if paragraphs else [summary],
                 }
+
+        # 13일 보존 정예 기사 중 이번 게시판 상위권에 없던 항목 유지
+        for a in existing_articles:
+            aid = a.get("id")
+            if aid in PRESERVED_13_IDS and aid not in synced_by_id:
+                synced_by_id[aid] = a
+
+        # 매일뉴스 5대 서브카테고리: 그날 해당 카테고리 기사가 없으면 기존 기사 그대로 유지
+        for subcat in DAILY_SUBCATEGORIES:
+            has_sub = any(
+                art.get("section") == "매일뉴스" and art.get("subcategory") == subcat
+                for art in synced_by_id.values()
+            )
+            if not has_sub:
+                fallback_daily = [
+                    a for a in existing_articles
+                    if a.get("section") == "매일뉴스" and a.get("subcategory") == subcat
+                ]
+                fallback_daily.sort(key=lambda x: str(x.get("date", "")), reverse=True)
+                if fallback_daily:
+                    keep = fallback_daily[0]
+                    if keep.get("id"):
+                        synced_by_id[keep["id"]] = keep
 
         # 동기화된 정예 기사 + 기존 비-antnews 수동 기사(정식 오픈일 이후만) 병합 후 최신 날짜순 정렬
         synced_list = list(synced_by_id.values())
