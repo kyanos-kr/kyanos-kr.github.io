@@ -1634,7 +1634,7 @@
       gap: var(--space-4);
       padding-bottom: var(--space-5);
       border-bottom: 1px solid var(--paper-rule);
-      align-items: stretch;
+      align-items: start;
     }
 
     .archive-entry > div:last-child {
@@ -1648,6 +1648,9 @@
     }
 
     .archive-thumb {
+      width: 100%;
+      max-width: 100%;
+      align-self: start;
       aspect-ratio: 16 / 10;
       overflow: hidden;
       background-color: var(--paper-elevated);
@@ -1655,6 +1658,7 @@
     }
 
     .archive-thumb img {
+      display: block;
       width: 100%;
       height: 100%;
       object-fit: cover;
