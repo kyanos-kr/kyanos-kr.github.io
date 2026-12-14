@@ -21,6 +21,7 @@ from typing import Dict, List, Optional, Tuple
 
 ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 FEED_PATH = os.path.join(ROOT_DIR, "data", "antvision_feed.json")
+FEED_JS_PATH = os.path.join(ROOT_DIR, "data", "antvision_feed.js")
 IMG_DIR = os.path.join(ROOT_DIR, "assets", "images", "antvision")
 LOCK_PATH = os.path.join(ROOT_DIR, "logs", "antvision_sync.lock")
 BASE_BOARD_URL = "https://www.antnews.org/?r=s135331&c="
@@ -172,8 +173,15 @@ def extract_article_detail(url: str) -> Tuple[str, str, str, str, str, List[str]
         start = v_idx
 
     end = page.find("<!--기사 배너", start)
-    body_html = page[start:end] if end != -1 else page[start : start + 80000]
-    body_html = re.sub(r'<div[^>]+class=["\']attach-photo["\'][^>]*>[\s\S]*?</div>\s*</div>', "", body_html, flags=re.I)
+    raw_body_html = page[start:end] if end != -1 else page[start : start + 80000]
+    if not og_image or "noimg" in og_image.lower() or "logo" in og_image.lower():
+        for m_img in re.finditer(r'<img[^>]+src=["\']([^"\']+)["\']', raw_body_html, flags=re.I):
+            cand = m_img.group(1).strip()
+            low = cand.lower()
+            if cand and "noimg" not in low and "logo" not in low and "icon" not in low:
+                og_image = cand if cand.startswith("http") else f"https://www.antnews.org{cand if cand.startswith('/') else '/' + cand}"
+                break
+    body_html = re.sub(r'<div[^>]+class=["\']attach-photo["\'][^>]*>[\s\S]*?</div>\s*</div>', "", raw_body_html, flags=re.I)
 
     paragraphs: List[str] = []
     for p_raw in re.findall(r"<p\b[^>]*>([\s\S]*?)</p>", body_html, flags=re.I):
@@ -187,6 +195,11 @@ def extract_article_detail(url: str) -> Tuple[str, str, str, str, str, List[str]
         paragraphs.append(text)
 
     return title, section, pub_iso, pub_dot, og_image, paragraphs
+
+
+def _extract_uid_num(art_id: str) -> int:
+    m = re.search(r"(\d+)", str(art_id or ""))
+    return int(m.group(1)) if m else 0
 
 
 def _normalize_title_key(text: str) -> str:
@@ -348,7 +361,7 @@ def classify_by_board(kind: str, title: str, paragraphs: List[str]) -> Optional[
     return None
 
 
-def download_image(og_image: str, uid: str) -> str:
+def download_image(og_image: str, uid: str, force_update: bool = False) -> str:
     if not og_image or not og_image.startswith("http"):
         return ""
     if "noimg" in og_image.lower() or "logo" in og_image.lower():
@@ -363,16 +376,23 @@ def download_image(og_image: str, uid: str) -> str:
     filename = f"antnews_{uid}{ext}"
     local_path = os.path.join(IMG_DIR, filename)
     rel_path = f"assets/images/antvision/{filename}"
-    if os.path.exists(local_path) and os.path.getsize(local_path) > 1024:
+    has_local = os.path.exists(local_path) and os.path.getsize(local_path) > 1024
+    if has_local and not force_update:
         return rel_path
     try:
         data = fetch_bytes(og_image, timeout=12)
         if len(data) > 1024:
+            if has_local:
+                with open(local_path, "rb") as rf:
+                    if rf.read() == data:
+                        return rel_path
             with open(local_path, "wb") as f:
                 f.write(data)
             return rel_path
     except Exception as exc:
         print(f"[WARN] image download failed ({uid}): {exc}")
+        if has_local:
+            return rel_path
     return ""
 
 
@@ -403,7 +423,7 @@ def release_lock() -> None:
 
 def push_to_github(added_count: int) -> None:
     subprocess.run(
-        ["git", "-C", ROOT_DIR, "add", "data/antvision_feed.json", "assets/images/antvision"],
+        ["git", "-C", ROOT_DIR, "add", "data/antvision_feed.json", "data/antvision_feed.js", "assets/images/antvision"],
         check=True,
     )
     diff = subprocess.run(["git", "-C", ROOT_DIR, "diff", "--cached", "--quiet"])
@@ -432,10 +452,17 @@ def push_to_github(added_count: int) -> None:
     raise RuntimeError("git push origin main failed after 3 attempts")
 
 
-def build_frontpage_blocks(articles: List[Dict]) -> Tuple[Optional[Dict], Optional[Dict]]:
-    """최신 기사 목록에서 1면 리드 기사(featured)와 마이클 스나이더 컬럼(michaelSnyder)을 추출한다."""
+def write_feed_js(feed: Dict) -> None:
+    os.makedirs(os.path.dirname(FEED_JS_PATH), exist_ok=True)
+    payload = "window.__ANTVISION_EXTERNAL_FEED__ = " + json.dumps(feed, ensure_ascii=False, indent=2) + ";\n"
+    with open(FEED_JS_PATH, "w", encoding="utf-8") as f:
+        f.write(payload)
+
+
+def build_frontpage_blocks(articles: List[Dict]) -> Tuple[Optional[Dict], Optional[Dict], Optional[Dict]]:
+    """최신 기사 목록에서 1면 리드 기사(featured), 마이클 스나이더 컬럼(michaelSnyder), 최신 만평(cartoon)을 추출한다."""
     if not articles:
-        return None, None
+        return None, None, None
 
     # 1면 리드 기사: SI/과학 중 SI 관련 기사(초지능·SI) 최우선 + 이미지 보유 + 최신순
     preferred_sections = ("SI/과학", "시사저널", "매일뉴스", "인문/문학")
@@ -498,7 +525,39 @@ def build_frontpage_blocks(articles: List[Dict]) -> Tuple[Optional[Dict], Option
             "date": s_top.get("date", ""),
         }
 
-    return featured_block, snyder_block
+    cartoon_candidates = [
+        a for a in articles
+        if a.get("section") == "만평" or a.get("subcategory") == "만평세상"
+    ]
+    cartoon_block = None
+    if cartoon_candidates:
+        cartoon_candidates.sort(
+            key=lambda a: (
+                str(a.get("date", "")),
+                _extract_uid_num(str(a.get("id", ""))),
+                bool(a.get("image")),
+            ),
+            reverse=True,
+        )
+        c_top = cartoon_candidates[0]
+        c_paras = c_top.get("paragraphs") or ([c_top.get("summary", "")] if c_top.get("summary") else [])
+        c_body = " ".join(p.strip() for p in c_paras if p and p.strip()) or c_top.get("summary", "")
+        cartoon_block = {
+            "id": c_top.get("id", "cartoon-latest"),
+            "section": "만평",
+            "subcategory": "만평세상",
+            "genre": c_top.get("genre", "만평 · 만평세상"),
+            "title": c_top.get("title", ""),
+            "byline": c_top.get("byline", ""),
+            "date": c_top.get("date", ""),
+            "image": c_top.get("image", ""),
+            "url": c_top.get("url", ""),
+            "body": c_body,
+            "summary": c_top.get("summary", c_body[:180]),
+            "paragraphs": c_paras,
+        }
+
+    return featured_block, snyder_block, cartoon_block
 
 
 def sync(
@@ -530,13 +589,14 @@ def sync(
                 print(f"[WARN] board fetch failed ({board_code} {board_name}): {exc}")
                 continue
 
-            for link, uid in links:
+            for idx, (link, uid) in enumerate(links):
                 art_id = f"antnews-{uid}"
                 if art_id in synced_by_id:
                     continue
 
                 cached = existing_by_id.get(art_id)
-                if cached and not refresh and cached.get("paragraphs"):
+                is_live_cartoon = kind == "cartoon" and idx < 3
+                if cached and not refresh and not is_live_cartoon and cached.get("paragraphs"):
                     title = cached.get("title", "")
                     paragraphs = cached.get("paragraphs", [])
                     pub_iso = cached.get("date", datetime.now().strftime("%Y-%m-%d"))
@@ -546,13 +606,30 @@ def sync(
                 else:
                     try:
                         title, raw_sec, pub_iso, pub_dot, og_image, paragraphs = extract_article_detail(link)
+                        if not title:
+                            if cached and cached.get("paragraphs"):
+                                title = cached.get("title", "")
+                                paragraphs = cached.get("paragraphs", [])
+                                pub_iso = cached.get("date", datetime.now().strftime("%Y-%m-%d"))
+                                pub_dot = pub_iso.replace("-", ".")
+                                img_rel = cached.get("image", "")
+                                raw_sec = board_name
+                            else:
+                                continue
+                        else:
+                            img_rel = download_image(og_image, uid, force_update=is_live_cartoon or refresh)
+                            raw_sec = raw_sec or board_name
                     except Exception as exc:
                         print(f"[WARN] article fetch failed ({uid}): {exc}")
-                        continue
-                    if not title:
-                        continue
-                    img_rel = download_image(og_image, uid)
-                    raw_sec = raw_sec or board_name
+                        if cached and cached.get("paragraphs"):
+                            title = cached.get("title", "")
+                            paragraphs = cached.get("paragraphs", [])
+                            pub_iso = cached.get("date", datetime.now().strftime("%Y-%m-%d"))
+                            pub_dot = pub_iso.replace("-", ".")
+                            img_rel = cached.get("image", "")
+                            raw_sec = board_name
+                        else:
+                            continue
 
                 mapped = classify_by_board(kind, title, paragraphs)
                 if mapped is None:
@@ -620,22 +697,29 @@ def sync(
             and str(a.get("date", "")) >= OFFICIAL_LAUNCH_DATE
         ]
         merged = synced_list + manual_legacy
-        merged.sort(key=lambda x: str(x.get("date", "")), reverse=True)
+        merged.sort(
+            key=lambda x: (str(x.get("date", "")), _extract_uid_num(str(x.get("id", "")))),
+            reverse=True,
+        )
         new_articles = merged[:max_articles]
 
-        featured_block, snyder_block = build_frontpage_blocks(new_articles)
+        featured_block, snyder_block, cartoon_block = build_frontpage_blocks(new_articles)
         frontpage_changed = (
             featured_block != feed.get("featured")
             or snyder_block != feed.get("michaelSnyder")
+            or cartoon_block != feed.get("cartoon")
         )
 
         if new_articles == existing_articles and added_count == 0 and not frontpage_changed:
+            if not os.path.exists(FEED_JS_PATH):
+                write_feed_js(feed)
             print(f"SYNC_NO_CHANGES: total_stored={len(existing_articles)}")
             return 0
 
         feed["articles"] = new_articles
         feed["featured"] = featured_block
         feed["michaelSnyder"] = snyder_block
+        feed["cartoon"] = cartoon_block
         feed.setdefault("meta", {})
         today_dt = datetime.now()
         weekdays = ["월", "화", "수", "목", "금", "토", "일"]
@@ -646,6 +730,7 @@ def sync(
 
         with open(FEED_PATH, "w", encoding="utf-8") as f:
             json.dump(feed, f, ensure_ascii=False, indent=2)
+        write_feed_js(feed)
 
         print(
             f"SYNC_DONE: synced={len(synced_list)}, new={added_count}, total_stored={len(feed['articles'])}"

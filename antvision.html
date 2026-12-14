@@ -2877,11 +2877,19 @@
       },
       michaelSnyder: null,
       cartoon: {
-        id: "cartoon-20261208",
-        genre: "만평세상",
-        title: "종이 칩 위의 바벨탑과 실물의 저울",
-        byline: "[2026.12.08 | 앤트뉴스 만평세상]",
-        body: "화려한 인공지능 구호만 층층이 쌓아 올린 종이 바벨탑이 구름 위에서 위태롭게 흔들리고 있다. 반면 저울의 반대편 접시에는 묵직한 반도체 웨이퍼와 자율 로봇의 정밀 톱니바퀴, 전고체 배터리 셀, 그리고 차가운 순금 덩어리가 조용히 내려앉았다. 그동안 글로벌 금융 시장은 깃털처럼 가벼운 단기 유동성의 무게를 실물 산업의 가치보다 지나치게 과대평가해 왔다. 밤사이 화면 위 주가 숫자가 몇 퍼센트씩 출렁일 때마다 허공에 세워졌던 거품의 탑은 속절없이 기울지만, 현장의 땀과 초미세 공정으로 빚어낸 실물의 무게추는 미동조차 하지 않는다. 결국 내일의 기술 패권을 가르는 진정한 승부는 누가 더 현란한 약속을 문서로 인쇄하느냐가 아니라, 누가 흔들리지 않는 물리적 제조 기반과 에너지·반도체 주권을 손에 쥐고 있느냐로 판가름 난다. 지금 시대가 마주한 역사의 저울 바늘은 더 이상 어떠한 변명도 허용하지 않은 채 냉혹하고 명백한 판결을 가리키고 있으며, 실물을 외면한 허상은 스스로의 무게를 이기지 못해 조용히 무너져 내릴 뿐이다."
+        id: "antnews-579798",
+        section: "만평",
+        subcategory: "만평세상",
+        genre: "만평 · 만평세상",
+        title: "대한민국 국회의 현주소",
+        byline: "[2026.12.14 | 앤트비전 · 漫評]",
+        date: "2026-12-14",
+        image: "assets/images/antvision/antnews_579798.jpg",
+        url: "https://www.antnews.org/news/579798",
+        body: "김민석씨가 조희대씨를 압박하려든다 . 앞으로는 명함에 호칭생략해라 . 깜도 안되는 권력의 시녀들 .",
+        paragraphs: [
+          "김민석씨가 조희대씨를 압박하려든다 . 앞으로는 명함에 호칭생략해라 . 깜도 안되는 권력의 시녀들 ."
+        ]
       },
       broadcast: {
         chapters: [
@@ -3002,7 +3010,9 @@
         activeEdition: "integrated",
         activeChapterId: ANTVISION_FEED.broadcast.chapters[0].id,
         modalLargeFont: false,
-        feedSource: "STATIC_SEED"
+        feedSource: "STATIC_SEED",
+        lastFeedSignature: "",
+        hydrating: false
       };
 
       const el = {
@@ -3617,35 +3627,58 @@
         });
       }
 
+      function extractUidNum(id) {
+        const m = String(id || "").match(/(\d+)/);
+        return m ? parseInt(m[1], 10) : 0;
+      }
+
       function renderCartoonAndDailyDesk() {
-        const syncedCartoon = (ANTVISION_FEED.articles || []).find(function (a) {
-          return a.section === "만평" && a.image;
+        const candidates = [];
+        (ANTVISION_FEED.articles || []).forEach(function (a) {
+          if (a && (a.section === "만평" || a.subcategory === "만평세상")) {
+            candidates.push(a);
+          }
         });
-        if (syncedCartoon) {
+        if (ANTVISION_FEED.cartoon && ANTVISION_FEED.cartoon.title) {
+          candidates.push(ANTVISION_FEED.cartoon);
+        }
+        candidates.sort(function (a, b) {
+          const da = String(a.date || "");
+          const db = String(b.date || "");
+          if (da !== db) return db.localeCompare(da);
+          const ua = extractUidNum(a.id);
+          const ub = extractUidNum(b.id);
+          if (ua !== ub) return ub - ua;
+          return (b.image ? 1 : 0) - (a.image ? 1 : 0);
+        });
+        const activeCartoon = candidates[0] || ANTVISION_FEED.cartoon;
+
+        if (activeCartoon) {
           el.cartoonSlot.innerHTML = "";
-          const img = document.createElement("img");
-          img.src = syncedCartoon.image;
-          img.alt = syncedCartoon.title || "만평세상 일러스트";
-          img.style.width = "100%";
-          img.style.height = "auto";
-          img.style.display = "block";
-          img.style.cursor = "pointer";
-          img.addEventListener("click", function () { openReader(syncedCartoon); });
-          el.cartoonSlot.appendChild(img);
-          const bodyText = (syncedCartoon.paragraphs && syncedCartoon.paragraphs[0]) || syncedCartoon.summary || "";
-          el.cartoonTitle.textContent = syncedCartoon.title;
+          if (activeCartoon.image) {
+            const img = document.createElement("img");
+            img.src = activeCartoon.image;
+            img.alt = activeCartoon.title || "만평세상 일러스트";
+            img.style.width = "100%";
+            img.style.height = "auto";
+            img.style.display = "block";
+            img.style.cursor = "pointer";
+            img.addEventListener("click", function () { openReader(activeCartoon); });
+            el.cartoonSlot.appendChild(img);
+          } else {
+            el.cartoonSlot.innerHTML = renderCartoonSvg();
+          }
+          const bodyText = (
+            Array.isArray(activeCartoon.paragraphs) && activeCartoon.paragraphs.length > 0
+              ? activeCartoon.paragraphs.join(" ")
+              : (activeCartoon.body || activeCartoon.summary || "")
+          ).trim();
+          el.cartoonTitle.textContent = activeCartoon.title || "";
           el.cartoonTitle.style.cursor = "pointer";
-          el.cartoonTitle.onclick = function () { openReader(syncedCartoon); };
+          el.cartoonTitle.onclick = function () { openReader(activeCartoon); };
           el.cartoonBody.textContent = bodyText;
-          el.cartoonByline.textContent = syncedCartoon.byline || "";
+          el.cartoonByline.textContent = activeCartoon.byline || "";
           el.cartoonCount.textContent = bodyText.length + "자";
-        } else {
-          const c = ANTVISION_FEED.cartoon;
-          el.cartoonSlot.innerHTML = renderCartoonSvg();
-          el.cartoonTitle.textContent = c.title;
-          el.cartoonBody.textContent = c.body;
-          el.cartoonByline.textContent = c.byline;
-          el.cartoonCount.textContent = c.body.length + "자";
         }
 
         el.dailyList.innerHTML = "";
@@ -3893,16 +3926,45 @@
         });
       }
 
+      function loadFeedViaScriptTag() {
+        return new Promise(function (resolve) {
+          const script = document.createElement("script");
+          script.src = "data/antvision_feed.js?_t=" + Date.now();
+          script.async = true;
+          script.onload = function () {
+            const payload = window.__ANTVISION_EXTERNAL_FEED__ || null;
+            if (script.parentNode) script.parentNode.removeChild(script);
+            resolve(payload);
+          };
+          script.onerror = function () {
+            if (script.parentNode) script.parentNode.removeChild(script);
+            resolve(null);
+          };
+          document.head.appendChild(script);
+        });
+      }
+
       async function hydrateFromExternalFeed() {
-        // 로컬 file:// 환경에서는 CORS 오류 없이 내장 시드로 조용히 폴백
-        if (window.location.protocol === "file:") {
-          return;
-        }
+        if (state.hydrating) return;
+        state.hydrating = true;
         try {
-          const response = await fetch("data/antvision_feed.json", { cache: "no-cache" });
-          if (!response.ok) return;
-          const external = await response.json();
+          let external = null;
+          if (window.location.protocol === "file:") {
+            external = await loadFeedViaScriptTag();
+          } else {
+            const response = await fetch("data/antvision_feed.json?_t=" + Date.now(), { cache: "no-store" });
+            if (!response.ok) return;
+            external = await response.json();
+          }
           if (!external || typeof external !== "object") return;
+
+          const rev = (external.revision && external.revision.updatedAt) || "";
+          const cId = (external.cartoon && (external.cartoon.id + ":" + external.cartoon.title + ":" + external.cartoon.body)) || "";
+          const artCount = Array.isArray(external.articles) ? external.articles.length : 0;
+          const topArtId = (artCount > 0 && external.articles[0] && external.articles[0].id) || "";
+          const sig = [rev, cId, artCount, topArtId].join("|");
+          if (sig && sig === state.lastFeedSignature) return;
+          state.lastFeedSignature = sig;
 
           if (external.meta) {
             if (external.meta.publishedDate) ANTVISION_FEED.meta.publishedDate = external.meta.publishedDate;
@@ -3920,23 +3982,23 @@
 
           let updatedSignals = false;
           if (Array.isArray(external.deskSignals) && external.deskSignals.length > 0) {
-            ANTVISION_FEED.deskSignals = external.deskSignals.map(function (sig, idx) {
-              return normalizeSignal(sig, idx, ANTVISION_FEED.meta.publishedDate);
+            ANTVISION_FEED.deskSignals = external.deskSignals.map(function (sigItem, idx) {
+              return normalizeSignal(sigItem, idx, ANTVISION_FEED.meta.publishedDate);
             });
-            ANTVISION_FEED.liveDailyArticles = external.deskSignals.map(function (sig, idx) {
-              const subcat = sig.subcategory || "사회";
+            ANTVISION_FEED.liveDailyArticles = external.deskSignals.map(function (sigItem, idx) {
+              const subcat = sigItem.subcategory || "사회";
               return {
-                id: sig.id || ("live-daily-" + idx),
-                section: sig.section || "매일뉴스",
+                id: sigItem.id || ("live-daily-" + idx),
+                section: sigItem.section || "매일뉴스",
                 subcategory: subcat,
-                genre: (sig.section || "매일뉴스") + " · " + subcat,
-                title: sig.title || "",
-                summary: sig.summary || sig.excerpt || "",
-                byline: "[" + (sig.date || ANTVISION_FEED.meta.publishedDate) + " | 앤트뉴스 일일 브리핑 @앤트]",
-                date: sig.date || ANTVISION_FEED.meta.publishedDate,
+                genre: (sigItem.section || "매일뉴스") + " · " + subcat,
+                title: sigItem.title || "",
+                summary: sigItem.summary || sigItem.excerpt || "",
+                byline: "[" + (sigItem.date || ANTVISION_FEED.meta.publishedDate) + " | 앤트뉴스 일일 브리핑 @앤트]",
+                date: sigItem.date || ANTVISION_FEED.meta.publishedDate,
                 image: "",
-                url: sig.url || ANTVISION_FEED.meta.dailyArchiveUrl,
-                paragraphs: [sig.summary || sig.excerpt || ""]
+                url: sigItem.url || ANTVISION_FEED.meta.dailyArchiveUrl,
+                paragraphs: [sigItem.summary || sigItem.excerpt || ""]
               };
             });
             renderDeskSignals();
@@ -3957,21 +4019,23 @@
             }
           } else if (updatedSignals) {
             // dailyBrief 키가 없을 경우 동기화된 deskSignals를 속보·일일 브리프 영역에도 연동
-            ANTVISION_FEED.dailyBrief = ANTVISION_FEED.deskSignals.map(function (sig, idx) {
+            ANTVISION_FEED.dailyBrief = ANTVISION_FEED.deskSignals.map(function (sigItem, idx) {
               return normalizeDailyItem({
-                id: sig.id,
-                category: sig.tag,
-                title: sig.title,
-                summary: sig.excerpt,
-                date: sig.date,
-                url: sig.url
+                id: sigItem.id,
+                category: sigItem.tag,
+                title: sigItem.title,
+                summary: sigItem.excerpt,
+                date: sigItem.date,
+                url: sigItem.url
               }, idx, ANTVISION_FEED.meta.publishedDate);
             });
             updatedBrief = true;
           }
 
-          if (updatedBrief) {
-            renderCartoonAndDailyDesk();
+          let updatedCartoon = false;
+          if (external.cartoon && typeof external.cartoon === "object" && external.cartoon.title) {
+            ANTVISION_FEED.cartoon = Object.assign({}, ANTVISION_FEED.cartoon || {}, external.cartoon);
+            updatedCartoon = true;
           }
 
           let updatedFrontpage = false;
@@ -4009,7 +4073,11 @@
             updatedArticles = true;
           }
 
-          if (updatedSignals || updatedBrief || updatedArticles || updatedFrontpage) {
+          if (updatedBrief || updatedArticles || updatedCartoon) {
+            renderCartoonAndDailyDesk();
+          }
+
+          if (updatedSignals || updatedBrief || updatedArticles || updatedFrontpage || updatedCartoon) {
             state.feedSource = "LIVE_JSON";
             el.deskBadge.textContent = "LIVE JSON";
             el.feedSyncBadge.textContent = "LIVE JSON SYNCED · data/antvision_feed.json";
@@ -4022,6 +4090,8 @@
           }
         } catch (_err) {
           // 네트워크 오류 시 내장 시드 폴백 유지
+        } finally {
+          state.hydrating = false;
         }
       }
 
@@ -4340,6 +4410,12 @@
       applyRouteFromHash();
       renderGenreExplorer();
       hydrateFromExternalFeed();
+      setInterval(hydrateFromExternalFeed, 60000);
+      document.addEventListener("visibilitychange", function () {
+        if (document.visibilityState === "visible") {
+          hydrateFromExternalFeed();
+        }
+      });
     })();
   </script>
 </body>
