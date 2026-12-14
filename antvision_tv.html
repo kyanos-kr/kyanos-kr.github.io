@@ -1490,14 +1490,20 @@
               <li><a href="antvision.html#sec=%EB%A7%8C%ED%8F%89&sub=%EB%A7%8C%ED%8F%89%EC%84%B8%EC%83%81">만평세상</a></li>
             </ul>
           </li>
-          <li class="studio-cat-item"><a href="antvision.html#sec=SI&sub=%EC%A0%84%EC%B2%B4">SI</a></li>
           <li class="studio-cat-item">
-            <a href="antvision.html#sec=%EC%9D%B8%EB%AC%B8%C2%B7%EB%AC%B8%ED%95%99&sub=%EC%A0%84%EC%B2%B4">인문·문학 ▾</a>
+            <a href="antvision.html#sec=SI%2F%EA%B3%BC%ED%95%99&sub=%EC%A0%84%EC%B2%B4">SI/과학 ▾</a>
             <ul class="tv-cat-dropdown">
-              <li><a href="antvision.html#sec=%EC%9D%B8%EB%AC%B8%C2%B7%EB%AC%B8%ED%95%99&sub=%EC%9D%B8%EB%AC%B8%EB%8B%A8%EC%83%81">인문단상</a></li>
-              <li><a href="antvision.html#sec=%EC%9D%B8%EB%AC%B8%C2%B7%EB%AC%B8%ED%95%99&sub=%EC%97%90%EC%84%B8%EC%9D%B4">에세이</a></li>
-              <li><a href="antvision.html#sec=%EC%9D%B8%EB%AC%B8%C2%B7%EB%AC%B8%ED%95%99&sub=%EC%8B%9C">시</a></li>
-              <li><a href="antvision.html#sec=%EC%9D%B8%EB%AC%B8%C2%B7%EB%AC%B8%ED%95%99&sub=%EB%8B%A8%ED%8E%B8%EC%86%8C%EC%84%A4">단편소설</a></li>
+              <li><a href="antvision.html#sec=SI%2F%EA%B3%BC%ED%95%99&sub=%EC%B4%88%EC%A7%80%EB%8A%A5%C2%B7SI">초지능·SI</a></li>
+              <li><a href="antvision.html#sec=SI%2F%EA%B3%BC%ED%95%99&sub=%EA%B3%BC%ED%95%99%ED%83%90%EA%B5%AC">과학탐구</a></li>
+            </ul>
+          </li>
+          <li class="studio-cat-item">
+            <a href="antvision.html#sec=%EC%9D%B8%EB%AC%B8%2F%EB%AC%B8%ED%95%99&sub=%EC%A0%84%EC%B2%B4">인문/문학 ▾</a>
+            <ul class="tv-cat-dropdown">
+              <li><a href="antvision.html#sec=%EC%9D%B8%EB%AC%B8%2F%EB%AC%B8%ED%95%99&sub=%EC%9D%B8%EB%AC%B8%EB%8B%A8%EC%83%81">인문단상</a></li>
+              <li><a href="antvision.html#sec=%EC%9D%B8%EB%AC%B8%2F%EB%AC%B8%ED%95%99&sub=%EC%97%90%EC%84%B8%EC%9D%B4">에세이</a></li>
+              <li><a href="antvision.html#sec=%EC%9D%B8%EB%AC%B8%2F%EB%AC%B8%ED%95%99&sub=%EC%8B%9C">시</a></li>
+              <li><a href="antvision.html#sec=%EC%9D%B8%EB%AC%B8%2F%EB%AC%B8%ED%95%99&sub=%EB%8B%A8%ED%8E%B8%EC%86%8C%EC%84%A4">단편소설</a></li>
             </ul>
           </li>
         </ul>
@@ -1996,10 +2002,10 @@
         "시사저널": ["비전사설", "스토리텔링", "국제저널"],
         "문화컬럼": ["팝스토리", "성어세상"],
         "만평": ["만평세상"],
-        "SI": [],
-        "인문·문학": ["인문단상", "에세이", "시", "단편소설"]
+        "SI/과학": ["초지능·SI", "과학탐구"],
+        "인문/문학": ["인문단상", "에세이", "시", "단편소설"]
       },
-      hubTabs: ["전체 편성", "매일뉴스", "시사저널", "문화컬럼", "만평", "SI", "인문·문학"],
+      hubTabs: ["전체 편성", "매일뉴스", "시사저널", "문화컬럼", "만평", "SI/과학", "인문/문학"],
       streamItems: [
         {
           id: "strm-01",
@@ -2408,12 +2414,12 @@
           const empty = document.createElement("div");
           empty.className = "intel-feed-row";
           const h = document.createElement("h3");
-          h.textContent = state.activeTab === "SI"
-            ? "SI · 미래 초지능 시대 필수 데이터 전용관 (편성 구상 중)"
+          h.textContent = state.activeTab === "SI/과학"
+            ? "SI/과학 · 초지능 및 과학탐구 전용관 (편성 구상 중)"
             : state.activeTab + " · 방송 편성 대기 중";
           const p = document.createElement("p");
-          p.textContent = state.activeTab === "SI"
-            ? "미래 SI 시대의 핵심 데이터와 지표 브리핑이 확정되면 이 편성 채널에 수록됩니다."
+          p.textContent = state.activeTab === "SI/과학"
+            ? "미래 SI 시대의 핵심 데이터와 자연·기초과학 탐구 브리핑이 확정되면 이 편성 채널에 수록됩니다."
             : "해당 카테고리의 신규 콘텐츠가 발행되면 실시간으로 편성됩니다.";
           empty.append(h, p);
           el.intelList.appendChild(empty);

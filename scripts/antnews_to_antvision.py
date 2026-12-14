@@ -66,9 +66,10 @@ BOARD_TARGETS: List[Tuple[str, str, int, str]] = [
     # 인문·문학 & 성어세상
     ("38/39", "인문", 12, "humanities_or_idiom"),
     ("38/73", "문학", 12, "literature"),
-    # SI (신기술/AI, 과학탐구)
-    ("66/69", "신기술/AI", 6, "si"),
-    ("66/68", "과학탐구", 6, "si"),
+    # SI/과학 (신기술/AI, 과학탐구, IT/과학)
+    ("66/69", "신기술/AI", 6, "si_tech"),
+    ("66/68", "과학탐구", 6, "science"),
+    ("66/74", "IT/과학", 6, "science"),
     # 매일뉴스 5대 서브메뉴
     ("11/53", "정치", 5, "daily_politics"),
     ("11/54", "AI/경제", 5, "daily_economy"),
@@ -296,39 +297,44 @@ def classify_by_board(kind: str, title: str, paragraphs: List[str]) -> Optional[
     if kind == "humanities_or_idiom":
         if _is_idiom(title, head_text, paragraphs):
             return ("문화컬럼", "성어세상")
-        return ("인문·문학", "인문단상")
+        return ("인문/문학", "인문단상")
 
     if kind == "literature":
         tail_lines = [p.strip() for p in paragraphs[-3:] if p.strip()]
         tail_short = " ".join(p for p in tail_lines if len(p) <= 60)
         tail_text = " ".join(tail_lines)
         if re.search(r"(?:단편소설|소설\s*$|(?:앤트뉴스|파이튼|작가)\s*[·|/]\s*소설)", tail_text):
-            return ("인문·문학", "단편소설")
+            return ("인문/문학", "단편소설")
         if re.search(r"(?:에세이|수필)", tail_short):
-            return ("인문·문학", "에세이")
+            return ("인문/문학", "에세이")
         if re.search(r"(?:^|[\s·|/\[\(])시(?:\s*$|[\s\]\)])", tail_short):
-            return ("인문·문학", "시")
+            return ("인문/문학", "시")
         if re.match(r"^\s*\[(?:단편소설|소설)\]", title):
-            return ("인문·문학", "단편소설")
+            return ("인문/문학", "단편소설")
         if re.match(r"^\s*\[(?:에세이|수필)\]", title):
-            return ("인문·문학", "에세이")
+            return ("인문/문학", "에세이")
         if re.match(r"^\s*\[시\]", title):
-            return ("인문·문학", "시")
+            return ("인문/문학", "시")
         if _is_short_novel(title, head_text, paragraphs):
-            return ("인문·문학", "단편소설")
+            return ("인문/문학", "단편소설")
         avg_len = (sum(len(p) for p in paragraphs) / len(paragraphs)) if paragraphs else 0
         if any(k in head_text for k in POEM_KEYWORDS) or (
             len(paragraphs) >= 3 and avg_len < 45
         ):
-            return ("인문·문학", "시")
-        return ("인문·문학", "에세이")
+            return ("인문/문학", "시")
+        return ("인문/문학", "에세이")
 
-    if kind == "si":
+    if kind == "si_tech":
         if any(k in title for k in PR_EXCLUDE_KEYWORDS):
             return None
         if any(k in full_head for k in SI_KEYWORDS):
-            return ("SI", "")
+            return ("SI/과학", "초지능·SI")
         return None
+
+    if kind == "science":
+        if any(k in title for k in PR_EXCLUDE_KEYWORDS):
+            return None
+        return ("SI/과학", "과학탐구")
 
     return None
 
