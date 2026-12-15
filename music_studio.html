@@ -1161,7 +1161,15 @@
       badge.style.color = "#f59e0b";
       return false;
     }
-    window.addEventListener("DOMContentLoaded", checkAceEngine);
+    window.addEventListener("DOMContentLoaded", () => {
+      checkAceEngine();
+      setInterval(() => {
+        const badge = document.getElementById("engineStatusBadge");
+        if (badge && !badge.innerText.includes("🟢")) {
+          checkAceEngine();
+        }
+      }, 5000);
+    });
 
     async function requestGenerate() {
       const title = document.getElementById("trackTitle").value.trim() || "키아노스_선율";
