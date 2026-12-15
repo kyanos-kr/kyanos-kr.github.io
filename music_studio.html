@@ -1128,19 +1128,24 @@
       }
     }
 
-    let ACESTEP_API = "http://localhost:8001";
+    let ACESTEP_API = "https://localhost:8001";
 
     async function checkAceEngine() {
       const badge = document.getElementById("engineStatusBadge");
       if (!badge) return false;
-      const candidates = ["http://localhost:8001", "http://127.0.0.1:8001"];
+      const candidates = [
+        "https://localhost:8001",
+        "https://127.0.0.1:8001",
+        "http://localhost:8001",
+        "http://127.0.0.1:8001"
+      ];
       let lastErr = "";
       for (const base of candidates) {
         try {
           const res = await fetch(`${base}/health`, { method: "GET", mode: "cors" });
           if (res.ok) {
             ACESTEP_API = base;
-            badge.innerText = `🟢 ACE-Step 1.5 로컬 엔진 연결됨 (${base.replace("http://", "")})`;
+            badge.innerText = `🟢 ACE-Step 1.5 로컬 엔진 연결됨 (${base.replace(/^https?:\/\//, "")})`;
             badge.style.color = "#10b981";
             return true;
           }
