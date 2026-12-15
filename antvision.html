@@ -2344,8 +2344,6 @@
         </a>
 
         <div class="masthead-right">
-          <!-- [TEMP TESTING MENU: 내일 실제 기사 업로드 후 삭제 또는 대체] -->
-          <button type="button" class="btn-masthead-outline" id="btn-testing-menu">테스팅 점검</button>
           <a href="antnews_auto/output/index.html" class="btn-masthead-outline" data-archive-link="daily">일일 브리핑 정본</a>
           <a href="#subscribe-section" class="btn-masthead-solid">독자 구독</a>
         </div>
@@ -4093,44 +4091,6 @@
           }
         });
       }
-      /* [TEMP TESTING MENU: 내일 실제 기사 업로드 후 삭제 또는 대체] */
-      const testingMenuBtn = document.getElementById("btn-testing-menu");
-      if (testingMenuBtn) {
-        testingMenuBtn.addEventListener("click", function () {
-          const articles = ANTVISION_FEED.articles || [];
-          const sectionCounts = {};
-          articles.forEach(function (a) {
-            const sec = a.section || "기타";
-            sectionCounts[sec] = (sectionCounts[sec] || 0) + 1;
-          });
-          const countSummary = Object.keys(sectionCounts).map(function (k) {
-            return k + " " + sectionCounts[k] + "건";
-          }).join(" · ") || "시드 기사만 활성";
-
-          const imgs = Array.from(document.querySelectorAll("img"));
-          const brokenImgs = imgs.filter(function (img) {
-            return img.getAttribute("src") && img.complete && img.naturalWidth === 0;
-          }).length;
-          const slidesCount = document.querySelectorAll("#lead-slider-track .lead-slide").length;
-          const subRowsCount = document.querySelectorAll("#center-sub-categories .center-sub-row").length;
-
-          openReader({
-            genre: "QA · ANTVISION 테스팅 점검",
-            title: "앤트비전 메인 화면 실시간 점검 리포트",
-            subtitle: "내일 실제 기사 업로드 후 상단 '테스팅 점검' 버튼과 테스트 시드는 삭제·대체하실 수 있습니다.",
-            paragraphs: [
-              "1. 피드 동기화 상태: " + state.feedSource + " (기준일: " + (ANTVISION_FEED.meta.publishedDate || "-") + ")",
-              "2. 수록 기사 현황: 총 " + articles.length + "건 (" + countSummary + ")",
-              "3. 데스크 시그널: " + (ANTVISION_FEED.deskSignals || []).length + "건 · 중앙 슬라이드: " + slidesCount + "장 · 슬라이드 하단 목록: " + subRowsCount + "건",
-              "4. 이미지 로딩 점검: 전체 " + imgs.length + "개 중 깨진 이미지 " + brokenImgs + "건",
-              "5. 연결 페이지: 앤트비전 TV(antvision_tv.html) · 일일 브리핑 정본(antnews_auto/output/index.html) · 키아노스 본체(main.html)"
-            ],
-            url: ANTVISION_FEED.meta.dailyArchiveUrl || "antnews_auto/output/index.html",
-            byline: "[QA TESTING DESK · ANTVISION]"
-          });
-        });
-      }
-
       document.getElementById("reader-close-btn").addEventListener("click", closeReader);
       el.readerOverlay.addEventListener("click", function (ev) {
         if (ev.target === el.readerOverlay) closeReader();
