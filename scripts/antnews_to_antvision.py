@@ -63,7 +63,10 @@ PRESERVED_13_IDS = {
     "antnews-579451",  # SI/과학 · 초지능·SI: 놀라운 힘을 가진 미래 컴퓨터, 양자컴퓨터
 }
 DAILY_SUBCATEGORIES = ("정치", "경제", "사회", "국제", "환경")
-SI_KEYWORDS = ("인공지능", "AI", "초지능", "SI", "로봇", "드론", "에너지", "양자", "우주", "과학", "두뇌", "반도체", "SMR")
+SI_KEYWORDS = (
+    "인공지능", "AI", "초지능", "SI", "로봇", "드론", "에너지", "양자", "우주", "과학", "두뇌", "반도체", "SMR",
+    "데이터", "빅데이터", "알고리즘", "클라우드", "디지털", "컴퓨팅", "머신러닝", "딥러닝", "신기술",
+)
 
 # (게시판 코드, 게시판명, 검사 건수, 분류 타입) — 정예 섹션을 먼저 순회하여 중복 기사 우선 배정
 BOARD_TARGETS: List[Tuple[str, str, int, str]] = [
@@ -349,7 +352,8 @@ def classify_by_board(kind: str, title: str, paragraphs: List[str]) -> Optional[
     if kind == "si_tech":
         if any(k in title for k in PR_EXCLUDE_KEYWORDS):
             return None
-        if any(k in full_head for k in SI_KEYWORDS):
+        si_scope = f"{title} " + " ".join(paragraphs[:15])
+        if any(k in si_scope for k in SI_KEYWORDS):
             return ("SI/과학", "초지능·SI")
         return None
 
