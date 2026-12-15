@@ -1128,20 +1128,27 @@
       }
     }
 
-    const ACESTEP_API = "http://127.0.0.1:8001";
+    let ACESTEP_API = "http://localhost:8001";
 
     async function checkAceEngine() {
       const badge = document.getElementById("engineStatusBadge");
       if (!badge) return false;
-      try {
-        const res = await fetch(`${ACESTEP_API}/health`, { method: "GET" });
-        if (res.ok) {
-          badge.innerText = "🟢 ACE-Step 1.5 로컬 엔진 연결됨";
-          badge.style.color = "#10b981";
-          return true;
+      const candidates = ["http://localhost:8001", "http://127.0.0.1:8001"];
+      let lastErr = "";
+      for (const base of candidates) {
+        try {
+          const res = await fetch(`${base}/health`, { method: "GET", mode: "cors" });
+          if (res.ok) {
+            ACESTEP_API = base;
+            badge.innerText = `🟢 ACE-Step 1.5 로컬 엔진 연결됨 (${base.replace("http://", "")})`;
+            badge.style.color = "#10b981";
+            return true;
+          }
+        } catch (e) {
+          lastErr = e && e.message ? e.message : "Blocked";
         }
-      } catch (e) {}
-      badge.innerText = "🟡 로컬 엔진 대기 중 (127.0.0.1:8001)";
+      }
+      badge.innerText = `🟡 로컬 엔진 대기 중 (${lastErr || "브라우저 로컬 접근 차단"})`;
       badge.style.color = "#f59e0b";
       return false;
     }
