@@ -1148,7 +1148,7 @@
           lastErr = e && e.message ? e.message : "Blocked";
         }
       }
-      badge.innerText = `🟡 로컬 엔진 대기 중 (${lastErr || "브라우저 로컬 접근 차단"})`;
+      badge.innerHTML = `🟡 로컬 차단 시 <a href="http://localhost:8001/studio" style="color:#00d2ff;text-decoration:underline;">로컬 직결 스튜디오 열기</a>`;
       badge.style.color = "#f59e0b";
       return false;
     }
