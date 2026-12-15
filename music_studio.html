@@ -518,12 +518,17 @@
         </div>
       </div>
 
-      <!-- 생성 버튼 -->
+      <!-- 생성 버튼 및 ACE-Step 1.5 로컬 엔진 상태 -->
       <button class="generate-btn" id="generateBtn" onclick="requestGenerate()">
-        <span>✨ 일일 독자 음원 생성 (Generate)</span>
+        <span>✨ 독자 음원 생성 (ACE-Step 1.5)</span>
       </button>
+      <div id="genStatusBox" style="display:none; margin-top: 6px; padding: 10px 12px; border-radius: 10px; background: rgba(15,23,42,0.85); border: 1px solid var(--border); font-size: 0.78rem; color: var(--text-white); line-height: 1.5;"></div>
+      <div style="display:flex; justify-content:space-between; align-items:center; font-size: 0.72rem; color: var(--text-sub); margin-top: 4px;">
+        <span id="engineStatusBadge">⚪ 로컬 엔진 확인 중...</span>
+        <span>Powered by ACE-Step 1.5 (MIT)</span>
+      </div>
       <p style="font-size: 0.72rem; color: var(--text-sub); text-align: center;">
-        * GPU(RTX 3050) 과열 방지 및 PC 반응성 보호를 위해 VRAM 60% 상한 캡 적용
+        * RTX 3050 (6GB) 최적화 DiT-only 저전력 모드 · 로컬 PC 전용 연동
       </p>
     </div>
 
@@ -1123,12 +1128,109 @@
       }
     }
 
-    function requestGenerate() {
-      const title = document.getElementById("trackTitle").value.trim() || "키아노스_선율";
-      const style = document.getElementById("styleInput").value.trim();
-      const lyrics = document.getElementById("lyricsInput").value.trim();
+    const ACESTEP_API = "http://127.0.0.1:8001";
 
-      alert(`[키아노스 AI 스튜디오 생성 요청 접수]\n\n제목: ${title}\n스타일: ${style}\n\n시스템 한계 보호 수칙에 따라 하루 정규 1곡의 생성 큐가 로컬 GPU 파이프라인으로 전송됩니다.\n배치 생성 스크립트가 안전하게 연산을 시작합니다.`);
+    async function checkAceEngine() {
+      const badge = document.getElementById("engineStatusBadge");
+      if (!badge) return false;
+      try {
+        const res = await fetch(`${ACESTEP_API}/health`, { method: "GET" });
+        if (res.ok) {
+          badge.innerText = "🟢 ACE-Step 1.5 로컬 엔진 연결됨";
+          badge.style.color = "#10b981";
+          return true;
+        }
+      } catch (e) {}
+      badge.innerText = "🟡 로컬 엔진 대기 중 (127.0.0.1:8001)";
+      badge.style.color = "#f59e0b";
+      return false;
+    }
+    window.addEventListener("DOMContentLoaded", checkAceEngine);
+
+    async function requestGenerate() {
+      const title = document.getElementById("trackTitle").value.trim() || "키아노스_선율";
+      const style = document.getElementById("styleInput").value.trim() || "Warm acoustic guitar, gentle piano, emotional ballad";
+      const isCustom = document.getElementById("btnCustom").classList.contains("active");
+      const lyrics = isCustom ? (document.getElementById("lyricsInput").value.trim() || "[Instrumental]") : "[Instrumental]";
+      const durEl = document.querySelector('input[name="duration"]:checked');
+      const duration = durEl ? parseFloat(durEl.value) : 25.0;
+      const btn = document.getElementById("generateBtn");
+      const box = document.getElementById("genStatusBox");
+
+      box.style.display = "block";
+      box.innerText = "🔄 로컬 ACE-Step 1.5 엔진 연결 확인 중...";
+
+      const alive = await checkAceEngine();
+      if (!alive) {
+        box.innerText = "⚠️ 로컬 ACE-Step 1.5 엔진(127.0.0.1:8001)이 실행되어 있지 않습니다. 로컬 PC에서 엔진을 기동한 뒤 다시 시도해 주십시오.";
+        return;
+      }
+
+      btn.disabled = true;
+      box.innerText = `🎵 [${title}] 생성 작업 제출 중 (${duration}초, RTX 3050 DiT 모드)...`;
+
+      try {
+        const hasKorean = /[가-힣]/.test(lyrics);
+        const payload = {
+          prompt: style,
+          lyrics: lyrics,
+          thinking: false,
+          vocal_language: lyrics === "[Instrumental]" ? "en" : (hasKorean ? "ko" : "en"),
+          audio_duration: duration,
+          inference_steps: 8,
+          task_type: "text2music"
+        };
+
+        const submitRes = await fetch(`${ACESTEP_API}/release_task`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const submitJson = await submitRes.json();
+        const taskId = submitJson?.data?.task_id;
+        if (!taskId) throw new Error("작업 ID를 받지 못했습니다.");
+
+        box.innerText = `⏳ 연산 진행 중 (Task: ${taskId.slice(0, 8)}...) · 완료 시 자동 재생됩니다.`;
+
+        let audioUrl = null;
+        for (let i = 0; i < 120; i++) {
+          await new Promise(r => setTimeout(r, 2000));
+          const qRes = await fetch(`${ACESTEP_API}/query_result`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ task_id_list: [taskId] })
+          });
+          const qJson = await qRes.json();
+          const item = Array.isArray(qJson?.data) ? qJson.data[0] : null;
+          if (!item) continue;
+
+          if (item.status === 1) {
+            const parsed = typeof item.result === "string" ? JSON.parse(item.result) : item.result;
+            const first = Array.isArray(parsed) ? parsed[0] : parsed;
+            if (first?.file) {
+              audioUrl = first.file.startsWith("http") ? first.file : `${ACESTEP_API}${first.file}`;
+            }
+            break;
+          } else if (item.status === 2) {
+            throw new Error("음원 생성 작업이 실패했습니다.");
+          }
+        }
+
+        if (!audioUrl) throw new Error("생성 시간이 초과되었습니다.");
+
+        box.innerText = `✅ [${title}] 생성 완료! 하단 플레이어에 로드했습니다.`;
+        audio.src = audioUrl;
+        document.getElementById("currTitle").innerText = title;
+        document.getElementById("currArtist").innerText = "ACE-Step 1.5 로컬 생성 (Kyanos Studio)";
+        document.getElementById("currCover").innerText = "🎼";
+        document.getElementById("downloadBtn").href = audioUrl;
+        audio.play().catch(() => {});
+        playBtn.innerText = "⏸";
+      } catch (err) {
+        box.innerText = `❌ 생성 오류: ${err.message}`;
+      } finally {
+        btn.disabled = false;
+      }
     }
   </script>
   <script src="assets/js/kyanos_omni_dialogue.js?v=20261129_0905" defer></script>
