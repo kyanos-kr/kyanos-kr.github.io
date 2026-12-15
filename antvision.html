@@ -3906,7 +3906,7 @@
           }
 
           let updatedSignals = false;
-          if (Array.isArray(external.deskSignals) && external.deskSignals.length > 0) {
+          if (Array.isArray(external.deskSignals)) {
             ANTVISION_FEED.deskSignals = external.deskSignals.map(function (sigItem, idx) {
               return normalizeSignal(sigItem, idx, ANTVISION_FEED.meta.publishedDate);
             });
