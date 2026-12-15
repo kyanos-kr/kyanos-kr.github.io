@@ -1142,18 +1142,22 @@
       let lastErr = "";
       for (const base of candidates) {
         try {
-          const res = await fetch(`${base}/health`, { method: "GET", mode: "cors" });
+          const opts = { method: "GET", mode: "cors" };
+          if (base.startsWith("https://") || base.includes("localhost")) {
+            opts.targetAddressSpace = "local";
+          }
+          const res = await fetch(`${base}/health`, opts);
           if (res.ok) {
             ACESTEP_API = base;
-            badge.innerText = `🟢 ACE-Step 1.5 로컬 엔진 연결됨 (${base.replace(/^https?:\/\//, "")})`;
+            badge.innerText = `🟢 ACE-Step 1.5 엔진 연결됨 (${base.replace(/^https?:\/\//, "")})`;
             badge.style.color = "#10b981";
             return true;
           }
         } catch (e) {
-          lastErr = e && e.message ? e.message : "Blocked";
+          lastErr = e ? `${e.name}: ${e.message}` : "Blocked";
         }
       }
-      badge.innerHTML = `🟡 로컬 차단 시 <a href="http://localhost:8001/studio" style="color:#00d2ff;text-decoration:underline;">로컬 직결 스튜디오 열기</a>`;
+      badge.innerText = `🟡 엔진 미연결 (${lastErr})`;
       badge.style.color = "#f59e0b";
       return false;
     }
