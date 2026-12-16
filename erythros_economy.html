@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="erythros">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SOLAR DOME · 5대 전략산업 — ERYTHROS SECTOR 01</title>
+  <meta name="description" content="에리트로스 솔라 돔 — 초지능(SI), 로봇, 반도체, EV, 차세대 배터리 5대 전략산업과 4대 마켓 실시간 지표" />
+  <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f1f7fd;
+      --surface: rgba(255, 255, 255, 0.88);
+      --surface-solid: #ffffff;
+      --navy: #0f172a;
+      --navy-soft: #334155;
+      --muted: #64748b;
+      --gold: #b45309;
+      --gold-bright: #f59e0b;
+      --rose: #e11d48;
+      --sky: #0284c7;
+      --emerald: #047857;
+      --border: rgba(15, 23, 42, 0.09);
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background:
+        radial-gradient(circle at 12% 0%, rgba(186, 230, 253, 0.65), transparent 46%),
+        radial-gradient(circle at 88% 8%, rgba(254, 243, 199, 0.52), transparent 40%),
+        var(--bg);
+      color: var(--navy);
+      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    .dome-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .dome-header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--navy);
+    }
+
+    .brand-orb {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold-bright), var(--rose));
+      box-shadow: 0 0 10px rgba(245, 158, 11, 0.55);
+    }
+
+    .brand-title {
+      font-family: 'Cinzel', serif;
+      font-size: 0.96rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+    }
+
+    .brand-sub {
+      font-size: 0.76rem;
+      color: var(--muted);
+      border-left: 1px solid var(--border);
+      padding-left: 12px;
+    }
+
+    .header-tools {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-solid);
+      color: var(--navy);
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .nav-btn:hover { transform: translateY(-1px); border-color: var(--gold-bright); }
+    .nav-btn.primary { background: var(--navy); color: #ffffff; border-color: var(--navy); }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 28px 24px 64px;
+    }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 30px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .hero-eyebrow {
+      font-family: 'Cinzel', serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .hero-title {
+      font-family: 'Noto Serif KR', serif;
+      font-size: clamp(1.55rem, 2.8vw, 2.1rem);
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .hero-desc {
+      font-size: 0.92rem;
+      color: var(--navy-soft);
+      max-width: 680px;
+    }
+
+    .hero-meta {
+      text-align: right;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 28px 0 14px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-family: 'Cinzel', serif;
+      font-size: 0.9rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: var(--navy);
+    }
+
+    .section-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* 5 Pillars Grid */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+    }
+
+    .pillar-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .pillar-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold-bright);
+      background: #ffffff;
+    }
+
+    .pillar-code {
+      font-family: 'Cinzel', serif;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      color: var(--rose);
+    }
+
+    .pillar-name {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .pillar-focus {
+      font-size: 0.82rem;
+      color: var(--navy-soft);
+      flex: 1;
+    }
+
+    .pillar-metric {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--gold);
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Market Tabs & Grid */
+    .tab-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      padding: 7px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.82);
+      color: var(--navy-soft);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
+    }
+
+    .market-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+    }
+
+    .market-card {
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .market-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.74rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .market-name {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .market-price {
+      font-family: 'Cinzel', 'Noto Sans KR', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .market-change {
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .market-change.up { color: #dc2626; }
+    .market-change.down { color: #0284c7; }
+    .market-change.flat { color: var(--muted); }
+
+    .market-range {
+      font-size: 0.71rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    @media (max-width: 1100px) {
+      .pillars-grid, .market-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    @media (max-width: 680px) {
+      .pillars-grid, .market-grid { grid-template-columns: repeat(1, 1fr); }
+      .hero-meta { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <header class="dome-header">
+    <div class="dome-header-inner">
+      <a href="erythros.html" class="brand">
+        <span class="brand-orb" aria-hidden="true"></span>
+        <span class="brand-title">SOLAR DOME</span>
+        <span class="brand-sub">SECTOR 01 · 5대 전략산업 &amp; 마켓</span>
+      </a>
+      <div class="header-tools">
+        <a href="gov_economy.html" class="nav-btn">본영 산업·경제관</a>
+        <a href="erythros.html" class="nav-btn primary">&larr; ERYTHROS 허브</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <div class="hero-eyebrow">ERYTHROS SECTOR 01 // SOLAR DOME &amp; 5 STRATEGIC PILLARS</div>
+        <h1 class="hero-title">솔라 돔 · 5대 미래 전략산업</h1>
+        <p class="hero-desc">초지능(SI), 휴머노이드 로봇, 차세대 반도체, 전기차(EV), 고밀도 배터리로 구성된 키아노스 2050 산업 엔진과 4대 글로벌 마켓 스냅샷을 관제합니다.</p>
+      </div>
+      <div class="hero-meta">
+        <div>최종 스냅샷 동기화</div>
+        <strong id="marketTimestamp">불러오는 중...</strong>
+      </div>
+    </section>
+
+    <div class="section-head">
+      <h2 class="section-title">FIVE STRATEGIC PILLARS</h2>
+      <span class="section-sub">2050 에리트로스 핵심 산업 밸류체인</span>
+    </div>
+    <section class="pillars-grid">
+      <article class="pillar-card">
+        <span class="pillar-code">PILLAR 01 · SI</span>
+        <h3 class="pillar-name">초지능 시스템</h3>
+        <p class="pillar-focus">System 2 추론 연산, 멀티에이전트 오케스트레이션, 국정·산업 자율 관제 인프라</p>
+        <div class="pillar-metric">핵심 축: K-SIRI · K-DOTS</div>
+      </article>
+      <article class="pillar-card">
+        <span class="pillar-code">PILLAR 02 · ROBOTICS</span>
+        <h3 class="pillar-name">피지컬 AI · 로봇</h3>
+        <p class="pillar-focus">휴머노이드 전신 역학 제어(WBC), 비GPS 자율 군집드론, 무인 스마트 팩토리</p>
+        <div class="pillar-metric">핵심 축: 탈로스 휴머노이드</div>
+      </article>
+      <article class="pillar-card">
+        <span class="pillar-code">PILLAR 03 · SILICON</span>
+        <h3 class="pillar-name">차세대 반도체</h3>
+        <p class="pillar-focus">HBM5 초고대역폭 메모리, 맞춤형 AI 가속기(NPU), 초미세 패키징 공급망</p>
+        <div class="pillar-metric">핵심 축: 초저전력 AI 실리콘</div>
+      </article>
+      <article class="pillar-card">
+        <span class="pillar-code">PILLAR 04 · MOBILITY</span>
+        <h3 class="pillar-name">자율 전기차 (EV)</h3>
+        <p class="pillar-focus">소프트웨어 중심 차량(SDV), 솔라 돔 직결 에너지 순환 모빌리티 플랫폼</p>
+        <div class="pillar-metric">핵심 축: 통합 자율주행 OS</div>
+      </article>
+      <article class="pillar-card">
+        <span class="pillar-code">PILLAR 05 · ENERGY</span>
+        <h3 class="pillar-name">차세대 배터리</h3>
+        <p class="pillar-focus">전고체·실리콘 음극재 고밀도 셀, SMR 연계 에너지저장장치(ESS) 순환망</p>
+        <div class="pillar-metric">핵심 축: 무탄소 그리드 저장</div>
+      </article>
+    </section>
+
+    <div class="section-head">
+      <h2 class="section-title">LIVE 4-MARKET SNAPSHOT</h2>
+      <div class="tab-bar" role="tablist" aria-label="시장 분류 선택">
+        <button type="button" class="tab-btn active" data-cat="domestic">국내 증시</button>
+        <button type="button" class="tab-btn" data-cat="global">글로벌 지수</button>
+        <button type="button" class="tab-btn" data-cat="crypto">가상자산</button>
+        <button type="button" class="tab-btn" data-cat="metals">금속 · 원자재</button>
+      </div>
+    </div>
+    <section class="market-grid" id="marketGrid" aria-live="polite"></section>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var marketData = null;
+      var activeCat = 'domestic';
+      var gridEl = document.getElementById('marketGrid');
+      var tsEl = document.getElementById('marketTimestamp');
+
+      function esc(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function renderMarket() {
+        if (!marketData) return;
+        var list = Array.isArray(marketData[activeCat]) ? marketData[activeCat] : [];
+        if (!list.length) {
+          gridEl.innerHTML = '<div class="market-card">표시할 시장 데이터가 없습니다.</div>';
+          return;
+        }
+        gridEl.innerHTML = list.map(function (item) {
+          var status = item.status === 'up' ? 'up' : (item.status === 'down' ? 'down' : 'flat');
+          var arrow = status === 'up' ? '▲ ' : (status === 'down' ? '▼ ' : '');
+          return (
+            '<article class="market-card">' +
+              '<div class="market-top"><span>' + esc(item.symbol) + '</span><span>' + esc((item.category || '').toUpperCase()) + '</span></div>' +
+              '<div class="market-name">' + esc(item.name) + '</div>' +
+              '<div class="market-price">' + esc(item.price_str || item.price) + '</div>' +
+              '<div class="market-change ' + status + '">' + arrow + esc(item.change_rate_str || '') + ' (' + esc(item.change_str || '') + ')</div>' +
+              '<div class="market-range">고 ' + esc(item.high_str || '-') + ' · 저 ' + esc(item.low_str || '-') + '</div>' +
+            '</article>'
+          );
+        }).join('');
+      }
+
+      document.querySelectorAll('.tab-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.tab-btn').forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          activeCat = btn.getAttribute('data-cat');
+          renderMarket();
+        });
+      });
+
+      fetch('assets/market_snapshot.json', { cache: 'no-store' })
+        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(function (data) {
+          marketData = data;
+          if (tsEl) tsEl.textContent = data.timestamp || '실시간 동기화됨';
+          renderMarket();
+        })
+        .catch(function () {
+          if (tsEl) tsEl.textContent = '로컬 파일 모드 (HTTP 서버에서 실시간 스냅샷 연동)';
+          gridEl.innerHTML = '<div class="market-card">실시간 스냅샷 JSON은 웹 서버(HTTP/HTTPS) 환경에서 자동 로드됩니다.</div>';
+        });
+    })();
+  </script>
+</body>
+</html>

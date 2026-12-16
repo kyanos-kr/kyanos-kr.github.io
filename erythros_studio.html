@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="erythros">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MONORAIL · STUDIO — ERYTHROS SECTOR 06</title>
+  <meta name="description" content="에리트로스 모노레일 · 스튜디오 — 미래 영상 제작 파이프라인, 8대 장르 미디어 아카이브 및 실시간 마켓 펄스" />
+  <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f1f7fd;
+      --surface: rgba(255, 255, 255, 0.88);
+      --surface-solid: #ffffff;
+      --navy: #0f172a;
+      --navy-soft: #334155;
+      --muted: #64748b;
+      --gold: #b45309;
+      --gold-bright: #f59e0b;
+      --rose: #e11d48;
+      --sky: #0284c7;
+      --border: rgba(15, 23, 42, 0.09);
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background:
+        radial-gradient(circle at 12% 0%, rgba(186, 230, 253, 0.65), transparent 46%),
+        radial-gradient(circle at 88% 8%, rgba(254, 243, 199, 0.5), transparent 40%),
+        var(--bg);
+      color: var(--navy);
+      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    .dome-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .dome-header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--navy);
+    }
+
+    .brand-orb {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--rose), var(--gold-bright));
+      box-shadow: 0 0 10px rgba(225, 29, 72, 0.45);
+    }
+
+    .brand-title {
+      font-family: 'Cinzel', serif;
+      font-size: 0.96rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+    }
+
+    .brand-sub {
+      font-size: 0.76rem;
+      color: var(--muted);
+      border-left: 1px solid var(--border);
+      padding-left: 12px;
+    }
+
+    .header-tools {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-solid);
+      color: var(--navy);
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .nav-btn.primary { background: var(--navy); color: #ffffff; border-color: var(--navy); }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 28px 24px 64px;
+    }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 30px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .hero-eyebrow {
+      font-family: 'Cinzel', serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      color: var(--rose);
+      margin-bottom: 8px;
+    }
+
+    .hero-title {
+      font-family: 'Noto Serif KR', serif;
+      font-size: clamp(1.55rem, 2.8vw, 2.1rem);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .hero-desc { font-size: 0.92rem; color: var(--navy-soft); max-width: 680px; }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 26px 0 14px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-family: 'Cinzel', serif;
+      font-size: 0.9rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+    }
+
+    .studio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .studio-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .studio-code {
+      font-family: 'Cinzel', serif;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: var(--gold);
+    }
+
+    .studio-name {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .studio-desc {
+      font-size: 0.84rem;
+      color: var(--navy-soft);
+      flex: 1;
+    }
+
+    .studio-link {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--sky);
+      text-decoration: none;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .studio-link:hover { text-decoration: underline; }
+
+    .pulse-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .pulse-group {
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .pulse-head {
+      font-family: 'Cinzel', 'Noto Sans KR', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      color: var(--navy);
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .pulse-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 0;
+      font-size: 0.82rem;
+    }
+
+    .pulse-up { color: #dc2626; font-weight: 700; }
+    .pulse-down { color: #0284c7; font-weight: 700; }
+
+    @media (max-width: 1024px) {
+      .studio-grid { grid-template-columns: 1fr; }
+      .pulse-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 640px) {
+      .pulse-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="dome-header">
+    <div class="dome-header-inner">
+      <a href="erythros.html" class="brand">
+        <span class="brand-orb" aria-hidden="true"></span>
+        <span class="brand-title">MONORAIL · STUDIO</span>
+        <span class="brand-sub">SECTOR 06 · 미래 영상 · 마켓 펄스</span>
+      </a>
+      <div class="header-tools">
+        <a href="video_studio.html" class="nav-btn">본영 비디오 스튜디오</a>
+        <a href="erythros.html" class="nav-btn primary">&larr; ERYTHROS 허브</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <div class="hero-eyebrow">ERYTHROS SECTOR 06 // MONORAIL &amp; FUTURE STUDIO</div>
+        <h1 class="hero-title">모노레일 · 스튜디오</h1>
+        <p class="hero-desc">에리트로스 2050 영상 제작 라인(HyperFrames · AI 시네마), 음원·아카이브 스튜디오, 그리고 실시간 4대 마켓 펄스를 통합 연결합니다.</p>
+      </div>
+      <div style="font-size:0.78rem;color:var(--muted);">
+        <div>마켓 펄스 동기화</div>
+        <strong id="pulseTimestamp">불러오는 중...</strong>
+      </div>
+    </section>
+
+    <div class="section-head">
+      <h2 class="section-title">PRODUCTION TRACKS</h2>
+    </div>
+    <section class="studio-grid">
+      <article class="studio-card">
+        <span class="studio-code">TRACK 01 · VIDEO STUDIO</span>
+        <h3 class="studio-name">키아노스 공식 비디오 스튜디오</h3>
+        <p class="studio-desc">앤트뉴스 속보, 8대 장르 다큐, HyperFrames 기반 16:9 / 숏폼 영상 렌더링 및 자산 관제실</p>
+        <a href="video_studio.html" class="studio-link">비디오 스튜디오 열기 &rarr;</a>
+      </article>
+      <article class="studio-card">
+        <span class="studio-code">TRACK 02 · MEDIA DOME</span>
+        <h3 class="studio-name">크레센트 미디어 돔 연계</h3>
+        <p class="studio-desc">앤트뉴스 · 마이클 스나이더 컬럼 · 만평세상 기사를 영상 내레이션 및 브리핑 클립으로 확장</p>
+        <a href="erythros_media.html" class="studio-link">크레센트 미디어 돔 이동 &rarr;</a>
+      </article>
+      <article class="studio-card">
+        <span class="studio-code">TRACK 03 · 2.5D REALM</span>
+        <h3 class="studio-name">에리트로스 월드 빌더</h3>
+        <p class="studio-desc">2050 미래 도시 파노라마 및 2.5D 공간 시뮬레이션을 활용한 배경·씬 프로토타이핑</p>
+        <a href="erythros_world_builder.html" class="studio-link">월드 빌더 열기 &rarr;</a>
+      </article>
+    </section>
+
+    <div class="section-head">
+      <h2 class="section-title">REALTIME MARKET PULSE</h2>
+    </div>
+    <section class="pulse-grid" id="pulseGrid"></section>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      function esc(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      var groups = [
+        { key: 'domestic', label: '국내 증시' },
+        { key: 'global', label: '글로벌 지수' },
+        { key: 'crypto', label: '가상자산' },
+        { key: 'metals', label: '금속 · 원자재' }
+      ];
+
+      fetch('assets/market_snapshot.json', { cache: 'no-store' })
+        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(function (data) {
+          document.getElementById('pulseTimestamp').textContent = data.timestamp || '실시간 동기화됨';
+          document.getElementById('pulseGrid').innerHTML = groups.map(function (g) {
+            var rows = (Array.isArray(data[g.key]) ? data[g.key] : []).map(function (it) {
+              var cls = it.status === 'up' ? 'pulse-up' : (it.status === 'down' ? 'pulse-down' : '');
+              return (
+                '<div class="pulse-row">' +
+                  '<span>' + esc(it.name || it.symbol) + '</span>' +
+                  '<span class="' + cls + '">' + esc(it.price_str || it.price) + ' (' + esc(it.change_rate_str || '') + ')</span>' +
+                '</div>'
+              );
+            }).join('');
+            return '<article class="pulse-group"><div class="pulse-head">' + esc(g.label) + '</div>' + rows + '</article>';
+          }).join('');
+        })
+        .catch(function () {
+          document.getElementById('pulseTimestamp').textContent = '로컬 파일 모드 (HTTP 서버에서 연동)';
+          document.getElementById('pulseGrid').innerHTML = '<div class="pulse-group">웹 서버 환경에서 마켓 펄스가 자동 표시됩니다.</div>';
+        });
+    })();
+  </script>
+</body>
+</html>

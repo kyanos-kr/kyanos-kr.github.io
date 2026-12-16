@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="erythros">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>INTELLIGENCE ISLAND — ERYTHROS SECTOR 04</title>
+  <meta name="description" content="에리트로스 인텔리전스 아일랜드 — 데일리 모닝 브리핑룸, 정통 보도 취재원석 및 시장 지표 관제" />
+  <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f1f7fd;
+      --surface: rgba(255, 255, 255, 0.88);
+      --surface-solid: #ffffff;
+      --navy: #0f172a;
+      --navy-soft: #334155;
+      --muted: #64748b;
+      --gold: #b45309;
+      --gold-bright: #f59e0b;
+      --rose: #e11d48;
+      --sky: #0284c7;
+      --border: rgba(15, 23, 42, 0.09);
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background:
+        radial-gradient(circle at 12% 0%, rgba(186, 230, 253, 0.65), transparent 46%),
+        radial-gradient(circle at 88% 8%, rgba(254, 243, 199, 0.48), transparent 40%),
+        var(--bg);
+      color: var(--navy);
+      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    .dome-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .dome-header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--navy);
+    }
+
+    .brand-orb {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--sky), var(--rose));
+      box-shadow: 0 0 10px rgba(2, 132, 199, 0.5);
+    }
+
+    .brand-title {
+      font-family: 'Cinzel', serif;
+      font-size: 0.96rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+    }
+
+    .brand-sub {
+      font-size: 0.76rem;
+      color: var(--muted);
+      border-left: 1px solid var(--border);
+      padding-left: 12px;
+    }
+
+    .header-tools {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .search-input {
+      width: 220px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      font-size: 0.82rem;
+      color: var(--navy);
+      outline: none;
+    }
+
+    .search-input:focus { border-color: var(--sky); }
+
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-solid);
+      color: var(--navy);
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .nav-btn.primary { background: var(--navy); color: #ffffff; border-color: var(--navy); }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 28px 24px 64px;
+    }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px 30px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .hero-eyebrow {
+      font-family: 'Cinzel', serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      color: var(--sky);
+      margin-bottom: 8px;
+    }
+
+    .hero-title {
+      font-family: 'Noto Serif KR', serif;
+      font-size: clamp(1.5rem, 2.6vw, 2rem);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .hero-desc { font-size: 0.9rem; color: var(--navy-soft); max-width: 660px; }
+
+    .ticker-strip {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .ticker-chip {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 14px;
+      font-size: 0.78rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ticker-up { color: #dc2626; font-weight: 700; }
+    .ticker-down { color: #0284c7; font-weight: 700; }
+
+    .cat-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 18px 0 22px;
+    }
+
+    .cat-btn {
+      padding: 7px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--navy-soft);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .cat-btn.active {
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
+    }
+
+    .brief-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .brief-card {
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .brief-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.72rem;
+    }
+
+    .brief-tag {
+      font-weight: 700;
+      color: var(--sky);
+    }
+
+    .brief-badge {
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.14);
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .brief-title {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.45;
+    }
+
+    .brief-summary {
+      font-size: 0.82rem;
+      color: var(--navy-soft);
+      white-space: pre-line;
+      flex: 1;
+    }
+
+    .brief-angle {
+      font-size: 0.78rem;
+      color: var(--muted);
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .brief-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      color: var(--muted);
+      gap: 8px;
+    }
+
+    .brief-link {
+      color: var(--sky);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .brief-link:hover { text-decoration: underline; }
+
+    @media (max-width: 1024px) {
+      .brief-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 680px) {
+      .brief-grid { grid-template-columns: 1fr; }
+      .search-input { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="dome-header">
+    <div class="dome-header-inner">
+      <a href="erythros.html" class="brand">
+        <span class="brand-orb" aria-hidden="true"></span>
+        <span class="brand-title">INTELLIGENCE ISLAND</span>
+        <span class="brand-sub">SECTOR 04 · 데일리 모닝 브리핑룸</span>
+      </a>
+      <div class="header-tools">
+        <input type="search" class="search-input" id="searchInput" placeholder="취재원석 제목·키워드 검색..." />
+        <a href="ant_briefing_room/index.html" class="nav-btn">본영 브리핑룸</a>
+        <a href="erythros.html" class="nav-btn primary">&larr; ERYTHROS 허브</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <div class="hero-eyebrow">ERYTHROS SECTOR 04 // ANT INTELLIGENCE ISLAND</div>
+        <h1 class="hero-title">인텔리전스 아일랜드 · 데일리 브리핑</h1>
+        <p class="hero-desc">매일 24시간 내 엄선된 정치·국제·AI·경제 취재원석과 1차 공식 원문 출처를 에리트로스 전당에서 즉시 열람합니다.</p>
+      </div>
+      <div>
+        <div style="font-size:0.76rem;color:var(--muted);margin-bottom:8px;" id="briefMeta">데이터 불러오는 중...</div>
+        <div class="ticker-strip" id="tickerStrip"></div>
+      </div>
+    </section>
+
+    <nav class="cat-bar" id="catBar" aria-label="브리핑 카테고리"></nav>
+    <section class="brief-grid" id="briefGrid"></section>
+  </main>
+
+  <script src="ant_briefing_room/briefing_data.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      var activeCat = 'all';
+      var query = '';
+      var dataRef = window.ANT_BRIEFING_DATA || null;
+
+      function esc(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function renderAll() {
+        if (!dataRef) return;
+        document.getElementById('briefMeta').textContent =
+          '기준 시각: ' + (dataRef.updated_at || '-') + ' · 총 ' + (dataRef.total_count || (dataRef.items || []).length) + '건';
+
+        var tickers = Array.isArray(dataRef.market_indicators) ? dataRef.market_indicators : [];
+        document.getElementById('tickerStrip').innerHTML = tickers.map(function (t) {
+          var cls = t.is_up ? 'ticker-up' : 'ticker-down';
+          return '<div class="ticker-chip"><strong>' + esc(t.symbol) + '</strong><span>' + esc(t.price) + '</span><span class="' + cls + '">' + esc(t.change) + '</span></div>';
+        }).join('');
+
+        var cats = Array.isArray(dataRef.categories) ? dataRef.categories : [];
+        var catHtml = '<button type="button" class="cat-btn ' + (activeCat === 'all' ? 'active' : '') + '" data-cat="all">전체</button>';
+        catHtml += cats.map(function (c) {
+          return '<button type="button" class="cat-btn ' + (activeCat === c.id ? 'active' : '') + '" data-cat="' + esc(c.id) + '">' + esc(c.short_name || c.name) + '</button>';
+        }).join('');
+        document.getElementById('catBar').innerHTML = catHtml;
+
+        document.querySelectorAll('.cat-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            activeCat = btn.getAttribute('data-cat');
+            renderAll();
+          });
+        });
+
+        var q = query.trim().toLowerCase();
+        var items = (dataRef.items || []).filter(function (it) {
+          if (activeCat !== 'all' && it.category !== activeCat) return false;
+          if (!q) return true;
+          return (it.title || '').toLowerCase().indexOf(q) !== -1 ||
+                 (it.summary || '').toLowerCase().indexOf(q) !== -1 ||
+                 (it.sub_tag || '').toLowerCase().indexOf(q) !== -1;
+        });
+
+        var gridEl = document.getElementById('briefGrid');
+        if (!items.length) {
+          gridEl.innerHTML = '<div class="brief-card">조건에 맞는 취재원석이 없습니다.</div>';
+          return;
+        }
+
+        gridEl.innerHTML = items.map(function (it) {
+          var urlLink = it.url ? '<a class="brief-link" href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">원문 보기 &rarr;</a>' : '';
+          return (
+            '<article class="brief-card">' +
+              '<div class="brief-top"><span class="brief-tag">' + esc(it.sub_tag || it.category) + '</span><span class="brief-badge">' + esc(it.time_badge || '신규') + '</span></div>' +
+              '<h2 class="brief-title">' + esc(it.title) + '</h2>' +
+              '<p class="brief-summary">' + esc(it.summary || '') + '</p>' +
+              '<div class="brief-angle">' + esc(it.editorial_angle || '') + '</div>' +
+              '<div class="brief-foot"><span>' + esc(it.source || '') + '</span>' + urlLink + '</div>' +
+            '</article>'
+          );
+        }).join('');
+      }
+
+      document.getElementById('searchInput').addEventListener('input', function (e) {
+        query = e.target.value || '';
+        renderAll();
+      });
+
+      renderAll();
+
+      fetch('ant_briefing_room/briefing_data.json', { cache: 'no-store' })
+        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(function (fresh) { dataRef = fresh; renderAll(); })
+        .catch(function () {});
+    })();
+  </script>
+</body>
+</html>

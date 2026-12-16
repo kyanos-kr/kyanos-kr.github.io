@@ -389,18 +389,18 @@
       <span class="dock-hint">마우스를 움직이면 도시의 시점이 살아 움직입니다</span>
     </div>
     <div class="district-grid">
-      <a href="gov_economy.html" target="_blank" rel="noopener noreferrer" class="district-link">
+      <a href="erythros_economy.html" class="district-link">
         <div class="district-top">
           <span class="district-code">SECTOR 01</span>
-          <span class="district-status">Phase 2 개편</span>
+          <span class="district-status live">LIVE · 5대 산업</span>
         </div>
         <span class="district-name">솔라 돔 · 5대 산업</span>
         <span class="district-desc">SI·로봇·반도체·EV·배터리</span>
       </a>
-      <a href="gov_science.html" target="_blank" rel="noopener noreferrer" class="district-link">
+      <a href="erythros_science.html" class="district-link">
         <div class="district-top">
           <span class="district-code">SECTOR 02</span>
-          <span class="district-status">Phase 2 개편</span>
+          <span class="district-status live">LIVE · 4대 연구실</span>
         </div>
         <span class="district-name">스카이브릿지 · K-SIRI</span>
         <span class="district-desc">과학·SI부 초지능 R&amp;D</span>
@@ -413,10 +413,10 @@
         <span class="district-name">사유원 · 문학·인문 전당</span>
         <span class="district-desc">소설·시·에세이·기행 서고</span>
       </a>
-      <a href="ant_briefing_room/index.html" target="_blank" rel="noopener noreferrer" class="district-link">
+      <a href="erythros_briefing.html" class="district-link">
         <div class="district-top">
           <span class="district-code">SECTOR 04</span>
-          <span class="district-status">Phase 2 개편</span>
+          <span class="district-status live" id="briefingBadge">LIVE</span>
         </div>
         <span class="district-name">인텔리전스 아일랜드</span>
         <span class="district-desc">데일리 모닝 브리핑룸</span>
@@ -429,10 +429,10 @@
         <span class="district-name">크레센트 미디어 돔</span>
         <span class="district-desc">앤트뉴스 · 스나이더 · 만평</span>
       </a>
-      <a href="video_studio.html" target="_blank" rel="noopener noreferrer" class="district-link">
+      <a href="erythros_studio.html" class="district-link">
         <div class="district-top">
           <span class="district-code">SECTOR 06</span>
-          <span class="district-status">Phase 2 개편</span>
+          <span class="district-status live">LIVE</span>
         </div>
         <span class="district-name">모노레일 · 스튜디오</span>
         <span class="district-desc">미래 영상 · 마켓 펄스</span>
@@ -458,6 +458,7 @@
 
   <script src="data/antvision_feed.js"></script>
   <script src="data/erythros_library.js"></script>
+  <script src="ant_briefing_room/briefing_data.js"></script>
   <script>
     (function () {
       'use strict';
@@ -465,6 +466,10 @@
       var sayuwonBadge = document.getElementById('sayuwonBadge');
       if (sayuwonBadge && window.__ERYTHROS_LIBRARY__ && window.__ERYTHROS_LIBRARY__.totalWorks) {
         sayuwonBadge.textContent = 'LIVE · ' + window.__ERYTHROS_LIBRARY__.totalWorks + '편';
+      }
+      var briefingBadge = document.getElementById('briefingBadge');
+      if (briefingBadge && window.ANT_BRIEFING_DATA && Array.isArray(window.ANT_BRIEFING_DATA.items)) {
+        briefingBadge.textContent = 'LIVE · ' + window.ANT_BRIEFING_DATA.items.length + '건';
       }
       var mediaDomeBadge = document.getElementById('mediaDomeBadge');
       if (mediaDomeBadge && window.__ANTVISION_EXTERNAL_FEED__ && Array.isArray(window.__ANTVISION_EXTERNAL_FEED__.articles)) {
