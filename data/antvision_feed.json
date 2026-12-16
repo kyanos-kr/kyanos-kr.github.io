@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.2.0",
   "revision": {
-    "updatedAt": "2026-12-16T08:59:48+09:00",
+    "updatedAt": "2026-12-16T09:00:47+09:00",
     "ttlSeconds": 60,
     "source": "antnews_auto"
   },
@@ -163,12 +163,12 @@
     },
     {
       "id": "antnews-582293",
-      "section": "매일뉴스",
-      "subcategory": "환경",
-      "genre": "매일뉴스 · 환경",
+      "section": "문화컬럼",
+      "subcategory": "성어세상",
+      "genre": "문화컬럼 · 성어세상",
       "title": "와신상담, 쓸개를 핥으며 지킨 스무 해",
       "summary": "한자 네 글자가 모여 한 사람의 뼈아픈 세월 전체를 증언할 때가 있다 . ' 와신상담 ( 臥薪嘗膽 )' 은 누울 와 ( 臥 ), 섶 신 ( 薪 ), 맛볼 상 ( 嘗 ), 쓸개 담 ( 膽 ) 으로 이루어져 , 거친 장작더미 위에서 잠을 청하고 쓴 쓸개를 입에 대어 맛본다는 뜻을 품고 있다 . 따뜻한 비단 이불 대신 등을 찌",
-      "byline": "[2026.12.16 | 앤트비전 · 문화/환경]",
+      "byline": "[2026.12.16 | 앤트비전 · 스토리텔링]",
       "date": "2026-12-16",
       "image": "assets/images/antvision/antnews_582293.jpg",
       "url": "https://www.antnews.org/news/582293",
@@ -186,12 +186,12 @@
     },
     {
       "id": "antnews-582281",
-      "section": "매일뉴스",
-      "subcategory": "환경",
-      "genre": "매일뉴스 · 환경",
+      "section": "인문/문학",
+      "subcategory": "인문단상",
+      "genre": "인문/문학 · 인문단상",
       "title": "베품을 공으로 삼지말라",
       "summary": "해석",
-      "byline": "[2026.12.16 | 앤트비전 · 문화/환경]",
+      "byline": "[2026.12.16 | 앤트비전 · 인문]",
       "date": "2026-12-16",
       "image": "assets/images/antvision/antnews_582281.jpg",
       "url": "https://www.antnews.org/news/582281",
