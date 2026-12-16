@@ -283,12 +283,39 @@
       transform: translateY(-2px);
     }
 
+    .district-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
     .district-code {
       font-family: 'Cinzel', serif;
       font-size: 0.64rem;
       font-weight: 700;
       letter-spacing: 0.14em;
       color: var(--rose-gold);
+    }
+
+    .district-status {
+      font-size: 0.62rem;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.06);
+      color: var(--navy-soft);
+      white-space: nowrap;
+    }
+
+    .district-status.live {
+      background: rgba(16, 185, 129, 0.14);
+      color: #047857;
+    }
+
+    .district-status.active-3d {
+      background: rgba(245, 158, 11, 0.16);
+      color: #b45309;
     }
 
     .district-name {
@@ -363,51 +390,86 @@
     </div>
     <div class="district-grid">
       <a href="gov_economy.html" target="_blank" rel="noopener noreferrer" class="district-link">
-        <span class="district-code">SECTOR 01</span>
+        <div class="district-top">
+          <span class="district-code">SECTOR 01</span>
+          <span class="district-status">Phase 2 개편</span>
+        </div>
         <span class="district-name">솔라 돔 · 5대 산업</span>
         <span class="district-desc">SI·로봇·반도체·EV·배터리</span>
       </a>
       <a href="gov_science.html" target="_blank" rel="noopener noreferrer" class="district-link">
-        <span class="district-code">SECTOR 02</span>
+        <div class="district-top">
+          <span class="district-code">SECTOR 02</span>
+          <span class="district-status">Phase 2 개편</span>
+        </div>
         <span class="district-name">스카이브릿지 · K-SIRI</span>
         <span class="district-desc">과학·SI부 초지능 R&amp;D</span>
       </a>
-      <a href="gov_overview.html#pillars" target="_blank" rel="noopener noreferrer" class="district-link">
-        <span class="district-code">SECTOR 03</span>
-        <span class="district-name">에코 타워 · 7대 생존</span>
-        <span class="district-desc">콘텐츠 · 시스템 · 자산 축</span>
+      <a href="erythros_library.html" class="district-link">
+        <div class="district-top">
+          <span class="district-code">SECTOR 03</span>
+          <span class="district-status live" id="sayuwonBadge">LIVE</span>
+        </div>
+        <span class="district-name">사유원 · 문학·인문 전당</span>
+        <span class="district-desc">소설·시·에세이·기행 서고</span>
       </a>
       <a href="ant_briefing_room/index.html" target="_blank" rel="noopener noreferrer" class="district-link">
-        <span class="district-code">SECTOR 04</span>
+        <div class="district-top">
+          <span class="district-code">SECTOR 04</span>
+          <span class="district-status">Phase 2 개편</span>
+        </div>
         <span class="district-name">인텔리전스 아일랜드</span>
         <span class="district-desc">데일리 모닝 브리핑룸</span>
       </a>
-      <a href="gov_media.html" target="_blank" rel="noopener noreferrer" class="district-link">
-        <span class="district-code">SECTOR 05</span>
+      <a href="erythros_media.html" class="district-link">
+        <div class="district-top">
+          <span class="district-code">SECTOR 05</span>
+          <span class="district-status live" id="mediaDomeBadge">LIVE</span>
+        </div>
         <span class="district-name">크레센트 미디어 돔</span>
-        <span class="district-desc">앤트뉴스 · 8대 장르 출판</span>
+        <span class="district-desc">앤트뉴스 · 스나이더 · 만평</span>
       </a>
       <a href="video_studio.html" target="_blank" rel="noopener noreferrer" class="district-link">
-        <span class="district-code">SECTOR 06</span>
+        <div class="district-top">
+          <span class="district-code">SECTOR 06</span>
+          <span class="district-status">Phase 2 개편</span>
+        </div>
         <span class="district-name">모노레일 · 스튜디오</span>
         <span class="district-desc">미래 영상 · 마켓 펄스</span>
       </a>
-      <a href="kyanos_mall.html" target="_blank" rel="noopener noreferrer" class="district-link">
-        <span class="district-code">SECTOR 07</span>
+      <a href="kyanos_mall.html" class="district-link">
+        <div class="district-top">
+          <span class="district-code">SECTOR 07</span>
+          <span class="district-status active-3d">3D 쇼룸</span>
+        </div>
         <span class="district-name">NEXFORUM 쇼핑몰</span>
         <span class="district-desc">가상 쇼룸 · EVERMORE</span>
       </a>
-      <a href="erythros_world_builder.html" target="_blank" rel="noopener noreferrer" class="district-link">
-        <span class="district-code">SECTOR 08</span>
+      <a href="erythros_world_builder.html" class="district-link">
+        <div class="district-top">
+          <span class="district-code">SECTOR 08</span>
+          <span class="district-status active-3d">2.5D 설계</span>
+        </div>
         <span class="district-name">월드 빌더 · 도시 설계</span>
         <span class="district-desc">AI 2.5D 공간 시뮬레이터</span>
       </a>
     </div>
   </nav>
 
+  <script src="data/antvision_feed.js"></script>
+  <script src="data/erythros_library.js"></script>
   <script>
     (function () {
       'use strict';
+
+      var sayuwonBadge = document.getElementById('sayuwonBadge');
+      if (sayuwonBadge && window.__ERYTHROS_LIBRARY__ && window.__ERYTHROS_LIBRARY__.totalWorks) {
+        sayuwonBadge.textContent = 'LIVE · ' + window.__ERYTHROS_LIBRARY__.totalWorks + '편';
+      }
+      var mediaDomeBadge = document.getElementById('mediaDomeBadge');
+      if (mediaDomeBadge && window.__ANTVISION_EXTERNAL_FEED__ && Array.isArray(window.__ANTVISION_EXTERNAL_FEED__.articles)) {
+        mediaDomeBadge.textContent = 'LIVE · ' + window.__ANTVISION_EXTERNAL_FEED__.articles.length + '건';
+      }
 
       var returnBtn = document.getElementById('returnKyanosBtn');
       if (returnBtn) {

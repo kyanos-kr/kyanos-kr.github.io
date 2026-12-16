@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="erythros">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>사유원(思惟園) · 문학·인문 전당 — ERYTHROS SECTOR 03</title>
+  <meta name="description" content="에리트로스 사유원(思惟園) — 파이튼 창작서고의 단편소설, 스토리텔링, 시문학, 에세이, 기행문을 열람하는 디지털 문학 전당" />
+  <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Sans+KR:wght@300;400;500;600&family=Noto+Serif+KR:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-canvas: #F7F5F0;
+      --bg-surface: #FFFFFF;
+      --bg-muted: #EFECE6;
+      --text-primary: #141413;
+      --text-secondary: #5C5954;
+      --text-tertiary: #8A857E;
+      --accent: #8C6D46;
+      --accent-hover: #705533;
+      --border-subtle: #E2DDD4;
+      --border-strong: #C9C2B6;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    /* Header */
+    .sayu-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(247, 245, 240, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .sayu-header-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-primary);
+    }
+
+    .brand-en {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+    }
+
+    .brand-ko {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 0.86rem;
+      color: var(--accent);
+      border-left: 1px solid var(--border-strong);
+      padding-left: 12px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .search-box {
+      width: 220px;
+      padding: 7px 14px;
+      border-radius: 2px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      font-size: 0.82rem;
+      color: var(--text-primary);
+      outline: none;
+    }
+
+    .search-box:focus {
+      border-color: var(--accent);
+    }
+
+    .btn-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 2px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 0.8rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .btn-link:hover {
+      border-color: var(--accent);
+    }
+
+    .btn-link.dark {
+      background: var(--text-primary);
+      color: var(--bg-canvas);
+      border-color: var(--text-primary);
+    }
+
+    /* Main */
+    .sayu-main {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 36px 24px 72px;
+    }
+
+    .hero {
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 24px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .hero-eyebrow {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.84rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .hero-title {
+      font-family: 'Noto Serif KR', serif;
+      font-size: clamp(1.7rem, 3vw, 2.35rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-sub {
+      margin-top: 8px;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      max-width: 660px;
+    }
+
+    .archive-stat {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      padding: 8px 16px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+    }
+
+    /* Genre Tabs */
+    .genre-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 26px;
+    }
+
+    .genre-tab {
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      padding: 7px 14px;
+      border-radius: 2px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .genre-tab:hover {
+      border-color: var(--accent);
+      color: var(--text-primary);
+    }
+
+    .genre-tab.active {
+      background: var(--text-primary);
+      color: var(--bg-canvas);
+      border-color: var(--text-primary);
+    }
+
+    /* Works Grid */
+    .works-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .work-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .work-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      box-shadow: 0 12px 28px rgba(20, 20, 19, 0.06);
+    }
+
+    .work-cover {
+      aspect-ratio: 16 / 9;
+      background: var(--bg-muted);
+      overflow: hidden;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .work-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .work-cover-typo {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      text-align: center;
+      background: linear-gradient(135deg, #f3efe7, #eae4d8);
+    }
+
+    .work-cover-typo span {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.2em;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .work-cover-typo strong {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .work-body {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .work-genre {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+    }
+
+    .work-title {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      line-height: 1.42;
+      color: var(--text-primary);
+    }
+
+    .work-excerpt {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .work-meta {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--bg-muted);
+      font-size: 0.75rem;
+      color: var(--text-tertiary);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Reader Modal */
+    .reader-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(20, 20, 19, 0.62);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .reader-overlay.open { display: flex; }
+
+    .reader-paper {
+      width: min(820px, 100%);
+      max-height: 92vh;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-strong);
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.32);
+    }
+
+    .reader-bar {
+      padding: 14px 24px;
+      border-bottom: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .reader-tools {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tool-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      padding: 5px 12px;
+      border-radius: 2px;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    .reader-body {
+      padding: 36px 40px 56px;
+      overflow-y: auto;
+    }
+
+    .reader-inner {
+      max-width: 68ch;
+      margin: 0 auto;
+    }
+
+    .reader-title {
+      font-family: 'Noto Serif KR', serif;
+      font-size: clamp(1.45rem, 2.5vw, 1.9rem);
+      font-weight: 700;
+      line-height: 1.4;
+      margin: 8px 0 10px;
+    }
+
+    .reader-meta {
+      font-size: 0.82rem;
+      color: var(--text-tertiary);
+      padding-bottom: 20px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .reader-img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      margin-bottom: 28px;
+      display: block;
+    }
+
+    .reader-text p {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 1.04rem;
+      line-height: 1.95;
+      color: var(--text-primary);
+      margin-bottom: 18px;
+      word-break: keep-all;
+    }
+
+    .reader-text.large p {
+      font-size: 1.18rem;
+      line-height: 2.05;
+    }
+
+    .empty-box {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 52px 20px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+    }
+
+    @media (max-width: 980px) {
+      .works-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 640px) {
+      .brand-ko { display: none; }
+      .works-grid { grid-template-columns: 1fr; }
+      .search-box { width: 100%; }
+      .header-actions { width: 100%; justify-content: space-between; }
+      .reader-body { padding: 24px 20px 40px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="sayu-header">
+    <div class="sayu-header-inner">
+      <a href="erythros.html" class="brand">
+        <span class="brand-en">SAYUWON</span>
+        <span class="brand-ko">사유원(思惟園) · 에리트로스 문학·인문 전당</span>
+      </a>
+      <div class="header-actions">
+        <input type="search" id="searchBox" class="search-box" placeholder="작품명·내용 검색..." aria-label="작품 검색" />
+        <a href="erythros_media.html" class="btn-link">미디어 돔</a>
+        <a href="erythros.html" class="btn-link dark">&larr; ERYTHROS 광장</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="sayu-main">
+    <section class="hero">
+      <div>
+        <div class="hero-eyebrow">SECTOR 03 // PYTHON LITERARY &amp; HUMANITIES ARCHIVE</div>
+        <h1 class="hero-title">사유원(思惟園) · 불멸의 서고</h1>
+        <p class="hero-sub">파이튼 창작서고의 단편소설, 스토리텔링, 시문학, 에세이, 기행 기록을 2050년 에리트로스의 고요한 열람실에서 감상합니다.</p>
+      </div>
+      <div class="archive-stat" id="archiveStat">서고 목록 불러오는 중...</div>
+    </section>
+
+    <nav class="genre-tabs" id="genreTabs" aria-label="문학 장르 필터"></nav>
+
+    <section class="works-grid" id="worksGrid" aria-label="수록 작품 목록"></section>
+  </main>
+
+  <div class="reader-overlay" id="readerOverlay" role="dialog" aria-modal="true" aria-labelledby="readerTitle">
+    <div class="reader-paper">
+      <div class="reader-bar">
+        <span class="work-genre" id="readerGenre">문학</span>
+        <div class="reader-tools">
+          <button type="button" class="tool-btn" id="fontSizeBtn">글자 크게</button>
+          <button type="button" class="tool-btn" id="closeModalBtn">닫기 (ESC)</button>
+        </div>
+      </div>
+      <div class="reader-body" id="readerBody">
+        <div class="reader-inner">
+          <h2 class="reader-title" id="readerTitle"></h2>
+          <div class="reader-meta" id="readerMeta"></div>
+          <img class="reader-img" id="readerImg" alt="" style="display:none;" />
+          <div class="reader-text" id="readerText"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="data/erythros_library.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      var libData = window.__ERYTHROS_LIBRARY__ || null;
+      var activeGenre = 'ALL';
+      var query = '';
+
+      var archiveStat = document.getElementById('archiveStat');
+      var genreTabs = document.getElementById('genreTabs');
+      var worksGrid = document.getElementById('worksGrid');
+      var searchBox = document.getElementById('searchBox');
+
+      var readerOverlay = document.getElementById('readerOverlay');
+      var readerBody = document.getElementById('readerBody');
+      var readerGenre = document.getElementById('readerGenre');
+      var readerTitle = document.getElementById('readerTitle');
+      var readerMeta = document.getElementById('readerMeta');
+      var readerImg = document.getElementById('readerImg');
+      var readerText = document.getElementById('readerText');
+      var fontSizeBtn = document.getElementById('fontSizeBtn');
+      var closeModalBtn = document.getElementById('closeModalBtn');
+
+      function esc(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function openWork(w) {
+        if (!w) return;
+        readerGenre.textContent = w.genre || '문학';
+        readerTitle.textContent = w.title || '';
+        readerMeta.textContent = (w.date || '') + ' · 약 ' + (w.readMinutes || 1) + '분 분량 (' + (w.charCount || 0).toLocaleString() + '자)';
+
+        if (w.image) {
+          readerImg.src = w.image;
+          readerImg.alt = w.title || '';
+          readerImg.style.display = 'block';
+          readerImg.onerror = function () { readerImg.style.display = 'none'; };
+        } else {
+          readerImg.style.display = 'none';
+        }
+
+        readerText.innerHTML = (w.paragraphs || []).map(function (p) {
+          return '<p>' + esc(p) + '</p>';
+        }).join('');
+
+        readerBody.scrollTop = 0;
+        readerOverlay.classList.add('open');
+      }
+
+      function closeModal() {
+        readerOverlay.classList.remove('open');
+      }
+
+      fontSizeBtn.addEventListener('click', function () {
+        var isLarge = readerText.classList.toggle('large');
+        fontSizeBtn.textContent = isLarge ? '글자 보통' : '글자 크게';
+      });
+      closeModalBtn.addEventListener('click', closeModal);
+      readerOverlay.addEventListener('click', function (e) {
+        if (e.target === readerOverlay) closeModal();
+      });
+      window.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeModal();
+      });
+
+      function renderTabs(data) {
+        var genres = data.genres || [];
+        var html = '<button type="button" class="genre-tab ' + (activeGenre === 'ALL' ? 'active' : '') + '" data-genre="ALL">전체 수록 (' + (data.totalWorks || 0) + ')</button>';
+        genres.forEach(function (g) {
+          var cls = activeGenre === g.name ? 'genre-tab active' : 'genre-tab';
+          html += '<button type="button" class="' + cls + '" data-genre="' + esc(g.name) + '">' + esc(g.name) + ' (' + g.count + ')</button>';
+        });
+        genreTabs.innerHTML = html;
+
+        Array.prototype.forEach.call(genreTabs.querySelectorAll('.genre-tab'), function (btn) {
+          btn.addEventListener('click', function () {
+            activeGenre = btn.getAttribute('data-genre');
+            renderTabs(libData);
+            renderWorks(libData);
+          });
+        });
+      }
+
+      function renderWorks(data) {
+        var list = (data.works || []).filter(function (w) {
+          if (activeGenre !== 'ALL' && w.genre !== activeGenre) return false;
+          if (!query) return true;
+          var q = query.toLowerCase();
+          return (w.title || '').toLowerCase().indexOf(q) !== -1 ||
+                 (w.excerpt || '').toLowerCase().indexOf(q) !== -1 ||
+                 (w.genre || '').toLowerCase().indexOf(q) !== -1;
+        });
+
+        if (!list.length) {
+          worksGrid.innerHTML = '<div class="empty-box">조건에 맞는 작품이 없습니다.</div>';
+          return;
+        }
+
+        worksGrid.innerHTML = list.map(function (w, idx) {
+          var cover = w.image
+            ? '<img src="' + esc(w.image) + '" alt="' + esc(w.title) + '" loading="lazy" onerror="this.outerHTML=\'<div class=work-cover-typo><span>SAYUWON</span><strong>' + esc(w.genre) + '</strong></div>\'">'
+            : '<div class="work-cover-typo"><span>SAYUWON</span><strong>' + esc(w.genre) + '</strong></div>';
+
+          return (
+            '<article class="work-card" data-idx="' + idx + '">' +
+              '<div class="work-cover">' + cover + '</div>' +
+              '<div class="work-body">' +
+                '<span class="work-genre">' + esc(w.genre) + '</span>' +
+                '<h3 class="work-title">' + esc(w.title) + '</h3>' +
+                '<p class="work-excerpt">' + esc(w.excerpt) + '</p>' +
+                '<div class="work-meta"><span>' + esc(w.date) + '</span><span>약 ' + (w.readMinutes || 1) + '분</span></div>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join('');
+
+        Array.prototype.forEach.call(worksGrid.querySelectorAll('.work-card'), function (card) {
+          card.addEventListener('click', function () {
+            var idx = Number(card.getAttribute('data-idx'));
+            openWork(list[idx]);
+          });
+        });
+      }
+
+      function init(data) {
+        libData = data;
+        archiveStat.textContent = '총 ' + (data.totalWorks || 0) + '편 수록 · 사유원 정본 아카이브';
+        renderTabs(data);
+        renderWorks(data);
+      }
+
+      searchBox.addEventListener('input', function (e) {
+        query = e.target.value.trim();
+        if (libData) renderWorks(libData);
+      });
+
+      if (libData) {
+        init(libData);
+      }
+
+      if (window.location.protocol !== 'file:') {
+        fetch('data/erythros_library.json')
+          .then(function (res) { return res.ok ? res.json() : null; })
+          .then(function (json) { if (json && json.works) init(json); })
+          .catch(function () {});
+      }
+    })();
+  </script>
+</body>
+</html>

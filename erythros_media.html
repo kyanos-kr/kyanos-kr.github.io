@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="erythros">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CRESCENT MEDIA DOME — ERYTHROS SECTOR 05</title>
+  <meta name="description" content="에리트로스 크레센트 미디어 돔 — 앤트뉴스 8대 장르, 마이클 스나이더 컬럼, 만평세상 실시간 디지털 저널" />
+  <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f1f7fd;
+      --surface: rgba(255, 255, 255, 0.88);
+      --surface-solid: #ffffff;
+      --navy: #0f172a;
+      --navy-soft: #334155;
+      --muted: #64748b;
+      --gold: #b45309;
+      --gold-bright: #f59e0b;
+      --rose: #e11d48;
+      --sky: #0284c7;
+      --border: rgba(15, 23, 42, 0.09);
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.07);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background:
+        radial-gradient(circle at 12% 0%, rgba(186, 230, 253, 0.65), transparent 46%),
+        radial-gradient(circle at 88% 8%, rgba(254, 243, 199, 0.5), transparent 40%),
+        var(--bg);
+      color: var(--navy);
+      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    /* Top Navigation */
+    .dome-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .dome-header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--navy);
+    }
+
+    .brand-orb {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold-bright), var(--rose));
+      box-shadow: 0 0 10px rgba(245, 158, 11, 0.6);
+    }
+
+    .brand-title {
+      font-family: 'Cinzel', serif;
+      font-size: 0.96rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+    }
+
+    .brand-sub {
+      font-size: 0.76rem;
+      color: var(--muted);
+      border-left: 1px solid var(--border);
+      padding-left: 12px;
+    }
+
+    .header-tools {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .search-input {
+      width: 220px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.95);
+      font-size: 0.82rem;
+      color: var(--navy);
+      outline: none;
+      transition: border-color 0.2s ease, width 0.2s ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--sky);
+      width: 260px;
+    }
+
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-solid);
+      color: var(--navy);
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .nav-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+    }
+
+    .nav-btn.primary {
+      background: var(--navy);
+      color: #f8fafc;
+      border-color: var(--navy);
+    }
+
+    /* Main Layout */
+    .dome-main {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 28px 24px 64px;
+    }
+
+    .hero-banner {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .eyebrow {
+      font-family: 'Cinzel', serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      color: var(--sky);
+      margin-bottom: 6px;
+    }
+
+    .page-title {
+      font-family: 'Noto Serif KR', serif;
+      font-size: clamp(1.6rem, 2.8vw, 2.2rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--navy);
+    }
+
+    .page-desc {
+      margin-top: 6px;
+      font-size: 0.9rem;
+      color: var(--navy-soft);
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--navy-soft);
+      box-shadow: var(--shadow);
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 8px rgba(16, 185, 129, 0.7);
+    }
+
+    /* Spotlight Grid */
+    .spotlight-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+
+    .spotlight-card {
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .spotlight-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.12);
+    }
+
+    .spotlight-media {
+      aspect-ratio: 16 / 9;
+      background: #dbeafe;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .spotlight-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .spotlight-body {
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .spotlight-side {
+      display: grid;
+      grid-template-rows: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .mini-feature {
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-radius: 14px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .mini-feature:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold-bright);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      background: rgba(2, 132, 199, 0.1);
+      color: var(--sky);
+    }
+
+    .badge.rose {
+      background: rgba(225, 29, 72, 0.1);
+      color: var(--rose);
+    }
+
+    .badge.gold {
+      background: rgba(180, 83, 9, 0.12);
+      color: var(--gold);
+    }
+
+    .card-title-lg {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 1.32rem;
+      font-weight: 700;
+      line-height: 1.38;
+      color: var(--navy);
+    }
+
+    .card-title-md {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 1.04rem;
+      font-weight: 700;
+      line-height: 1.42;
+      color: var(--navy);
+    }
+
+    .card-excerpt {
+      font-size: 0.85rem;
+      color: var(--navy-soft);
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-meta {
+      margin-top: auto;
+      padding-top: 8px;
+      font-size: 0.74rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Filter Tabs */
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.75);
+      color: var(--navy-soft);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .filter-btn:hover {
+      background: #ffffff;
+      color: var(--navy);
+    }
+
+    .filter-btn.active {
+      background: var(--navy);
+      color: #f8fafc;
+      border-color: var(--navy);
+    }
+
+    /* Article Grid */
+    .article-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .article-card {
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .article-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.11);
+    }
+
+    .article-thumb {
+      aspect-ratio: 16 / 9;
+      background: linear-gradient(135deg, #e0f2fe, #f8fafc);
+      overflow: hidden;
+    }
+
+    .article-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .article-thumb-fallback {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cinzel', serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.18em;
+      color: var(--muted);
+    }
+
+    .article-body {
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    /* Reader Modal */
+    .reader-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .reader-backdrop.open {
+      display: flex;
+    }
+
+    .reader-dialog {
+      width: min(820px, 100%);
+      max-height: 90vh;
+      background: #ffffff;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.28);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .reader-head {
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #f8fafc;
+    }
+
+    .reader-close {
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--navy);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .reader-scroll {
+      padding: 28px 32px 36px;
+      overflow-y: auto;
+    }
+
+    .reader-title {
+      font-family: 'Noto Serif KR', serif;
+      font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+      font-weight: 700;
+      line-height: 1.4;
+      margin: 10px 0 8px;
+    }
+
+    .reader-byline {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .reader-cover {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 22px;
+      display: block;
+    }
+
+    .reader-content p {
+      font-size: 1rem;
+      line-height: 1.85;
+      color: #1e293b;
+      margin-bottom: 16px;
+      word-break: keep-all;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 48px 20px;
+      background: var(--surface);
+      border-radius: 14px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 980px) {
+      .spotlight-grid { grid-template-columns: 1fr; }
+      .spotlight-side { grid-template-rows: auto; grid-template-columns: 1fr 1fr; }
+      .article-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 640px) {
+      .brand-sub { display: none; }
+      .spotlight-side { grid-template-columns: 1fr; }
+      .article-grid { grid-template-columns: 1fr; }
+      .search-input, .search-input:focus { width: 100%; }
+      .header-tools { width: 100%; justify-content: space-between; }
+      .reader-scroll { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="dome-header">
+    <div class="dome-header-inner">
+      <a href="erythros.html" class="brand">
+        <span class="brand-orb" aria-hidden="true"></span>
+        <span class="brand-title">CRESCENT MEDIA DOME</span>
+        <span class="brand-sub">ERYTHROS SECTOR 05 · 디지털 저널 &amp; 특집관</span>
+      </a>
+      <div class="header-tools">
+        <input type="search" id="searchInput" class="search-input" placeholder="기사·키워드 검색..." aria-label="기사 검색" />
+        <a href="erythros_library.html" class="nav-btn">사유원 문학관</a>
+        <a href="erythros.html" class="nav-btn primary">&larr; ERYTHROS 광장</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="dome-main">
+    <section class="hero-banner">
+      <div>
+        <div class="eyebrow">SECTOR 05 // ANTNEWS &amp; GLOBAL INSIGHT</div>
+        <h1 class="page-title">크레센트 미디어 돔</h1>
+        <p class="page-desc">키아노스 미디어부의 실시간 보도, 심층 사설, 마이클 스나이더 컬럼과 만평세상을 에리트로스에서 바로 열람합니다.</p>
+      </div>
+      <div class="live-pill">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span id="feedStatusText">피드 동기화 중...</span>
+      </div>
+    </section>
+
+    <section class="spotlight-grid" id="spotlightGrid" aria-label="주요 특집">
+      <div class="spotlight-card" id="featuredSlot"></div>
+      <div class="spotlight-side">
+        <div class="mini-feature" id="snyderSlot"></div>
+        <div class="mini-feature" id="cartoonSlot"></div>
+      </div>
+    </section>
+
+    <nav class="filter-bar" id="filterBar" aria-label="장르 필터"></nav>
+
+    <section class="article-grid" id="articleGrid" aria-label="기사 목록"></section>
+  </main>
+
+  <div class="reader-backdrop" id="readerBackdrop" role="dialog" aria-modal="true" aria-labelledby="readerTitle">
+    <div class="reader-dialog">
+      <div class="reader-head">
+        <span class="badge" id="readerBadge">ANTNEWS</span>
+        <button type="button" class="reader-close" id="readerCloseBtn">닫기 (ESC)</button>
+      </div>
+      <div class="reader-scroll" id="readerScroll">
+        <h2 class="reader-title" id="readerTitle"></h2>
+        <div class="reader-byline" id="readerByline"></div>
+        <img class="reader-cover" id="readerCover" alt="" style="display:none;" />
+        <div class="reader-content" id="readerContent"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="data/antvision_feed.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      var activeCategory = 'ALL';
+      var searchQuery = '';
+      var feedData = window.__ANTVISION_EXTERNAL_FEED__ || null;
+
+      var featuredSlot = document.getElementById('featuredSlot');
+      var snyderSlot = document.getElementById('snyderSlot');
+      var cartoonSlot = document.getElementById('cartoonSlot');
+      var filterBar = document.getElementById('filterBar');
+      var articleGrid = document.getElementById('articleGrid');
+      var feedStatusText = document.getElementById('feedStatusText');
+      var searchInput = document.getElementById('searchInput');
+
+      var readerBackdrop = document.getElementById('readerBackdrop');
+      var readerBadge = document.getElementById('readerBadge');
+      var readerTitle = document.getElementById('readerTitle');
+      var readerByline = document.getElementById('readerByline');
+      var readerCover = document.getElementById('readerCover');
+      var readerContent = document.getElementById('readerContent');
+      var readerCloseBtn = document.getElementById('readerCloseBtn');
+      var readerScroll = document.getElementById('readerScroll');
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function openReader(item) {
+        if (!item) return;
+        readerBadge.textContent = item.genre || item.section || item.category || 'ANTNEWS';
+        readerTitle.textContent = item.title || '';
+        readerByline.textContent = [item.byline, item.date].filter(Boolean).join(' · ');
+
+        if (item.image) {
+          readerCover.src = item.image;
+          readerCover.alt = item.title || '';
+          readerCover.style.display = 'block';
+          readerCover.onerror = function () { readerCover.style.display = 'none'; };
+        } else {
+          readerCover.style.display = 'none';
+        }
+
+        var paras = Array.isArray(item.paragraphs) && item.paragraphs.length
+          ? item.paragraphs
+          : (item.summary ? [item.summary] : (item.excerpt ? [item.excerpt] : []));
+
+        readerContent.innerHTML = paras.map(function (p) {
+          return '<p>' + escapeHtml(p) + '</p>';
+        }).join('');
+
+        readerScroll.scrollTop = 0;
+        readerBackdrop.classList.add('open');
+      }
+
+      function closeReader() {
+        readerBackdrop.classList.remove('open');
+      }
+
+      readerCloseBtn.addEventListener('click', closeReader);
+      readerBackdrop.addEventListener('click', function (e) {
+        if (e.target === readerBackdrop) closeReader();
+      });
+      window.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeReader();
+      });
+
+      function renderSpotlight(data) {
+        var feat = data.featured;
+        if (feat && feat.title) {
+          var imgHtml = feat.image
+            ? '<div class="spotlight-media"><img src="' + escapeHtml(feat.image) + '" alt="' + escapeHtml(feat.title) + '" onerror="this.parentElement.style.display=\'none\'"></div>'
+            : '';
+          featuredSlot.innerHTML = imgHtml +
+            '<div class="spotlight-body">' +
+              '<span class="badge gold">FEATURED · ' + escapeHtml(feat.genre || feat.category || '특집') + '</span>' +
+              '<h2 class="card-title-lg">' + escapeHtml(feat.title) + '</h2>' +
+              '<p class="card-excerpt">' + escapeHtml(feat.subtitle || (feat.paragraphs && feat.paragraphs[0]) || '') + '</p>' +
+              '<div class="card-meta"><span>' + escapeHtml(feat.byline || '') + '</span><span>' + escapeHtml(feat.date || '') + '</span></div>' +
+            '</div>';
+          featuredSlot.onclick = function () { openReader(feat); };
+        }
+
+        var snyder = data.michaelSnyder;
+        if (snyder && snyder.title) {
+          snyderSlot.innerHTML =
+            '<span class="badge rose">마이클 스나이더 컬럼</span>' +
+            '<h3 class="card-title-md">' + escapeHtml(snyder.title) + '</h3>' +
+            '<p class="card-excerpt">' + escapeHtml(snyder.excerpt || '') + '</p>' +
+            '<div class="card-meta"><span>' + escapeHtml(snyder.byline || '마이클 스나이더 컬럼') + '</span><span>' + escapeHtml(snyder.date || '') + '</span></div>';
+          snyderSlot.onclick = function () { openReader(snyder); };
+        }
+
+        var cartoon = data.cartoon;
+        if (cartoon && cartoon.title) {
+          cartoonSlot.innerHTML =
+            '<span class="badge">만평세상 · 풍자 일러스트</span>' +
+            '<h3 class="card-title-md">' + escapeHtml(cartoon.title) + '</h3>' +
+            '<p class="card-excerpt">' + escapeHtml(cartoon.summary || '') + '</p>' +
+            '<div class="card-meta"><span>' + escapeHtml(cartoon.byline || '') + '</span><span>' + escapeHtml(cartoon.date || '') + '</span></div>';
+          cartoonSlot.onclick = function () { openReader(cartoon); };
+        }
+      }
+
+      function renderFilters(data) {
+        var sections = ['ALL'];
+        var articles = data.articles || [];
+        articles.forEach(function (a) {
+          if (a.section && sections.indexOf(a.section) === -1) {
+            sections.push(a.section);
+          }
+        });
+
+        filterBar.innerHTML = sections.map(function (sec) {
+          var label = sec === 'ALL' ? '전체 기사 (' + articles.length + ')' : sec;
+          var cls = sec === activeCategory ? 'filter-btn active' : 'filter-btn';
+          return '<button type="button" class="' + cls + '" data-cat="' + escapeHtml(sec) + '">' + escapeHtml(label) + '</button>';
+        }).join('');
+
+        Array.prototype.forEach.call(filterBar.querySelectorAll('.filter-btn'), function (btn) {
+          btn.addEventListener('click', function () {
+            activeCategory = btn.getAttribute('data-cat');
+            renderFilters(feedData);
+            renderArticles(feedData);
+          });
+        });
+      }
+
+      function renderArticles(data) {
+        var articles = (data.articles || []).filter(function (a) {
+          var matchCat = activeCategory === 'ALL' || a.section === activeCategory;
+          if (!matchCat) return false;
+          if (!searchQuery) return true;
+          var q = searchQuery.toLowerCase();
+          return (a.title || '').toLowerCase().indexOf(q) !== -1 ||
+                 (a.summary || '').toLowerCase().indexOf(q) !== -1 ||
+                 (a.section || '').toLowerCase().indexOf(q) !== -1;
+        });
+
+        if (!articles.length) {
+          articleGrid.innerHTML = '<div class="empty-state">조건에 해당하는 기사가 없습니다.</div>';
+          return;
+        }
+
+        articleGrid.innerHTML = articles.map(function (a, idx) {
+          var thumb = a.image
+            ? '<img src="' + escapeHtml(a.image) + '" alt="' + escapeHtml(a.title) + '" loading="lazy" onerror="this.outerHTML=\'<div class=article-thumb-fallback>ANTNEWS</div>\'">'
+            : '<div class="article-thumb-fallback">ANTNEWS</div>';
+          return (
+            '<article class="article-card" data-idx="' + idx + '">' +
+              '<div class="article-thumb">' + thumb + '</div>' +
+              '<div class="article-body">' +
+                '<span class="badge">' + escapeHtml(a.genre || a.section || '보도') + '</span>' +
+                '<h3 class="card-title-md">' + escapeHtml(a.title) + '</h3>' +
+                '<p class="card-excerpt">' + escapeHtml(a.summary || '') + '</p>' +
+                '<div class="card-meta"><span>' + escapeHtml(a.byline || '') + '</span><span>' + escapeHtml(a.date || '') + '</span></div>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join('');
+
+        Array.prototype.forEach.call(articleGrid.querySelectorAll('.article-card'), function (card) {
+          card.addEventListener('click', function () {
+            var idx = Number(card.getAttribute('data-idx'));
+            openReader(articles[idx]);
+          });
+        });
+      }
+
+      function renderAll(data) {
+        feedData = data;
+        var count = (data.articles || []).length;
+        var updated = (data.revision && data.revision.updatedAt) ? data.revision.updatedAt.slice(0, 10) : '';
+        feedStatusText.textContent = 'LIVE · ' + count + '건 발행' + (updated ? ' (' + updated + ')' : '');
+        renderSpotlight(data);
+        renderFilters(data);
+        renderArticles(data);
+      }
+
+      searchInput.addEventListener('input', function (e) {
+        searchQuery = e.target.value.trim();
+        if (feedData) renderArticles(feedData);
+      });
+
+      if (feedData) {
+        renderAll(feedData);
+      }
+
+      if (window.location.protocol !== 'file:') {
+        fetch('data/antvision_feed.json')
+          .then(function (res) { return res.ok ? res.json() : null; })
+          .then(function (json) { if (json && json.articles) renderAll(json); })
+          .catch(function () {});
+      }
+    })();
+  </script>
+</body>
+</html>
