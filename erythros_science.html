@@ -389,6 +389,12 @@
     <section class="bridge-grid" id="bridgeGrid"></section>
 
     <div class="section-head">
+      <h2 class="section-title">SAYUWON ↔ K-SIRI COOPERATION</h2>
+      <a href="erythros_library.html" class="nav-btn">사유원 전당 바로가기 &rarr;</a>
+    </div>
+    <section class="labs-grid" id="coopGrid"></section>
+
+    <div class="section-head">
       <h2 class="section-title">LIVE TECH SIGNALS</h2>
     </div>
     <section class="signal-list" id="signalList"></section>
@@ -428,6 +434,20 @@
               '</article>'
             );
           }).join('');
+
+          var coop = hub.sayuwon_cooperation || {};
+          var agendas = Array.isArray(coop.joint_agendas) ? coop.joint_agendas : [];
+          document.getElementById('coopGrid').innerHTML = agendas.length ? agendas.map(function (ag) {
+            var depts = Array.isArray(ag.partner_depts) ? ag.partner_depts.join(' · ') : '';
+            return (
+              '<article class="lab-card">' +
+                '<div class="lab-top"><span class="lab-tag">' + esc(ag.lead_lab || '공동 아젠다') + '</span><span class="lab-badge">' + esc(coop.status || 'ACTIVE') + '</span></div>' +
+                '<h3 class="lab-name">' + esc(ag.title) + '</h3>' +
+                '<p class="lab-focus">' + esc(ag.question || '') + '</p>' +
+                '<div style="font-size:0.76rem;color:var(--muted);padding-top:8px;border-top:1px solid var(--border);">참여: ' + esc(depts) + ' · 근거: ' + esc(ag.evidence || '-') + '</div>' +
+              '</article>'
+            );
+          }).join('') : '<div class="lab-card">연계된 사유원-K-SIRI 공동 아젠다가 없습니다.</div>';
 
           var sigs = Array.isArray(hub.live_signals) ? hub.live_signals : [];
           document.getElementById('signalList').innerHTML = sigs.map(function (s) {
