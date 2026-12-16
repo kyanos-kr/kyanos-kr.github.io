@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.2.0",
   "revision": {
-    "updatedAt": "2026-12-16T18:03:05+09:00",
+    "updatedAt": "2026-12-16T18:48:49+09:00",
     "ttlSeconds": 60,
     "source": "antnews_auto"
   },
@@ -123,6 +123,25 @@
     }
   ],
   "articles": [
+    {
+      "id": "antnews-583002",
+      "section": "매일뉴스",
+      "subcategory": "환경",
+      "genre": "매일뉴스 · 환경",
+      "title": "버킷 리스트",
+      "summary": "당신이 있었기에 진정 행복했습니다 .",
+      "byline": "[2026.12.16 | 앤트비전 · 문화/환경]",
+      "date": "2026-12-16",
+      "image": "assets/images/antvision/antnews_583002.jpg",
+      "url": "https://www.antnews.org/news/583002",
+      "paragraphs": [
+        "당신이 있었기에 진정 행복했습니다 .",
+        "나의 소원",
+        "이런 말을 단 한 사람일지라도 내게 해줄 수 있는 그런 존재이길 바라며 ....",
+        "당신에게 난 그런 사람이길 두 손 모아 기도한다 .",
+        "- 파이튼"
+      ]
+    },
     {
       "id": "antnews-582324",
       "section": "시사저널",
