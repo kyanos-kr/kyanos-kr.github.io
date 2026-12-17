@@ -3542,7 +3542,7 @@
         const dotsWrap = document.getElementById("lead-slider-dots");
         if (!track) return;
 
-        const siPattern = /(초지능|SI|인공지능|AI|양자|로봇|반도체|드론|SMR|에너지|우주|데이터|빅데이터|클라우드|알고리즘|신기술)/i;
+        const siPattern = /(초지능|SI|인공지능|AI|제미나이|양자|로봇|반도체|드론|SMR|에너지|우주|데이터|빅데이터|클라우드|알고리즘|신기술)/i;
         const allArticles = ANTVISION_FEED.articles || [];
         const slideArticles = [];
         const seenKeys = new Set();
@@ -3557,28 +3557,41 @@
           });
         }
 
-        // 1순위: SI/과학 초지능·SI 또는 핵심 기술 키워드 매칭 기사
-        pushUnique(allArticles.filter(function (a) {
-          if (!a || !a.image || a.section !== "SI/과학") return false;
-          return a.subcategory === "초지능·SI" || siPattern.test((a.title || "") + " " + (a.summary || ""));
-        }));
+        const latestDate = allArticles.reduce(function (maxD, a) {
+          const d = (a && a.date) ? String(a.date) : "";
+          return d > maxD ? d : maxD;
+        }, "");
 
-        // 2순위: SI/과학 섹션 내 나머지 이미지 보유 기사
-        if (slideArticles.length < 6) {
+        // 1순위: 최신 발행일(오늘) 기사 중 SI/과학·AI·기술 키워드 매칭 기사
+        if (latestDate) {
           pushUnique(allArticles.filter(function (a) {
-            return a && a.image && a.section === "SI/과학";
+            if (!a || !a.image || a.date !== latestDate) return false;
+            return a.section === "SI/과학" || siPattern.test((a.title || "") + " " + (a.summary || ""));
+          }));
+
+          // 2순위: 최신 발행일(오늘) 기사 중 나머지 이미지 보유 주요 기사
+          pushUnique(allArticles.filter(function (a) {
+            return a && a.image && a.date === latestDate;
           }));
         }
 
-        // 3순위: 타 섹션 중 AI·반도체·기술 키워드 매칭 최신 기사
-        if (slideArticles.length < 6) {
+        // 3순위: 기존 SI/과학 초지능·SI 또는 핵심 기술 키워드 매칭 기사
+        if (slideArticles.length < 8) {
+          pushUnique(allArticles.filter(function (a) {
+            if (!a || !a.image || a.section !== "SI/과학") return false;
+            return a.subcategory === "초지능·SI" || siPattern.test((a.title || "") + " " + (a.summary || ""));
+          }));
+        }
+
+        // 4순위: 타 섹션 중 AI·반도체·기술 키워드 매칭 기사
+        if (slideArticles.length < 8) {
           pushUnique(allArticles.filter(function (a) {
             return a && a.image && siPattern.test((a.title || "") + " " + (a.summary || ""));
           }));
         }
 
-        // 4순위: 최신 이미지 보유 주요 기사 보충 (최소 6건 확보)
-        if (slideArticles.length < 6) {
+        // 5순위: 최신 이미지 보유 주요 기사 보충
+        if (slideArticles.length < 8) {
           pushUnique(allArticles);
         }
 
