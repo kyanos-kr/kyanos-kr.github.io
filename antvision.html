@@ -1663,6 +1663,84 @@
       margin-top: 4px;
     }
 
+    .archive-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-archive-newwin {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--navy-masthead);
+      background-color: var(--paper-cream);
+      border: 1px solid var(--paper-rule-strong);
+      padding: 6px 12px;
+      text-decoration: none;
+      transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-archive-newwin:hover {
+      border-color: var(--gold-ink);
+      color: var(--gold-ink);
+      background-color: rgba(132, 94, 14, 0.05);
+    }
+
+    .archive-pagination {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: var(--space-5);
+      padding-top: var(--space-4);
+      border-top: 1px solid var(--paper-rule-strong);
+    }
+
+    .archive-page-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .archive-page-btn {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      letter-spacing: 0.05em;
+      color: var(--ink-primary);
+      background: transparent;
+      border: 1px solid var(--paper-rule-strong);
+      padding: 6px 13px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .archive-page-btn:hover:not(:disabled) {
+      border-color: var(--gold-ink);
+      color: var(--gold-ink);
+      background: rgba(132, 94, 14, 0.04);
+    }
+
+    .archive-page-btn:disabled {
+      opacity: 0.36;
+      cursor: default;
+    }
+
+    .archive-page-info {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      padding: 0 6px;
+    }
+
     .genre-tabs {
       display: flex;
       flex-wrap: wrap;
@@ -2593,12 +2671,16 @@
             <h2 class="archive-heading" id="archive-heading">앤트비전 통합 아카이브</h2>
             <p class="archive-sub" id="archive-sub">매일뉴스(정치·경제·사회·국제·환경) · 시사저널 · 문화컬럼(팝스토리·성어세상) · 만평 · SI/과학 · 인문/문학을 분야별로 탐색합니다.</p>
           </div>
-          <div class="mono" style="font-size: 12px; color: var(--ink-muted);" id="archive-count-label"></div>
+          <div class="archive-header-actions">
+            <div class="mono" style="font-size: 12px; color: var(--ink-muted);" id="archive-count-label"></div>
+            <a href="antvision_archive.html" target="_blank" rel="noopener noreferrer" class="btn-archive-newwin" id="btn-open-archive-window">통합 아카이브 새 창 &#8599;</a>
+          </div>
         </div>
 
         <div class="genre-tabs" id="genre-tabs" role="tablist" aria-label="보도 분야 대분류"></div>
         <div class="subgenre-tabs" id="subgenre-tabs" role="tablist" aria-label="세부 분야 필터"></div>
         <div class="archive-list" id="archive-list"></div>
+        <div class="archive-pagination" id="archive-pagination"></div>
       </div>
     </section>
 
@@ -2688,7 +2770,7 @@
             <li><a href="main.html">키아노스 본체 (포털)</a></li>
             <li><a href="erythros.html">에리트로스 2050 (미래관)</a></li>
             <li><a href="antvision_tv.html">앤트비전 TV (영상 방송관)</a></li>
-            <li><a href="#archive-explorer">보도·논평 통합 열람실</a></li>
+            <li><a href="antvision_archive.html" target="_blank" rel="noopener noreferrer">보도·논평 통합 열람실 (새 창) &#8599;</a></li>
             <li><a href="assets/brands/antvision_logo.svg">공식 브랜드 마크 (SVG)</a></li>
           </ul>
         </div>
@@ -3004,6 +3086,7 @@
         activeSubgenre: "전체",
         activeDeskCat: "전체",
         centerSubPage: 1,
+        archivePage: 1,
         activeEdition: "integrated",
         activeChapterId: ANTVISION_FEED.broadcast.chapters[0].id,
         modalLargeFont: false,
@@ -3051,6 +3134,8 @@
         subgenreTabs: document.getElementById("subgenre-tabs"),
         archiveList: document.getElementById("archive-list"),
         archiveCount: document.getElementById("archive-count-label"),
+        archivePagination: document.getElementById("archive-pagination"),
+        btnOpenArchiveWindow: document.getElementById("btn-open-archive-window"),
         archiveHeading: document.getElementById("archive-heading"),
         archiveSub: document.getElementById("archive-sub"),
         breadcrumbBar: document.getElementById("section-breadcrumb-bar"),
@@ -3770,6 +3855,7 @@
             if (catLabel === "전체") {
               state.activeGenre = "전체";
               state.activeSubgenre = "전체";
+              state.archivePage = 1;
               if (state.viewMode === "section") {
                 navigateToHome(true);
               } else {
@@ -3780,6 +3866,7 @@
             } else {
               state.activeGenre = catLabel;
               state.activeSubgenre = "전체";
+              state.archivePage = 1;
               renderGenreExplorer();
             }
           });
@@ -3804,6 +3891,7 @@
                 } else {
                   state.activeGenre = catLabel;
                   state.activeSubgenre = subName;
+                  state.archivePage = 1;
                   renderGenreExplorer();
                 }
               });
@@ -3839,6 +3927,7 @@
                 navigateToSection(state.activeGenre, sub, true);
               } else {
                 state.activeSubgenre = sub;
+                state.archivePage = 1;
                 renderGenreExplorer();
               }
             });
@@ -3857,8 +3946,24 @@
           return true;
         });
 
-        el.archiveCount.textContent = "DISPLAYING " + filtered.length + " ITEMS";
+        if (el.btnOpenArchiveWindow) {
+          const qp = new URLSearchParams();
+          if (state.activeGenre && state.activeGenre !== "전체") qp.set("section", state.activeGenre);
+          if (state.activeSubgenre && state.activeSubgenre !== "전체") qp.set("sub", state.activeSubgenre);
+          const qs = qp.toString();
+          el.btnOpenArchiveWindow.href = "antvision_archive.html" + (qs ? ("?" + qs) : "");
+        }
+
+        const ARCHIVE_PAGE_SIZE = 6;
+        const totalPages = Math.max(1, Math.ceil(filtered.length / ARCHIVE_PAGE_SIZE));
+        if (state.archivePage < 1) state.archivePage = 1;
+        if (state.archivePage > totalPages) state.archivePage = totalPages;
+
+        el.archiveCount.textContent = filtered.length > ARCHIVE_PAGE_SIZE
+          ? (state.archivePage + " / " + totalPages + " PAGE · TOTAL " + filtered.length + " ITEMS")
+          : ("DISPLAYING " + filtered.length + " ITEMS");
         el.archiveList.innerHTML = "";
+        if (el.archivePagination) el.archivePagination.innerHTML = "";
 
         if (filtered.length === 0) {
           const emptyCard = document.createElement("div");
@@ -3877,7 +3982,10 @@
           return;
         }
 
-        filtered.forEach(function (item) {
+        const startIdx = (state.archivePage - 1) * ARCHIVE_PAGE_SIZE;
+        const pageItems = filtered.slice(startIdx, startIdx + ARCHIVE_PAGE_SIZE);
+
+        pageItems.forEach(function (item) {
           const card = document.createElement("article");
           card.className = "archive-entry" + (item.image ? "" : " no-thumb");
 
@@ -3923,6 +4031,59 @@
           card.appendChild(content);
           el.archiveList.appendChild(card);
         });
+
+        if (el.archivePagination && (totalPages > 1 || filtered.length > 0)) {
+          const controls = document.createElement("div");
+          controls.className = "archive-page-controls";
+
+          if (totalPages > 1) {
+            const prevBtn = document.createElement("button");
+            prevBtn.type = "button";
+            prevBtn.className = "archive-page-btn";
+            prevBtn.textContent = "\u2190 이전";
+            prevBtn.disabled = state.archivePage <= 1;
+            prevBtn.addEventListener("click", function () {
+              if (state.archivePage > 1) {
+                state.archivePage -= 1;
+                renderGenreExplorer();
+                document.getElementById("archive-explorer").scrollIntoView({ behavior: "smooth", block: "start" });
+              }
+            });
+
+            const pageInfo = document.createElement("span");
+            pageInfo.className = "archive-page-info";
+            pageInfo.textContent = state.archivePage + " / " + totalPages + " PAGE (총 " + filtered.length + "건)";
+
+            const nextBtn = document.createElement("button");
+            nextBtn.type = "button";
+            nextBtn.className = "archive-page-btn";
+            nextBtn.textContent = "다음 \u2192";
+            nextBtn.disabled = state.archivePage >= totalPages;
+            nextBtn.addEventListener("click", function () {
+              if (state.archivePage < totalPages) {
+                state.archivePage += 1;
+                renderGenreExplorer();
+                document.getElementById("archive-explorer").scrollIntoView({ behavior: "smooth", block: "start" });
+              }
+            });
+
+            controls.append(prevBtn, pageInfo, nextBtn);
+          } else {
+            const singleInfo = document.createElement("span");
+            singleInfo.className = "archive-page-info";
+            singleInfo.textContent = "총 " + filtered.length + "건";
+            controls.appendChild(singleInfo);
+          }
+
+          const fullArchiveLink = document.createElement("a");
+          fullArchiveLink.className = "btn-archive-newwin";
+          fullArchiveLink.target = "_blank";
+          fullArchiveLink.rel = "noopener noreferrer";
+          fullArchiveLink.href = (el.btnOpenArchiveWindow && el.btnOpenArchiveWindow.getAttribute("href")) || "antvision_archive.html";
+          fullArchiveLink.textContent = "전용 창에서 전체 검색·열람 \u2197";
+
+          el.archivePagination.append(controls, fullArchiveLink);
+        }
       }
 
       function applyArchiveLinks() {
@@ -4291,6 +4452,7 @@
         state.viewMode = "home";
         state.activeGenre = "전체";
         state.activeSubgenre = "전체";
+        state.archivePage = 1;
         updateNavigationChrome();
         renderGenreExplorer();
         if (pushHash !== false && window.location.hash) {
@@ -4311,6 +4473,7 @@
         state.viewMode = "section";
         state.activeGenre = section;
         state.activeSubgenre = sub || "전체";
+        state.archivePage = 1;
         updateNavigationChrome();
         renderGenreExplorer();
         if (pushHash !== false) {

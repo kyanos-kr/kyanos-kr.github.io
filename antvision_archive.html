@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>앤트비전 통합 아카이브 | ANTVISION ARCHIVE</title>
+  <meta name="description" content="앤트비전(AntVision) 매일뉴스·시사저널·문화컬럼·만평·SI/과학·인문/문학 전량 통합 아카이브 열람실">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Serif+KR:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+  <style>
+    :root {
+      --paper-ivory: #f9f7f2;
+      --paper-cream: #fcfaf5;
+      --paper-surface: #ffffff;
+      --paper-rule: rgba(17, 24, 39, 0.12);
+      --paper-rule-strong: rgba(17, 24, 39, 0.24);
+      --ink-primary: #111827;
+      --ink-secondary: #374151;
+      --ink-muted: #5b6472;
+      --navy-masthead: #132238;
+      --crimson-ink: #991b1b;
+      --gold-ink: #845e0e;
+      --font-serif: 'Noto Serif KR', 'Batang', Georgia, serif;
+      --font-sans: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--paper-ivory);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; }
+
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Masthead */
+    .archive-masthead {
+      background-color: var(--navy-masthead);
+      color: #f8fafc;
+      border-bottom: 3px solid var(--gold-ink);
+      padding: 18px 0;
+    }
+
+    .masthead-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+    }
+
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      letter-spacing: 0.1em;
+      color: #cbd5e1;
+      text-transform: uppercase;
+    }
+
+    .masthead-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-masthead {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: #f8fafc;
+      text-decoration: none;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 7px 14px;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .btn-masthead:hover {
+      border-color: #eab308;
+      background-color: rgba(255, 255, 255, 0.08);
+    }
+
+    /* Search & Filter Toolbar */
+    .toolbar-section {
+      background-color: var(--paper-cream);
+      border-bottom: 1px solid var(--paper-rule-strong);
+      padding: 24px 0 18px;
+    }
+
+    .toolbar-top {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .page-title {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+
+    .page-desc {
+      font-size: 14px;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+
+    .stats-badge {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-muted);
+      letter-spacing: 0.05em;
+    }
+
+    .search-controls {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto auto auto;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 10px 14px;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      color: var(--ink-primary);
+      background-color: var(--paper-surface);
+      border: 1px solid var(--paper-rule-strong);
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--navy-masthead);
+    }
+
+    .select-control {
+      padding: 10px 12px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-primary);
+      background-color: var(--paper-surface);
+      border: 1px solid var(--paper-rule-strong);
+      cursor: pointer;
+    }
+
+    .btn-reset {
+      padding: 10px 14px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-secondary);
+      background-color: transparent;
+      border: 1px solid var(--paper-rule-strong);
+      cursor: pointer;
+    }
+
+    .btn-reset:hover {
+      border-color: var(--crimson-ink);
+      color: var(--crimson-ink);
+    }
+
+    .genre-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 10px 0;
+      border-top: 1px solid var(--paper-rule);
+      border-bottom: 1px solid var(--paper-rule);
+    }
+
+    .genre-tab {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      background: transparent;
+      border: 1px solid transparent;
+      padding: 6px 12px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .genre-tab:hover {
+      color: var(--navy-masthead);
+      border-color: var(--paper-rule-strong);
+    }
+
+    .genre-tab.is-active {
+      background-color: var(--navy-masthead);
+      color: #ffffff;
+      border-color: var(--navy-masthead);
+    }
+
+    .subgenre-tabs {
+      display: none;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding-top: 12px;
+    }
+
+    .subgenre-tabs.is-visible {
+      display: flex;
+    }
+
+    .subgenre-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin-right: 6px;
+      letter-spacing: 0.05em;
+    }
+
+    .subgenre-tab {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      background: var(--paper-surface);
+      border: 1px solid var(--paper-rule-strong);
+      padding: 4px 11px;
+      cursor: pointer;
+    }
+
+    .subgenre-tab.is-active {
+      background-color: var(--gold-ink);
+      color: #ffffff;
+      border-color: var(--gold-ink);
+    }
+
+    /* Main Archive Grid */
+    .archive-main {
+      padding: 28px 0 56px;
+    }
+
+    .archive-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .archive-card {
+      background-color: var(--paper-surface);
+      border: 1px solid var(--paper-rule);
+      padding: 18px;
+      display: grid;
+      grid-template-columns: 168px minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+      transition: border-color 0.15s ease;
+    }
+
+    .archive-card:hover {
+      border-color: var(--paper-rule-strong);
+    }
+
+    .archive-card.no-thumb {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .archive-thumb {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background-color: #e5e7eb;
+      overflow: hidden;
+      border: 1px solid var(--paper-rule);
+    }
+
+    .archive-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .entry-genre {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--crimson-ink);
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+    }
+
+    .entry-title {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.4;
+      margin-bottom: 8px;
+    }
+
+    .entry-title button {
+      background: transparent;
+      border: 0;
+      text-align: left;
+      font: inherit;
+      color: var(--ink-primary);
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .entry-title button:hover {
+      color: var(--gold-ink);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .entry-summary {
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .entry-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      border-top: 1px solid var(--paper-rule);
+      padding-top: 10px;
+    }
+
+    .btn-read {
+      background: transparent;
+      border: 0;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--navy-masthead);
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .btn-read:hover {
+      color: var(--gold-ink);
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      background-color: var(--paper-cream);
+      border: 1px dashed var(--paper-rule-strong);
+      padding: 48px 24px;
+      text-align: center;
+    }
+
+    .empty-state strong {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 18px;
+      margin-bottom: 6px;
+    }
+
+    .empty-state p {
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+
+    /* Pagination */
+    .pagination-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 32px;
+      padding-top: 24px;
+      border-top: 1px solid var(--paper-rule-strong);
+    }
+
+    .page-btn {
+      min-width: 36px;
+      height: 36px;
+      padding: 0 11px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-primary);
+      background-color: var(--paper-surface);
+      border: 1px solid var(--paper-rule-strong);
+      cursor: pointer;
+    }
+
+    .page-btn:hover:not(:disabled) {
+      border-color: var(--gold-ink);
+      color: var(--gold-ink);
+    }
+
+    .page-btn.is-active {
+      background-color: var(--navy-masthead);
+      color: #ffffff;
+      border-color: var(--navy-masthead);
+      font-weight: 700;
+    }
+
+    .page-btn:disabled {
+      opacity: 0.36;
+      cursor: default;
+    }
+
+    /* Reader Modal */
+    .reader-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 24, 39, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1000;
+    }
+
+    .reader-backdrop.is-open {
+      display: flex;
+    }
+
+    .reader-dialog {
+      width: 100%;
+      max-width: 820px;
+      max-height: 90vh;
+      background-color: var(--paper-cream);
+      border: 1px solid var(--paper-rule-strong);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.32);
+    }
+
+    .reader-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 22px;
+      background-color: var(--navy-masthead);
+      color: #f8fafc;
+    }
+
+    .reader-topbar-genre {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      color: #e2e8f0;
+    }
+
+    .reader-topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .reader-ctrl-btn {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: #f8fafc;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 4px 10px;
+      cursor: pointer;
+    }
+
+    .reader-ctrl-btn:hover {
+      border-color: #eab308;
+    }
+
+    .reader-scroll {
+      padding: 28px 32px 36px;
+      overflow-y: auto;
+    }
+
+    .reader-title {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      font-weight: 900;
+      line-height: 1.35;
+      margin-bottom: 10px;
+    }
+
+    .reader-subtitle {
+      font-size: 16px;
+      color: var(--ink-secondary);
+      margin-bottom: 14px;
+      line-height: 1.55;
+    }
+
+    .reader-byline {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-muted);
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--paper-rule-strong);
+      margin-bottom: 20px;
+    }
+
+    .reader-media {
+      margin-bottom: 22px;
+      border: 1px solid var(--paper-rule);
+    }
+
+    .reader-media img {
+      width: 100%;
+      max-height: 440px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .reader-body {
+      font-family: var(--font-serif);
+      font-size: 17px;
+      line-height: 1.85;
+      color: var(--ink-primary);
+    }
+
+    .reader-body.is-large {
+      font-size: 20px;
+      line-height: 1.9;
+    }
+
+    .reader-body p + p {
+      margin-top: 16px;
+    }
+
+    .reader-footer {
+      margin-top: 26px;
+      padding-top: 16px;
+      border-top: 1px solid var(--paper-rule);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .reader-source-link {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--navy-masthead);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .reader-source-link:hover {
+      color: var(--gold-ink);
+      text-decoration: underline;
+    }
+
+    @media (max-width: 900px) {
+      .search-controls {
+        grid-template-columns: 1fr 1fr;
+      }
+      .search-input {
+        grid-column: 1 / -1;
+      }
+      .archive-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .archive-card {
+        grid-template-columns: 1fr;
+      }
+      .reader-scroll {
+        padding: 20px;
+      }
+      .reader-title {
+        font-size: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="archive-masthead">
+    <div class="container masthead-inner">
+      <div class="brand-group">
+        <a href="antvision.html" class="brand-title">ANTVISION ARCHIVE</a>
+        <span class="brand-sub">보도·논평 통합 아카이브 전용 열람실</span>
+      </div>
+      <div class="masthead-actions">
+        <a href="antvision.html" class="btn-masthead">&larr; 앤트비전 메인으로</a>
+        <a href="antnews_auto/output/index.html" class="btn-masthead" target="_blank" rel="noopener noreferrer">일일 브리핑 정본 &#8599;</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="toolbar-section">
+    <div class="container">
+      <div class="toolbar-top">
+        <div>
+          <h1 class="page-title">앤트비전 통합 아카이브</h1>
+          <p class="page-desc">누적된 매일뉴스 · 시사저널 · 문화컬럼 · 만평 · SI/과학 · 인문/문학 정본을 분야와 키워드로 탐색합니다.</p>
+        </div>
+        <div class="stats-badge" id="archive-stats">LOADING...</div>
+      </div>
+
+      <div class="search-controls">
+        <input type="search" id="search-input" class="search-input" placeholder="제목, 요약, 본문, 바이라인 키워드 검색..." aria-label="아카이브 검색">
+        <select id="sort-select" class="select-control" aria-label="정렬 기준">
+          <option value="newest">최신순</option>
+          <option value="oldest">과거순</option>
+        </select>
+        <select id="pagesize-select" class="select-control" aria-label="페이지당 표시 수">
+          <option value="12">12건씩 보기</option>
+          <option value="24" selected>24건씩 보기</option>
+          <option value="48">48건씩 보기</option>
+        </select>
+        <button type="button" id="reset-filters-btn" class="btn-reset">초기화</button>
+      </div>
+
+      <div class="genre-tabs" id="genre-tabs" role="tablist" aria-label="보도 분야 대분류"></div>
+      <div class="subgenre-tabs" id="subgenre-tabs" role="tablist" aria-label="세부 분야 필터"></div>
+    </div>
+  </section>
+
+  <main class="archive-main">
+    <div class="container">
+      <div class="archive-grid" id="archive-grid"></div>
+      <nav class="pagination-bar" id="pagination-bar" aria-label="아카이브 페이지 탐색"></nav>
+    </div>
+  </main>
+
+  <div class="reader-backdrop" id="reader-backdrop" role="dialog" aria-modal="true" aria-labelledby="reader-title">
+    <div class="reader-dialog">
+      <div class="reader-topbar">
+        <span class="reader-topbar-genre" id="reader-genre">ANTVISION ARCHIVE</span>
+        <div class="reader-topbar-actions">
+          <button type="button" class="reader-ctrl-btn" id="reader-font-btn">글자 크게</button>
+          <button type="button" class="reader-ctrl-btn" id="reader-close-btn">닫기 (ESC)</button>
+        </div>
+      </div>
+      <div class="reader-scroll">
+        <h2 class="reader-title" id="reader-title"></h2>
+        <p class="reader-subtitle" id="reader-subtitle"></p>
+        <div class="reader-byline" id="reader-byline"></div>
+        <div class="reader-media" id="reader-media">
+          <img id="reader-image" src="" alt="">
+        </div>
+        <div class="reader-body" id="reader-body"></div>
+        <div class="reader-footer">
+          <span class="stats-badge" id="reader-date"></span>
+          <a href="#" class="reader-source-link" id="reader-source-link" target="_blank" rel="noopener noreferrer">원문 링크 열기 &#8599;</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function initArchiveApp() {
+      const DEFAULT_SCHEMA = [
+        { id: "all", label: "전체", subcategories: [] },
+        { id: "daily", label: "매일뉴스", subcategories: ["정치", "경제", "사회", "국제", "환경"] },
+        { id: "journal", label: "시사저널", subcategories: ["마이클스나이더", "스토리텔링"] },
+        { id: "culture", label: "문화컬럼", subcategories: ["팝스토리", "성어세상"] },
+        { id: "cartoon", label: "만평", subcategories: ["만평세상"] },
+        { id: "si_science", label: "SI/과학", subcategories: ["초지능·SI", "과학탐구"] },
+        { id: "humanities", label: "인문/문학", subcategories: ["시", "인문단상"] }
+      ];
+
+      const params = new URLSearchParams(window.location.search);
+
+      const state = {
+        schema: DEFAULT_SCHEMA,
+        allItems: [],
+        section: params.get("section") || "전체",
+        sub: params.get("sub") || "전체",
+        query: params.get("q") || "",
+        sort: "newest",
+        pageSize: 24,
+        page: 1,
+        largeFont: false
+      };
+
+      const el = {
+        stats: document.getElementById("archive-stats"),
+        searchInput: document.getElementById("search-input"),
+        sortSelect: document.getElementById("sort-select"),
+        pageSizeSelect: document.getElementById("pagesize-select"),
+        resetBtn: document.getElementById("reset-filters-btn"),
+        genreTabs: document.getElementById("genre-tabs"),
+        subgenreTabs: document.getElementById("subgenre-tabs"),
+        grid: document.getElementById("archive-grid"),
+        pagination: document.getElementById("pagination-bar"),
+        backdrop: document.getElementById("reader-backdrop"),
+        readerGenre: document.getElementById("reader-genre"),
+        readerTitle: document.getElementById("reader-title"),
+        readerSubtitle: document.getElementById("reader-subtitle"),
+        readerByline: document.getElementById("reader-byline"),
+        readerMedia: document.getElementById("reader-media"),
+        readerImage: document.getElementById("reader-image"),
+        readerBody: document.getElementById("reader-body"),
+        readerDate: document.getElementById("reader-date"),
+        readerSourceLink: document.getElementById("reader-source-link"),
+        readerFontBtn: document.getElementById("reader-font-btn"),
+        readerCloseBtn: document.getElementById("reader-close-btn")
+      };
+
+      el.searchInput.value = state.query;
+
+      function loadFeedViaScriptTag() {
+        return new Promise(function (resolve) {
+          const script = document.createElement("script");
+          script.src = "data/antvision_feed.js?_t=" + Date.now();
+          script.async = true;
+          script.onload = function () {
+            const payload = window.__ANTVISION_EXTERNAL_FEED__ || null;
+            if (script.parentNode) script.parentNode.removeChild(script);
+            resolve(payload);
+          };
+          script.onerror = function () {
+            if (script.parentNode) script.parentNode.removeChild(script);
+            resolve(null);
+          };
+          document.head.appendChild(script);
+        });
+      }
+
+      async function loadFeed() {
+        let external = null;
+        try {
+          if (window.location.protocol === "file:") {
+            external = await loadFeedViaScriptTag();
+          } else {
+            const res = await fetch("data/antvision_feed.json?_t=" + Date.now(), { cache: "no-store" });
+            if (res.ok) external = await res.json();
+          }
+        } catch (_err) {
+          external = null;
+        }
+
+        if (!external || typeof external !== "object") {
+          el.stats.textContent = "피드 데이터를 불러오지 못했습니다.";
+          render();
+          return;
+        }
+
+        if (Array.isArray(external.categorySchema) && external.categorySchema.length > 0) {
+          state.schema = external.categorySchema;
+        }
+
+        const publishedDate = (external.meta && external.meta.publishedDate) || "";
+        const dailyUrl = (external.meta && external.meta.dailyArchiveUrl) || "antnews_auto/output/index.html";
+
+        const liveDaily = Array.isArray(external.deskSignals)
+          ? external.deskSignals.map(function (sig, idx) {
+              const subcat = sig.subcategory || "사회";
+              const sec = sig.section || "매일뉴스";
+              return {
+                id: sig.id || ("live-daily-" + idx),
+                section: sec,
+                subcategory: subcat,
+                genre: sec + " · " + subcat,
+                title: sig.title || "",
+                summary: sig.summary || sig.excerpt || "",
+                byline: "[" + (sig.date || publishedDate) + " | 앤트뉴스 일일 브리핑 @앤트]",
+                date: sig.date || publishedDate,
+                image: "",
+                url: sig.url || dailyUrl,
+                paragraphs: [sig.summary || sig.excerpt || ""]
+              };
+            })
+          : [];
+
+        const articles = Array.isArray(external.articles) ? external.articles : [];
+        state.allItems = liveDaily.concat(articles);
+        render();
+      }
+
+      function syncUrl() {
+        const qp = new URLSearchParams();
+        if (state.section && state.section !== "전체") qp.set("section", state.section);
+        if (state.sub && state.sub !== "전체") qp.set("sub", state.sub);
+        if (state.query.trim()) qp.set("q", state.query.trim());
+        const qs = qp.toString();
+        const nextUrl = window.location.pathname + (qs ? ("?" + qs) : "");
+        try {
+          history.replaceState(null, "", nextUrl);
+        } catch (_e) {}
+      }
+
+      function getFilteredItems() {
+        const q = state.query.trim().toLowerCase();
+        const items = state.allItems.filter(function (item) {
+          if (!item || !item.title) return false;
+          if (state.section !== "전체" && item.section !== state.section) return false;
+          if (state.sub !== "전체" && item.subcategory !== state.sub) return false;
+          if (q) {
+            const haystack = [
+              item.title,
+              item.summary,
+              item.subtitle,
+              item.byline,
+              item.genre,
+              Array.isArray(item.paragraphs) ? item.paragraphs.join(" ") : ""
+            ].join(" ").toLowerCase();
+            if (haystack.indexOf(q) === -1) return false;
+          }
+          return true;
+        });
+
+        if (state.sort === "oldest") {
+          return items.slice().reverse();
+        }
+        return items;
+      }
+
+      function renderTabs() {
+        el.genreTabs.innerHTML = "";
+        state.schema.forEach(function (cat) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "genre-tab" + (cat.label === state.section ? " is-active" : "");
+          btn.textContent = cat.label;
+          btn.addEventListener("click", function () {
+            state.section = cat.label;
+            state.sub = "전체";
+            state.page = 1;
+            syncUrl();
+            render();
+          });
+          el.genreTabs.appendChild(btn);
+        });
+
+        const activeCat = state.schema.find(function (c) { return c.label === state.section; });
+        const subs = (activeCat && Array.isArray(activeCat.subcategories)) ? activeCat.subcategories : [];
+        el.subgenreTabs.innerHTML = "";
+        if (subs.length > 0) {
+          el.subgenreTabs.classList.add("is-visible");
+          const lbl = document.createElement("span");
+          lbl.className = "subgenre-label";
+          lbl.textContent = state.section + " 세부";
+          el.subgenreTabs.appendChild(lbl);
+
+          ["전체"].concat(subs).forEach(function (subName) {
+            const sbtn = document.createElement("button");
+            sbtn.type = "button";
+            sbtn.className = "subgenre-tab" + (subName === state.sub ? " is-active" : "");
+            sbtn.textContent = subName;
+            sbtn.addEventListener("click", function () {
+              state.sub = subName;
+              state.page = 1;
+              syncUrl();
+              render();
+            });
+            el.subgenreTabs.appendChild(sbtn);
+          });
+        } else {
+          el.subgenreTabs.classList.remove("is-visible");
+        }
+      }
+
+      function renderPagination(totalPages) {
+        el.pagination.innerHTML = "";
+        if (totalPages <= 1) return;
+
+        const prevBtn = document.createElement("button");
+        prevBtn.type = "button";
+        prevBtn.className = "page-btn";
+        prevBtn.textContent = "\u2190 이전";
+        prevBtn.disabled = state.page <= 1;
+        prevBtn.addEventListener("click", function () {
+          if (state.page > 1) {
+            state.page -= 1;
+            render();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }
+        });
+        el.pagination.appendChild(prevBtn);
+
+        const maxVisible = 7;
+        let startPage = Math.max(1, state.page - 3);
+        let endPage = Math.min(totalPages, startPage + maxVisible - 1);
+        if (endPage - startPage + 1 < maxVisible) {
+          startPage = Math.max(1, endPage - maxVisible + 1);
+        }
+
+        for (let p = startPage; p <= endPage; p += 1) {
+          const pBtn = document.createElement("button");
+          pBtn.type = "button";
+          pBtn.className = "page-btn" + (p === state.page ? " is-active" : "");
+          pBtn.textContent = String(p);
+          pBtn.addEventListener("click", function () {
+            state.page = p;
+            render();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          });
+          el.pagination.appendChild(pBtn);
+        }
+
+        const nextBtn = document.createElement("button");
+        nextBtn.type = "button";
+        nextBtn.className = "page-btn";
+        nextBtn.textContent = "다음 \u2192";
+        nextBtn.disabled = state.page >= totalPages;
+        nextBtn.addEventListener("click", function () {
+          if (state.page < totalPages) {
+            state.page += 1;
+            render();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }
+        });
+        el.pagination.appendChild(nextBtn);
+      }
+
+      function openReader(item) {
+        const isCartoon = item.section === "만평" || item.subcategory === "만평세상";
+        el.readerGenre.textContent = item.genre || "ANTVISION ARCHIVE";
+        el.readerTitle.textContent = item.title || "";
+        if (isCartoon) {
+          el.readerSubtitle.style.display = "none";
+          el.readerSubtitle.textContent = "";
+        } else {
+          const subText = item.subtitle || item.summary || "";
+          el.readerSubtitle.textContent = subText;
+          el.readerSubtitle.style.display = subText ? "block" : "none";
+        }
+        el.readerByline.textContent = item.byline || "";
+        el.readerDate.textContent = item.date ? ("발행일: " + item.date) : "";
+
+        if (item.image) {
+          el.readerImage.src = item.image;
+          el.readerImage.alt = item.title || "";
+          el.readerMedia.style.display = "block";
+        } else {
+          el.readerImage.removeAttribute("src");
+          el.readerMedia.style.display = "none";
+        }
+
+        el.readerBody.innerHTML = "";
+        const paras = (Array.isArray(item.paragraphs) && item.paragraphs.length > 0)
+          ? item.paragraphs
+          : [item.summary || item.excerpt || ""];
+        paras.forEach(function (para) {
+          if (!para) return;
+          const p = document.createElement("p");
+          p.textContent = para;
+          el.readerBody.appendChild(p);
+        });
+
+        if (item.url && !isCartoon) {
+          el.readerSourceLink.href = item.url;
+          el.readerSourceLink.style.display = "inline";
+        } else {
+          el.readerSourceLink.style.display = "none";
+        }
+
+        el.backdrop.classList.add("is-open");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeReader() {
+        el.backdrop.classList.remove("is-open");
+        document.body.style.overflow = "";
+      }
+
+      function render() {
+        renderTabs();
+        const filtered = getFilteredItems();
+        const totalPages = Math.max(1, Math.ceil(filtered.length / state.pageSize));
+        if (state.page < 1) state.page = 1;
+        if (state.page > totalPages) state.page = totalPages;
+
+        el.stats.textContent = state.page + " / " + totalPages + " PAGE · 검색 결과 " + filtered.length + "건 (전체 " + state.allItems.length + "건)";
+        el.grid.innerHTML = "";
+
+        if (filtered.length === 0) {
+          const empty = document.createElement("div");
+          empty.className = "empty-state";
+          const st = document.createElement("strong");
+          st.textContent = "조건에 맞는 아카이브 기사가 없습니다.";
+          const sp = document.createElement("p");
+          sp.textContent = "검색어를 지우거나 다른 분야 탭을 선택해 보시기 바랍니다.";
+          empty.append(st, sp);
+          el.grid.appendChild(empty);
+          el.pagination.innerHTML = "";
+          return;
+        }
+
+        const startIdx = (state.page - 1) * state.pageSize;
+        const pageItems = filtered.slice(startIdx, startIdx + state.pageSize);
+
+        pageItems.forEach(function (item) {
+          const card = document.createElement("article");
+          card.className = "archive-card" + (item.image ? "" : " no-thumb");
+
+          if (item.image) {
+            const thumb = document.createElement("div");
+            thumb.className = "archive-thumb";
+            const img = document.createElement("img");
+            img.src = item.image;
+            img.alt = item.title;
+            img.loading = "lazy";
+            thumb.appendChild(img);
+            card.appendChild(thumb);
+          }
+
+          const content = document.createElement("div");
+          const genre = document.createElement("span");
+          genre.className = "entry-genre";
+          genre.textContent = item.genre || item.section || "ANTVISION";
+
+          const h3 = document.createElement("h3");
+          h3.className = "entry-title";
+          const titleBtn = document.createElement("button");
+          titleBtn.type = "button";
+          titleBtn.textContent = item.title;
+          titleBtn.addEventListener("click", function () { openReader(item); });
+          h3.appendChild(titleBtn);
+
+          const summary = document.createElement("p");
+          summary.className = "entry-summary";
+          summary.textContent = item.summary || item.excerpt || "";
+
+          const meta = document.createElement("div");
+          meta.className = "entry-meta";
+          const byline = document.createElement("span");
+          byline.textContent = item.byline || item.date || "";
+          const readBtn = document.createElement("button");
+          readBtn.type = "button";
+          readBtn.className = "btn-read";
+          readBtn.textContent = "열람 \u2192";
+          readBtn.addEventListener("click", function () { openReader(item); });
+          meta.append(byline, readBtn);
+
+          content.append(genre, h3, summary, meta);
+          card.appendChild(content);
+          el.grid.appendChild(card);
+        });
+
+        renderPagination(totalPages);
+      }
+
+      el.searchInput.addEventListener("input", function () {
+        state.query = el.searchInput.value;
+        state.page = 1;
+        syncUrl();
+        render();
+      });
+
+      el.sortSelect.addEventListener("change", function () {
+        state.sort = el.sortSelect.value;
+        state.page = 1;
+        render();
+      });
+
+      el.pageSizeSelect.addEventListener("change", function () {
+        state.pageSize = parseInt(el.pageSizeSelect.value, 10) || 24;
+        state.page = 1;
+        render();
+      });
+
+      el.resetBtn.addEventListener("click", function () {
+        state.section = "전체";
+        state.sub = "전체";
+        state.query = "";
+        state.sort = "newest";
+        state.page = 1;
+        el.searchInput.value = "";
+        el.sortSelect.value = "newest";
+        syncUrl();
+        render();
+      });
+
+      el.readerCloseBtn.addEventListener("click", closeReader);
+      el.backdrop.addEventListener("click", function (ev) {
+        if (ev.target === el.backdrop) closeReader();
+      });
+      document.addEventListener("keydown", function (ev) {
+        if (ev.key === "Escape" && el.backdrop.classList.contains("is-open")) {
+          closeReader();
+        }
+      });
+      el.readerFontBtn.addEventListener("click", function () {
+        state.largeFont = !state.largeFont;
+        el.readerBody.classList.toggle("is-large", state.largeFont);
+        el.readerFontBtn.textContent = state.largeFont ? "글자 보통" : "글자 크게";
+      });
+
+      loadFeed();
+    })();
+  </script>
+</body>
+</html>
