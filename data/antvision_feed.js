@@ -1,7 +1,7 @@
 window.__ANTVISION_EXTERNAL_FEED__ = {
   "schemaVersion": "2.2.0",
   "revision": {
-    "updatedAt": "2026-12-17T18:22:59+09:00",
+    "updatedAt": "2026-12-17T18:24:03+09:00",
     "ttlSeconds": 60,
     "source": "antnews_auto"
   },
@@ -125,12 +125,12 @@ window.__ANTVISION_EXTERNAL_FEED__ = {
   "articles": [
     {
       "id": "antnews-584381",
-      "section": "매일뉴스",
-      "subcategory": "환경",
-      "genre": "매일뉴스 · 환경",
+      "section": "인문/문학",
+      "subcategory": "인문단상",
+      "genre": "인문/문학 · 인문단상",
       "title": "선에 따라 경사와 재앙이 달라진다",
       "summary": "[ 한자 ] - 쌓을 적 / 착할 선 / 어조사 지 / 반드시 필 / 있을 유 / 남을 여 / 경사 경 / 쌓을 적 / 아니 불 / 착할 선 / 어조사 지 / 집 가 / 반드시 필 / 있을 유 / 남을 여 / 재앙 앙 . \n \n [ 해석 ] 선을 쌓은 집은 반드시 남은 경사가 있고 , 불선 ( 不善 ) 을 쌓은 집에는 반",
-      "byline": "[2026.12.17 | 앤트비전 · 문화/환경]",
+      "byline": "[2026.12.17 | 앤트비전 · 인문]",
       "date": "2026-12-17",
       "image": "assets/images/antvision/antnews_584381.jpg",
       "url": "https://www.antnews.org/news/584381",
