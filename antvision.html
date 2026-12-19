@@ -3437,7 +3437,7 @@
         const articles = ANTVISION_FEED.articles || [];
         const targetItems = articles.filter(function (a) {
           if (!a || !a.title) return false;
-          if (a.section === "인문/문학" && (a.subcategory === "시" || a.subcategory === "인문단상")) return true;
+          if (a.section === "인문/문학") return true;
           if (a.section === "문화컬럼" && a.subcategory === "성어세상") return true;
           if (a.section === "시사저널" && a.subcategory === "스토리텔링") return true;
           return false;
@@ -3452,7 +3452,7 @@
         const head = document.createElement("div");
         head.className = "center-sub-list-head";
         const headLeft = document.createElement("span");
-        headLeft.textContent = "인문/문학(시·인문단상) · 문화컬럼(성어세상) · 시사저널(스토리텔링)";
+        headLeft.textContent = "인문/문학(시·인문단상·에세이·단편소설) · 문화컬럼(성어세상) · 시사저널(스토리텔링)";
         const headRight = document.createElement("span");
         headRight.textContent = targetItems.length > PAGE_SIZE
           ? (state.centerSubPage + " / " + totalPages + " PAGE · " + targetItems.length + " ITEMS")
