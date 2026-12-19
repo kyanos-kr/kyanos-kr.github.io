@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.2.0",
   "revision": {
-    "updatedAt": "2026-12-20T08:09:29+09:00",
+    "updatedAt": "2026-12-20T08:11:26+09:00",
     "ttlSeconds": 60,
     "source": "antnews_auto"
   },
@@ -159,12 +159,12 @@
     },
     {
       "id": "antnews-586422",
-      "section": "매일뉴스",
-      "subcategory": "환경",
-      "genre": "매일뉴스 · 환경",
+      "section": "문화컬럼",
+      "subcategory": "팝스토리",
+      "genre": "문화컬럼 · 팝스토리",
       "title": "여인",
       "summary": "여성 , 하늘의 다른 반쪽 」",
-      "byline": "[2026.12.20 | 앤트비전 · 문화/환경]",
+      "byline": "[2026.12.20 | 앤트비전 · 스토리텔링]",
       "date": "2026-12-20",
       "image": "assets/images/antvision/antnews_586422.jpg",
       "url": "https://www.antnews.org/news/586422",
