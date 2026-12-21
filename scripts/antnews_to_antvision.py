@@ -261,7 +261,7 @@ def _is_idiom(title: str, head_text: str, paragraphs: List[str]) -> bool:
         return True
     if any(k in head_text for k in IDIOM_KEYWORDS):
         return True
-    if re.search(r"[가-힣]{4}\s*\(\s*[\u4e00-\u9fff]{4}\s*\)", head_text):
+    if re.search(r"[가-힣]{4}\s*\(\s*[\u4e00-\u9fff]{4}\s*\)", title):
         return True
     title_key = _normalize_title_key(title)
     if title_key and (

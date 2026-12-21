@@ -127,8 +127,8 @@ window.__ANTVISION_EXTERNAL_FEED__ = {
     {
       "id": "antnews-588735",
       "section": "문화컬럼",
-      "subcategory": "성어세상",
-      "genre": "문화컬럼 · 성어세상",
+      "subcategory": "스토리텔링",
+      "genre": "문화컬럼 · 스토리텔링",
       "title": "朝鮮八道의 地理的 特性",
       "summary": "우 리나라에는 조선초기 ( 朝鮮初期 ) 에 이미 ‘ 팔도 ( 八道 )’ 라는 行政區域 이 있어 그 후 약 5 백 년간 이 制度 가 존속 ( 存續 ) 되어왔다 .",
       "byline": "[2026.12.21 | 앤트비전 · 스토리텔링]",
