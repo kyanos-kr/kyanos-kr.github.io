@@ -325,7 +325,7 @@ def classify_by_board(kind: str, title: str, paragraphs: List[str]) -> Optional[
             k in pop_scope for k in POP_KEYWORDS
         ):
             return ("문화컬럼", "팝스토리")
-        return ("시사저널", "스토리텔링")
+        return ("문화컬럼", "스토리텔링")
 
     if kind == "humanities_or_idiom":
         if _is_idiom(title, head_text, paragraphs):

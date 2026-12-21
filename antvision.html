@@ -912,9 +912,97 @@
     .center-sub-categories {
       display: flex;
       flex-direction: column;
+      gap: 18px;
       margin: 18px 0 14px;
       padding-top: 12px;
       border-top: 1px solid var(--paper-rule-strong);
+    }
+
+    .center-sub-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .center-sub-group + .center-sub-group {
+      padding-top: 14px;
+      border-top: 1px solid var(--paper-rule-strong);
+    }
+
+    .lead-journal-strip {
+      margin: 12px 0 14px;
+      padding: 10px 0;
+      border-top: 1px solid var(--paper-rule-strong);
+      border-bottom: 1px solid var(--paper-rule);
+    }
+
+    .lead-journal-strip-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      color: var(--gold-ink);
+      margin-bottom: 8px;
+    }
+
+    .lead-journal-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .lead-journal-item {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .lead-journal-main {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .lead-journal-tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.05em;
+      color: var(--gold-ink);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .lead-journal-title {
+      background: none;
+      border: none;
+      padding: 0;
+      font-family: var(--font-serif);
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--ink-primary);
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .lead-journal-title:hover {
+      color: var(--gold-ink);
+      text-decoration: underline;
+    }
+
+    .lead-journal-date {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .center-sub-list-head {
@@ -2502,13 +2590,13 @@
             <ul class="nav-dropdown" aria-label="문화컬럼 세부 메뉴">
               <li><a href="#sec=%EB%AC%B8%ED%99%94%EC%BB%AC%EB%9F%BC&sub=%ED%8C%9D%EC%8A%A4%ED%86%A0%EB%A6%AC" data-nav-section="문화컬럼" data-nav-sub="팝스토리">팝스토리</a></li>
               <li><a href="#sec=%EB%AC%B8%ED%99%94%EC%BB%AC%EB%9F%BC&sub=%EC%84%B1%EC%96%B4%EC%84%B8%EC%83%81" data-nav-section="문화컬럼" data-nav-sub="성어세상">성어세상</a></li>
+              <li><a href="#sec=%EB%AC%B8%ED%99%94%EC%BB%AC%EB%9F%BC&sub=%EC%8A%A4%ED%86%A0%EB%A6%AC%ED%85%94%EB%A7%81" data-nav-section="문화컬럼" data-nav-sub="스토리텔링">스토리텔링</a></li>
             </ul>
           </li>
           <li class="nav-item has-dropdown">
             <a href="#sec=%EC%8B%9C%EC%82%AC%EC%A0%80%EB%84%90&sub=%EC%A0%84%EC%B2%B4" data-nav-section="시사저널">시사저널 <span class="nav-caret" aria-hidden="true">▾</span></a>
             <ul class="nav-dropdown" aria-label="시사저널 세부 메뉴">
               <li><a href="#sec=%EC%8B%9C%EC%82%AC%EC%A0%80%EB%84%90&sub=%EB%B9%84%EC%A0%84%EC%82%AC%EC%84%A4" data-nav-section="시사저널" data-nav-sub="비전사설">비전사설</a></li>
-              <li><a href="#sec=%EC%8B%9C%EC%82%AC%EC%A0%80%EB%84%90&sub=%EC%8A%A4%ED%86%A0%EB%A6%AC%ED%85%94%EB%A7%81" data-nav-section="시사저널" data-nav-sub="스토리텔링">스토리텔링</a></li>
               <li><a href="#sec=%EC%8B%9C%EC%82%AC%EC%A0%80%EB%84%90&sub=%EA%B5%AD%EC%A0%9C%EC%A0%80%EB%84%90" data-nav-section="시사저널" data-nav-sub="국제저널">국제저널</a></li>
               <li><a href="#sec=%EC%8B%9C%EC%82%AC%EC%A0%80%EB%84%90&sub=%EB%85%BC%EB%8B%A8" data-nav-section="시사저널" data-nav-sub="논단">논단</a></li>
             </ul>
@@ -2560,6 +2648,8 @@
                 <span id="lead-readtime" style="font-family: var(--font-mono);"></span>
               </div>
             </header>
+
+            <section class="lead-journal-strip" id="lead-journal-strip" aria-label="시사저널 최신 정론"></section>
 
             <figure class="lead-figure">
               <div class="lead-image-frame" id="lead-slider" aria-label="주요 뉴스 이미지 슬라이드">
@@ -2670,7 +2760,7 @@
         <div class="archive-header">
           <div>
             <h2 class="archive-heading" id="archive-heading">앤트비전 통합 아카이브</h2>
-            <p class="archive-sub" id="archive-sub">매일뉴스(정치·경제·사회·국제·환경) · 시사저널 · 문화컬럼(팝스토리·성어세상) · 만평 · SI/과학 · 인문/문학을 분야별로 탐색합니다.</p>
+            <p class="archive-sub" id="archive-sub">매일뉴스(정치·경제·사회·국제·환경) · 시사저널(비전사설·국제저널·논단) · 문화컬럼(팝스토리·성어세상·스토리텔링) · 만평 · SI/과학 · 인문/문학을 분야별로 탐색합니다.</p>
           </div>
           <div class="archive-header-actions">
             <div class="mono" style="font-size: 12px; color: var(--ink-muted);" id="archive-count-label"></div>
@@ -3022,8 +3112,8 @@
       },
       categorySchema: [
         { id: "daily", label: "매일뉴스", subcategories: ["정치", "경제", "사회", "국제", "환경"] },
-        { id: "journal", label: "시사저널", subcategories: ["비전사설", "스토리텔링", "국제저널", "논단"] },
-        { id: "culture", label: "문화컬럼", subcategories: ["팝스토리", "성어세상"] },
+        { id: "journal", label: "시사저널", subcategories: ["비전사설", "국제저널", "논단"] },
+        { id: "culture", label: "문화컬럼", subcategories: ["팝스토리", "성어세상", "스토리텔링"] },
         { id: "cartoon", label: "만평", subcategories: ["만평세상"] },
         { id: "si", label: "SI/과학", subcategories: ["초지능·SI", "과학탐구"] },
         { id: "literature", label: "인문/문학", subcategories: ["인문단상", "에세이", "시", "단편소설"] }
@@ -3122,6 +3212,7 @@
         leadReadtime: document.getElementById("lead-readtime"),
         leadImage: document.getElementById("lead-image"),
         leadCaption: document.getElementById("lead-caption"),
+        leadJournalStrip: document.getElementById("lead-journal-strip"),
         centerSubCategories: document.getElementById("center-sub-categories"),
         leadKeywords: document.getElementById("lead-keywords"),
         videoPlayer: document.getElementById("av-video-player"),
@@ -3421,6 +3512,7 @@
         el.leadImage.src = lead.image;
         el.leadCaption.textContent = lead.caption;
 
+        renderLeadJournalStrip();
         renderCenterSubCategories();
 
         el.leadKeywords.innerHTML = "";
@@ -3432,47 +3524,77 @@
         });
       }
 
+      function renderLeadJournalStrip() {
+        if (!el.leadJournalStrip) return;
+        const articles = ANTVISION_FEED.articles || [];
+        const picked = [];
+        ["비전사설", "논단", "국제저널"].forEach(function (sub) {
+          const hit = articles.find(function (a) {
+            return a && a.title && a.section === "시사저널" && a.subcategory === sub;
+          });
+          if (hit) picked.push(hit);
+        });
+
+        el.leadJournalStrip.innerHTML = "";
+        if (picked.length === 0) {
+          el.leadJournalStrip.style.display = "none";
+          return;
+        }
+        el.leadJournalStrip.style.display = "";
+
+        const head = document.createElement("div");
+        head.className = "lead-journal-strip-head";
+        const headLeft = document.createElement("span");
+        headLeft.textContent = "시사저널 · 정론 컬럼 (비전사설 · 논단 · 국제저널)";
+        const headRight = document.createElement("span");
+        headRight.textContent = picked.length + " PICKS";
+        head.append(headLeft, headRight);
+        el.leadJournalStrip.appendChild(head);
+
+        const ul = document.createElement("ul");
+        ul.className = "lead-journal-list";
+        picked.forEach(function (item) {
+          const li = document.createElement("li");
+          li.className = "lead-journal-item";
+
+          const main = document.createElement("div");
+          main.className = "lead-journal-main";
+
+          const tag = document.createElement("span");
+          tag.className = "lead-journal-tag";
+          tag.textContent = "[" + (item.subcategory || "시사저널") + "]";
+
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "lead-journal-title";
+          btn.textContent = item.title || "";
+          btn.addEventListener("click", function () { openReader(item); });
+
+          main.append(tag, btn);
+
+          const dt = document.createElement("span");
+          dt.className = "lead-journal-date";
+          dt.textContent = item.date || "";
+
+          li.append(main, dt);
+          ul.appendChild(li);
+        });
+        el.leadJournalStrip.appendChild(ul);
+      }
+
       function renderCenterSubCategories() {
         if (!el.centerSubCategories) return;
         const PAGE_SIZE = 5;
         const articles = ANTVISION_FEED.articles || [];
-        const targetItems = articles.filter(function (a) {
+
+        const cultureLitItems = articles.filter(function (a) {
           if (!a || !a.title) return false;
+          if (a.section === "문화컬럼" && (a.subcategory === "성어세상" || a.subcategory === "스토리텔링")) return true;
           if (a.section === "인문/문학") return true;
-          if (a.section === "문화컬럼" && a.subcategory === "성어세상") return true;
-          if (a.section === "시사저널" && a.subcategory === "스토리텔링") return true;
           return false;
         });
 
-        const totalPages = Math.max(1, Math.ceil(targetItems.length / PAGE_SIZE));
-        if (state.centerSubPage < 1) state.centerSubPage = 1;
-        if (state.centerSubPage > totalPages) state.centerSubPage = totalPages;
-
-        el.centerSubCategories.innerHTML = "";
-
-        const head = document.createElement("div");
-        head.className = "center-sub-list-head";
-        const headLeft = document.createElement("span");
-        headLeft.textContent = "인문/문학(시·인문단상·에세이·단편소설) · 문화컬럼(성어세상) · 시사저널(스토리텔링)";
-        const headRight = document.createElement("span");
-        headRight.textContent = targetItems.length > PAGE_SIZE
-          ? (state.centerSubPage + " / " + totalPages + " PAGE · " + targetItems.length + " ITEMS")
-          : (targetItems.length + " ITEMS");
-        head.append(headLeft, headRight);
-        el.centerSubCategories.appendChild(head);
-
-        if (targetItems.length === 0) {
-          const empty = document.createElement("div");
-          empty.className = "center-sub-empty";
-          empty.textContent = "앤트뉴스에 해당 카테고리 기사가 업로드되면 즉각 연동되어 순서대로 배열됩니다.";
-          el.centerSubCategories.appendChild(empty);
-          return;
-        }
-
-        const startIdx = (state.centerSubPage - 1) * PAGE_SIZE;
-        const pageItems = targetItems.slice(startIdx, startIdx + PAGE_SIZE);
-
-        pageItems.forEach(function (item) {
+        function buildRow(item) {
           const row = document.createElement("div");
           row.className = "center-sub-row";
 
@@ -3498,44 +3620,78 @@
           dt.textContent = item.date || "";
 
           row.append(main, dt);
-          el.centerSubCategories.appendChild(row);
-        });
-
-        if (totalPages > 1) {
-          const nav = document.createElement("div");
-          nav.className = "center-sub-pagination";
-
-          const prevBtn = document.createElement("button");
-          prevBtn.type = "button";
-          prevBtn.className = "center-sub-page-btn";
-          prevBtn.textContent = "\u2190 이전";
-          prevBtn.disabled = state.centerSubPage <= 1;
-          prevBtn.addEventListener("click", function () {
-            if (state.centerSubPage > 1) {
-              state.centerSubPage -= 1;
-              renderCenterSubCategories();
-            }
-          });
-
-          const info = document.createElement("span");
-          info.className = "center-sub-page-info";
-          info.textContent = state.centerSubPage + " / " + totalPages;
-
-          const nextBtn = document.createElement("button");
-          nextBtn.type = "button";
-          nextBtn.className = "center-sub-page-btn";
-          nextBtn.textContent = "다음 \u2192";
-          nextBtn.disabled = state.centerSubPage >= totalPages;
-          nextBtn.addEventListener("click", function () {
-            if (state.centerSubPage < totalPages) {
-              state.centerSubPage += 1;
-              renderCenterSubCategories();
-            }
-          });
-
-          nav.append(prevBtn, info, nextBtn);
-          el.centerSubCategories.appendChild(nav);
+          return row;
         }
+
+        el.centerSubCategories.innerHTML = "";
+
+        const cultureGroup = document.createElement("div");
+        cultureGroup.className = "center-sub-group";
+
+        const totalPages = Math.max(1, Math.ceil(cultureLitItems.length / PAGE_SIZE));
+        if (state.centerSubPage < 1) state.centerSubPage = 1;
+        if (state.centerSubPage > totalPages) state.centerSubPage = totalPages;
+
+        const cHead = document.createElement("div");
+        cHead.className = "center-sub-list-head";
+        const cHeadLeft = document.createElement("span");
+        cHeadLeft.textContent = "문화컬럼(스토리텔링·성어세상) · 인문/문학(시·인문단상·에세이·단편소설)";
+        const cHeadRight = document.createElement("span");
+        cHeadRight.textContent = cultureLitItems.length > PAGE_SIZE
+          ? (state.centerSubPage + " / " + totalPages + " PAGE · " + cultureLitItems.length + " ITEMS")
+          : (cultureLitItems.length + " ITEMS");
+        cHead.append(cHeadLeft, cHeadRight);
+        cultureGroup.appendChild(cHead);
+
+        if (cultureLitItems.length === 0) {
+          const empty = document.createElement("div");
+          empty.className = "center-sub-empty";
+          empty.textContent = "앤트뉴스에 해당 카테고리 기사가 업로드되면 즉각 연동되어 순서대로 배열됩니다.";
+          cultureGroup.appendChild(empty);
+        } else {
+          const startIdx = (state.centerSubPage - 1) * PAGE_SIZE;
+          const pageItems = cultureLitItems.slice(startIdx, startIdx + PAGE_SIZE);
+          pageItems.forEach(function (item) {
+            cultureGroup.appendChild(buildRow(item));
+          });
+
+          if (totalPages > 1) {
+            const nav = document.createElement("div");
+            nav.className = "center-sub-pagination";
+
+            const prevBtn = document.createElement("button");
+            prevBtn.type = "button";
+            prevBtn.className = "center-sub-page-btn";
+            prevBtn.textContent = "\u2190 이전";
+            prevBtn.disabled = state.centerSubPage <= 1;
+            prevBtn.addEventListener("click", function () {
+              if (state.centerSubPage > 1) {
+                state.centerSubPage -= 1;
+                renderCenterSubCategories();
+              }
+            });
+
+            const info = document.createElement("span");
+            info.className = "center-sub-page-info";
+            info.textContent = state.centerSubPage + " / " + totalPages;
+
+            const nextBtn = document.createElement("button");
+            nextBtn.type = "button";
+            nextBtn.className = "center-sub-page-btn";
+            nextBtn.textContent = "다음 \u2192";
+            nextBtn.disabled = state.centerSubPage >= totalPages;
+            nextBtn.addEventListener("click", function () {
+              if (state.centerSubPage < totalPages) {
+                state.centerSubPage += 1;
+                renderCenterSubCategories();
+              }
+            });
+
+            nav.append(prevBtn, info, nextBtn);
+            cultureGroup.appendChild(nav);
+          }
+        }
+        el.centerSubCategories.appendChild(cultureGroup);
       }
 
       function syncLeadSliderWithArticles() {
@@ -3562,6 +3718,11 @@
           const d = (a && a.date) ? String(a.date) : "";
           return d > maxD ? d : maxD;
         }, "");
+
+        // 0순위: 시사저널 > 비전사설 (이미지 보유 기사 최우선 고정)
+        pushUnique(allArticles.filter(function (a) {
+          return a && a.image && a.section === "시사저널" && a.subcategory === "비전사설";
+        }));
 
         // 1순위: 최신 발행일(오늘) 기사 중 SI/과학·AI·기술 키워드 매칭 기사
         if (latestDate) {
@@ -4415,8 +4576,8 @@
 
       const SECTION_DESCRIPTIONS = {
         "매일뉴스": "앤트뉴스(antnews.org) 5대 뉴스 섹션(정치 · 경제 · 사회 · 국제 · 환경)과 실시간 연동되는 일일 종합 보도입니다.",
-        "시사저널": "비전사설, 스토리텔링, 마이클 스나이더 국제저널, 논단(손영일 컬럼 등)까지 깊이 있는 통찰과 논평을 담은 정론 저널입니다.",
-        "문화컬럼": "음악과 시대의 이야기를 담은 팝스토리, 동양 고전의 지혜를 오늘에 비추는 성어세상 컬럼입니다.",
+        "시사저널": "비전사설, 마이클 스나이더 국제저널, 논단(손영일 컬럼 등)까지 깊이 있는 통찰과 논평을 담은 정론 저널입니다.",
+        "문화컬럼": "음악과 시대의 이야기를 담은 팝스토리, 동양 고전의 지혜를 비추는 성어세상, 서사와 울림의 스토리텔링 컬럼입니다.",
         "만평": "시대의 단면을 날카롭게 풍자하고 성찰하는 앤트비전 만평세상입니다.",
         "SI/과학": "초지능(SI)·물리 AI·반도체·에너지와 자연·기초과학을 아우르는 미래 문명 과학 기술 섹션입니다.",
         "인문/문학": "인문단상, 에세이, 시, 단편소설 등 인간과 삶의 본질을 탐구하는 문학·사유 아카이브입니다."
@@ -4443,7 +4604,7 @@
             el.archiveSub.textContent = SECTION_DESCRIPTIONS[state.activeGenre] || "선택하신 분야의 최신 정본 기사 목록입니다.";
           } else {
             el.archiveHeading.textContent = "앤트비전 통합 아카이브";
-            el.archiveSub.textContent = "매일뉴스(정치·경제·사회·국제·환경) · 시사저널 · 문화컬럼(팝스토리·성어세상) · 만평 · SI/과학 · 인문/문학을 분야별로 탐색합니다.";
+            el.archiveSub.textContent = "매일뉴스(정치·경제·사회·국제·환경) · 시사저널(비전사설·국제저널·논단) · 문화컬럼(팝스토리·성어세상·스토리텔링) · 만평 · SI/과학 · 인문/문학을 분야별로 탐색합니다.";
           }
         }
 
