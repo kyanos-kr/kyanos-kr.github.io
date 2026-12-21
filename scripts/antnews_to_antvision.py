@@ -74,6 +74,7 @@ BOARD_TARGETS: List[Tuple[str, str, int, str]] = [
     ("14/58", "앤트사설", 8, "editorial"),
     ("14/52", "시사컬럼", 8, "editorial"),
     ("14/59", "국제 저널", 8, "intl_journal"),
+    ("14/47", "논단", 8, "forum"),
     ("38/45", "스토리텔링", 12, "storytelling_or_pop"),
     # 만평
     ("14/51", "漫評", 8, "cartoon"),
@@ -309,6 +310,10 @@ def classify_by_board(kind: str, title: str, paragraphs: List[str]) -> Optional[
         return ("시사저널", "비전사설")
     if kind == "intl_journal":
         return ("시사저널", "국제저널")
+    if kind == "forum":
+        if _is_idiom(title, head_text, paragraphs):
+            return ("문화컬럼", "성어세상")
+        return ("시사저널", "논단")
     if kind == "cartoon":
         return ("만평", "만평세상")
 
