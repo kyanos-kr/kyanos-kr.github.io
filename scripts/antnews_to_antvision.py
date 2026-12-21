@@ -263,6 +263,10 @@ def _is_idiom(title: str, head_text: str, paragraphs: List[str]) -> bool:
         return True
     if re.search(r"[가-힣]{4}\s*\(\s*[\u4e00-\u9fff]{4}\s*\)", title):
         return True
+    # 제목의 4글자 한글 사자성어가 본문 앞부분에 한자 4자 병기와 함께 등장할 때만 판정 (일반 한자 병기 오분류 방지)
+    for m in re.finditer(r"([가-힣]{4})\s*\(\s*[\u4e00-\u9fff]{4}\s*\)", head_text):
+        if m.group(1) in title:
+            return True
     title_key = _normalize_title_key(title)
     if title_key and (
         title_key in LOCAL_IDIOM_TITLE_KEYS
