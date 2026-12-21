@@ -72,6 +72,7 @@ SI_KEYWORDS = (
 BOARD_TARGETS: List[Tuple[str, str, int, str]] = [
     # 시사저널 & 문화컬럼
     ("14/58", "앤트사설", 8, "editorial"),
+    ("14/52", "시사컬럼", 8, "editorial"),
     ("14/59", "국제 저널", 8, "intl_journal"),
     ("38/45", "스토리텔링", 12, "storytelling_or_pop"),
     # 만평
@@ -303,6 +304,8 @@ def classify_by_board(kind: str, title: str, paragraphs: List[str]) -> Optional[
         return ("매일뉴스", "환경")
 
     if kind == "editorial":
+        if _is_idiom(title, head_text, paragraphs):
+            return ("문화컬럼", "성어세상")
         return ("시사저널", "비전사설")
     if kind == "intl_journal":
         return ("시사저널", "국제저널")
