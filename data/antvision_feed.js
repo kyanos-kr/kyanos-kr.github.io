@@ -1,7 +1,7 @@
 window.__ANTVISION_EXTERNAL_FEED__ = {
   "schemaVersion": "2.2.0",
   "revision": {
-    "updatedAt": "2026-12-21T13:37:48+09:00",
+    "updatedAt": "2026-12-21T18:19:46+09:00",
     "ttlSeconds": 60,
     "source": "antnews_auto"
   },
@@ -29,7 +29,6 @@ window.__ANTVISION_EXTERNAL_FEED__ = {
       "label": "시사저널",
       "subcategories": [
         "비전사설",
-        "스토리텔링",
         "국제저널",
         "논단"
       ]
@@ -39,7 +38,8 @@ window.__ANTVISION_EXTERNAL_FEED__ = {
       "label": "문화컬럼",
       "subcategories": [
         "팝스토리",
-        "성어세상"
+        "성어세상",
+        "스토리텔링"
       ]
     },
     {
@@ -489,9 +489,9 @@ window.__ANTVISION_EXTERNAL_FEED__ = {
     },
     {
       "id": "antnews-585878",
-      "section": "시사저널",
+      "section": "문화컬럼",
       "subcategory": "스토리텔링",
-      "genre": "시사저널 · 스토리텔링",
+      "genre": "문화컬럼 · 스토리텔링",
       "title": "용설란, 디아스포라의 흉터이자 치유의 상징",
       "summary": "1905 년 5 월 , 1,033 명의 한인이 ‘ 에네켄 (Henequen)’ 이라 불리는 용설란의 땅 , 멕시코 유카탄 반도에 발을 디뎠다 . 이들은 국권을 잃어가는 조국을 뒤로하고 더 나은 삶을 꿈꾸며 ‘ 계약 노동자 ’ 라는 이름으로 태평양을 건넜다 . 그러나 그들이 마주한 것은 약속된 희망이 아닌 , 날카로운 가시",
       "byline": "[2026.12.19 | 앤트비전 · 스토리텔링]",
