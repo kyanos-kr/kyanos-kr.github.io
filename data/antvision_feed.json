@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.2.0",
   "revision": {
-    "updatedAt": "2026-12-22T06:49:41+09:00",
+    "updatedAt": "2026-12-22T07:58:43+09:00",
     "ttlSeconds": 60,
     "source": "antnews_auto"
   },
@@ -67,7 +67,7 @@
   ],
   "meta": {
     "publishedDate": "2026-12-22",
-    "publishedLabel": "2026년 12월 22일",
+    "publishedLabel": "2026년 12월 22일 화요일",
     "dailyArchiveUrl": "antnews_auto/output/antnews_20261222.html",
     "legacyLandingUrl": "antnews_landing.html"
   },
@@ -936,7 +936,7 @@
       "genre": "문화컬럼 · 성어세상",
       "title": "수주대토, 이끼 낀 그루터기를 지키는 마음",
       "summary": "중국의 사자성어 ' 수주대토 ( 守株待兔 )' 는 지킬 수 ( 守 ), 그루터기 주 ( 株 ), 기다릴 대 ( 待 ), 토끼 토 ( 兔 ) 로 이루어진 네 글자다 . 글자 그대로 풀면 ' 나무 그루터기를 지키며 토끼가 오기를 기다린다 ' 는 뜻이다 . 푸른 숲에서 베어지고 남은 낡은 그루터기 ( 株 ) 는 이미 생명이 멎",
-      "byline": "[2026.12.17 | 앤트비전 · 시사컬럼]",
+      "byline": "[2026.12.17 | 앤트비전 · 논단]",
       "date": "2026-12-17",
       "image": "assets/images/antvision/antnews_583681.jpg",
       "url": "https://www.antnews.org/news/583681",
