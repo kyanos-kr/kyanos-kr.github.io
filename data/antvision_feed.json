@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.2.0",
   "revision": {
-    "updatedAt": "2026-12-23T10:12:48+09:00",
+    "updatedAt": "2026-12-23T10:13:51+09:00",
     "ttlSeconds": 60,
     "source": "antnews_auto"
   },
@@ -175,12 +175,12 @@
     },
     {
       "id": "antnews-590821",
-      "section": "매일뉴스",
-      "subcategory": "환경",
-      "genre": "매일뉴스 · 환경",
+      "section": "문화컬럼",
+      "subcategory": "성어세상",
+      "genre": "문화컬럼 · 성어세상",
       "title": "파부침주, 돌아갈 배를 스스로 가라앉히다",
       "summary": "중국의 사자성어는 한 글자마다 오랜 세월과 사람의 숨결이 깃든 뜻글자의 결정체다 . 그중에서도 ' 파부침주 ( 破釜沉舟 )' 는 네 글자를 소리 내어 읽는 것만으로도 새벽 강바람의 서늘한 기운과 쇠붙이 부딪치는 소리가 들려오는 듯한 묵직한 사연을 품고 있다 .",
-      "byline": "[2026.12.23 | 앤트비전 · 문화/환경]",
+      "byline": "[2026.12.23 | 앤트비전 · 시사컬럼]",
       "date": "2026-12-23",
       "image": "assets/images/antvision/antnews_590821.jpg",
       "url": "https://www.antnews.org/news/590821",
