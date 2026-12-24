@@ -39,7 +39,13 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 ARCHIVE_DIR = os.path.join(BASE_DIR, "archive")
 OUTPUT_JSON = os.path.join(BASE_DIR, "briefing_data.json")
 OUTPUT_JS = os.path.join(BASE_DIR, "briefing_data.js")
+SEEN_HISTORY_JSON = os.path.join(BASE_DIR, "seen_history.json")
+SEEN_HISTORY_RETENTION_DAYS = 30
 TODAY_EDIT_RAW_DIR = r"D:\DATA CENTER\편집 기사\오늘편집\취재원석"
+PUBLISHED_SCAN_DIRS = [
+    r"D:\DATA CENTER\RPT DB",
+    r"D:\DATA CENTER\편집 기사\오늘편집"
+]
 
 # ──────────────────────────────────────────────────────────
 # 1. 공식 5대 취재 카테고리 정의 (파이튼 님 확정 서열)
@@ -95,8 +101,8 @@ RSS_SOURCES = [
         "source_type": "정부·국정발표",
         "copyright_tier": "free",
         "locale": "ko",
-        "max_age_hours": 48,
-        "query": "site:korea.kr (국정 OR 정책 OR 대통령실 OR 국무회의 OR 확정 OR 발표) when:2d",
+        "max_age_hours": 30,
+        "query": "site:korea.kr (국정 OR 정책 OR 대통령실 OR 국무회의 OR 확정 OR 발표) when:1d",
         "limit": 4,
         "angle_prefix": "대한민국 정부·부처 공식 정책브리핑 원문 기반 국정 로드맵 및 민생 파급력 분석"
     },
@@ -106,8 +112,8 @@ RSS_SOURCES = [
         "source_type": "공인기관",
         "copyright_tier": "free",
         "locale": "ko",
-        "max_age_hours": 72,
-        "query": "(site:assembly.go.kr OR site:moleg.go.kr OR site:acrc.go.kr OR site:korea.kr) (법안 OR 시행령 OR 개정 OR 제도개선 OR 국회) when:3d",
+        "max_age_hours": 36,
+        "query": "(site:assembly.go.kr OR site:moleg.go.kr OR site:acrc.go.kr OR site:korea.kr) (법안 OR 시행령 OR 개정 OR 제도개선 OR 국회) when:2d",
         "limit": 3,
         "angle_prefix": "국회·법제처·정부 공식 입법·제도 공표 원문 기반 국가 법치 및 민생 파급 진단"
     },
@@ -117,8 +123,8 @@ RSS_SOURCES = [
         "source_type": "국책연구원",
         "copyright_tier": "free",
         "locale": "ko",
-        "max_age_hours": 168,
-        "query": "(site:kdi.re.kr OR site:stepi.re.kr) when:7d",
+        "max_age_hours": 48,
+        "query": "(site:kdi.re.kr OR site:stepi.re.kr) when:2d",
         "limit": 2,
         "angle_prefix": "국책연구기관 공식 연구보고서 기반 중장기 국가 정책·노동·산업 구조 심층 해설"
     },
@@ -141,8 +147,8 @@ RSS_SOURCES = [
         "source_type": "정부·국정발표",
         "copyright_tier": "free",
         "locale": "ko",
-        "max_age_hours": 72,
-        "query": "(site:mofa.go.kr OR site:korea.kr) (외교 OR 통상 OR 관세 OR 정상 OR 안보 OR 수출) when:3d",
+        "max_age_hours": 36,
+        "query": "(site:mofa.go.kr OR site:korea.kr) (외교 OR 통상 OR 관세 OR 정상 OR 안보 OR 수출) when:2d",
         "limit": 3,
         "angle_prefix": "대한민국 외교부·통상당국 공식 발표 원문 기반 국익·수출·외교 전략 분석"
     },
@@ -152,8 +158,8 @@ RSS_SOURCES = [
         "source_type": "공인기관",
         "copyright_tier": "free",
         "locale": "en",
-        "max_age_hours": 72,
-        "query": "(site:state.gov OR site:ustr.gov OR site:commerce.gov OR site:un.org OR site:nato.int) when:3d",
+        "max_age_hours": 36,
+        "query": "(site:state.gov OR site:ustr.gov OR site:commerce.gov OR site:un.org OR site:nato.int) when:2d",
         "limit": 4,
         "angle_prefix": "미국 국무부·USTR·상무부·UN·NATO 1차 공식 성명 원문 기반 글로벌 지정학 분석"
     },
@@ -163,8 +169,8 @@ RSS_SOURCES = [
         "source_type": "국책연구원",
         "copyright_tier": "free",
         "locale": "ko",
-        "max_age_hours": 168,
-        "query": "site:kiep.go.kr when:7d",
+        "max_age_hours": 48,
+        "query": "site:kiep.go.kr when:2d",
         "limit": 2,
         "angle_prefix": "대외경제정책연구원(KIEP) 공식 보고서 기반 글로벌 통상·관세·공급망 심층 해설"
     },
@@ -187,8 +193,8 @@ RSS_SOURCES = [
         "source_type": "정부·국정발표",
         "copyright_tier": "free",
         "locale": "ko",
-        "max_age_hours": 72,
-        "query": "site:korea.kr (반도체 OR 배터리 OR AI OR 로봇 OR 전기차 OR R&D) when:3d",
+        "max_age_hours": 36,
+        "query": "site:korea.kr (반도체 OR 배터리 OR AI OR 로봇 OR 전기차 OR R&D) when:2d",
         "limit": 3,
         "angle_prefix": "산업부·과기정통부 등 정부 공식 보도자료 기반 국가 전략기술 지원책 분석"
     },
@@ -198,8 +204,8 @@ RSS_SOURCES = [
         "source_type": "기업공식",
         "copyright_tier": "primary",
         "locale": "ko",
-        "max_age_hours": 120,
-        "query": "(site:news.samsung.com/kr OR site:news.skhynix.com OR site:hyundai.co.kr OR site:lg.co.kr) (반도체 OR AI OR 배터리 OR 로봇 OR 전기차 OR 데이터센터) when:5d",
+        "max_age_hours": 48,
+        "query": "(site:news.samsung.com/kr OR site:news.skhynix.com OR site:hyundai.co.kr OR site:lg.co.kr) (반도체 OR AI OR 배터리 OR 로봇 OR 전기차 OR 데이터센터) when:2d",
         "limit": 3,
         "angle_prefix": "국내 5대 전략테크 선도기업 공식 뉴스룸 1차 발표 기반 신기술·투자 팩트 분석"
     },
@@ -209,8 +215,8 @@ RSS_SOURCES = [
         "source_type": "기업공식",
         "copyright_tier": "primary",
         "locale": "en",
-        "max_age_hours": 120,
-        "query": "(site:nvidianews.nvidia.com OR site:blog.google OR site:openai.com) (AI OR chip OR robot OR data center OR model OR semiconductor) when:5d",
+        "max_age_hours": 48,
+        "query": "(site:nvidianews.nvidia.com OR site:blog.google OR site:openai.com) (AI OR chip OR robot OR data center OR model OR semiconductor) when:2d",
         "limit": 3,
         "angle_prefix": "글로벌 AI·반도체 선도기업 공식 블로그/뉴스룸 1차 발표 원문 기반 기술 패권 분석"
     },
@@ -233,8 +239,8 @@ RSS_SOURCES = [
         "source_type": "공인기관",
         "copyright_tier": "free",
         "locale": "ko",
-        "max_age_hours": 72,
-        "query": "(site:bok.or.kr OR site:moef.go.kr OR site:fsc.go.kr OR site:fss.or.kr OR site:kostat.go.kr) when:3d",
+        "max_age_hours": 36,
+        "query": "(site:bok.or.kr OR site:moef.go.kr OR site:fsc.go.kr OR site:fss.or.kr OR site:kostat.go.kr) when:2d",
         "limit": 4,
         "angle_prefix": "한국은행·기재부·금융위·금감원·통계청 공식 통계 및 보도자료 원문 기반 거시경제 진단"
     },
@@ -244,8 +250,8 @@ RSS_SOURCES = [
         "source_type": "공인기관",
         "copyright_tier": "free",
         "locale": "en",
-        "max_age_hours": 72,
-        "query": "(site:federalreserve.gov OR site:imf.org OR site:oecd.org OR site:iea.org OR site:bis.org OR site:ecb.europa.eu) when:3d",
+        "max_age_hours": 36,
+        "query": "(site:federalreserve.gov OR site:imf.org OR site:oecd.org OR site:iea.org OR site:bis.org OR site:ecb.europa.eu) when:2d",
         "limit": 3,
         "angle_prefix": "연준(Fed)·ECB·IMF·BIS·OECD·IEA 등 국제 공인기구 1차 공식 보고서·성명 원문 분석"
     },
@@ -255,7 +261,7 @@ RSS_SOURCES = [
         "source_type": "공인기관",
         "copyright_tier": "free",
         "locale": "en",
-        "max_age_hours": 120,
+        "max_age_hours": 48,
         "direct_rss_url": "https://www.federalreserve.gov/feeds/press_all.xml",
         "fixed_media_name": "Federal Reserve Board",
         "limit": 2,
@@ -427,23 +433,155 @@ def is_exclusive_copyright_risk(raw_title: str, headline: str, source_type: str)
     return False
 
 
-def load_past_archive_signatures(days: int = 5, current_date_key: str = "") -> List[Tuple[str, Set[str]]]:
-    """
-    최근 N일간의 아카이브 및 오늘편집/취재원석 리포트에서 이미 수록된 기사 제목 로드
-    오늘 날짜(current_date_key) 파일은 제외하여 당일 갱신 시 오탐 방지
-    """
-    history_items = []
-    seen_raw_titles = set()
+def normalize_url(url: str) -> str:
+    """트래킹 파라미터를 제거하고 정규화한 URL 반환 (URL 기반 중복 차단용)"""
+    if not url or url == "#":
+        return ""
+    try:
+        parsed = urllib.parse.urlparse(url.strip())
+        if not parsed.scheme or not parsed.netloc:
+            return ""
+        # utm_*, oc, ref 등 트래킹 쿼리 제거
+        qs = urllib.parse.parse_qsl(parsed.query, keep_blank_values=False)
+        filtered = [
+            (k, v) for k, v in qs
+            if not k.lower().startswith("utm_")
+            and k.lower() not in {"oc", "ref", "fbclid", "gclid", "pwise", "pwisesub", "pwiseministry"}
+        ]
+        filtered.sort()
+        clean_path = parsed.path.rstrip("/")
+        return f"{parsed.scheme.lower()}://{parsed.netloc.lower()}{clean_path}" + (
+            f"?{urllib.parse.urlencode(filtered)}" if filtered else ""
+        )
+    except Exception:
+        return url.strip().lower()
 
-    # 1) archive/ 폴더 내 마크다운 파일 검사
+
+def load_seen_history(retention_days: int = SEEN_HISTORY_RETENTION_DAYS) -> Dict:
+    """최근 N일간 노출된 브리핑 지문(seen_history.json) 로드 및 만료분 정리"""
+    data = {"titles": [], "urls": {}}
+    if not os.path.exists(SEEN_HISTORY_JSON):
+        return data
+    try:
+        with open(SEEN_HISTORY_JSON, "r", encoding="utf-8") as f:
+            loaded = json.load(f)
+        if isinstance(loaded, dict):
+            data["titles"] = loaded.get("titles", []) if isinstance(loaded.get("titles"), list) else []
+            data["urls"] = loaded.get("urls", {}) if isinstance(loaded.get("urls"), dict) else {}
+    except Exception as e:
+        print(f"[WARN] seen_history.json 로드 예외: {e}")
+        return {"titles": [], "urls": {}}
+
+    cutoff = (datetime.datetime.now() - datetime.timedelta(days=retention_days)).strftime("%Y%m%d")
+    data["titles"] = [
+        item for item in data["titles"]
+        if isinstance(item, dict) and str(item.get("date", "")) >= cutoff and item.get("title")
+    ]
+    data["urls"] = {
+        u: d for u, d in data["urls"].items()
+        if str(d) >= cutoff
+    }
+    return data
+
+
+def save_seen_history(seen_history: Dict, new_items: List[Dict], date_key: str):
+    """금일 신규 노출된 항목의 제목과 정규화 URL을 seen_history.json에 영구 누적 저장"""
+    existing_title_keys = {
+        normalize_title(str(it.get("title", "")))
+        for it in seen_history.get("titles", [])
+        if isinstance(it, dict)
+    }
+    for item in new_items:
+        if item.get("category") == "cartoons":
+            continue
+        title = str(item.get("title", "")).strip()
+        if title:
+            nt = normalize_title(title)
+            if nt and nt not in existing_title_keys:
+                seen_history["titles"].append({"title": title, "date": date_key})
+                existing_title_keys.add(nt)
+        nurl = normalize_url(str(item.get("url", "")))
+        if nurl and nurl not in seen_history["urls"]:
+            seen_history["urls"][nurl] = date_key
+
+    try:
+        with open(SEEN_HISTORY_JSON, "w", encoding="utf-8") as f:
+            json.dump(seen_history, f, ensure_ascii=False, indent=2)
+    except Exception as e:
+        print(f"[WARN] seen_history.json 저장 예외: {e}")
+
+
+def load_published_hwpx_signatures(days: int = 21) -> List[Tuple[str, Set[str]]]:
+    """최근 N일간 RPT DB 및 오늘편집 폴더에 이미 작성된 HWPX 기사 제목을 로드해 재추천 원천 차단"""
+    cutoff_ts = (datetime.datetime.now() - datetime.timedelta(days=days)).timestamp()
+    results: List[Tuple[str, Set[str]]] = []
+    seen_names: Set[str] = set()
+
+    for root_dir in PUBLISHED_SCAN_DIRS:
+        if not os.path.exists(root_dir):
+            continue
+        for dirpath, _, filenames in os.walk(root_dir):
+            for fname in filenames:
+                if not fname.lower().endswith(".hwpx"):
+                    continue
+                fpath = os.path.join(dirpath, fname)
+                try:
+                    if os.path.getmtime(fpath) < cutoff_ts:
+                        continue
+                except Exception:
+                    continue
+                stem = os.path.splitext(fname)[0].strip()
+                if not stem or stem in seen_names:
+                    continue
+                seen_names.add(stem)
+                norm = normalize_title(stem)
+                toks = extract_meaningful_tokens(stem)
+                if toks:
+                    results.append((norm, toks))
+    return results
+
+
+def load_past_archive_signatures(
+    days: int = 30,
+    current_date_key: str = "",
+    seen_history: Dict = None
+) -> Tuple[List[Tuple[str, Set[str]]], Set[str]]:
+    """
+    1) 영구 중복 차단 DB(seen_history.json, 최근 30일)
+    2) 최근 아카이브/오늘편집 취재원석 MD 파일
+    3) 최근 21일 기작성 HWPX 기사 파일명
+    을 통합 로드하여 과거 재탕 및 기작성 기사 중복을 원천 차단
+    """
+    history_items: List[Tuple[str, Set[str]]] = []
+    seen_urls: Set[str] = set()
+    seen_raw_titles: Set[str] = set()
+
+    # 1) seen_history.json (오늘 이전 일자 기록만 차단하여 당일 재실행 오탐 방지)
+    if seen_history:
+        for entry in seen_history.get("titles", []):
+            edate = str(entry.get("date", ""))
+            if current_date_key and edate == current_date_key:
+                continue
+            raw_t = str(entry.get("title", "")).strip()
+            if raw_t and raw_t not in seen_raw_titles:
+                seen_raw_titles.add(raw_t)
+                toks = extract_meaningful_tokens(raw_t)
+                norm = normalize_title(raw_t)
+                if toks:
+                    history_items.append((norm, toks))
+        for u, edate in seen_history.get("urls", {}).items():
+            if current_date_key and str(edate) == current_date_key:
+                continue
+            if u:
+                seen_urls.add(u)
+
+    # 2) archive/ 및 오늘편집/취재원석/ 폴더 내 마크다운 파일 검사
     archive_files = sorted(glob.glob(os.path.join(ARCHIVE_DIR, "briefing_*.md")))
-    # 2) 오늘편집/취재원석/ 폴더 내 마크다운 파일 검사
     today_files = sorted(glob.glob(os.path.join(TODAY_EDIT_RAW_DIR, "오늘의_취재원석_브리핑_*.md")))
 
     target_files = sorted(list(set(archive_files + today_files)))
-    for fpath in target_files[-15:]:
+    for fpath in target_files[-30:]:
         fname = os.path.basename(fpath)
-        # 오늘 날짜 파일은 과거 대조 대상에서 제외
         if current_date_key and current_date_key in fname:
             continue
         try:
@@ -458,10 +596,18 @@ def load_past_archive_signatures(days: int = 5, current_date_key: str = "") -> L
                             norm = normalize_title(raw_t)
                             if toks:
                                 history_items.append((norm, toks))
+                    for u in re.findall(r"https?://[^\s\)]+", line):
+                        nu = normalize_url(u)
+                        if nu:
+                            seen_urls.add(nu)
         except Exception as e:
             print(f"[WARN] 과거 아카이브 로드 예외 ({fname}): {e}")
 
-    return history_items
+    # 3) 최근 21일간 기작성된 HWPX 기사 파일명 교차 차단
+    hwpx_items = load_published_hwpx_signatures(days=21)
+    history_items.extend(hwpx_items)
+
+    return history_items, seen_urls
 
 
 def is_duplicate_item(
@@ -512,7 +658,8 @@ def is_duplicate_item(
 
 def fetch_fresh_live_rss_items(
     date_key: str,
-    history_items: List[Tuple[str, Set[str]]]
+    history_items: List[Tuple[str, Set[str]]],
+    seen_urls: Set[str]
 ) -> List[Dict]:
     """
     당일(KST 오늘 00:00 이후) 발행된 실시간 RSS 기사만 정밀 수집하고,
@@ -594,17 +741,27 @@ def fetch_fresh_live_rss_items(
                 if is_exclusive_copyright_risk(raw_title, headline, source_type):
                     continue
 
-                # 2. 중복 검증 (과거 5일 아카이브 및 당일 기사 간 중복 차단)
+                # 2. 중복 검증 (과거 30일 DB · 기작성 HWPX · 당일 기사 간 중복 차단)
                 tokens = extract_meaningful_tokens(headline)
                 is_dup, reason = is_duplicate_item(headline, tokens, history_items, today_registered)
                 if is_dup:
                     continue
 
-                # 신규 등록
-                today_registered.append((normalize_title(headline), tokens))
+                # 2-1. 원시 RSS URL 선차단
+                norm_raw_link = normalize_url(link)
+                if norm_raw_link and norm_raw_link in seen_urls:
+                    continue
 
                 # Google News 암호화 링크를 실제 원문 언론사/기관 URL로 해독
                 resolved_link = resolve_google_news_url(link, headers)
+                norm_resolved_link = normalize_url(resolved_link)
+                if norm_resolved_link and norm_resolved_link in seen_urls:
+                    continue
+
+                # 신규 등록
+                today_registered.append((normalize_title(headline), tokens))
+                if norm_resolved_link:
+                    seen_urls.add(norm_resolved_link)
 
                 # 요약문 구성 (저작권 등급별 분리: 이슈레이더는 언론사 요약문 원천 미수록)
                 if copyright_tier == "radar":
@@ -875,14 +1032,19 @@ def generate_curated_briefing():
     print(f"기준 일시: {today_str} (당일 24시간 한정 / 과거 중복 100% 필터링)")
     print(f"======================================================")
 
-    # 1. 과거 5일간 아카이브 서명 로드 (과거 중복 원천 차단)
-    print(f"[1/4] 과거 5일간 아카이브 및 기보도 서명 로드 중...")
-    history_items = load_past_archive_signatures(days=5, current_date_key=date_key)
-    print(f"  -> 과거 대조 DB 구축 완료: 총 {len(history_items)}개 기보도 헤드라인 차단 목록 확보")
+    # 1. 영구 중복 차단 DB(30일) + 아카이브 + 기작성 HWPX 서명 통합 로드
+    print(f"[1/4] 과거 30일 영구 차단 DB(seen_history.json) · 아카이브 · 기작성 HWPX 로드 중...")
+    seen_history = load_seen_history(retention_days=SEEN_HISTORY_RETENTION_DAYS)
+    history_items, seen_urls = load_past_archive_signatures(
+        days=SEEN_HISTORY_RETENTION_DAYS,
+        current_date_key=date_key,
+        seen_history=seen_history
+    )
+    print(f"  -> 통합 차단 DB 구축 완료: 헤드라인·HWPX {len(history_items)}건 / 정규화 URL {len(seen_urls)}건")
 
-    # 2. 당일(when:1d) 실시간 신규 기사 수집 (과거 및 당일 중복 동시 필터링)
-    print(f"[2/4] 당일 24시간 이내 실시간 신규 RSS 취재원석 엄선 수집 중...")
-    fresh_rss_items = fetch_fresh_live_rss_items(date_key, history_items)
+    # 2. 엄격화된 시간 창구(24~48h) 내 실시간 신규 기사 수집 (과거/기작성/당일 중복 동시 필터링)
+    print(f"[2/4] 최근 신규 RSS 취재원석 엄선 수집 중 (과거 재탕·기작성 기사 100% 차단)...")
+    fresh_rss_items = fetch_fresh_live_rss_items(date_key, history_items, seen_urls)
     print(f"  -> 엄선 완료된 당일 신규 취재원석: 총 {len(fresh_rss_items)}건 (중복 보도 전원 탈락)")
 
     # 3. 실시간 마켓 지표 수집
@@ -930,12 +1092,17 @@ def generate_curated_briefing():
     export_markdown_briefing(data, archive_md)
     export_markdown_briefing(data, today_edit_md)
 
+    # 4) 영구 중복 차단 DB(seen_history.json)에 금일 노출 항목 누적 저장
+    save_seen_history(seen_history, ordered_items, date_key)
+
     print(f"\n✅ 당일 엄선 브리핑 리포트 생성 완료!")
     print(f"  - 당일 유일 신규 아이템: 총 {len(ordered_items)}건 (신규 취재원석 {len(fresh_rss_items)}건 + 당일 맞춤 만평 {len(fresh_cartoons)}건)")
+    print(f"  - 영구 중복 차단 DB 갱신: {SEEN_HISTORY_JSON}")
     print(f"  - 웹 데이터: {OUTPUT_JS}")
     print(f"  - 파이튼 님 취재원석 서고: {today_edit_md}")
 
-    # 4) [파이튼 님 지침 엄수] 3일 경과 취재원석 및 아카이브 데이터 영구 자동 폐기
+    # 5) [파이튼 님 지침 엄수] 3일 경과 취재원석 및 아카이브 데이터 영구 자동 폐기
+    #    (단, seen_history.json 지문 DB는 30일간 유지되어 재등장 원천 차단)
     auto_purge_expired_raw_data(retention_days=3)
 
 
