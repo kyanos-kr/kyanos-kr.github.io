@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.2.0",
   "revision": {
-    "updatedAt": "2026-12-25T05:23:39+09:00",
+    "updatedAt": "2026-12-25T05:24:37+09:00",
     "ttlSeconds": 60,
     "source": "antnews_auto"
   },
@@ -127,8 +127,8 @@
     {
       "id": "antnews-593928",
       "section": "인문/문학",
-      "subcategory": "단편소설",
-      "genre": "인문/문학 · 단편소설",
+      "subcategory": "에세이",
+      "genre": "인문/문학 · 에세이",
       "title": "일상 속에서 다시 읽는 업(業)",
       "summary": "우리는 흔히 ‘ 업 ’ 이라는 말을 들으면 어깨를 움츠린다 .",
       "byline": "[2026.12.25 | 앤트비전 · 문학]",
