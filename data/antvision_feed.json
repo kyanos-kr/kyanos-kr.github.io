@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.2.0",
   "revision": {
-    "updatedAt": "2026-12-25T05:24:37+09:00",
+    "updatedAt": "2026-12-25T06:00:04+09:00",
     "ttlSeconds": 60,
     "source": "antnews_auto"
   },
@@ -67,60 +67,60 @@
   ],
   "meta": {
     "publishedDate": "2026-12-25",
-    "publishedLabel": "2026년 12월 25일 금요일",
-    "dailyArchiveUrl": "antnews_auto/output/antnews_20261224.html",
+    "publishedLabel": "2026년 12월 25일",
+    "dailyArchiveUrl": "antnews_auto/output/antnews_20261225.html",
     "legacyLandingUrl": "antnews_landing.html"
   },
   "deskSignals": [
     {
-      "id": "daily-20261224-1",
-      "section": "매일뉴스",
-      "subcategory": "정치",
-      "category": "정치 · 키아노스 과학·AGI부",
-      "title": "과학·AGI부, 산하 자율로봇·드론 생산기술국(Project TALOS) 가동 본격화",
-      "summary": "키아노스 정부 과학·AGI부는 미래 방어 및 산업 자율화를 위해 신설된 '자율로봇·드론 생산기술국(Project TALOS)'의 인프라 구축을 본격화했습니다. Physical AI 기반의 자율 기구와 무인 방어 체계 R&D가 집중 추진됩니다.",
-      "date": "2026-12-24",
-      "url": "antnews_auto/output/antnews_20261224.html"
-    },
-    {
-      "id": "daily-20261224-2",
+      "id": "daily-20261225-1",
       "section": "매일뉴스",
       "subcategory": "국제",
       "category": "국제 · 키아노스 교육·문화부",
       "title": "블루로즈 문화원, 글로벌 지식인 대상 키아노스 건국 가치 및 인문 강좌 개설",
       "summary": "교육·문화부 산하 블루로즈 문화원은 고결함과 도전 정신을 상징하는 파란 장미의 정신을 널리 알리고, 21세기 신문명 담론을 이끌 글로벌 학술 및 문화 교류 프로그램을 공식 가동했습니다.",
-      "date": "2026-12-24",
-      "url": "antnews_auto/output/antnews_20261224.html"
+      "date": "2026-12-25",
+      "url": "antnews_auto/output/antnews_20261225.html"
     },
     {
-      "id": "daily-20261224-3",
+      "id": "daily-20261225-2",
+      "section": "매일뉴스",
+      "subcategory": "정치",
+      "category": "정치 · 키아노스 과학·AGI부",
+      "title": "과학·AGI부, 산하 자율로봇·드론 생산기술국(Project TALOS) 가동 본격화",
+      "summary": "키아노스 정부 과학·AGI부는 미래 방어 및 산업 자율화를 위해 신설된 '자율로봇·드론 생산기술국(Project TALOS)'의 인프라 구축을 본격화했습니다. Physical AI 기반의 자율 기구와 무인 방어 체계 R&D가 집중 추진됩니다.",
+      "date": "2026-12-25",
+      "url": "antnews_auto/output/antnews_20261225.html"
+    },
+    {
+      "id": "daily-20261225-3",
       "section": "매일뉴스",
       "subcategory": "경제",
       "category": "경제 · 키아노스 경제부",
       "title": "경제부 EVERMORE 럭셔리 경제국, 글로벌 프라이빗 헤리티지 자산 전략 수립",
       "summary": "경제부 EVERMORE 럭셔리 경제국은 희소성과 영구적 가치를 지닌 프라이빗 멤버십 자산 및 대체 자산 운용 가이드라인을 발표했습니다. 국부펀드(KSWF) 연계 자산 증권화 체계가 단계적으로 고도화됩니다.",
-      "date": "2026-12-24",
-      "url": "antnews_auto/output/antnews_20261224.html"
+      "date": "2026-12-25",
+      "url": "antnews_auto/output/antnews_20261225.html"
     },
     {
-      "id": "daily-20261224-4",
+      "id": "daily-20261225-4",
       "section": "매일뉴스",
-      "subcategory": "경제",
-      "category": "경제 · 디지털 금융 & 대체 자산",
-      "title": "기관급 RWA(실물연계자산) 토큰화와 국부펀드 디지털 자산 포트폴리오 진화",
-      "summary": "전통 채권, 부동산, 미술품 등 고가치 실물 자산이 블록체인 인프라 위에서 토큰화되는 움직임이 가속화되고 있습니다. 탈중앙 금융과 제도권 자본 시장의 융합 지점을 분석합니다.",
-      "date": "2026-12-24",
-      "url": "antnews_auto/output/antnews_20261224.html"
+      "subcategory": "사회",
+      "category": "사회 · 피지컬 AI & 로보틱스",
+      "title": "피지컬 AI와 자율 제조 로보틱스 전환 가속 — 하드웨어 융합 패러다임 분석",
+      "summary": "거대언어모델(LLM) 중심의 소프트웨어 인공지능이 센서와 액추에이터를 갖춘 피지컬 AI로 급속히 진화하고 있습니다. 글로벌 제조 및 물류 현장에서 완전 자율 로봇의 실전 배치가 가속화되는 흐름을 심층 짚어봅니다.",
+      "date": "2026-12-25",
+      "url": "antnews_auto/output/antnews_20261225.html"
     },
     {
-      "id": "daily-20261224-5",
+      "id": "daily-20261225-5",
       "section": "매일뉴스",
       "subcategory": "환경",
       "category": "환경 · 차세대 에너지 인프라",
       "title": "AI 연산 폭증에 대응하는 무탄소 청정 전력망과 소형원전(SMR)의 지정학",
       "summary": "데이터센터 전력 소모 급증에 따라 청정 기저 부하를 제공하는 초소형 원자로(SMR)와 해양 청정 발전 기술이 미래 국가 경쟁력의 핵심축으로 부상하고 있습니다. 에너지 자립 생태계 구축의 시사점을 다룹니다.",
-      "date": "2026-12-24",
-      "url": "antnews_auto/output/antnews_20261224.html"
+      "date": "2026-12-25",
+      "url": "antnews_auto/output/antnews_20261225.html"
     }
   ],
   "articles": [
