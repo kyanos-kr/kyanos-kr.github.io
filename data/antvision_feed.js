@@ -1,7 +1,7 @@
 window.__ANTVISION_EXTERNAL_FEED__ = {
   "schemaVersion": "2.2.0",
   "revision": {
-    "updatedAt": "2026-12-25T05:24:37+09:00",
+    "updatedAt": "2026-12-25T20:42:38+09:00",
     "ttlSeconds": 60,
     "source": "antnews_auto"
   },
@@ -68,62 +68,88 @@ window.__ANTVISION_EXTERNAL_FEED__ = {
   "meta": {
     "publishedDate": "2026-12-25",
     "publishedLabel": "2026년 12월 25일 금요일",
-    "dailyArchiveUrl": "antnews_auto/output/antnews_20261224.html",
+    "dailyArchiveUrl": "antnews_auto/output/antnews_20261225.html",
     "legacyLandingUrl": "antnews_landing.html"
   },
   "deskSignals": [
     {
-      "id": "daily-20261224-1",
-      "section": "매일뉴스",
-      "subcategory": "정치",
-      "category": "정치 · 키아노스 과학·AGI부",
-      "title": "과학·AGI부, 산하 자율로봇·드론 생산기술국(Project TALOS) 가동 본격화",
-      "summary": "키아노스 정부 과학·AGI부는 미래 방어 및 산업 자율화를 위해 신설된 '자율로봇·드론 생산기술국(Project TALOS)'의 인프라 구축을 본격화했습니다. Physical AI 기반의 자율 기구와 무인 방어 체계 R&D가 집중 추진됩니다.",
-      "date": "2026-12-24",
-      "url": "antnews_auto/output/antnews_20261224.html"
-    },
-    {
-      "id": "daily-20261224-2",
+      "id": "daily-20261225-1",
       "section": "매일뉴스",
       "subcategory": "국제",
       "category": "국제 · 키아노스 교육·문화부",
       "title": "블루로즈 문화원, 글로벌 지식인 대상 키아노스 건국 가치 및 인문 강좌 개설",
       "summary": "교육·문화부 산하 블루로즈 문화원은 고결함과 도전 정신을 상징하는 파란 장미의 정신을 널리 알리고, 21세기 신문명 담론을 이끌 글로벌 학술 및 문화 교류 프로그램을 공식 가동했습니다.",
-      "date": "2026-12-24",
-      "url": "antnews_auto/output/antnews_20261224.html"
+      "date": "2026-12-25",
+      "url": "antnews_auto/output/antnews_20261225.html"
     },
     {
-      "id": "daily-20261224-3",
+      "id": "daily-20261225-2",
+      "section": "매일뉴스",
+      "subcategory": "정치",
+      "category": "정치 · 키아노스 과학·AGI부",
+      "title": "과학·AGI부, 산하 자율로봇·드론 생산기술국(Project TALOS) 가동 본격화",
+      "summary": "키아노스 정부 과학·AGI부는 미래 방어 및 산업 자율화를 위해 신설된 '자율로봇·드론 생산기술국(Project TALOS)'의 인프라 구축을 본격화했습니다. Physical AI 기반의 자율 기구와 무인 방어 체계 R&D가 집중 추진됩니다.",
+      "date": "2026-12-25",
+      "url": "antnews_auto/output/antnews_20261225.html"
+    },
+    {
+      "id": "daily-20261225-3",
       "section": "매일뉴스",
       "subcategory": "경제",
       "category": "경제 · 키아노스 경제부",
       "title": "경제부 EVERMORE 럭셔리 경제국, 글로벌 프라이빗 헤리티지 자산 전략 수립",
       "summary": "경제부 EVERMORE 럭셔리 경제국은 희소성과 영구적 가치를 지닌 프라이빗 멤버십 자산 및 대체 자산 운용 가이드라인을 발표했습니다. 국부펀드(KSWF) 연계 자산 증권화 체계가 단계적으로 고도화됩니다.",
-      "date": "2026-12-24",
-      "url": "antnews_auto/output/antnews_20261224.html"
+      "date": "2026-12-25",
+      "url": "antnews_auto/output/antnews_20261225.html"
     },
     {
-      "id": "daily-20261224-4",
+      "id": "daily-20261225-4",
       "section": "매일뉴스",
-      "subcategory": "경제",
-      "category": "경제 · 디지털 금융 & 대체 자산",
-      "title": "기관급 RWA(실물연계자산) 토큰화와 국부펀드 디지털 자산 포트폴리오 진화",
-      "summary": "전통 채권, 부동산, 미술품 등 고가치 실물 자산이 블록체인 인프라 위에서 토큰화되는 움직임이 가속화되고 있습니다. 탈중앙 금융과 제도권 자본 시장의 융합 지점을 분석합니다.",
-      "date": "2026-12-24",
-      "url": "antnews_auto/output/antnews_20261224.html"
+      "subcategory": "사회",
+      "category": "사회 · 피지컬 AI & 로보틱스",
+      "title": "피지컬 AI와 자율 제조 로보틱스 전환 가속 — 하드웨어 융합 패러다임 분석",
+      "summary": "거대언어모델(LLM) 중심의 소프트웨어 인공지능이 센서와 액추에이터를 갖춘 피지컬 AI로 급속히 진화하고 있습니다. 글로벌 제조 및 물류 현장에서 완전 자율 로봇의 실전 배치가 가속화되는 흐름을 심층 짚어봅니다.",
+      "date": "2026-12-25",
+      "url": "antnews_auto/output/antnews_20261225.html"
     },
     {
-      "id": "daily-20261224-5",
+      "id": "daily-20261225-5",
       "section": "매일뉴스",
       "subcategory": "환경",
       "category": "환경 · 차세대 에너지 인프라",
       "title": "AI 연산 폭증에 대응하는 무탄소 청정 전력망과 소형원전(SMR)의 지정학",
       "summary": "데이터센터 전력 소모 급증에 따라 청정 기저 부하를 제공하는 초소형 원자로(SMR)와 해양 청정 발전 기술이 미래 국가 경쟁력의 핵심축으로 부상하고 있습니다. 에너지 자립 생태계 구축의 시사점을 다룹니다.",
-      "date": "2026-12-24",
-      "url": "antnews_auto/output/antnews_20261224.html"
+      "date": "2026-12-25",
+      "url": "antnews_auto/output/antnews_20261225.html"
     }
   ],
   "articles": [
+    {
+      "id": "antnews-594903",
+      "section": "매일뉴스",
+      "subcategory": "환경",
+      "genre": "매일뉴스 · 환경",
+      "title": "동물원 관람기",
+      "summary": "어떤 일본 관광객이 한국인 안내원을 따라 동물원에 오게되었다 ..",
+      "byline": "[2026.12.25 | 앤트비전 · 문화/환경]",
+      "date": "2026-12-25",
+      "image": "assets/images/antvision/antnews_594903.jpg",
+      "url": "https://www.antnews.org/news/594903",
+      "paragraphs": [
+        "어떤 일본 관광객이 한국인 안내원을 따라 동물원에 오게되었다 ..",
+        "호랑이를 보게된 일본인 왈 \" 저것이 무엇시무니까 ?\"",
+        "한국가이드 왈 \" 저것은 우리 나라의 호랑이입니다 \"",
+        "\" 왜 이렇게 작스므니까 우리 일본 호랑이는 집채만하므니다 ..\"",
+        "한국인가이드는 쫌열이 받았습니다 . 또 한참을 가는데 곰을 보게되었습니다",
+        "일본인 왈 \" 저것은 무엇시무니까 ?\"",
+        "\" 저것은 우리나라의 백곰입니다 ..\"",
+        "\" 왜 이렇게 작시무니까 .. 저희 나라의 곰은 산채만하므니다 ..\"",
+        "열이 받을 대로 받은 한국인 가이드 .. 가다가 또 캥거루를 보게됩니다",
+        "일본인 왈 \" 저것은 무엇시무니까 ?\"",
+        "한국인가이드가 뭐라고 했을까요 ?",
+        "답 : 메뚜기다 이 ( 글씨색을 변경 )"
+      ]
+    },
     {
       "id": "antnews-593928",
       "section": "인문/문학",
@@ -235,40 +261,6 @@ window.__ANTVISION_EXTERNAL_FEED__ = {
         "10 월 15 일 에듀케이션 시티 학생 센터 멀타카 (Education City Student Center, Multaqa) 에서 촬영되고 모질라 재단 (Mozilla Foundation) 최고경영자 나비하 사이드 (Nabiha Syed) 가 진행한 이번 타운홀에는 AI 철학자 야쿠브 초드허리 (Yaqub Chaudhary) , 노터데임 로스쿨 (Notre Dame Law School) 교회법 교수 몬시뇰 존 폴 카임스 (Monsignor John Paul Kimes) , 작가이자 전략적 미래학자이며 트랜스휴머니즘 사상가인 맥스 모어 (Max More) 가 카타르의 학생 및 최근 졸업생들과 함께 마즐리스 (Majlis) 형식의 토론에 참여했다 . \n \n 세 전문가 모두 AI 가 중립적인 기술은 아니라는 데 동의했지만 , AI 개발에서 신앙이 맡아야 할 역할에 대해서는 의견이 달랐다 . \n \n 초드허리는 AI 가 인간 지능의 모든 측면을 반영하고 있는지 의문을 제기했다 . “AI 는 세속적인 관점에서 접근되고 있다 . 그렇다면 인간에게서 나타나는 지능의 모든 측면을 정말로 포함하고 있는가 ?” 라고 그는 말했다 . \n \n 카임스는 인간의 지능과 기계 지능을 구분하면서 의사결정에서 이성과 함께 감정의 중요성을 강조했다 . 그는 “ 우리를 인간답게 만드는 것은 추론할 수 있는 능력뿐 아니라 우리의 열정 , 그리고 우리의 반응에 영향을 미치는 감정을 지닐 수 있는 능력이기도 하다 ” 고 말했다 . 모어는 종교적 신념과 사고 방식으로서의 신앙을 구분했다 . 그는 “ 신앙이 증거를 보지 않고 이성을 고려하지 않는 것을 의미한다면 , 나는 그것이 [AI 에서 ] 어떤 역할도 해서는 안 된다고 말할 것 ” 이라고 밝혔다 . \n \n 카타르 조지타운대학교 (Georgetown University in Qatar, GU-Q) 졸업생 아흐메드 자예드 (Ahmed Zayed) 는 ‘ 신앙은 인간이라는 것이 무엇을 의미하는지를 가장 궁극적으로 보여주는 표현 ’ 이라고 주장했으며 , 유니버시티 포 더 크리에이티브 아츠 (University for the Creative Arts) 졸업생 누르 파니크 (Noor Fanik) 는 ‘ 더 큰 종교들 ’ 이 AI 의 도덕 규범을 지배하게 될 수 있다는 우려를 나타냈다 . GU-Q 학생 페트레 라바르트카바 (Petre Labartkava) 는 AI 가 신앙을 형성하고 ‘ 숭배의 대상이 될 것인지 ’ 에 대해 의문을 제기했다 . \n \n 도하 디베이트 전무이사 암자드 아탈라 (Amjad Atallah) 는 “AI 가 우리의 삶에 점점 더 깊이 자리 잡으면서 이를 형성하는 가치와 전제를 살펴보는 것이 필수적이다 . 서로 다른 지적 · 철학적 전통의 사상가들과 젊은이들이 대화하도록 함으로써 , 우리는 청중이 기술이 무엇을 할 수 있는지뿐 아니라 우리가 기술에 무엇을 하기를 원하는지 , 그리고 기술이 누구의 가치를 반영해야 하는지를 비판적으로 살펴보도록 장려한다 ” 고 말했다 . \n \n ‘AI 는 신앙에 따라 형성돼야 하는가 ?’ 는 현재 DohaDebates.com , 유튜브 및 알자지라 (Al Jazeera) 디지털 플랫폼에서 시청할 수 있다 . \n \n 도하 디베이트 \n \n 웹사이트 : DohaDebates.com \n X/ 트위터 : @DohaDebates \n 인스타그램 : @DohaDebates \n 틱톡 : @DohaDebates \n Facebook.com/DohaDebates \n YouTube.com/DohaDebates \n Threads.net/@dohadebates \n \n 도하 디베이트 소개 \n \n 도하 디베이트 (Doha Debates) 는 지적 호기심이 많은 진실 탐구자의 선봉장을 참여시켜 더 나은 미래를 구축하기 위해 차이에 대해 건설적으로 토론한다 . 우리는 분열보다 통합을 강조하며 , 우리를 갈라놓기보다 하나로 모으는 대화를 장려한다 . \n \n 자세한 내용은 웹사이트 ( DohaDebates.com ) 에서 확인할 수 있다 . \n \n 사진 / 멀티미디어 자료 :",
         "https://www.businesswire.com/news/home/20261215523466/en",
         "웹사이트 : https://dohadebates. com/"
-      ]
-    },
-    {
-      "id": "antnews-593443",
-      "section": "매일뉴스",
-      "subcategory": "환경",
-      "genre": "매일뉴스 · 환경",
-      "title": "설도와 원진의 사랑Ⅱ",
-      "summary": "< 설도 >",
-      "byline": "[2026.12.24 | 앤트비전 · 문화/환경]",
-      "date": "2026-12-24",
-      "image": "assets/images/antvision/antnews_593443.jpg",
-      "url": "https://www.antnews.org/news/593443",
-      "paragraphs": [
-        "< 설도 >",
-        "춘망사 ( 春望詞 )>",
-        "花開不同賞 花落不同悲 ( 화개부동상 화락부동비 )",
-        "欲問相思處 花開花落時 ( 욕문상사처 화개화락시 )",
-        "攬草結同心 將以遺知音 ( 람초결동심 장이유지음 )",
-        "春愁正斷絶 春鳥復哀吟 ( 춘수정단절 춘조부애음 )",
-        "花落日將老 佳期猶渺渺 ( 화락일장노 가기유묘묘 )",
-        "不結同心人 空結同心草 ( 불결동심인 공결동심초 )",
-        "那堪花滿枝 飜作兩相思 ( 나감화만지 번작양상사 )",
-        "玉箸垂朝鏡 春風知不知 ( 옥저수조경 춘풍지부지 )",
-        "꽃 피어도 함께 즐 길 이 없고 꽃져도 함께 슬퍼할 이 없네",
-        "묻노니 그대 어디에 계시는가 꽃 피고 꽃 지는 이 계절에",
-        "풀을 따서 한마음으로 맺어 날 알아주시는 임에게 보내어",
-        "봄 시름 그렇게 끊으려 하는데 봄 새가 다시 슬피우네",
-        "꽃잎은 바람에 시들어가고 만날날은 아득히 멀어져 가네",
-        "마음과 마음을 맺지 못하고 헛되이 풀잎만 맺으려는고",
-        "어찌 견디리 꽃 가득한 나무가지 바람에 날려 그리움으로 변하네",
-        "옥같은 눈물 아침 거울에 떨어지는데 봄 바람은 아는지 모르는지",
-        "< 원진 >",
-        "원앙초 ( 鴛鴦草 )"
       ]
     },
     {
