@@ -1,19 +1,19 @@
 {
-  "timestamp": "2026-12-25 09:05:22",
+  "timestamp": "2026-12-25 09:06:25",
   "crypto": [
     {
       "category": "crypto",
       "symbol": "BTC",
       "name": "비트코인",
-      "price": 66157000.0,
-      "price_str": "66,157,000원",
-      "change": -7000.0,
-      "change_str": "-7,000원",
-      "change_rate": -0.01057977,
-      "change_rate_str": "-0.01%",
+      "price": 66200000.0,
+      "price_str": "66,200,000원",
+      "change": 36000.0,
+      "change_str": "+36,000원",
+      "change_rate": 0.05441025000000001,
+      "change_rate_str": "+0.05%",
       "high_str": "66,268,000원",
       "low_str": "66,030,000원",
-      "status": "down"
+      "status": "up"
     },
     {
       "category": "crypto",
@@ -47,15 +47,15 @@
       "category": "crypto",
       "symbol": "SOL",
       "name": "솔라나",
-      "price": 82300.0,
-      "price_str": "82,300원",
-      "change": 0,
-      "change_str": "+0.00원",
-      "change_rate": 0,
-      "change_rate_str": "+0.00%",
+      "price": 82200.0,
+      "price_str": "82,200원",
+      "change": -100.0,
+      "change_str": "-100원",
+      "change_rate": -0.12150667999999999,
+      "change_rate_str": "-0.12%",
       "high_str": "82,400원",
       "low_str": "82,100원",
-      "status": "flat"
+      "status": "down"
     },
     {
       "category": "crypto",
