@@ -1,16 +1,16 @@
 {
-  "timestamp": "2026-12-25 09:08:30",
+  "timestamp": "2026-12-25 09:13:42",
   "crypto": [
     {
       "category": "crypto",
       "symbol": "BTC",
       "name": "비트코인",
-      "price": 66104000.0,
-      "price_str": "66,104,000원",
-      "change": -60000.0,
-      "change_str": "-60,000원",
-      "change_rate": -0.09068376,
-      "change_rate_str": "-0.09%",
+      "price": 66150000.0,
+      "price_str": "66,150,000원",
+      "change": -14000.0,
+      "change_str": "-14,000원",
+      "change_rate": -0.02115954,
+      "change_rate_str": "-0.02%",
       "high_str": "66,268,000원",
       "low_str": "66,030,000원",
       "status": "down"
@@ -19,12 +19,12 @@
       "category": "crypto",
       "symbol": "ETH",
       "name": "이더리움",
-      "price": 2099000.0,
-      "price_str": "2,099,000원",
-      "change": -1000.0,
-      "change_str": "-1,000원",
-      "change_rate": -0.047619049999999996,
-      "change_rate_str": "-0.05%",
+      "price": 2096000.0,
+      "price_str": "2,096,000원",
+      "change": -4000.0,
+      "change_str": "-4,000원",
+      "change_rate": -0.19047619,
+      "change_rate_str": "-0.19%",
       "high_str": "2,103,000원",
       "low_str": "2,095,000원",
       "status": "down"
@@ -40,7 +40,7 @@
       "change_rate": 0,
       "change_rate_str": "+0.00%",
       "high_str": "1,093원",
-      "low_str": "1,089원",
+      "low_str": "1,088원",
       "status": "flat"
     },
     {
