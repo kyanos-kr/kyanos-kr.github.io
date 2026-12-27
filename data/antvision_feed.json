@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.2.0",
   "revision": {
-    "updatedAt": "2026-12-27T14:26:45+09:00",
+    "updatedAt": "2026-12-27T15:20:43+09:00",
     "ttlSeconds": 60,
     "source": "antnews_auto"
   },
@@ -153,11 +153,11 @@
     {
       "id": "antnews-595648",
       "section": "인문/문학",
-      "subcategory": "시",
-      "genre": "인문/문학 · 시",
-      "title": "동행의 추억",
+      "subcategory": "에세이",
+      "genre": "인문/문학 · 에세이",
+      "title": "[파이튼 일기] 동행의 추억",
       "summary": "조 기자 일행이 다녀갔다 .",
-      "byline": "[2026.12.27 | 앤트비전 · 문학]",
+      "byline": "[2026.12.27 | 앤트비전 · 파이튼 일기]",
       "date": "2026-12-27",
       "image": "assets/images/antvision/antnews_595648.jpg",
       "url": "https://www.antnews.org/news/595648",
@@ -466,12 +466,12 @@
     },
     {
       "id": "antnews-593926",
-      "section": "문화컬럼",
-      "subcategory": "스토리텔링",
-      "genre": "문화컬럼 · 스토리텔링",
-      "title": "그대 있음에",
+      "section": "인문/문학",
+      "subcategory": "에세이",
+      "genre": "인문/문학 · 에세이",
+      "title": "[파이튼 일기] 그대 있음에",
       "summary": "년중 행사처럼 휴가를 즐기고 , 목장에서 겨울 소먹이를 모두 준비했다 .",
-      "byline": "[2026.12.25 | 앤트비전 · 스토리텔링]",
+      "byline": "[2026.12.25 | 앤트비전 · 파이튼 일기]",
       "date": "2026-12-25",
       "image": "assets/images/antvision/antnews_593926.jpg",
       "url": "https://www.antnews.org/news/593926",
