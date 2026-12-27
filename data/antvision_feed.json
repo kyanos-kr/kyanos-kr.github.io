@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.2.0",
   "revision": {
-    "updatedAt": "2026-12-28T07:42:44+09:00",
+    "updatedAt": "2026-12-28T08:27:29+09:00",
     "ttlSeconds": 60,
     "source": "antnews_auto"
   },
@@ -215,8 +215,8 @@
     {
       "id": "antnews-595683",
       "section": "인문/문학",
-      "subcategory": "에세이",
-      "genre": "인문/문학 · 에세이",
+      "subcategory": "시",
+      "genre": "인문/문학 · 시",
       "title": "담 겨진 꽃 사랑...",
       "summary": "해설",
       "byline": "[2026.12.27 | 앤트비전 · 문학]",
