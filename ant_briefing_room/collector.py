@@ -694,9 +694,25 @@ def fetch_fresh_live_rss_items(
             url = "https://news.google.com/rss/search?q=" + urllib.parse.quote(src["query"]) + "&hl=ko&gl=KR&ceid=KR:ko"
 
         try:
-            req = urllib.request.Request(url, headers=headers)
-            with urllib.request.urlopen(req, timeout=9) as resp:
-                xml_bytes = resp.read()
+            xml_bytes = None
+            for attempt in range(3):
+                if attempt == 0:
+                    time.sleep(0.8)
+                else:
+                    wait_sec = 2.5 if attempt == 1 else 5.5
+                    print(f"[INFO] RSS 429 재시도 대기 ({sub_tag}, {attempt}/2, {wait_sec}s)...")
+                    time.sleep(wait_sec)
+                try:
+                    req = urllib.request.Request(url, headers=headers)
+                    with urllib.request.urlopen(req, timeout=9) as resp:
+                        xml_bytes = resp.read()
+                    break
+                except urllib.error.HTTPError as he:
+                    if he.code == 429 and attempt < 2:
+                        continue
+                    raise
+            if xml_bytes is None:
+                continue
             root = ET.fromstring(xml_bytes)
             channel = root.find("channel")
             if channel is None:
