@@ -52,6 +52,13 @@ LOCAL_IDIOM_DIRS = (
     r"D:\DATA CENTER\RPT DB\인문예술\파이튼의문화컬럼\사자성어",
     r"F:\혜민각\국정 기록·언론\보도기사_데이터아카이브\ANT DB\앤트월드\스토리텔링\성어세상",
 )
+DIARY_KEYWORDS = ("파이튼 일기", "파이튼일기", "파이튼의 일기", "어떤 인생")
+LOCAL_DIARY_DIRS = (
+    r"F:\봉민관\파이튼 문학·인문\파이튼_문학_창작서고\파이튼일기",
+)
+DIARY_ARTICLE_IDS = {
+    "antnews-595648",  # 동행의 추억 (1984.08.06 파이튼 일기)
+}
 POEM_KEYWORDS = ("[시]", "시·", "시선", "시집", "詩", "자작시", "현대시", "열반송", "무제", "난초", "심진", "단가행", "한시", "악부시")
 OFFICIAL_LAUNCH_DATE = "2026-12-14"
 PRESERVED_13_IDS = {
@@ -255,6 +262,37 @@ def load_local_idiom_titles() -> set:
 LOCAL_IDIOM_TITLE_KEYS = load_local_idiom_titles()
 
 
+def load_local_diary_titles() -> set:
+    titles = set()
+    for base_dir in LOCAL_DIARY_DIRS:
+        if not os.path.isdir(base_dir):
+            continue
+        for root, dirs, files in os.walk(base_dir):
+            for fname in files:
+                stem, ext = os.path.splitext(fname)
+                if ext.lower() in (".hwpx", ".hwp", ".txt", ".docx", ".jpg", ".jpeg", ".png"):
+                    key = _normalize_title_key(stem)
+                    if key and not re.fullmatch(r"\d+", key) and len(key) >= 2:
+                        titles.add(key)
+    return titles
+
+
+LOCAL_DIARY_TITLE_KEYS = load_local_diary_titles()
+
+
+def _is_python_diary(title: str, paragraphs: List[str], art_id: str = "") -> bool:
+    if art_id and art_id in DIARY_ARTICLE_IDS:
+        return True
+    head_text = f"{title} " + " ".join(paragraphs[:3])
+    tail_text = " ".join(p.strip() for p in paragraphs[-3:] if p.strip())
+    if any(k in head_text or k in tail_text for k in DIARY_KEYWORDS):
+        return True
+    title_key = _normalize_title_key(re.sub(r"^\s*\[파이튼\s*일기\]\s*", "", title))
+    if title_key and title_key in LOCAL_DIARY_TITLE_KEYS:
+        return True
+    return False
+
+
 def _is_idiom(title: str, head_text: str, paragraphs: List[str]) -> bool:
     tail_short = " ".join(p.strip() for p in paragraphs[-3:] if p.strip() and len(p.strip()) <= 60)
     if re.search(r"(?:성어이야기|성어세상|사자성어|고사성어|한자성어)", tail_short):
@@ -337,6 +375,8 @@ def classify_by_board(kind: str, title: str, paragraphs: List[str]) -> Optional[
         return ("인문/문학", "인문단상")
 
     if kind == "literature":
+        if _is_python_diary(title, paragraphs):
+            return ("인문/문학", "에세이")
         tail_lines = [p.strip() for p in paragraphs[-3:] if p.strip()]
         tail_short = " ".join(p for p in tail_lines if len(p) <= 60)
         tail_text = " ".join(tail_lines)
@@ -647,18 +687,26 @@ def sync(
                         else:
                             continue
 
-                mapped = classify_by_board(kind, title, paragraphs)
+                is_diary = _is_python_diary(title, paragraphs, art_id)
+                if is_diary:
+                    mapped = ("인문/문학", "에세이")
+                else:
+                    mapped = classify_by_board(kind, title, paragraphs)
                 if mapped is None:
                     continue
 
                 section, subcat = mapped
                 if pub_iso < OFFICIAL_LAUNCH_DATE and art_id not in PRESERVED_13_IDS:
                     continue
-                clean_title = re.sub(r"^\s*\[(?:단편소설|소설|에세이|수필|시)\]\s*", "", title).strip() or title
+                clean_title = re.sub(r"^\s*\[(?:단편소설|소설|에세이|수필|시|파이튼\s*일기)\]\s*", "", title).strip() or title
+                if is_diary:
+                    clean_title = f"[파이튼 일기] {clean_title}"
                 genre = f"{section} · {subcat}" if subcat else section
                 summary = paragraphs[0][:180] if paragraphs else clean_title
 
-                if subcat == "국제저널" and "스나이더" in (" ".join(paragraphs[:3]) + clean_title):
+                if is_diary:
+                    byline = f"[{pub_dot} | 앤트비전 · 파이튼 일기]"
+                elif subcat == "국제저널" and "스나이더" in (" ".join(paragraphs[:3]) + clean_title):
                     byline = "마이클 스나이더 컬럼"
                 else:
                     byline = f"[{pub_dot} | 앤트비전 · {board_name}]"

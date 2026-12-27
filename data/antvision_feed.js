@@ -1,7 +1,7 @@
 window.__ANTVISION_EXTERNAL_FEED__ = {
   "schemaVersion": "2.2.0",
   "revision": {
-    "updatedAt": "2026-12-27T15:20:43+09:00",
+    "updatedAt": "2026-12-27T15:21:00+09:00",
     "ttlSeconds": 60,
     "source": "antnews_auto"
   },
