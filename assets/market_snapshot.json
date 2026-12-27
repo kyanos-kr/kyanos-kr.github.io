@@ -1,16 +1,16 @@
 {
-  "timestamp": "2026-12-27 21:56:46",
+  "timestamp": "2026-12-27 22:01:59",
   "crypto": [
     {
       "category": "crypto",
       "symbol": "BTC",
       "name": "비트코인",
-      "price": 67159000.0,
-      "price_str": "67,159,000원",
-      "change": 584000.0,
-      "change_str": "+584,000원",
-      "change_rate": 0.8772061600000001,
-      "change_rate_str": "+0.88%",
+      "price": 67143000.0,
+      "price_str": "67,143,000원",
+      "change": 568000.0,
+      "change_str": "+568,000원",
+      "change_rate": 0.8531731100000001,
+      "change_rate_str": "+0.85%",
       "high_str": "67,611,000원",
       "low_str": "66,321,000원",
       "status": "up"
@@ -33,15 +33,15 @@
       "category": "crypto",
       "symbol": "XRP",
       "name": "리플",
-      "price": 1087.0,
-      "price_str": "1,087원",
-      "change": 1.0,
-      "change_str": "+1.00원",
-      "change_rate": 0.09208103,
-      "change_rate_str": "+0.09%",
+      "price": 1086.0,
+      "price_str": "1,086원",
+      "change": 0,
+      "change_str": "+0.00원",
+      "change_rate": 0,
+      "change_rate_str": "+0.00%",
       "high_str": "1,094원",
       "low_str": "1,077원",
-      "status": "up"
+      "status": "flat"
     },
     {
       "category": "crypto",
