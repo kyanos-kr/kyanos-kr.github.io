@@ -315,7 +315,7 @@ def generate_report(articles: List[Dict]) -> str:
                 "title": a.get("title", "키아노스 인텔리전스 브리핑"),
                 "summary": a.get("summary", ""),
                 "date": now.strftime("%Y-%m-%d"),
-                "url": f"antnews_auto/output/antnews_{date_file}.html",
+                "url": "antnews_auto/output/index.html",
             })
         existing["schemaVersion"] = "2.2.0"
         existing.setdefault("categorySchema", [
@@ -334,7 +334,7 @@ def generate_report(articles: List[Dict]) -> str:
         existing.setdefault("meta", {})
         existing["meta"]["publishedDate"] = now.strftime("%Y-%m-%d")
         existing["meta"]["publishedLabel"] = date_display
-        existing["meta"]["dailyArchiveUrl"] = f"antnews_auto/output/antnews_{date_file}.html"
+        existing["meta"]["dailyArchiveUrl"] = "antnews_auto/output/index.html"
         existing["deskSignals"] = signals
         with open(feed_path, "w", encoding="utf-8") as ff:
             json.dump(existing, ff, ensure_ascii=False, indent=2)

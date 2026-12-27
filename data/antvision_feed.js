@@ -68,7 +68,7 @@ window.__ANTVISION_EXTERNAL_FEED__ = {
   "meta": {
     "publishedDate": "2026-12-27",
     "publishedLabel": "2026년 12월 27일 일요일",
-    "dailyArchiveUrl": "antnews_auto/output/antnews_20261227.html",
+    "dailyArchiveUrl": "antnews_auto/output/index.html",
     "legacyLandingUrl": "antnews_landing.html"
   },
   "deskSignals": [
@@ -80,7 +80,7 @@ window.__ANTVISION_EXTERNAL_FEED__ = {
       "title": "과학·AGI부, 산하 자율로봇·드론 생산기술국(Project TALOS) 가동 본격화",
       "summary": "키아노스 정부 과학·AGI부는 미래 방어 및 산업 자율화를 위해 신설된 '자율로봇·드론 생산기술국(Project TALOS)'의 인프라 구축을 본격화했습니다. Physical AI 기반의 자율 기구와 무인 방어 체계 R&D가 집중 추진됩니다.",
       "date": "2026-12-27",
-      "url": "antnews_auto/output/antnews_20261227.html"
+      "url": "antnews_auto/output/index.html"
     },
     {
       "id": "daily-20261227-2",
@@ -90,7 +90,7 @@ window.__ANTVISION_EXTERNAL_FEED__ = {
       "title": "복지부 AGI시대 인간보호국, 첨단 기술 윤리 및 시민 생애 안전망 강화 발표",
       "summary": "AGI와 자율 기계가 보편화되는 미래 사회에서 시민들의 심리적·물리적 안전을 영구 보장하기 위한 'AGI 인간 보호 헌장' 제정이 복지부 주도로 활발히 진행 중입니다.",
       "date": "2026-12-27",
-      "url": "antnews_auto/output/antnews_20261227.html"
+      "url": "antnews_auto/output/index.html"
     },
     {
       "id": "daily-20261227-3",
@@ -100,7 +100,7 @@ window.__ANTVISION_EXTERNAL_FEED__ = {
       "title": "파이튼 국왕의 덕치(德治) 12대 원칙 기반 차세대 AI 자율 거버넌스 모델 정립",
       "summary": "도덕과 양심의 의회를 중심으로 통치자 파이튼의 덕치 철학을 구현하는 키아노스 헌법 가치가 AI 시스템 전반에 투영되고 있습니다. 기술 지상주의를 지양하고 인간 존엄을 최우선하는 지능형 통치 체계가 완성 단계에 접어들었습니다.",
       "date": "2026-12-27",
-      "url": "antnews_auto/output/antnews_20261227.html"
+      "url": "antnews_auto/output/index.html"
     },
     {
       "id": "daily-20261227-4",
@@ -110,7 +110,7 @@ window.__ANTVISION_EXTERNAL_FEED__ = {
       "title": "AI 연산 폭증에 대응하는 무탄소 청정 전력망과 소형원전(SMR)의 지정학",
       "summary": "데이터센터 전력 소모 급증에 따라 청정 기저 부하를 제공하는 초소형 원자로(SMR)와 해양 청정 발전 기술이 미래 국가 경쟁력의 핵심축으로 부상하고 있습니다. 에너지 자립 생태계 구축의 시사점을 다룹니다.",
       "date": "2026-12-27",
-      "url": "antnews_auto/output/antnews_20261227.html"
+      "url": "antnews_auto/output/index.html"
     },
     {
       "id": "daily-20261227-5",
@@ -120,7 +120,7 @@ window.__ANTVISION_EXTERNAL_FEED__ = {
       "title": "피지컬 AI와 자율 제조 로보틱스 전환 가속 — 하드웨어 융합 패러다임 분석",
       "summary": "거대언어모델(LLM) 중심의 소프트웨어 인공지능이 센서와 액추에이터를 갖춘 피지컬 AI로 급속히 진화하고 있습니다. 글로벌 제조 및 물류 현장에서 완전 자율 로봇의 실전 배치가 가속화되는 흐름을 심층 짚어봅니다.",
       "date": "2026-12-27",
-      "url": "antnews_auto/output/antnews_20261227.html"
+      "url": "antnews_auto/output/index.html"
     }
   ],
   "articles": [

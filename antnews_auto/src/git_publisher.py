@@ -24,7 +24,7 @@ def publish_to_github():
     today = datetime.now().strftime("%Y-%m-%d %H:%M")
 
     # antnews_auto/output 및 AntVision 피드/이미지 변경사항 확인
-    targets = [OUTPUT_REL, "data/antvision_feed.json", "assets/images/antvision"]
+    targets = [OUTPUT_REL, "data/antvision_feed.json", "data/antvision_feed.js", "assets/images/antvision"]
     status = run_git(["git", "status", "--porcelain", "--"] + targets, REPO_ROOT)
     if not status:
         print("  변경사항 없음. 발행 건너뜀.")
