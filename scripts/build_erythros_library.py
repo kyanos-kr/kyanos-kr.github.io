@@ -17,6 +17,10 @@ from datetime import datetime
 from pathlib import Path
 
 SOURCE_ROOT = Path(r"F:\봉민관\파이튼 문학·인문\파이튼_문학_창작서고")
+CIVILIZATION_SOURCES = [
+    (Path(r"F:\혜민각\키아노스_국가서고\세계문학_불멸의문학선"), "세계문학_불멸의문학선", "세계문학 · 고전"),
+    (Path(r"F:\혜민각\키아노스_국가서고\인류문명사_서고"), "인류문명사_서고", "인류문명사 · 철학"),
+]
 REPO_ROOT = Path(r"D:\안티그래비티파이튼")
 OUT_JSON = REPO_ROOT / "data" / "erythros_library.json"
 OUT_JS = REPO_ROOT / "data" / "erythros_library.js"
@@ -104,65 +108,75 @@ def main() -> None:
     if not SOURCE_ROOT.exists():
         raise SystemExit(f"Source directory not found: {SOURCE_ROOT}")
 
+    scan_targets: list[tuple[Path, str, str | None]] = [
+        (SOURCE_ROOT, "파이튼_문학_창작서고", None),
+    ]
+    for path, source_name, fixed_genre in CIVILIZATION_SOURCES:
+        if path.exists():
+            scan_targets.append((path, source_name, fixed_genre))
+
     seen_stems: set[str] = set()
     works: list[dict] = []
 
-    for hwpx_path in sorted(SOURCE_ROOT.rglob("*.hwpx")):
-        stem_key = clean_title(hwpx_path.stem).lower()
-        if not stem_key or stem_key in seen_stems:
-            continue
+    for root_dir, source_name, fixed_genre in scan_targets:
+        for hwpx_path in sorted(root_dir.rglob("*.hwpx")):
+            stem_key = clean_title(hwpx_path.stem).lower()
+            if not stem_key or stem_key in seen_stems:
+                continue
 
-        try:
-            paragraphs = extract_hwpx_paragraphs(hwpx_path)
-        except Exception as exc:
-            print(f"[SKIP] {hwpx_path.name}: {exc}")
-            continue
+            try:
+                paragraphs = extract_hwpx_paragraphs(hwpx_path)
+            except Exception as exc:
+                print(f"[SKIP] {hwpx_path.name}: {exc}")
+                continue
 
-        if not paragraphs:
-            continue
+            if not paragraphs:
+                continue
 
-        seen_stems.add(stem_key)
-        genre = detect_genre(hwpx_path)
-        item_hash = hashlib.sha1(str(hwpx_path).encode("utf-8")).hexdigest()[:10]
-        item_id = f"sayuwon-{item_hash}"
+            seen_stems.add(stem_key)
+            genre = fixed_genre if fixed_genre else detect_genre(hwpx_path)
+            item_hash = hashlib.sha1(str(hwpx_path).encode("utf-8")).hexdigest()[:10]
+            id_prefix = "sayuwon" if source_name == "파이튼_문학_창작서고" else "civil"
+            item_id = f"{id_prefix}-{item_hash}"
 
-        # Use first paragraph as title if it looks like a short headline, else filename stem
-        first_line = clean_title(paragraphs[0])
-        if 2 <= len(first_line) <= 45:
-            title = first_line
-            body_paragraphs = paragraphs[1:] if len(paragraphs) > 1 else paragraphs
-        else:
-            title = clean_title(hwpx_path.stem)
-            body_paragraphs = paragraphs
+            # Use first paragraph as title if it looks like a short headline, else filename stem
+            first_line = clean_title(paragraphs[0])
+            if 2 <= len(first_line) <= 45:
+                title = first_line
+                body_paragraphs = paragraphs[1:] if len(paragraphs) > 1 else paragraphs
+            else:
+                title = clean_title(hwpx_path.stem)
+                body_paragraphs = paragraphs
 
-        # Subtitle / excerpt
-        excerpt = ""
-        for p in body_paragraphs:
-            if len(p) >= 20:
-                excerpt = p[:160] + ("…" if len(p) > 160 else "")
-                break
-        if not excerpt and body_paragraphs:
-            excerpt = body_paragraphs[0][:160]
+            # Subtitle / excerpt
+            excerpt = ""
+            for p in body_paragraphs:
+                if len(p) >= 20:
+                    excerpt = p[:160] + ("…" if len(p) > 160 else "")
+                    break
+            if not excerpt and body_paragraphs:
+                excerpt = body_paragraphs[0][:160]
 
-        char_count = sum(len(p) for p in body_paragraphs)
-        read_minutes = max(1, round(char_count / 500))
+            char_count = sum(len(p) for p in body_paragraphs)
+            read_minutes = max(1, round(char_count / 500))
 
-        img_src = find_matching_image(hwpx_path)
-        image_rel = stage_image(img_src, item_id) if img_src else ""
+            img_src = find_matching_image(hwpx_path)
+            image_rel = stage_image(img_src, item_id) if img_src else ""
 
-        mtime = datetime.fromtimestamp(hwpx_path.stat().st_mtime).strftime("%Y-%m-%d")
+            mtime = datetime.fromtimestamp(hwpx_path.stat().st_mtime).strftime("%Y-%m-%d")
 
-        works.append({
-            "id": item_id,
-            "genre": genre,
-            "title": title,
-            "excerpt": excerpt,
-            "date": mtime,
-            "charCount": char_count,
-            "readMinutes": read_minutes,
-            "image": image_rel,
-            "paragraphs": body_paragraphs,
-        })
+            works.append({
+                "id": item_id,
+                "source": source_name,
+                "genre": genre,
+                "title": title,
+                "excerpt": excerpt,
+                "date": mtime,
+                "charCount": char_count,
+                "readMinutes": read_minutes,
+                "image": image_rel,
+                "paragraphs": body_paragraphs,
+            })
 
     # Sort newest first
     works.sort(key=lambda w: w["date"], reverse=True)
@@ -172,9 +186,9 @@ def main() -> None:
         genre_counts[w["genre"]] = genre_counts.get(w["genre"], 0) + 1
 
     payload = {
-        "schemaVersion": "1.0.0",
+        "schemaVersion": "1.1.0",
         "updatedAt": datetime.now().strftime("%Y-%m-%dT%H:%M:%S+09:00"),
-        "source": "파이튼_문학_창작서고",
+        "source": "파이튼_문학_창작서고 · 키아노스_문명사서고",
         "totalWorks": len(works),
         "genres": [{"name": k, "count": v} for k, v in sorted(genre_counts.items(), key=lambda x: -x[1])],
         "works": works,
