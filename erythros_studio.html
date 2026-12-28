@@ -258,6 +258,77 @@
     @media (max-width: 640px) {
       .pulse-grid { grid-template-columns: 1fr; }
     }
+
+    /* Featured Broadcast Showcase */
+    .featured-broadcast {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 28px;
+      align-items: center;
+    }
+
+    .featured-video-wrap {
+      border-radius: 12px;
+      overflow: hidden;
+      background: #0f172a;
+      aspect-ratio: 16 / 9;
+    }
+
+    .featured-video-wrap video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    .featured-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .featured-badge {
+      display: inline-flex;
+      align-self: flex-start;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(225, 29, 72, 0.1);
+      color: var(--rose);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+
+    .featured-title {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 1.32rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.4;
+    }
+
+    .featured-desc {
+      font-size: 0.88rem;
+      color: var(--navy-soft);
+      line-height: 1.6;
+    }
+
+    .featured-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    @media (max-width: 860px) {
+      .featured-broadcast { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
@@ -289,6 +360,27 @@
     </section>
 
     <div class="section-head">
+      <h2 class="section-title">LATEST BROADCAST · 2026.12.28</h2>
+    </div>
+    <section class="featured-broadcast">
+      <div class="featured-video-wrap">
+        <video controls preload="metadata" poster="assets/images/antvision/kyanos_2026_review_2027_long_20261228_poster.jpg">
+          <source src="assets/video/kyanos_2026_review_2027_long_20261228.mp4" type="video/mp4" />
+        </video>
+      </div>
+      <div class="featured-meta">
+        <span class="featured-badge">ON-AIR · 02:30 · 03_과학_SI부 제작</span>
+        <h3 class="featured-title">기록에서 비전으로 — 키아노스 2026 결산 · 2027 출사표</h3>
+        <p class="featured-desc">수천 편의 문장과 사유(문학·창작서고 2,253편, 인류문명사·고전 서고 79권, 여행과포토 551장)를 결산하고, 2027년 매주 한 편씩 선보일 앤트비전 TV 3대 간판 트랙을 공개하는 연말 특집 롱폼 영상입니다.</p>
+        <div class="featured-actions">
+          <a href="antvision_tv.html" class="nav-btn primary">앤트비전 TV 전체 보기 &rarr;</a>
+          <a href="antvision.html" class="nav-btn">앤트비전 저널</a>
+          <a href="https://www.youtube.com/channel/UC6P65tKoRE2UYHltVKfYkPw" class="nav-btn" target="_blank" rel="noopener noreferrer">유튜브 공식 채널 &#8599;</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-head">
       <h2 class="section-title">PRODUCTION TRACKS</h2>
     </div>
     <section class="studio-grid">
@@ -299,10 +391,10 @@
         <a href="video_studio.html" class="studio-link">비디오 스튜디오 열기 &rarr;</a>
       </article>
       <article class="studio-card">
-        <span class="studio-code">TRACK 02 · MEDIA DOME</span>
-        <h3 class="studio-name">크레센트 미디어 돔 연계</h3>
-        <p class="studio-desc">앤트뉴스 · 마이클 스나이더 컬럼 · 만평세상 기사를 영상 내레이션 및 브리핑 클립으로 확장</p>
-        <a href="erythros_media.html" class="studio-link">크레센트 미디어 돔 이동 &rarr;</a>
+        <span class="studio-code">TRACK 02 · ANTVISION TV</span>
+        <h3 class="studio-name">앤트비전 TV · 미디어 돔 연계</h3>
+        <p class="studio-desc">03_과학_SI부 제작·기술 전담, 09_미디어부 편성·발행 협업으로 주 1회 정기 영상과 브리핑 클립을 동시 배포</p>
+        <a href="antvision_tv.html" class="studio-link">앤트비전 TV 방송관 이동 &rarr;</a>
       </article>
       <article class="studio-card">
         <span class="studio-code">TRACK 03 · 2.5D REALM</span>
