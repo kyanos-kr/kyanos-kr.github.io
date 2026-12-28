@@ -1,7 +1,261 @@
 {
-  "timestamp": "2026-12-28 23:08:22",
-  "crypto": [],
-  "domestic": [],
-  "global": [],
-  "metals": []
+  "timestamp": "2026-12-28 23:13:32",
+  "crypto": [
+    {
+      "category": "crypto",
+      "symbol": "BTC",
+      "name": "비트코인",
+      "price": 65541000.0,
+      "price_str": "65,541,000원",
+      "change": -826000.0,
+      "change_str": "-826,000원",
+      "change_rate": -1.2445944500000001,
+      "change_rate_str": "-1.24%",
+      "high_str": "66,554,000원",
+      "low_str": "64,200,000원",
+      "status": "down"
+    },
+    {
+      "category": "crypto",
+      "symbol": "ETH",
+      "name": "이더리움",
+      "price": 2080000.0,
+      "price_str": "2,080,000원",
+      "change": -47000.0,
+      "change_str": "-47,000원",
+      "change_rate": -2.2096850000000003,
+      "change_rate_str": "-2.21%",
+      "high_str": "2,132,000원",
+      "low_str": "2,051,000원",
+      "status": "down"
+    },
+    {
+      "category": "crypto",
+      "symbol": "XRP",
+      "name": "리플",
+      "price": 1032.0,
+      "price_str": "1,032원",
+      "change": -31.0,
+      "change_str": "-31.00원",
+      "change_rate": -2.9162746900000003,
+      "change_rate_str": "-2.92%",
+      "high_str": "1,068원",
+      "low_str": "1,028원",
+      "status": "down"
+    },
+    {
+      "category": "crypto",
+      "symbol": "SOL",
+      "name": "솔라나",
+      "price": 79650.0,
+      "price_str": "79,650원",
+      "change": -850.0,
+      "change_str": "-850원",
+      "change_rate": -1.05590062,
+      "change_rate_str": "-1.06%",
+      "high_str": "80,900원",
+      "low_str": "78,250원",
+      "status": "down"
+    },
+    {
+      "category": "crypto",
+      "symbol": "DOGE",
+      "name": "도지코인",
+      "price": 63.6,
+      "price_str": "63.60원",
+      "change": -1.0,
+      "change_str": "-1.00원",
+      "change_rate": -1.54798762,
+      "change_rate_str": "-1.55%",
+      "high_str": "65원",
+      "low_str": "63원",
+      "status": "down"
+    }
+  ],
+  "domestic": [
+    {
+      "category": "domestic",
+      "symbol": "KOSPI",
+      "name": "코스피",
+      "price": 5139.09,
+      "price_str": "5,139.09pt",
+      "change": -107.34,
+      "change_str": "-107.34",
+      "change_rate": -2.05,
+      "change_rate_str": "-2.05%",
+      "status": "down"
+    },
+    {
+      "category": "domestic",
+      "symbol": "KOSDAQ",
+      "name": "코스닥",
+      "price": 737.7,
+      "price_str": "737.70pt",
+      "change": 0.47,
+      "change_str": "+0.47",
+      "change_rate": 0.06,
+      "change_rate_str": "+0.06%",
+      "status": "up"
+    },
+    {
+      "category": "domestic",
+      "symbol": "005930",
+      "name": "삼성전자",
+      "price": 179100.0,
+      "price_str": "179,100원",
+      "change": -4600.0,
+      "change_str": "-4,600원",
+      "change_rate": -2.5,
+      "change_rate_str": "-2.50%",
+      "status": "down"
+    },
+    {
+      "category": "domestic",
+      "symbol": "000660",
+      "name": "SK하이닉스",
+      "price": 1119000.0,
+      "price_str": "1,119,000원",
+      "change": -59000.0,
+      "change_str": "-59,000원",
+      "change_rate": -5.01,
+      "change_rate_str": "-5.01%",
+      "status": "down"
+    },
+    {
+      "category": "forex",
+      "symbol": "USD/KRW",
+      "name": "원/달러 환율",
+      "price": 1339.8,
+      "price_str": "1,339.80원",
+      "change": -0.2,
+      "change_str": "-0.20원",
+      "change_rate": -0.01,
+      "change_rate_str": "-0.01%",
+      "status": "down"
+    }
+  ],
+  "global": [
+    {
+      "category": "global",
+      "symbol": "IXIC",
+      "name": "나스닥 종합",
+      "price": 25187.15,
+      "price_str": "25,187.15pt",
+      "change": 158.15000000000146,
+      "change_str": "+158.15pt",
+      "change_rate": 0.6318670342402871,
+      "change_rate_str": "+0.63%",
+      "status": "up"
+    },
+    {
+      "category": "global",
+      "symbol": "GSPC",
+      "name": "S&P 500",
+      "price": 7430.93,
+      "price_str": "7,430.93pt",
+      "change": 52.49000000000069,
+      "change_str": "+52.49pt",
+      "change_rate": 0.7113969890654487,
+      "change_rate_str": "+0.71%",
+      "status": "up"
+    },
+    {
+      "category": "global",
+      "symbol": "NVDA",
+      "name": "엔비디아",
+      "price": 141.83,
+      "price_str": "$141.83",
+      "change": 1.0200000000000102,
+      "change_str": "$+1.02",
+      "change_rate": 0.7243803707123146,
+      "change_rate_str": "+0.72%",
+      "status": "up"
+    },
+    {
+      "category": "global",
+      "symbol": "TSLA",
+      "name": "테슬라",
+      "price": 393.52,
+      "price_str": "$393.52",
+      "change": -0.5,
+      "change_str": "$-0.50",
+      "change_rate": -0.12689711182173494,
+      "change_rate_str": "-0.13%",
+      "status": "down"
+    },
+    {
+      "category": "global",
+      "symbol": "AAPL",
+      "name": "애플",
+      "price": 345.67,
+      "price_str": "$345.67",
+      "change": 3.240000000000009,
+      "change_str": "$+3.24",
+      "change_rate": 0.9461787810647458,
+      "change_rate_str": "+0.95%",
+      "status": "up"
+    }
+  ],
+  "metals": [
+    {
+      "category": "metals_kr",
+      "symbol": "24K-BUY",
+      "name": "국내 순금(24K) 살 때 (1돈)",
+      "price": 609747.5625,
+      "price_str": "609,748원",
+      "change": -4998.825,
+      "change_str": "-4,999원",
+      "change_rate": -0.85,
+      "change_rate_str": "-0.85%",
+      "status": "down"
+    },
+    {
+      "category": "metals_kr",
+      "symbol": "24K-SELL",
+      "name": "국내 순금(24K) 팔 때 (1돈)",
+      "price": 551676.4125,
+      "price_str": "551,676원",
+      "change": -4998.825,
+      "change_str": "-4,999원",
+      "change_rate": -0.85,
+      "change_rate_str": "-0.85%",
+      "status": "down"
+    },
+    {
+      "category": "metals_global",
+      "symbol": "GC",
+      "name": "국제 금 선물 (COMEX)",
+      "price": 3607.9,
+      "price_str": "$3,607.90",
+      "change": -38.79999999999973,
+      "change_str": "$-38.80",
+      "change_rate": -1.0639756492170929,
+      "change_rate_str": "-1.06%",
+      "status": "down"
+    },
+    {
+      "category": "metals_global",
+      "symbol": "SI",
+      "name": "국제 은 선물 (COMEX)",
+      "price": 42.035,
+      "price_str": "$42.03",
+      "change": -0.7180000000000035,
+      "change_str": "$-0.72",
+      "change_rate": -1.6794143101069012,
+      "change_rate_str": "-1.68%",
+      "status": "down"
+    },
+    {
+      "category": "metals_global",
+      "symbol": "GSR",
+      "name": "금/은 교환비율 (GSR)",
+      "price": 85.83085523968123,
+      "price_str": "85.83배",
+      "change": 0,
+      "change_str": "국제 자산배분",
+      "change_rate": 0,
+      "change_rate_str": "적정 60~80",
+      "status": "flat"
+    }
+  ]
 }
