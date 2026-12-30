@@ -43,6 +43,12 @@ IDIOM_KEYWORDS = (
     "사자성어", "고사성어", "성어세상", "한자성어", "고사(故事)", "성어 ",
     "유언비어", "화복", "새옹지마", "호사다마", "인과응보", "군자", "사필귀정",
 )
+APHORISM_KEYWORDS = (
+    "격언", "명언", "잠언", "경구", "아포리즘", "촌철살인", "오늘의 한마디", "지혜의 말", "성찰의 말",
+)
+LOCAL_CULTURE_ESSAY_DIRS = (
+    r"D:\DATA CENTER\RPT DB\인문예술\파이튼의문화컬럼",
+)
 NOVEL_KEYWORDS = ("단편소설", "[소설]", "소설 ", "단편 ", "소설·", "short novel")
 LOCAL_NOVEL_DIRS = (
     r"F:\봉민관\파이튼 문학·인문\파이튼_문학_창작서고\단편소설",
@@ -300,6 +306,53 @@ def _is_python_diary(title: str, paragraphs: List[str], art_id: str = "") -> boo
     return False
 
 
+def load_local_culture_essay_titles() -> set:
+    titles = set()
+    for base_dir in LOCAL_CULTURE_ESSAY_DIRS:
+        if not os.path.isdir(base_dir):
+            continue
+        for entry in os.listdir(base_dir):
+            if entry == "사자성어":
+                continue
+            entry_path = os.path.join(base_dir, entry)
+            if os.path.isdir(entry_path):
+                key = _normalize_title_key(entry)
+                if key and len(key) >= 4:
+                    titles.add(key)
+                for fname in os.listdir(entry_path):
+                    stem, ext = os.path.splitext(fname)
+                    if ext.lower() in (".hwpx", ".hwp", ".txt", ".docx"):
+                        fkey = _normalize_title_key(stem)
+                        if fkey and len(fkey) >= 4:
+                            titles.add(fkey)
+    return titles
+
+
+LOCAL_CULTURE_ESSAY_TITLE_KEYS = load_local_culture_essay_titles()
+
+
+def _is_culture_essay(title: str, paragraphs: List[str]) -> bool:
+    title_key = _normalize_title_key(title)
+    if title_key and (
+        title_key in LOCAL_CULTURE_ESSAY_TITLE_KEYS
+        or any(len(k) >= 4 and (k in title_key or title_key in k) for k in LOCAL_CULTURE_ESSAY_TITLE_KEYS)
+    ):
+        return True
+    tail_short = " ".join(p.strip() for p in paragraphs[-3:] if p.strip() and len(p.strip()) <= 60)
+    if "문화단상" in tail_short or "문화단상" in title:
+        return True
+    return False
+
+
+def _is_aphorism(title: str, head_text: str, paragraphs: List[str]) -> bool:
+    tail_short = " ".join(p.strip() for p in paragraphs[-3:] if p.strip() and len(p.strip()) <= 60)
+    if any(k in tail_short for k in APHORISM_KEYWORDS):
+        return True
+    if any(k in title for k in APHORISM_KEYWORDS):
+        return True
+    return False
+
+
 def _is_idiom(title: str, head_text: str, paragraphs: List[str]) -> bool:
     tail_short = " ".join(p.strip() for p in paragraphs[-3:] if p.strip() and len(p.strip()) <= 60)
     if re.search(r"(?:성어이야기|성어세상|사자성어|고사성어|한자성어)", tail_short):
@@ -356,19 +409,27 @@ def classify_by_board(kind: str, title: str, paragraphs: List[str]) -> Optional[
     if kind == "editorial":
         if _is_idiom(title, head_text, paragraphs):
             return ("문화컬럼", "성어세상")
+        if _is_aphorism(title, head_text, paragraphs):
+            return ("문화컬럼", "격언·명언")
         return ("시사저널", "비전사설")
     if kind == "intl_journal":
         return ("시사저널", "국제저널")
     if kind == "forum":
         if _is_idiom(title, head_text, paragraphs):
             return ("문화컬럼", "성어세상")
+        if _is_aphorism(title, head_text, paragraphs):
+            return ("문화컬럼", "격언·명언")
         return ("시사저널", "논단")
     if kind == "cartoon":
-        return ("만평", "만평세상")
+        return ("시사저널", "만평세상")
 
     if kind == "storytelling_or_pop":
         if _is_idiom(title, head_text, paragraphs):
             return ("문화컬럼", "성어세상")
+        if _is_aphorism(title, head_text, paragraphs):
+            return ("문화컬럼", "격언·명언")
+        if _is_culture_essay(title, paragraphs):
+            return ("문화컬럼", "문화단상")
         pop_scope = f"{title} " + " ".join(paragraphs[:8])
         if not any(k in pop_scope for k in POP_EXCLUDE_KEYWORDS) and any(
             k in pop_scope for k in POP_KEYWORDS
@@ -379,6 +440,10 @@ def classify_by_board(kind: str, title: str, paragraphs: List[str]) -> Optional[
     if kind == "humanities_or_idiom":
         if _is_idiom(title, head_text, paragraphs):
             return ("문화컬럼", "성어세상")
+        if _is_aphorism(title, head_text, paragraphs):
+            return ("문화컬럼", "격언·명언")
+        if _is_culture_essay(title, paragraphs):
+            return ("문화컬럼", "문화단상")
         return ("인문/문학", "인문단상")
 
     if kind == "literature":
@@ -605,9 +670,9 @@ def build_frontpage_blocks(articles: List[Dict]) -> Tuple[Optional[Dict], Option
         c_body = " ".join(p.strip() for p in c_paras if p and p.strip()) or c_top.get("summary", "")
         cartoon_block = {
             "id": c_top.get("id", "cartoon-latest"),
-            "section": "만평",
+            "section": "시사저널",
             "subcategory": "만평세상",
-            "genre": c_top.get("genre", "만평 · 만평세상"),
+            "genre": c_top.get("genre", "시사저널 · 만평세상"),
             "title": c_top.get("title", ""),
             "byline": c_top.get("byline", ""),
             "date": c_top.get("date", ""),

@@ -1,7 +1,7 @@
 window.__ANTVISION_EXTERNAL_FEED__ = {
   "schemaVersion": "2.2.0",
   "revision": {
-    "updatedAt": "2026-12-30T12:12:01+09:00",
+    "updatedAt": "2026-12-30T12:24:22+09:00",
     "ttlSeconds": 60,
     "source": "antnews_auto"
   },
@@ -30,7 +30,16 @@ window.__ANTVISION_EXTERNAL_FEED__ = {
       "subcategories": [
         "비전사설",
         "국제저널",
-        "논단"
+        "논단",
+        "만평세상"
+      ]
+    },
+    {
+      "id": "si",
+      "label": "SI/과학",
+      "subcategories": [
+        "초지능·SI",
+        "과학탐구"
       ]
     },
     {
@@ -38,25 +47,15 @@ window.__ANTVISION_EXTERNAL_FEED__ = {
       "label": "문화컬럼",
       "subcategories": [
         "팝스토리",
+        "스토리텔링",
+        "문화단상",
         "성어세상",
-        "스토리텔링"
+        "격언·명언"
       ]
-    },
-    {
-      "id": "cartoon",
-      "label": "만평",
-      "subcategories": [
-        "만평세상"
-      ]
-    },
-    {
-      "id": "si",
-      "label": "SI",
-      "subcategories": []
     },
     {
       "id": "literature",
-      "label": "인문·문학",
+      "label": "인문/문학",
       "subcategories": [
         "인문단상",
         "에세이",
@@ -715,9 +714,9 @@ window.__ANTVISION_EXTERNAL_FEED__ = {
     },
     {
       "id": "antnews-596311",
-      "section": "만평",
+      "section": "시사저널",
       "subcategory": "만평세상",
-      "genre": "만평 · 만평세상",
+      "genre": "시사저널 · 만평세상",
       "title": "거대 대륙의 옹졸한 민낯",
       "summary": "프랑스 축구스타 음바페가 방송에서 던진 \" 마오쩌둥은 독재자 \" 라는 가벼운 농담 한마디에 14 억 거대 대륙이 집단 발작을 일으켰다 . 관영 매체의 선동 , 네티즌의 악플 테러 , 기업들의 광고 중단과 경기 중계 보이콧까지 , 일개 운동선수의 우스갯소리에 국가 전체가 동원되어 옹졸한 보복을 일삼는 꼴은 960 만 ㎢ 대",
       "byline": "[2026.12.28 | 앤트비전 · 漫評]",
@@ -1029,9 +1028,9 @@ window.__ANTVISION_EXTERNAL_FEED__ = {
     },
     {
       "id": "antnews-593924",
-      "section": "만평",
+      "section": "시사저널",
       "subcategory": "만평세상",
-      "genre": "만평 · 만평세상",
+      "genre": "시사저널 · 만평세상",
       "title": "김태규 의원, 대한민국 국회가 무법천지",
       "summary": "김태규 국민의힘 의원은 기자회견을 통해 대한민국 국회가 무법천지가 되었다고 날선 비판을 거듭했다 .",
       "byline": "[2026.12.25 | 앤트비전 · 漫評]",
@@ -1097,9 +1096,9 @@ window.__ANTVISION_EXTERNAL_FEED__ = {
     },
     {
       "id": "antnews-592687",
-      "section": "만평",
+      "section": "시사저널",
       "subcategory": "만평세상",
-      "genre": "만평 · 만평세상",
+      "genre": "시사저널 · 만평세상",
       "title": "사법부 독립에 대하여",
       "summary": "1. 헌법 제 103 조는 ' 독립 ' 을 직접 규정한다",
       "byline": "[2026.12.24 | 앤트비전 · 漫評]",
@@ -1566,9 +1565,9 @@ window.__ANTVISION_EXTERNAL_FEED__ = {
     },
     {
       "id": "antnews-587661",
-      "section": "만평",
+      "section": "시사저널",
       "subcategory": "만평세상",
-      "genre": "만평 · 만평세상",
+      "genre": "시사저널 · 만평세상",
       "title": "미중 교육의 미래",
       "summary": "미중이 교육의 방향성과 사회적 가치관 차이를 우려하고있다 .",
       "byline": "[2026.12.21 | 앤트비전 · 漫評]",
@@ -1976,9 +1975,9 @@ window.__ANTVISION_EXTERNAL_FEED__ = {
     },
     {
       "id": "antnews-581111",
-      "section": "만평",
+      "section": "시사저널",
       "subcategory": "만평세상",
-      "genre": "만평 · 만평세상",
+      "genre": "시사저널 · 만평세상",
       "title": "가소로운 군미필자",
       "summary": "군은 사기를 먹고산다 . 그래서 군복을 수의처럼 여기며 군 복무에 임하고 있다 .",
       "byline": "[2026.12.15 | 앤트비전 · 漫評]",
@@ -2084,9 +2083,9 @@ window.__ANTVISION_EXTERNAL_FEED__ = {
     },
     {
       "id": "antnews-579798",
-      "section": "만평",
+      "section": "시사저널",
       "subcategory": "만평세상",
-      "genre": "만평 · 만평세상",
+      "genre": "시사저널 · 만평세상",
       "title": "대한민국 국회의 현주소",
       "summary": "김민석씨가 조희대씨를 압박하려든다 . 앞으로는 명함에 호칭생략해라 . 깜도 안되는 권력의 시녀들 .",
       "byline": "[2026.12.14 | 앤트비전 · 漫評]",
@@ -2328,9 +2327,9 @@ window.__ANTVISION_EXTERNAL_FEED__ = {
   },
   "cartoon": {
     "id": "antnews-596311",
-    "section": "만평",
+    "section": "시사저널",
     "subcategory": "만평세상",
-    "genre": "만평 · 만평세상",
+    "genre": "시사저널 · 만평세상",
     "title": "거대 대륙의 옹졸한 민낯",
     "byline": "[2026.12.28 | 앤트비전 · 漫評]",
     "date": "2026-12-28",
