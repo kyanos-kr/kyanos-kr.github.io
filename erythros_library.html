@@ -426,6 +426,68 @@
       color: var(--text-secondary);
     }
 
+    /* Pagination */
+    .pagination-bar {
+      margin-top: 32px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .pagination-info {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    .pagination-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .page-btn {
+      min-width: 36px;
+      height: 36px;
+      padding: 0 11px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      border-radius: 2px;
+      font-size: 0.82rem;
+      font-family: 'Noto Sans KR', sans-serif;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .page-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      color: var(--text-primary);
+    }
+
+    .page-btn.active {
+      background: var(--text-primary);
+      color: var(--bg-canvas);
+      border-color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .page-btn:disabled {
+      opacity: 0.38;
+      cursor: default;
+    }
+
+    .page-ellipsis {
+      padding: 0 4px;
+      color: var(--text-tertiary);
+      font-size: 0.82rem;
+    }
+
     @media (max-width: 980px) {
       .works-grid { grid-template-columns: repeat(2, 1fr); }
     }
@@ -467,6 +529,8 @@
     <nav class="genre-tabs" id="genreTabs" aria-label="문학 장르 필터"></nav>
 
     <section class="works-grid" id="worksGrid" aria-label="수록 작품 목록"></section>
+
+    <nav class="pagination-bar" id="paginationBar" aria-label="페이지 이동"></nav>
   </main>
 
   <div class="reader-overlay" id="readerOverlay" role="dialog" aria-modal="true" aria-labelledby="readerTitle">
@@ -497,10 +561,14 @@
       var libData = window.__ERYTHROS_LIBRARY__ || null;
       var activeGenre = 'ALL';
       var query = '';
+      var currentPage = 1;
+      var ITEMS_PER_PAGE = 9;
+      var totalPages = 1;
 
       var archiveStat = document.getElementById('archiveStat');
       var genreTabs = document.getElementById('genreTabs');
       var worksGrid = document.getElementById('worksGrid');
+      var paginationBar = document.getElementById('paginationBar');
       var searchBox = document.getElementById('searchBox');
 
       var readerOverlay = document.getElementById('readerOverlay');
@@ -557,8 +625,27 @@
         if (e.target === readerOverlay) closeModal();
       });
       window.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape') closeModal();
+        if (e.key === 'Escape') {
+          closeModal();
+          return;
+        }
+        if (readerOverlay.classList.contains('open')) return;
+        if (document.activeElement === searchBox) return;
+        if (e.key === 'ArrowLeft' && currentPage > 1) {
+          goToPage(currentPage - 1);
+        } else if (e.key === 'ArrowRight' && currentPage < totalPages) {
+          goToPage(currentPage + 1);
+        }
       });
+
+      function goToPage(page) {
+        if (!libData) return;
+        if (page < 1) page = 1;
+        if (page > totalPages) page = totalPages;
+        currentPage = page;
+        renderWorks(libData);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
 
       function renderTabs(data) {
         var genres = data.genres || [];
@@ -572,8 +659,54 @@
         Array.prototype.forEach.call(genreTabs.querySelectorAll('.genre-tab'), function (btn) {
           btn.addEventListener('click', function () {
             activeGenre = btn.getAttribute('data-genre');
+            currentPage = 1;
             renderTabs(libData);
             renderWorks(libData);
+          });
+        });
+      }
+
+      function renderPagination(totalItems) {
+        if (!paginationBar) return;
+        if (totalItems === 0 || totalPages <= 1) {
+          paginationBar.innerHTML = totalItems > 0
+            ? '<span class="pagination-info">1 / 1쪽 · 총 ' + totalItems + '편</span>'
+            : '';
+          return;
+        }
+
+        var startItem = (currentPage - 1) * ITEMS_PER_PAGE + 1;
+        var endItem = Math.min(currentPage * ITEMS_PER_PAGE, totalItems);
+        var infoHtml = '<span class="pagination-info">' + currentPage + ' / ' + totalPages + '쪽 · ' + startItem + '–' + endItem + '번째 (총 ' + totalItems + '편)</span>';
+
+        var pages = [];
+        var windowSize = 2;
+        pages.push(1);
+        var rangeStart = Math.max(2, currentPage - windowSize);
+        var rangeEnd = Math.min(totalPages - 1, currentPage + windowSize);
+        if (rangeStart > 2) pages.push('...');
+        for (var p = rangeStart; p <= rangeEnd; p++) pages.push(p);
+        if (rangeEnd < totalPages - 1) pages.push('...');
+        if (totalPages > 1) pages.push(totalPages);
+
+        var btnsHtml = '<button type="button" class="page-btn" data-page="' + (currentPage - 1) + '" ' + (currentPage <= 1 ? 'disabled' : '') + '>&larr; 이전</button>';
+        pages.forEach(function (item) {
+          if (item === '...') {
+            btnsHtml += '<span class="page-ellipsis">&hellip;</span>';
+          } else {
+            var activeCls = item === currentPage ? 'page-btn active' : 'page-btn';
+            btnsHtml += '<button type="button" class="' + activeCls + '" data-page="' + item + '">' + item + '</button>';
+          }
+        });
+        btnsHtml += '<button type="button" class="page-btn" data-page="' + (currentPage + 1) + '" ' + (currentPage >= totalPages ? 'disabled' : '') + '>다음 &rarr;</button>';
+
+        paginationBar.innerHTML = infoHtml + '<div class="pagination-controls">' + btnsHtml + '</div>';
+
+        Array.prototype.forEach.call(paginationBar.querySelectorAll('.page-btn'), function (btn) {
+          btn.addEventListener('click', function () {
+            if (btn.disabled) return;
+            var target = Number(btn.getAttribute('data-page'));
+            if (target && target !== currentPage) goToPage(target);
           });
         });
       }
@@ -588,12 +721,20 @@
                  (w.genre || '').toLowerCase().indexOf(q) !== -1;
         });
 
+        totalPages = Math.max(1, Math.ceil(list.length / ITEMS_PER_PAGE));
+        if (currentPage > totalPages) currentPage = totalPages;
+        if (currentPage < 1) currentPage = 1;
+
         if (!list.length) {
           worksGrid.innerHTML = '<div class="empty-box">조건에 맞는 작품이 없습니다.</div>';
+          renderPagination(0);
           return;
         }
 
-        worksGrid.innerHTML = list.map(function (w, idx) {
+        var startIdx = (currentPage - 1) * ITEMS_PER_PAGE;
+        var pageItems = list.slice(startIdx, startIdx + ITEMS_PER_PAGE);
+
+        worksGrid.innerHTML = pageItems.map(function (w, idx) {
           var cover = w.image
             ? '<img src="' + esc(w.image) + '" alt="' + esc(w.title) + '" loading="lazy" onerror="this.outerHTML=\'<div class=work-cover-typo><span>SAYUWON</span><strong>' + esc(w.genre) + '</strong></div>\'">'
             : '<div class="work-cover-typo"><span>SAYUWON</span><strong>' + esc(w.genre) + '</strong></div>';
@@ -614,9 +755,11 @@
         Array.prototype.forEach.call(worksGrid.querySelectorAll('.work-card'), function (card) {
           card.addEventListener('click', function () {
             var idx = Number(card.getAttribute('data-idx'));
-            openWork(list[idx]);
+            openWork(pageItems[idx]);
           });
         });
+
+        renderPagination(list.length);
       }
 
       function init(data) {
@@ -628,6 +771,7 @@
 
       searchBox.addEventListener('input', function (e) {
         query = e.target.value.trim();
+        currentPage = 1;
         if (libData) renderWorks(libData);
       });
 
