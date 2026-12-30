@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-11-28 22:42:13",
+  "updated_at": "2026-12-30 12:45:00",
   "institution": "블루로즈 문화원 (Blue Rose Cultural Arts Foundation)",
   "stats": {
-    "gallery_count": 27,
+    "gallery_count": 66,
     "poetry_count": 4,
     "compiled_manuscripts": 50,
     "heritage_milestones": 5
@@ -250,6 +250,318 @@
       "category": "국가 상징 포스터",
       "subtitle": "Kyanos Sovereign Nation Official Poster",
       "description": "덕치와 초지능(SI)의 조화를 천명한 키아노스 정부의 공식 국문 상징 포스터."
+    },
+    {
+      "filename": "wl_01.jpg",
+      "src": "assets/images/world_lit/wl_01.jpg",
+      "title": "초록빛 등대와 아메리칸 드림의 허상",
+      "category": "세계문학 아트워크",
+      "subtitle": "F. 스콧 피츠제럴드 — 위대한 개츠비",
+      "description": "키아노스 국가서고 〈세계문학 불멸의 문학선〉에 소장된 F. 스콧 피츠제럴드 — 위대한 개츠비 대표 시각 자료입니다."
+    },
+    {
+      "filename": "wl_02.jpg",
+      "src": "assets/images/world_lit/wl_02.jpg",
+      "title": "마콘도의 신화와 인간의 숙명",
+      "category": "세계문학 아트워크",
+      "subtitle": "가브리엘 가르시아 마르케스 — 백년 동안의 고독",
+      "description": "키아노스 국가서고 〈세계문학 불멸의 문학선〉에 소장된 가브리엘 가르시아 마르케스 — 백년 동안의 고독 대표 시각 자료입니다."
+    },
+    {
+      "filename": "wl_03.jpg",
+      "src": "assets/images/world_lit/wl_03.jpg",
+      "title": "노르망디의 황혼과 여자의 일생",
+      "category": "세계문학 아트워크",
+      "subtitle": "기 드 모파상 — 여자의 일생",
+      "description": "키아노스 국가서고 〈세계문학 불멸의 문학선〉에 소장된 기 드 모파상 — 여자의 일생 대표 시각 자료입니다."
+    },
+    {
+      "filename": "wl_04.jpg",
+      "src": "assets/images/world_lit/wl_04.jpg",
+      "title": "아홉 구름의 꿈, 구운몽",
+      "category": "세계문학 아트워크",
+      "subtitle": "김만중 — 구운몽",
+      "description": "키아노스 국가서고 〈세계문학 불멸의 문학선〉에 소장된 김만중 — 구운몽 대표 시각 자료입니다."
+    },
+    {
+      "filename": "wl_05.jpg",
+      "src": "assets/images/world_lit/wl_05.jpg",
+      "title": "주홍글씨, 죄의식과 인간의 존엄",
+      "category": "세계문학 아트워크",
+      "subtitle": "너새니얼 호손 — 주홍글씨",
+      "description": "키아노스 국가서고 〈세계문학 불멸의 문학선〉에 소장된 너새니얼 호손 — 주홍글씨 대표 시각 자료입니다."
+    },
+    {
+      "filename": "wl_06.jpg",
+      "src": "assets/images/world_lit/wl_06.jpg",
+      "title": "페테르부르크의 추위와 외투",
+      "category": "세계문학 아트워크",
+      "subtitle": "니콜라이 고골 — 외투",
+      "description": "키아노스 국가서고 〈세계문학 불멸의 문학선〉에 소장된 니콜라이 고골 — 외투 대표 시각 자료입니다."
+    },
+    {
+      "filename": "wl_07.jpg",
+      "src": "assets/images/world_lit/wl_07.jpg",
+      "title": "어두운 숲에서 별빛을 향한 여정",
+      "category": "세계문학 아트워크",
+      "subtitle": "단테 알리기에리 — 신곡",
+      "description": "키아노스 국가서고 〈세계문학 불멸의 문학선〉에 소장된 단테 알리기에리 — 신곡 대표 시각 자료입니다."
+    },
+    {
+      "filename": "wl_08.jpg",
+      "src": "assets/images/world_lit/wl_08.jpg",
+      "title": "서간체의 눈물과 작은 인간의 존엄",
+      "category": "세계문학 아트워크",
+      "subtitle": "표도르 도스토옙스키 — 가난한 사람들",
+      "description": "키아노스 국가서고 〈세계문학 불멸의 문학선〉에 소장된 표도르 도스토옙스키 — 가난한 사람들 대표 시각 자료입니다."
+    },
+    {
+      "filename": "wl_09.jpg",
+      "src": "assets/images/world_lit/wl_09.jpg",
+      "title": "백야의 은빛 여명",
+      "category": "세계문학 아트워크",
+      "subtitle": "표도르 도스토옙스키 — 백야",
+      "description": "키아노스 국가서고 〈세계문학 불멸의 문학선〉에 소장된 표도르 도스토옙스키 — 백야 대표 시각 자료입니다."
+    },
+    {
+      "filename": "wl_10.jpg",
+      "src": "assets/images/world_lit/wl_10.jpg",
+      "title": "아름다움이 세상을 구원할까",
+      "category": "세계문학 아트워크",
+      "subtitle": "표도르 도스토옙스키 — 백치",
+      "description": "키아노스 국가서고 〈세계문학 불멸의 문학선〉에 소장된 표도르 도스토옙스키 — 백치 대표 시각 자료입니다."
+    },
+    {
+      "filename": "wl_11.jpg",
+      "src": "assets/images/world_lit/wl_11.jpg",
+      "title": "돈키호테, 불멸의 광기",
+      "category": "세계문학 아트워크",
+      "subtitle": "미겔 데 세르반테스 — 돈키호테",
+      "description": "키아노스 국가서고 〈세계문학 불멸의 문학선〉에 소장된 미겔 데 세르반테스 — 돈키호테 대표 시각 자료입니다."
+    },
+    {
+      "filename": "wl_12.jpg",
+      "src": "assets/images/world_lit/wl_12.jpg",
+      "title": "버지니아 울프의 생애와 작품세계",
+      "category": "세계문학 아트워크",
+      "subtitle": "버지니아 울프 — 작품세계",
+      "description": "키아노스 국가서고 〈세계문학 불멸의 문학선〉에 소장된 버지니아 울프 — 작품세계 대표 시각 자료입니다."
+    },
+    {
+      "filename": "wl_13.jpg",
+      "src": "assets/images/world_lit/wl_13.jpg",
+      "title": "겨울 들판과 시인의 영혼, 닥터 지바고",
+      "category": "세계문학 아트워크",
+      "subtitle": "보리스 파스테르나크 — 닥터 지바고",
+      "description": "키아노스 국가서고 〈세계문학 불멸의 문학선〉에 소장된 보리스 파스테르나크 — 닥터 지바고 대표 시각 자료입니다."
+    },
+    {
+      "filename": "wl_14.jpg",
+      "src": "assets/images/world_lit/wl_14.jpg",
+      "title": "레 미제라블, 숭고한 구원",
+      "category": "세계문학 아트워크",
+      "subtitle": "빅토르 위고 — 레 미제라블",
+      "description": "키아노스 국가서고 〈세계문학 불멸의 문학선〉에 소장된 빅토르 위고 — 레 미제라블 대표 시각 자료입니다."
+    },
+    {
+      "filename": "wl_15.jpg",
+      "src": "assets/images/world_lit/wl_15.jpg",
+      "title": "적과 흑, 야망과 시대의 심층 해제",
+      "category": "세계문학 아트워크",
+      "subtitle": "스탕달 — 적과 흑 (정본)",
+      "description": "키아노스 국가서고 〈세계문학 불멸의 문학선〉에 소장된 스탕달 — 적과 흑 (정본) 대표 시각 자료입니다."
+    },
+    {
+      "filename": "wl_16.jpg",
+      "src": "assets/images/world_lit/wl_16.jpg",
+      "title": "적과 흑, 야망과 위선의 초상",
+      "category": "세계문학 아트워크",
+      "subtitle": "스탕달 — 적과 흑",
+      "description": "키아노스 국가서고 〈세계문학 불멸의 문학선〉에 소장된 스탕달 — 적과 흑 대표 시각 자료입니다."
+    },
+    {
+      "filename": "wl_17.jpg",
+      "src": "assets/images/world_lit/wl_17.jpg",
+      "title": "순결한 신앙의 덫과 영혼의 비극",
+      "category": "세계문학 아트워크",
+      "subtitle": "앙드레 지드 — 좁은 문",
+      "description": "키아노스 국가서고 〈세계문학 불멸의 문학선〉에 소장된 앙드레 지드 — 좁은 문 대표 시각 자료입니다."
+    },
+    {
+      "filename": "wl_18.jpg",
+      "src": "assets/images/world_lit/wl_18.jpg",
+      "title": "노인과 바다, 패배하지 않는 인간",
+      "category": "세계문학 아트워크",
+      "subtitle": "어네스트 헤밍웨이 — 노인과 바다",
+      "description": "키아노스 국가서고 〈세계문학 불멸의 문학선〉에 소장된 어네스트 헤밍웨이 — 노인과 바다 대표 시각 자료입니다."
+    },
+    {
+      "filename": "wl_19.jpg",
+      "src": "assets/images/world_lit/wl_19.jpg",
+      "title": "목로주점, 현실의 냉혹한 기록",
+      "category": "세계문학 아트워크",
+      "subtitle": "에밀 졸라 — 목로주점",
+      "description": "키아노스 국가서고 〈세계문학 불멸의 문학선〉에 소장된 에밀 졸라 — 목로주점 대표 시각 자료입니다."
+    },
+    {
+      "filename": "wl_20.jpg",
+      "src": "assets/images/world_lit/wl_20.jpg",
+      "title": "오스카 와일드의 생애와 작품세계",
+      "category": "세계문학 아트워크",
+      "subtitle": "오스카 와일드 — 작품세계",
+      "description": "키아노스 국가서고 〈세계문학 불멸의 문학선〉에 소장된 오스카 와일드 — 작품세계 대표 시각 자료입니다."
+    },
+    {
+      "filename": "wl_21.jpg",
+      "src": "assets/images/world_lit/wl_21.jpg",
+      "title": "젊은 베르테르의 슬픔",
+      "category": "세계문학 아트워크",
+      "subtitle": "요한 볼프강 폰 괴테 — 젊은 베르테르의 슬픔",
+      "description": "키아노스 국가서고 〈세계문학 불멸의 문학선〉에 소장된 요한 볼프강 폰 괴테 — 젊은 베르테르의 슬픔 대표 시각 자료입니다."
+    },
+    {
+      "filename": "wl_22.jpg",
+      "src": "assets/images/world_lit/wl_22.jpg",
+      "title": "파우스트, 끊임없이 헤매는 영혼",
+      "category": "세계문학 아트워크",
+      "subtitle": "요한 볼프강 폰 괴테 — 파우스트",
+      "description": "키아노스 국가서고 〈세계문학 불멸의 문학선〉에 소장된 요한 볼프강 폰 괴테 — 파우스트 대표 시각 자료입니다."
+    },
+    {
+      "filename": "wl_23.jpg",
+      "src": "assets/images/world_lit/wl_23.jpg",
+      "title": "셰익스피어 4대 비극과 인간 본성",
+      "category": "세계문학 아트워크",
+      "subtitle": "윌리엄 셰익스피어 — 4대 비극",
+      "description": "키아노스 국가서고 〈세계문학 불멸의 문학선〉에 소장된 윌리엄 셰익스피어 — 4대 비극 대표 시각 자료입니다."
+    },
+    {
+      "filename": "wl_24.jpg",
+      "src": "assets/images/world_lit/wl_24.jpg",
+      "title": "셰익스피어의 생애와 4대 비극",
+      "category": "세계문학 아트워크",
+      "subtitle": "윌리엄 셰익스피어 — 생애와 작품세계",
+      "description": "키아노스 국가서고 〈세계문학 불멸의 문학선〉에 소장된 윌리엄 셰익스피어 — 생애와 작품세계 대표 시각 자료입니다."
+    },
+    {
+      "filename": "wl_25.jpg",
+      "src": "assets/images/world_lit/wl_25.jpg",
+      "title": "삼국지연의, 유비의 도덕과 인재관",
+      "category": "세계문학 아트워크",
+      "subtitle": "나관중 · 이문열 — 삼국지연의 (인재관)",
+      "description": "키아노스 국가서고 〈세계문학 불멸의 문학선〉에 소장된 나관중 · 이문열 — 삼국지연의 (인재관) 대표 시각 자료입니다."
+    },
+    {
+      "filename": "wl_26.jpg",
+      "src": "assets/images/world_lit/wl_26.jpg",
+      "title": "삼국지연의, 조조와 양수의 반면교사",
+      "category": "세계문학 아트워크",
+      "subtitle": "나관중 · 이문열 — 삼국지연의 (반면교사)",
+      "description": "키아노스 국가서고 〈세계문학 불멸의 문학선〉에 소장된 나관중 · 이문열 — 삼국지연의 (반면교사) 대표 시각 자료입니다."
+    },
+    {
+      "filename": "wl_27.jpg",
+      "src": "assets/images/world_lit/wl_27.jpg",
+      "title": "삼국지연의, 도덕과 처세 총람",
+      "category": "세계문학 아트워크",
+      "subtitle": "나관중 · 이문열 — 삼국지연의",
+      "description": "키아노스 국가서고 〈세계문학 불멸의 문학선〉에 소장된 나관중 · 이문열 — 삼국지연의 대표 시각 자료입니다."
+    },
+    {
+      "filename": "wl_28.jpg",
+      "src": "assets/images/world_lit/wl_28.jpg",
+      "title": "투르게네프의 작품세계",
+      "category": "세계문학 아트워크",
+      "subtitle": "이반 투르게네프 — 작품세계",
+      "description": "키아노스 국가서고 〈세계문학 불멸의 문학선〉에 소장된 이반 투르게네프 — 작품세계 대표 시각 자료입니다."
+    },
+    {
+      "filename": "wl_29.jpg",
+      "src": "assets/images/world_lit/wl_29.jpg",
+      "title": "어른의 위선과 순수함의 절벽",
+      "category": "세계문학 아트워크",
+      "subtitle": "J. D. 샐린저 — 호밀밭의 파수꾼",
+      "description": "키아노스 국가서고 〈세계문학 불멸의 문학선〉에 소장된 J. D. 샐린저 — 호밀밭의 파수꾼 대표 시각 자료입니다."
+    },
+    {
+      "filename": "wl_30.jpg",
+      "src": "assets/images/world_lit/wl_30.jpg",
+      "title": "제인 오스틴의 작품세계와 문학정신",
+      "category": "세계문학 아트워크",
+      "subtitle": "제인 오스틴 — 문학정신",
+      "description": "키아노스 국가서고 〈세계문학 불멸의 문학선〉에 소장된 제인 오스틴 — 문학정신 대표 시각 자료입니다."
+    },
+    {
+      "filename": "wl_31.jpg",
+      "src": "assets/images/world_lit/wl_31.jpg",
+      "title": "제인 오스틴의 생애와 작품세계",
+      "category": "세계문학 아트워크",
+      "subtitle": "제인 오스틴 — 생애",
+      "description": "키아노스 국가서고 〈세계문학 불멸의 문학선〉에 소장된 제인 오스틴 — 생애 대표 시각 자료입니다."
+    },
+    {
+      "filename": "wl_32.jpg",
+      "src": "assets/images/world_lit/wl_32.jpg",
+      "title": "빅 브라더와 자유로운 사고의 최후 보루",
+      "category": "세계문학 아트워크",
+      "subtitle": "조지 오웰 — 1984",
+      "description": "키아노스 국가서고 〈세계문학 불멸의 문학선〉에 소장된 조지 오웰 — 1984 대표 시각 자료입니다."
+    },
+    {
+      "filename": "wl_33.jpg",
+      "src": "assets/images/world_lit/wl_33.jpg",
+      "title": "두 노인, 마음속의 성지",
+      "category": "세계문학 아트워크",
+      "subtitle": "레프 톨스토이 — 두 노인",
+      "description": "키아노스 국가서고 〈세계문학 불멸의 문학선〉에 소장된 레프 톨스토이 — 두 노인 대표 시각 자료입니다."
+    },
+    {
+      "filename": "wl_34.jpg",
+      "src": "assets/images/world_lit/wl_34.jpg",
+      "title": "전쟁과 평화, 역사의 거대한 물결",
+      "category": "세계문학 아트워크",
+      "subtitle": "레프 톨스토이 — 전쟁과 평화",
+      "description": "키아노스 국가서고 〈세계문학 불멸의 문학선〉에 소장된 레프 톨스토이 — 전쟁과 평화 대표 시각 자료입니다."
+    },
+    {
+      "filename": "wl_35.jpg",
+      "src": "assets/images/world_lit/wl_35.jpg",
+      "title": "바보 이반, 소박한 노동과 지혜",
+      "category": "세계문학 아트워크",
+      "subtitle": "레프 톨스토이 — 바보 이반",
+      "description": "키아노스 국가서고 〈세계문학 불멸의 문학선〉에 소장된 레프 톨스토이 — 바보 이반 대표 시각 자료입니다."
+    },
+    {
+      "filename": "wl_36.jpg",
+      "src": "assets/images/world_lit/wl_36.jpg",
+      "title": "대지, 끈질긴 생명력의 서사",
+      "category": "세계문학 아트워크",
+      "subtitle": "펄 벅 — 대지",
+      "description": "키아노스 국가서고 〈세계문학 불멸의 문학선〉에 소장된 펄 벅 — 대지 대표 시각 자료입니다."
+    },
+    {
+      "filename": "wl_37.jpg",
+      "src": "assets/images/world_lit/wl_37.jpg",
+      "title": "변신, 효용을 잃은 인간의 거울",
+      "category": "세계문학 아트워크",
+      "subtitle": "프란츠 카프카 — 변신",
+      "description": "키아노스 국가서고 〈세계문학 불멸의 문학선〉에 소장된 프란츠 카프카 — 변신 대표 시각 자료입니다."
+    },
+    {
+      "filename": "wl_38.jpg",
+      "src": "assets/images/world_lit/wl_38.jpg",
+      "title": "심판, 보이지 않는 법정과 미로",
+      "category": "세계문학 아트워크",
+      "subtitle": "프란츠 카프카 — 심판",
+      "description": "키아노스 국가서고 〈세계문학 불멸의 문학선〉에 소장된 프란츠 카프카 — 심판 대표 시각 자료입니다."
+    },
+    {
+      "filename": "wl_39.jpg",
+      "src": "assets/images/world_lit/wl_39.jpg",
+      "title": "오디세이아, 귀향과 인간의 여정",
+      "category": "세계문학 아트워크",
+      "subtitle": "호메로스 — 오디세이아",
+      "description": "키아노스 국가서고 〈세계문학 불멸의 문학선〉에 소장된 호메로스 — 오디세이아 대표 시각 자료입니다."
     }
   ],
   "poetry_salon": [

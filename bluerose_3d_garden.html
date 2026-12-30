@@ -709,7 +709,7 @@
 
     <div class="telemetry-hud">
       <div class="tel-row"><span class="tel-key">전시 구성</span><span class="tel-val" style="color:#4ade80;">사진 · 세계문학 · 철학·지성 · 시문학</span></div>
-      <div class="tel-row"><span class="tel-key">소장 작품</span><span class="tel-val" id="hud-collection-stat">사진 12 · 문학 8 · 철학지성 4 · 시 4</span></div>
+      <div class="tel-row"><span class="tel-key">소장 작품</span><span class="tel-val" id="hud-collection-stat">사진 12 · 문학 47 · 철학지성 4 · 시 4</span></div>
       <div class="tel-row"><span class="tel-key">배경음악</span><span class="tel-val" id="hud-audio-state">대기 중</span></div>
       <div class="tel-row"><span class="tel-key">현재 시간대</span><span class="tel-val" id="hud-mood">야간 달빛 (Night)</span></div>
       <div class="tel-row"><span class="tel-key">화면 상태</span><span class="tel-val" id="hud-fps">60 FPS</span></div>
@@ -776,7 +776,7 @@
     <!-- 5대 독립 전시관 (서브 메뉴 없는 단일 계층) -->
     <div class="sanctuary-tabs">
       <button class="s-tab-btn active" onclick="switchSanctuaryTab('tab-photo', this)">사진관 (12)</button>
-      <button class="s-tab-btn" onclick="switchSanctuaryTab('tab-literature', this)">세계문학관 (8)</button>
+      <button class="s-tab-btn" onclick="switchSanctuaryTab('tab-literature', this)">세계문학관 (47)</button>
       <button class="s-tab-btn" onclick="switchSanctuaryTab('tab-thought', this)">철학·지성관 (4)</button>
       <button class="s-tab-btn" onclick="switchSanctuaryTab('tab-poetry', this)">파이튼 시문학관 (4)</button>
       <button class="s-tab-btn" onclick="switchSanctuaryTab('tab-heritage', this)">상징 · 연대기</button>
@@ -1699,7 +1699,7 @@
 
     async function initBlueRoseCatalog() {
       try {
-        const res = await fetch('assets/bluerose_catalog.json?v=20261128');
+        const res = await fetch('assets/bluerose_catalog.json?v=20261230_47');
         if (!res.ok) throw new Error('HTTP ' + res.status);
         catalogData = await res.json();
       } catch (err) {
