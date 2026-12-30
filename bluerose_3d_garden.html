@@ -495,7 +495,41 @@
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
       gap: 22px;
-      margin-bottom: 3rem;
+      margin-bottom: 1.5rem;
+    }
+    .gallery-pager {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      margin: 0.75rem 0 3rem;
+      flex-wrap: wrap;
+    }
+    .pager-btn {
+      min-width: 38px;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: rgba(15, 23, 42, 0.72);
+      color: #e2e8f0;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .pager-btn:hover:not(:disabled) {
+      border-color: #d4af37;
+      color: #fde68a;
+    }
+    .pager-btn.active {
+      background: linear-gradient(135deg, #aa820a, #d4af37);
+      border-color: #fde68a;
+      color: #0a0e17;
+    }
+    .pager-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
     }
     .art-card {
       background: var(--card-bg);
@@ -785,16 +819,19 @@
     <!-- 1. 사진관 (파이튼 포토 컬렉션 전용) -->
     <div id="tab-photo" class="s-pane active">
       <div class="art-grid" id="photo-gallery-grid"></div>
+      <div class="gallery-pager" id="photo-gallery-pager"></div>
     </div>
 
-    <!-- 2. 세계문학관 (순수 세계문학 8점 단독) -->
+    <!-- 2. 세계문학관 (순수 세계문학 47점 · 페이지네이션) -->
     <div id="tab-literature" class="s-pane">
       <div class="art-grid" id="literature-gallery-grid"></div>
+      <div class="gallery-pager" id="literature-gallery-pager"></div>
     </div>
 
     <!-- 3. 철학·지성관 (동서양 철학 3점 + 수리·우주 지성 1점) -->
     <div id="tab-thought" class="s-pane">
       <div class="art-grid" id="thought-gallery-grid"></div>
+      <div class="gallery-pager" id="thought-gallery-pager"></div>
     </div>
 
     <!-- 4. 파이튼 시문학관 -->
@@ -1595,6 +1632,9 @@
       if (btnEl) btnEl.classList.add('active');
     }
 
+    const ITEMS_PER_PAGE = 12;
+    const galleryPages = { photo: 1, literature: 1, thought: 1 };
+
     function renderArtCards(gridId, items) {
       const grid = document.getElementById(gridId);
       if (!grid) return;
@@ -1612,6 +1652,34 @@
       `).join('');
     }
 
+    function renderPagedGallery(key, gridId, pagerId, items) {
+      const totalPages = Math.max(1, Math.ceil(items.length / ITEMS_PER_PAGE));
+      const page = Math.min(Math.max(galleryPages[key] || 1, 1), totalPages);
+      galleryPages[key] = page;
+      const start = (page - 1) * ITEMS_PER_PAGE;
+      renderArtCards(gridId, items.slice(start, start + ITEMS_PER_PAGE));
+
+      const pager = document.getElementById(pagerId);
+      if (!pager) return;
+      if (totalPages <= 1) {
+        pager.innerHTML = '';
+        return;
+      }
+      let html = `<button class="pager-btn" type="button" ${page === 1 ? 'disabled' : ''} onclick="goGalleryPage('${key}', ${page - 1})">이전</button>`;
+      for (let p = 1; p <= totalPages; p++) {
+        html += `<button class="pager-btn ${p === page ? 'active' : ''}" type="button" onclick="goGalleryPage('${key}', ${p})">${p}</button>`;
+      }
+      html += `<button class="pager-btn" type="button" ${page === totalPages ? 'disabled' : ''} onclick="goGalleryPage('${key}', ${page + 1})">다음</button>`;
+      pager.innerHTML = html;
+    }
+
+    function goGalleryPage(key, page) {
+      galleryPages[key] = page;
+      renderGallery();
+      const portal = document.getElementById('culture-portal');
+      if (portal) portal.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
     function renderGallery() {
       if (!catalogData) return;
       const all = catalogData.gallery || [];
@@ -1621,9 +1689,9 @@
       const thought = all.filter(item => thoughtCats.includes(item.category));
       const symbols = all.filter(item => item.category === '국가 상징 포스터');
 
-      renderArtCards('photo-gallery-grid', photos);
-      renderArtCards('literature-gallery-grid', literature);
-      renderArtCards('thought-gallery-grid', thought);
+      renderPagedGallery('photo', 'photo-gallery-grid', 'photo-gallery-pager', photos);
+      renderPagedGallery('literature', 'literature-gallery-grid', 'literature-gallery-pager', literature);
+      renderPagedGallery('thought', 'thought-gallery-grid', 'thought-gallery-pager', thought);
       renderArtCards('symbol-gallery-grid', symbols);
 
       const statEl = document.getElementById('hud-collection-stat');
