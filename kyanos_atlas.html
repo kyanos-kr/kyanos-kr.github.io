@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>키아노스 · 에리트로스 통합 안내도</title>
+  <meta name="description" content="키아노스 왕국과 독립 구획 에리트로스, 정부 부처, 국가 서고 및 시스템 도구를 한눈에 찾아가는 통합 디렉터리." />
+  <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F6F4EF;
+      --surface: #FFFFFF;
+      --muted-bg: #ECE8DF;
+      --text: #161513;
+      --text-sub: #5A554E;
+      --text-dim: #847E75;
+      --accent: #7A5C38;
+      --accent-soft: #F0E9DD;
+      --line: #DFD9CE;
+      --line-strong: #C8C0B2;
+      --max: 1120px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .topbar {
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+    }
+
+    .topbar-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .top-nav {
+      display: flex;
+      gap: 20px;
+      font-size: 0.9rem;
+      color: var(--text-sub);
+    }
+
+    .top-nav a:hover { color: var(--text); text-decoration: underline; text-underline-offset: 4px; }
+
+    .container {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+    }
+
+    .hero {
+      max-width: 720px;
+      margin-bottom: 36px;
+    }
+
+    .eyebrow {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-family: 'Noto Serif KR', serif;
+      font-size: clamp(1.9rem, 3.6vw, 2.6rem);
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+
+    .lead {
+      font-size: 1rem;
+      color: var(--text-sub);
+    }
+
+    .quick-paths {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-bottom: 40px;
+      padding: 20px 0;
+      border-top: 1px solid var(--line-strong);
+      border-bottom: 1px solid var(--line-strong);
+    }
+
+    .quick-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 12px 14px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      transition: border-color 0.15s ease;
+    }
+
+    .quick-item:hover { border-color: var(--accent); }
+
+    .quick-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+    }
+
+    .quick-title {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+    }
+
+    .quick-desc {
+      font-size: 0.85rem;
+      color: var(--text-sub);
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tab {
+      border: 1px solid var(--line-strong);
+      background: transparent;
+      color: var(--text-sub);
+      padding: 7px 14px;
+      font-size: 0.88rem;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .tab:hover { border-color: var(--text); color: var(--text); }
+
+    .tab.active {
+      background: var(--text);
+      color: #FFFFFF;
+      border-color: var(--text);
+    }
+
+    .search-wrap {
+      flex: 1 1 240px;
+      max-width: 320px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 8px 12px;
+      font-size: 0.9rem;
+      font-family: inherit;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      outline: none;
+    }
+
+    .search-input:focus { border-color: var(--accent); }
+
+    .section {
+      margin-bottom: 44px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--text);
+      margin-bottom: 4px;
+    }
+
+    .section-head h2 {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .section-count {
+      font-size: 0.82rem;
+      color: var(--text-dim);
+    }
+
+    .directory-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 36px;
+    }
+
+    @media (max-width: 760px) {
+      .directory-list { grid-template-columns: 1fr; }
+    }
+
+    .directory-item {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .directory-link {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 4px;
+      transition: background 0.12s ease;
+    }
+
+    .directory-link:hover { background: var(--accent-soft); padding-left: 10px; padding-right: 10px; }
+
+    .item-main {
+      min-width: 0;
+    }
+
+    .item-title {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--text);
+      display: block;
+    }
+
+    .item-desc {
+      font-size: 0.84rem;
+      color: var(--text-sub);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .item-path {
+      font-size: 0.75rem;
+      color: var(--text-dim);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .empty-state {
+      padding: 48px 0;
+      text-align: center;
+      color: var(--text-sub);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      display: none;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding-top: 24px;
+      margin-top: 48px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: var(--text-dim);
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">KYANOS · ERYTHROS 통합 안내도</a>
+      <nav class="top-nav" aria-label="주요 바로가기">
+        <a href="index.html">키아노스 메인</a>
+        <a href="erythros.html">에리트로스</a>
+        <a href="erythros_library.html">사유원 문학서고</a>
+        <a href="gov_culture.html">문화부</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <p class="eyebrow">Directory &amp; Navigation Atlas</p>
+      <h1>키아노스와 에리트로스의<br />모든 공간을 한눈에 찾습니다</h1>
+      <p class="lead">
+        빠르게 확장된 양대 포털, 정부 부처, 국가 서고, 제작 도구와 대민 서비스를
+        용도별로 정리했습니다. 검색어나 분류를 선택해 원하는 공간으로 바로 이동하십시오.
+      </p>
+    </section>
+
+    <section class="quick-paths" aria-label="핵심 직통 경로">
+      <a class="quick-item" href="index.html">
+        <span class="quick-label">CORE 01</span>
+        <span class="quick-title">키아노스 메인 포털</span>
+        <span class="quick-desc">국정 총괄·브랜드·주요 서비스 출발점</span>
+      </a>
+      <a class="quick-item" href="erythros.html">
+        <span class="quick-label">CORE 02</span>
+        <span class="quick-title">에리트로스 독립 포털</span>
+        <span class="quick-desc">사유원·경제·미디어·과학 독립 구획</span>
+      </a>
+      <a class="quick-item" href="erythros_library.html">
+        <span class="quick-label">ARCHIVE</span>
+        <span class="quick-title">사유원 · 문학·인문 전당</span>
+        <span class="quick-desc">단편소설·시·에세이·기행 서고 열람</span>
+      </a>
+      <a class="quick-item" href="gov_culture.html#philosophy-hall">
+        <span class="quick-label">CLASSICS</span>
+        <span class="quick-title">동서양 7대 철학 명저관</span>
+        <span class="quick-desc">성현 원문 명언·인류문명사 특별관</span>
+      </a>
+    </section>
+
+    <section class="controls" aria-label="분류 필터 및 검색">
+      <div class="tabs" id="categoryTabs" role="tablist"></div>
+      <div class="search-wrap">
+        <input id="searchInput" class="search-input" type="search" placeholder="검색: 문학, 과학, 영상, 법률, 에리트로스..." aria-label="페이지 검색" />
+      </div>
+    </section>
+
+    <div id="directoryRoot"></div>
+    <div id="emptyState" class="empty-state">조건에 맞는 페이지가 없습니다. 다른 검색어를 입력하거나 ‘전체’ 분류를 선택해 보십시오.</div>
+
+    <footer>
+      <span>키아노스 국정 포털 · 에리트로스 통합 안내도</span>
+      <span><a href="index.html">메인으로 돌아가기</a></span>
+    </footer>
+  </main>
+
+  <script>
+    const SECTIONS = [
+      {
+        id: 'core',
+        label: '핵심 관문',
+        items: [
+          { title: '키아노스 메인 포털', href: 'index.html', desc: '키아노스 공식 첫 화면 및 주요 서비스 진입점', kw: '메인 홈 시작' },
+          { title: '에리트로스 독립 포털', href: 'erythros.html', desc: '독립 공간 에리트로스 구획별 허브', kw: '에리트로스 독립' },
+          { title: '왕국 개요관', href: 'gov_overview.html', desc: '키아노스 국정 비전, 조직 및 핵심 기둥 소개', kw: '개요 비전 조직' },
+          { title: '통합 대시보드', href: 'main.html', desc: '주요 현황을 묶어 보는 통합 메인 화면', kw: '대시보드 현황' },
+          { title: '글로벌 영문 포털', href: 'global_en.html', desc: '해외 방문객을 위한 영문 공식 안내 페이지', kw: '영문 english global' },
+          { title: '국가 핵심 프로젝트 레지스트리', href: 'KYANOS_MASTER_PROJECT_REGISTRY.html', desc: '주요 프로젝트 이력과 구조 목록', kw: '프로젝트 레지스트리' }
+        ]
+      },
+      {
+        id: 'archive',
+        label: '서고·문학·예술',
+        items: [
+          { title: '사유원 · 문학·인문 전당', href: 'erythros_library.html', desc: '소설·스토리텔링·시문학·에세이·기행 서고 열람관', kw: '문학 서고 시 소설 에세이 사유원' },
+          { title: '사유원 안내', href: 'sayuwon.html', desc: '사유원 철학과 창작 공간 소개', kw: '사유원 하린 문학' },
+          { title: '동서양 7대 철학 명저관', href: 'gov_culture.html#philosophy-hall', desc: '공자·맹자·노자·장자 및 소크라테스·플라톤·아리스토텔레스 특별관', kw: '철학 문명사 고전 성현' },
+          { title: '파란장미 3D 미술관·시문학관', href: 'bluerose_3d_garden.html', desc: '디지털 미술관과 시문학 살롱, 3D 조형 정원', kw: '미술관 시문학 파란장미 3d 예술' },
+          { title: '에리트로스 브리핑', href: 'erythros_briefing.html', desc: '에리트로스 최신 기록 및 브리핑 모음', kw: '브리핑 소식' }
+        ]
+      },
+      {
+        id: 'ministries',
+        label: '정부 부처',
+        items: [
+          { title: '교육·문화부', href: 'gov_culture.html', desc: '인류문명사연구원, 사유원 문학 서고, 예술·음악 총괄', kw: '문화 교육 문명사' },
+          { title: '경제부', href: 'gov_economy.html', desc: '국가 자립 재정, 글로벌 금융 및 자산 인텔리전스', kw: '경제 재정 금융 자산' },
+          { title: '과학·SI부', href: 'gov_science.html', desc: '중앙과학·SI 연구 및 미래 기술 전략', kw: '과학 si ai 기술 연구' },
+          { title: '미디어부 · 앤트뉴스', href: 'gov_media.html', desc: '앤트뉴스 국정 보도 및 미디어 편집 포털', kw: '미디어 뉴스 기사 앤트뉴스' },
+          { title: '국제부', href: 'gov_international.html', desc: '외교, 글로벌 협력 및 국제 거버넌스', kw: '국제 외교' },
+          { title: '사법부', href: 'gov_justice.html', desc: '덕치 사법 원칙과 법률 제도 안내', kw: '사법 법률 정의' },
+          { title: '보안사령부', href: 'gov_security.html', desc: '국제질서 유지 및 시스템 보안 관제', kw: '보안 안전' },
+          { title: '사회부', href: 'gov_society.html', desc: '시민 공동체 및 사회 정책 포털', kw: '사회 시민' },
+          { title: '복지부', href: 'gov_welfare.html', desc: '국민 복지 및 돌봄 정책 포털', kw: '복지 의료 돌봄' }
+        ]
+      },
+      {
+        id: 'erythros',
+        label: '에리트로스 구획',
+        items: [
+          { title: '에리트로스 경제관', href: 'erythros_economy.html', desc: '에리트로스 독립 경제·금융 구획', kw: '경제' },
+          { title: '에리트로스 미디어관', href: 'erythros_media.html', desc: '에리트로스 보도·콘텐츠 구획', kw: '미디어 뉴스' },
+          { title: '에리트로스 과학관', href: 'erythros_science.html', desc: '에리트로스 과학·기술 연구 구획', kw: '과학 기술' },
+          { title: '에리트로스 스튜디오', href: 'erythros_studio.html', desc: '창작·시각 콘텐츠 제작 공간', kw: '스튜디오 제작' },
+          { title: '에리트로스 월드 빌더', href: 'erythros_world_builder.html', desc: '가상 공간 설계 및 세계관 확장 도구', kw: '월드 빌더 3d 공간' }
+        ]
+      },
+      {
+        id: 'tools',
+        label: '스튜디오·도구·서비스',
+        items: [
+          { title: 'AntVision 포털', href: 'antvision.html', desc: '키아노스 공식 영상·방송 허브', kw: '영상 방송 antvision' },
+          { title: 'AntVision TV', href: 'antvision_tv.html', desc: '채널형 영상 시청 화면', kw: 'tv 방송 영상' },
+          { title: 'AntVision 아카이브', href: 'antvision_archive.html', desc: '제작 완료된 영상 기록 보관소', kw: '아카이브 영상' },
+          { title: '이미지 스튜디오', href: 'image_studio.html', desc: '2D·3D 이미지 제작 도구', kw: '이미지 사진 제작' },
+          { title: '비디오 스튜디오', href: 'video_studio.html', desc: '롱폼·숏폼 영상 시연 및 미디어 랩', kw: '비디오 영상 제작' },
+          { title: '뮤직 스튜디오', href: 'music_studio.html', desc: '국립음악창작원 제작·감상 공간', kw: '음악 작곡 스튜디오' },
+          { title: '뮤직 플레이어', href: 'music_player.html', desc: '음원 감상 전용 플레이어', kw: '음악 플레이어 감상' },
+          { title: '3D 스튜디오', href: 'three_studio.html', desc: '웹 3D 장면 제작 및 실험실', kw: '3d 스튜디오' },
+          { title: '키아노스 아키캐드', href: 'kyanos_archicad.html', desc: '건축·공간 설계 시뮬레이션 도구', kw: '건축 설계 캐드' },
+          { title: '마켓 펄스', href: 'market_monitor.html', desc: '주식·XRP·금 실시간 시장 모니터', kw: '시장 주식 금융 xrp 금' },
+          { title: '키아노스 몰', href: 'kyanos_mall.html', desc: '큐레이션 상품 및 전시 스토어', kw: '몰 스토어 상점' },
+          { title: '법률 나침반 (LEX-KYANOS)', href: 'lex_kyanos.html', desc: '시민 나홀로 법률 해결 지원 솔루션', kw: '법률 대민 지원' },
+          { title: '생명케어 가이드 (MED-KYANOS)', href: 'med_kyanos.html', desc: '복지부 의료 안내 대민 솔루션', kw: '의료 건강 생명 복지' },
+          { title: '라이프 키아노스', href: 'life_kyanos.html', desc: '일상 생활 정보 및 시민 편의 허브', kw: '생활 라이프' },
+          { title: '파이튼 보이스 가이드', href: 'kyanos_voice_guide.html', desc: '실시간 음성 구술·집필 안내', kw: '음성 보이스 구술' },
+          { title: '블로그 관제실', href: 'blog_control.html', desc: '블로그 발행 현황 및 운영 도구', kw: '블로그 발행' },
+          { title: '일정 매니저', href: 'schedule_manager.html', desc: '일정·마일스톤 관리 도구', kw: '일정 스케줄' },
+          { title: '재무 허브', href: 'treasury_hub.html', desc: '자립 재정 현황 및 관리 허브', kw: '재무 자금' }
+        ]
+      }
+    ];
+
+    const tabsEl = document.getElementById('categoryTabs');
+    const rootEl = document.getElementById('directoryRoot');
+    const emptyEl = document.getElementById('emptyState');
+    const searchEl = document.getElementById('searchInput');
+
+    let activeCategory = 'all';
+
+    function renderTabs() {
+      const allTabs = [{ id: 'all', label: '전체' }, ...SECTIONS.map(s => ({ id: s.id, label: s.label }))];
+      tabsEl.innerHTML = allTabs.map(t =>
+        `<button class="tab ${t.id === activeCategory ? 'active' : ''}" type="button" data-id="${t.id}" role="tab" aria-selected="${t.id === activeCategory}">${t.label}</button>`
+      ).join('');
+      tabsEl.querySelectorAll('.tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeCategory = btn.dataset.id;
+          renderTabs();
+          renderDirectory();
+        });
+      });
+    }
+
+    function renderDirectory() {
+      const q = searchEl.value.trim().toLowerCase();
+      let totalVisible = 0;
+
+      const html = SECTIONS.filter(sec => activeCategory === 'all' || sec.id === activeCategory).map(sec => {
+        const matched = sec.items.filter(item => {
+          if (!q) return true;
+          const hay = `${item.title} ${item.desc} ${item.href} ${item.kw}`.toLowerCase();
+          return hay.includes(q);
+        });
+        if (!matched.length) return '';
+        totalVisible += matched.length;
+        const listHtml = matched.map(item => `
+          <li class="directory-item">
+            <a class="directory-link" href="${item.href}">
+              <span class="item-main">
+                <span class="item-title">${item.title}</span>
+                <span class="item-desc">${item.desc}</span>
+              </span>
+              <span class="item-path">${item.href}</span>
+            </a>
+          </li>
+        `).join('');
+        return `
+          <section class="section">
+            <div class="section-head">
+              <h2>${sec.label}</h2>
+              <span class="section-count">${matched.length}개 공간</span>
+            </div>
+            <ul class="directory-list">${listHtml}</ul>
+          </section>
+        `;
+      }).join('');
+
+      rootEl.innerHTML = html;
+      emptyEl.style.display = totalVisible === 0 ? 'block' : 'none';
+    }
+
+    searchEl.addEventListener('input', renderDirectory);
+    renderTabs();
+    renderDirectory();
+  </script>
+</body>
+</html>
