@@ -708,8 +708,8 @@
     </div>
 
     <div class="telemetry-hud">
-      <div class="tel-row"><span class="tel-key">전시 구성</span><span class="tel-val" style="color:#4ade80;">사진관 · 세계문학 · 시문학 · 연대기</span></div>
-      <div class="tel-row"><span class="tel-key">소장 작품</span><span class="tel-val" id="hud-collection-stat">사진 12 · 문학인문 12 · 시문학 4</span></div>
+      <div class="tel-row"><span class="tel-key">전시 구성</span><span class="tel-val" style="color:#4ade80;">사진 · 세계문학 · 철학·지성 · 시문학</span></div>
+      <div class="tel-row"><span class="tel-key">소장 작품</span><span class="tel-val" id="hud-collection-stat">사진 12 · 문학 8 · 철학지성 4 · 시 4</span></div>
       <div class="tel-row"><span class="tel-key">배경음악</span><span class="tel-val" id="hud-audio-state">대기 중</span></div>
       <div class="tel-row"><span class="tel-key">현재 시간대</span><span class="tel-val" id="hud-mood">야간 달빛 (Night)</span></div>
       <div class="tel-row"><span class="tel-key">화면 상태</span><span class="tel-val" id="hud-fps">60 FPS</span></div>
@@ -773,12 +773,13 @@
       </p>
     </div>
 
-    <!-- 4대 독립 전시관 탭 -->
+    <!-- 5대 독립 전시관 (서브 메뉴 없는 단일 계층) -->
     <div class="sanctuary-tabs">
-      <button class="s-tab-btn active" onclick="switchSanctuaryTab('tab-photo', this)">사진관 · 파이튼 포토</button>
-      <button class="s-tab-btn" onclick="switchSanctuaryTab('tab-literature', this)">세계문학 · 인문관</button>
-      <button class="s-tab-btn" onclick="switchSanctuaryTab('tab-poetry', this)">파이튼 시문학관</button>
-      <button class="s-tab-btn" onclick="switchSanctuaryTab('tab-heritage', this)">상징 · 연대기 · 연계관</button>
+      <button class="s-tab-btn active" onclick="switchSanctuaryTab('tab-photo', this)">사진관 (12)</button>
+      <button class="s-tab-btn" onclick="switchSanctuaryTab('tab-literature', this)">세계문학관 (8)</button>
+      <button class="s-tab-btn" onclick="switchSanctuaryTab('tab-thought', this)">철학·지성관 (4)</button>
+      <button class="s-tab-btn" onclick="switchSanctuaryTab('tab-poetry', this)">파이튼 시문학관 (4)</button>
+      <button class="s-tab-btn" onclick="switchSanctuaryTab('tab-heritage', this)">상징 · 연대기</button>
     </div>
 
     <!-- 1. 사진관 (파이튼 포토 컬렉션 전용) -->
@@ -786,18 +787,17 @@
       <div class="art-grid" id="photo-gallery-grid"></div>
     </div>
 
-    <!-- 2. 세계문학 · 인문관 (세계문학·철학·과학 분리 전시) -->
+    <!-- 2. 세계문학관 (순수 세계문학 8점 단독) -->
     <div id="tab-literature" class="s-pane">
-      <div class="gallery-filters" id="gallery-filters">
-        <button class="filter-pill active" onclick="filterLiterature('전체', this)">세계문학·인문 전체</button>
-        <button class="filter-pill" onclick="filterLiterature('세계문학 아트워크', this)">세계문학</button>
-        <button class="filter-pill" onclick="filterLiterature('동서양 철학 회화', this)">동서양 철학</button>
-        <button class="filter-pill" onclick="filterLiterature('지성·과학 미학', this)">지성·과학</button>
-      </div>
       <div class="art-grid" id="literature-gallery-grid"></div>
     </div>
 
-    <!-- 3. 파이튼 시문학관 -->
+    <!-- 3. 철학·지성관 (동서양 철학 3점 + 수리·우주 지성 1점) -->
+    <div id="tab-thought" class="s-pane">
+      <div class="art-grid" id="thought-gallery-grid"></div>
+    </div>
+
+    <!-- 4. 파이튼 시문학관 -->
     <div id="tab-poetry" class="s-pane">
       <div class="award-banner">
         <div>
@@ -810,7 +810,7 @@
       <div class="poetry-grid" id="poetry-salon-grid"></div>
     </div>
 
-    <!-- 4. 상징 · 연대기 · 연계관 -->
+    <!-- 5. 상징 · 연대기 · 연계관 -->
     <div id="tab-heritage" class="s-pane">
       <h3 style="font-family:'Noto Serif KR',serif; font-size:1.2rem; color:#fde68a; margin:0 0 14px;">국가 상징 포스터</h3>
       <div class="art-grid" id="symbol-gallery-grid" style="margin-bottom:42px;"></div>
@@ -1612,32 +1612,24 @@
       `).join('');
     }
 
-    function filterLiterature(category, btnEl) {
-      currentGalleryFilter = category;
-      document.querySelectorAll('#gallery-filters .filter-pill').forEach(b => b.classList.remove('active'));
-      if (btnEl) btnEl.classList.add('active');
-      renderGallery();
-    }
-
     function renderGallery() {
       if (!catalogData) return;
       const all = catalogData.gallery || [];
       const photos = all.filter(item => item.category === '파이튼 포토 컬렉션');
-      const literatureCats = ['세계문학 아트워크', '동서양 철학 회화', '지성·과학 미학'];
-      const litBase = all.filter(item => literatureCats.includes(item.category));
-      const litItems = currentGalleryFilter === '전체'
-        ? litBase
-        : litBase.filter(item => item.category === currentGalleryFilter);
+      const literature = all.filter(item => item.category === '세계문학 아트워크');
+      const thoughtCats = ['동서양 철학 회화', '지성·과학 미학'];
+      const thought = all.filter(item => thoughtCats.includes(item.category));
       const symbols = all.filter(item => item.category === '국가 상징 포스터');
 
       renderArtCards('photo-gallery-grid', photos);
-      renderArtCards('literature-gallery-grid', litItems);
+      renderArtCards('literature-gallery-grid', literature);
+      renderArtCards('thought-gallery-grid', thought);
       renderArtCards('symbol-gallery-grid', symbols);
 
       const statEl = document.getElementById('hud-collection-stat');
       if (statEl) {
         const poemsCount = (catalogData.poetry_salon || []).length;
-        statEl.textContent = `사진 ${photos.length} · 문학인문 ${litBase.length} · 시문학 ${poemsCount}`;
+        statEl.textContent = `사진 ${photos.length} · 문학 ${literature.length} · 철학지성 ${thought.length} · 시 ${poemsCount}`;
       }
     }
 
