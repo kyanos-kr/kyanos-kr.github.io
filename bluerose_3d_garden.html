@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>블루로즈 3D 디지털 정원 & 음악실 | 키아노스 교육·문화부</title>
+  <title>키아노스 문화예술관 · 파란 장미 정원 | 교육·문화부</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Montserrat:wght@300;400;500;600;700&family=Noto+Serif+KR:wght@300;500;700;900&display=swap" rel="stylesheet">
@@ -671,17 +671,18 @@
   <!-- Top Navigation -->
   <nav class="top-nav">
     <a href="gov_culture.html" class="brand">
-      <span class="brand-icon">🌹</span>
+      <span class="brand-icon" aria-hidden="true">❖</span>
       <span class="brand-text">
-        <span class="en">BLUE ROSE 3D SANCTUARY</span>
-        <span class="kr">키아노스 교육·문화부 · 블루로즈 문화원</span>
+        <span class="en">KYANOS CULTURE HALL</span>
+        <span class="kr">키아노스 문화예술관 · 파란 장미 정원</span>
       </span>
     </a>
     <div class="nav-links">
-      <a href="gov_culture.html" class="nav-pill">🏛️ 교육·문화부</a>
-      <a href="music_studio.html" class="nav-pill">🎶 국립음악창작원</a>
-      <a href="talos_3d_showroom.html" class="nav-pill">🦾 TALOS 3D 쇼룸</a>
-      <a href="main.html" class="nav-pill gold">👑 키아노스 국정 포털</a>
+      <a href="gov_culture.html" class="nav-pill">교육·문화부</a>
+      <a href="erythros_library.html" class="nav-pill">사유원 문학서고</a>
+      <a href="music_studio.html" class="nav-pill">국립음악창작원</a>
+      <a href="kyanos_atlas.html" class="nav-pill">전체 안내도</a>
+      <a href="index.html" class="nav-pill gold">키아노스 메인</a>
     </div>
   </nav>
 
@@ -690,19 +691,19 @@
     <div id="webgl-canvas"></div>
 
     <div class="hero-hud-top">
-      <div class="hero-badge">✨ THREE.JS + WEB AUDIO API • ZERO EXTERNAL ASSETS</div>
-      <h1 class="hero-title">블루로즈 3D 디지털 정원</h1>
+      <div class="hero-badge">키아노스 교육·문화부 · 공식 전시·감상 공간</div>
+      <h1 class="hero-title">키아노스 파란 장미 정원</h1>
       <p class="hero-desc">
-        마우스로 정원을 360° 회전하며 아침·노을·달빛 야경과 무과금 Web Audio API 힐링 사운드를 체험하십시오. 중앙의 푸른 장미를 클릭하면 빛의 개화 파동이 호수로 번집니다.
+        사진·세계문학·시문학·음악을 한곳에서 감상하는 3D 문화예술관입니다. 마우스로 정원을 둘러보고, 아래 전시관에서 분야별 작품을 선택해 관람하십시오.
       </p>
     </div>
 
     <div class="telemetry-hud">
-      <div class="tel-row"><span class="tel-key">3D 조형물</span><span class="tel-val" style="color:#4ade80;">푸른 장미 + 3대 성소 비석</span></div>
-      <div class="tel-row"><span class="tel-key">전시 컬렉션</span><span class="tel-val" id="hud-collection-stat">미술관 27점 · 시문학 4편</span></div>
-      <div class="tel-row"><span class="tel-key">오디오 엔진</span><span class="tel-val" id="hud-audio-state">Web Audio 대기</span></div>
-      <div class="tel-row"><span class="tel-key">현재 테마</span><span class="tel-val" id="hud-mood">야간 달빛 (Night)</span></div>
-      <div class="tel-row"><span class="tel-key">프레임 속도</span><span class="tel-val" id="hud-fps">60 FPS</span></div>
+      <div class="tel-row"><span class="tel-key">전시 구성</span><span class="tel-val" style="color:#4ade80;">사진관 · 세계문학 · 시문학 · 연대기</span></div>
+      <div class="tel-row"><span class="tel-key">소장 작품</span><span class="tel-val" id="hud-collection-stat">사진 12 · 문학인문 12 · 시문학 4</span></div>
+      <div class="tel-row"><span class="tel-key">배경음악</span><span class="tel-val" id="hud-audio-state">대기 중</span></div>
+      <div class="tel-row"><span class="tel-key">현재 시간대</span><span class="tel-val" id="hud-mood">야간 달빛 (Night)</span></div>
+      <div class="tel-row"><span class="tel-key">화면 상태</span><span class="tel-val" id="hud-fps">60 FPS</span></div>
     </div>
 
     <div class="control-deck">
@@ -749,61 +750,64 @@
         </div>
       </div>
 
-      <a href="#culture-portal" class="scroll-hint">아래로 내려 문화원 포털 보기 ↓</a>
+      <a href="#culture-portal" class="scroll-hint">아래로 내려 전시관 관람하기 ↓</a>
     </div>
   </section>
 
-  <!-- Portal Content Section (Blue Rose Sanctuary 2.0) -->
+  <!-- Portal Content Section -->
   <section id="culture-portal" class="portal-section">
     <div class="section-head">
-      <div class="section-kicker">BLUE ROSE CULTURAL ARTS FOUNDATION • SANCTUARY 2.0</div>
-      <h2 class="section-title">블루로즈 문화원 디지털 예술 전당</h2>
+      <div class="section-kicker">KYANOS CULTURE HALL · EXHIBITION GUIDE</div>
+      <h2 class="section-title">분야별 전시관 안내</h2>
       <p class="section-sub">
-        키아노스의 국화 '파란 장미(기적과 영원)'의 미학을 시각예술·시문학·국가 헤리티지로 승화시킨 4대 통합 전시관입니다. 3D 정원 속 조형물이나 아래 탭을 통해 즉시 관람하실 수 있습니다.
+        혼재되어 있던 사진·세계문학·시문학·국가 상징 자료를 네 개의 독립 전시관으로 나누어 정리했습니다. 원하시는 분야를 선택해 차분히 감상하십시오.
       </p>
     </div>
 
-    <!-- 4대 전시관 네비게이션 탭 -->
+    <!-- 4대 독립 전시관 탭 -->
     <div class="sanctuary-tabs">
-      <button class="s-tab-btn active" onclick="switchSanctuaryTab('tab-gallery', this)">🖼️ 블루로즈 디지털 미술관</button>
-      <button class="s-tab-btn" onclick="switchSanctuaryTab('tab-poetry', this)">✍️ 파이튼 시문학 & 문예 살롱</button>
-      <button class="s-tab-btn" onclick="switchSanctuaryTab('tab-heritage', this)">🏛️ 국가 문화 헤리티지 타임라인</button>
-      <button class="s-tab-btn" onclick="switchSanctuaryTab('tab-network', this)">🌐 교육·문화부 연계 관문</button>
+      <button class="s-tab-btn active" onclick="switchSanctuaryTab('tab-photo', this)">사진관 · 파이튼 포토</button>
+      <button class="s-tab-btn" onclick="switchSanctuaryTab('tab-literature', this)">세계문학 · 인문관</button>
+      <button class="s-tab-btn" onclick="switchSanctuaryTab('tab-poetry', this)">파이튼 시문학관</button>
+      <button class="s-tab-btn" onclick="switchSanctuaryTab('tab-heritage', this)">상징 · 연대기 · 연계관</button>
     </div>
 
-    <!-- 1. 디지털 미술관 -->
-    <div id="tab-gallery" class="s-pane active">
+    <!-- 1. 사진관 (파이튼 포토 컬렉션 전용) -->
+    <div id="tab-photo" class="s-pane active">
+      <div class="art-grid" id="photo-gallery-grid"></div>
+    </div>
+
+    <!-- 2. 세계문학 · 인문관 (세계문학·철학·과학 분리 전시) -->
+    <div id="tab-literature" class="s-pane">
       <div class="gallery-filters" id="gallery-filters">
-        <button class="filter-pill active" onclick="filterGallery('전체', this)">전체 컬렉션</button>
-        <button class="filter-pill" onclick="filterGallery('파이튼 포토 컬렉션', this)">📸 파이튼 포토 컬렉션</button>
-        <button class="filter-pill" onclick="filterGallery('세계문학 아트워크', this)">세계문학 아트워크</button>
-        <button class="filter-pill" onclick="filterGallery('동서양 철학 회화', this)">동서양 철학 회화</button>
-        <button class="filter-pill" onclick="filterGallery('지성·과학 미학', this)">지성·과학 미학</button>
-        <button class="filter-pill" onclick="filterGallery('국가 상징 포스터', this)">국가 상징 포스터</button>
+        <button class="filter-pill active" onclick="filterLiterature('전체', this)">세계문학·인문 전체</button>
+        <button class="filter-pill" onclick="filterLiterature('세계문학 아트워크', this)">세계문학</button>
+        <button class="filter-pill" onclick="filterLiterature('동서양 철학 회화', this)">동서양 철학</button>
+        <button class="filter-pill" onclick="filterLiterature('지성·과학 미학', this)">지성·과학</button>
       </div>
-      <div class="art-grid" id="art-gallery-grid"></div>
+      <div class="art-grid" id="literature-gallery-grid"></div>
     </div>
 
-    <!-- 2. 파이튼 시문학 & 문예 살롱 -->
+    <!-- 3. 파이튼 시문학관 -->
     <div id="tab-poetry" class="s-pane">
       <div class="award-banner">
         <div>
-          <div style="font-size:0.75rem; font-weight:700; color:#fde68a; letter-spacing:0.1em; margin-bottom:4px;">🏆 PYTHON LITERARY AWARD & HALL OF FAME</div>
-          <h3 style="font-family:'Noto Serif KR',serif; font-size:1.3rem; color:#fffbeb; margin-bottom:4px;">제1회 파이튼 문학상 & 서정 명시 선집</h3>
-          <p style="font-size:0.86rem; color:#cbd5e1;">이백의 호방함, 두보의 시대적 사색, 릴케의 사랑이 어우러진 파이튼의 창작 시문학(제1~3권 50편 컴파일) 중 대표 명시와 산문을 음성 낭독과 함께 감상합니다.</p>
+          <div style="font-size:0.75rem; font-weight:700; color:#fde68a; letter-spacing:0.1em; margin-bottom:4px;">PYTHON LITERATURE &amp; RECITATION</div>
+          <h3 style="font-family:'Noto Serif KR',serif; font-size:1.3rem; color:#fffbeb; margin-bottom:4px;">파이튼 시문학 대표작 선집</h3>
+          <p style="font-size:0.86rem; color:#cbd5e1;">파이튼 창작 시문학 대표작을 원문 발췌와 음성 낭독으로 감상합니다. 전체 서고는 상단 ‘사유원 문학서고’에서 열람할 수 있습니다.</p>
         </div>
-        <button class="poem-btn" onclick="stopPoemSpeech()">⏹ 낭독 정지</button>
+        <button class="poem-btn" onclick="stopPoemSpeech()">낭독 정지</button>
       </div>
       <div class="poetry-grid" id="poetry-salon-grid"></div>
     </div>
 
-    <!-- 3. 국가 문화 헤리티지 타임라인 -->
+    <!-- 4. 상징 · 연대기 · 연계관 -->
     <div id="tab-heritage" class="s-pane">
-      <div class="timeline-list" id="heritage-timeline-list"></div>
-    </div>
-
-    <!-- 4. 교육·문화부 연계 관문 -->
-    <div id="tab-network" class="s-pane">
+      <h3 style="font-family:'Noto Serif KR',serif; font-size:1.2rem; color:#fde68a; margin:0 0 14px;">국가 상징 포스터</h3>
+      <div class="art-grid" id="symbol-gallery-grid" style="margin-bottom:42px;"></div>
+      <h3 style="font-family:'Noto Serif KR',serif; font-size:1.2rem; color:#fde68a; margin:0 0 14px;">주요 문화 연대기</h3>
+      <div class="timeline-list" id="heritage-timeline-list" style="margin-bottom:42px;"></div>
+      <h3 style="font-family:'Noto Serif KR',serif; font-size:1.2rem; color:#fde68a; margin:0 0 14px;">연계 기관 바로가기</h3>
       <div class="card-grid">
         <div class="culture-card">
           <div>
@@ -1211,7 +1215,7 @@
       lanternOrbs.push({ mesh: crystal, baseY: 3.55, phase: x + z });
       scene.add(mGroup);
     }
-    createSanctuaryMonument(-5.8, 2.5, 0x60a5fa, 'tab-gallery', '디지털 미술관');
+    createSanctuaryMonument(-5.8, 2.5, 0x60a5fa, 'tab-photo', '사진관');
     createSanctuaryMonument(5.8, 2.5, 0xc084fc, 'tab-poetry', '파이튼 시문학 살롱');
     createSanctuaryMonument(0, -6.2, 0xf59e0b, 'tab-heritage', '국가 헤리티지 타임라인');
 
@@ -1582,20 +1586,10 @@
       if (btnEl) btnEl.classList.add('active');
     }
 
-    function filterGallery(category, btnEl) {
-      currentGalleryFilter = category;
-      document.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
-      if (btnEl) btnEl.classList.add('active');
-      renderGallery();
-    }
-
-    function renderGallery() {
-      const grid = document.getElementById('art-gallery-grid');
-      if (!grid || !catalogData) return;
-      const items = currentGalleryFilter === '전체'
-        ? catalogData.gallery
-        : catalogData.gallery.filter(item => item.category === currentGalleryFilter);
-      grid.innerHTML = items.map((item, idx) => `
+    function renderArtCards(gridId, items) {
+      const grid = document.getElementById(gridId);
+      if (!grid) return;
+      grid.innerHTML = items.map(item => `
         <div class="art-card" onclick="openArtModal('${item.filename}')">
           <img class="art-thumb" src="${item.src}" alt="${item.title}" loading="lazy">
           <div class="art-body">
@@ -1607,6 +1601,35 @@
           </div>
         </div>
       `).join('');
+    }
+
+    function filterLiterature(category, btnEl) {
+      currentGalleryFilter = category;
+      document.querySelectorAll('#gallery-filters .filter-pill').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      renderGallery();
+    }
+
+    function renderGallery() {
+      if (!catalogData) return;
+      const all = catalogData.gallery || [];
+      const photos = all.filter(item => item.category === '파이튼 포토 컬렉션');
+      const literatureCats = ['세계문학 아트워크', '동서양 철학 회화', '지성·과학 미학'];
+      const litBase = all.filter(item => literatureCats.includes(item.category));
+      const litItems = currentGalleryFilter === '전체'
+        ? litBase
+        : litBase.filter(item => item.category === currentGalleryFilter);
+      const symbols = all.filter(item => item.category === '국가 상징 포스터');
+
+      renderArtCards('photo-gallery-grid', photos);
+      renderArtCards('literature-gallery-grid', litItems);
+      renderArtCards('symbol-gallery-grid', symbols);
+
+      const statEl = document.getElementById('hud-collection-stat');
+      if (statEl) {
+        const poemsCount = (catalogData.poetry_salon || []).length;
+        statEl.textContent = `사진 ${photos.length} · 문학인문 ${litBase.length} · 시문학 ${poemsCount}`;
+      }
     }
 
     function openArtModal(filename) {
@@ -1693,10 +1716,6 @@
             { date: '2026.11.28', title: '블루로즈 문화원 2.0 전면 개편', desc: '3D 조형 파크, 디지털 미술관, 파이튼 시문학 살롱, 자동 카탈로그 통합 가동.' }
           ]
         };
-      }
-      const statEl = document.getElementById('hud-collection-stat');
-      if (statEl && catalogData.stats) {
-        statEl.textContent = `미술관 ${catalogData.stats.gallery_count}점 · 시문학 ${catalogData.stats.poetry_count}편`;
       }
       renderGallery();
       renderPoetrySalon();
