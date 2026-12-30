@@ -1,7 +1,7 @@
 window.__ANTVISION_EXTERNAL_FEED__ = {
   "schemaVersion": "2.2.0",
   "revision": {
-    "updatedAt": "2026-12-30T13:43:12+09:00",
+    "updatedAt": "2026-12-30T13:43:34+09:00",
     "ttlSeconds": 60,
     "source": "antnews_auto"
   },
@@ -245,8 +245,8 @@ window.__ANTVISION_EXTERNAL_FEED__ = {
     {
       "id": "antnews-599493",
       "section": "인문/문학",
-      "subcategory": "단편소설",
-      "genre": "인문/문학 · 단편소설",
+      "subcategory": "에세이",
+      "genre": "인문/문학 · 에세이",
       "title": "잊지못할 여인",
       "summary": "의자는 나를 태우고 흔들린다 . 앞으로 나아가는 것도 아니고 , 뒤로 물러서는 것도 아닌 그 애매한 왕복 속에서 나는 잠시 나이가 사라진 존재가 된다 . 흔들의자는 언제나 그랬다 . 목적지를 갖지 않는다 . 그저 흔들릴 뿐이다 . 강화도의 바다가 내려다보이는 카페 한켠 , 이 작은 진자의 운동 속에서 나는 삶 전체를 한 ",
       "byline": "[2026.12.30 | 앤트비전 · 문학]",
@@ -982,8 +982,8 @@ window.__ANTVISION_EXTERNAL_FEED__ = {
     {
       "id": "antnews-593928",
       "section": "인문/문학",
-      "subcategory": "단편소설",
-      "genre": "인문/문학 · 단편소설",
+      "subcategory": "에세이",
+      "genre": "인문/문학 · 에세이",
       "title": "일상 속에서 다시 읽는 업(業)",
       "summary": "우리는 흔히 ‘ 업 ’ 이라는 말을 들으면 어깨를 움츠린다 .",
       "byline": "[2026.12.25 | 앤트비전 · 인문]",
