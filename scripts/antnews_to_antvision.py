@@ -52,12 +52,18 @@ LOCAL_IDIOM_DIRS = (
     r"D:\DATA CENTER\RPT DB\인문예술\파이튼의문화컬럼\사자성어",
     r"F:\혜민각\국정 기록·언론\보도기사_데이터아카이브\ANT DB\앤트월드\스토리텔링\성어세상",
 )
-DIARY_KEYWORDS = ("파이튼 일기", "파이튼일기", "파이튼의 일기", "어떤 인생")
+DIARY_KEYWORDS = ("파이튼 일기", "파이튼일기", "파이튼의 일기")
 LOCAL_DIARY_DIRS = (
     r"F:\봉민관\파이튼 문학·인문\파이튼_문학_창작서고\파이튼일기",
 )
 DIARY_ARTICLE_IDS = {
     "antnews-595648",  # 동행의 추억 (1984.08.06 파이튼 일기)
+}
+POEM_ARTICLE_IDS = {
+    "antnews-595683",  # 담 겨진 꽃 사랑... (시)
+}
+HUMANITIES_ARTICLE_IDS = {
+    "antnews-598668",  # 정치란 (인문단상)
 }
 POEM_KEYWORDS = ("[시]", "시·", "시선", "시집", "詩", "자작시", "현대시", "열반송", "무제", "난초", "심진", "단가행", "한시", "악부시")
 OFFICIAL_LAUNCH_DATE = "2026-12-14"
@@ -272,7 +278,8 @@ def load_local_diary_titles() -> set:
                 stem, ext = os.path.splitext(fname)
                 if ext.lower() in (".hwpx", ".hwp", ".txt", ".docx", ".jpg", ".jpeg", ".png"):
                     key = _normalize_title_key(stem)
-                    if key and not re.fullmatch(r"\d+", key) and len(key) >= 2:
+                    # 짧은 일반 명사(예: 변화, 명예, 순수, 자학) 오분류 방지를 위해 4자 이상만 허용
+                    if key and not re.fullmatch(r"\d+", key) and len(key) >= 4:
                         titles.add(key)
     return titles
 
@@ -375,8 +382,6 @@ def classify_by_board(kind: str, title: str, paragraphs: List[str]) -> Optional[
         return ("인문/문학", "인문단상")
 
     if kind == "literature":
-        if _is_python_diary(title, paragraphs):
-            return ("인문/문학", "에세이")
         tail_lines = [p.strip() for p in paragraphs[-3:] if p.strip()]
         tail_short = " ".join(p for p in tail_lines if len(p) <= 60)
         tail_text = " ".join(tail_lines)
@@ -688,7 +693,14 @@ def sync(
                             continue
 
                 is_diary = _is_python_diary(title, paragraphs, art_id)
-                if is_diary:
+                if art_id in POEM_ARTICLE_IDS:
+                    mapped = ("인문/문학", "시")
+                    is_diary = False
+                elif art_id in HUMANITIES_ARTICLE_IDS:
+                    mapped = ("인문/문학", "인문단상")
+                    is_diary = False
+                    board_name = "인문"
+                elif is_diary:
                     mapped = ("인문/문학", "에세이")
                 else:
                     mapped = classify_by_board(kind, title, paragraphs)

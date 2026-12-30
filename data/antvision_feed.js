@@ -1,7 +1,7 @@
 window.__ANTVISION_EXTERNAL_FEED__ = {
   "schemaVersion": "2.2.0",
   "revision": {
-    "updatedAt": "2026-12-30T12:06:00+09:00",
+    "updatedAt": "2026-12-30T12:11:30+09:00",
     "ttlSeconds": 60,
     "source": "antnews_auto"
   },
@@ -272,11 +272,11 @@ window.__ANTVISION_EXTERNAL_FEED__ = {
     {
       "id": "antnews-598668",
       "section": "인문/문학",
-      "subcategory": "에세이",
-      "genre": "인문/문학 · 에세이",
+      "subcategory": "인문단상",
+      "genre": "인문/문학 · 인문단상",
       "title": "정치란",
       "summary": "정치란",
-      "byline": "[2026.12.29 | 앤트비전 · 문학]",
+      "byline": "[2026.12.29 | 앤트비전 · 인문]",
       "date": "2026-12-29",
       "image": "assets/images/antvision/antnews_598668.jpg",
       "url": "https://www.antnews.org/news/598668",
