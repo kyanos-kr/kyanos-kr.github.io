@@ -607,6 +607,24 @@ def load_past_archive_signatures(
     hwpx_items = load_published_hwpx_signatures(days=21)
     history_items.extend(hwpx_items)
 
+    # 4) 단일 통합 이슈 원장(topic_ledger.json)의 선점(reserved)·발행 항목 연동
+    ledger_path = r"D:\안티그래비티파이튼\data\topic_ledger.json"
+    if os.path.exists(ledger_path):
+        try:
+            with open(ledger_path, "r", encoding="utf-8") as lf:
+                ldata = json.load(lf)
+            for item in (ldata.get("reserved", []) + ldata.get("published", [])):
+                raw_t = str(item.get("title", "")).strip()
+                if not raw_t or raw_t in seen_raw_titles:
+                    continue
+                seen_raw_titles.add(raw_t)
+                toks = extract_meaningful_tokens(raw_t)
+                norm = normalize_title(raw_t)
+                if toks:
+                    history_items.append((norm, toks))
+        except Exception as e:
+            print(f"[WARN] topic_ledger.json 로드 예외: {e}")
+
     return history_items, seen_urls
 
 
@@ -751,6 +769,8 @@ def fetch_fresh_live_rss_items(
                 else:
                     headline, media_name = split_title_and_source(raw_title)
                 if not headline or len(headline) < 8:
+                    continue
+                if re.match(r"^(search\s*:|목록\s*\||이 주의 한 컷)", headline.strip(), re.I):
                     continue
 
                 # 1-1. 저작권 분쟁 위험이 높은 언론사 '[단독]'·특종 보도 원천 차단
