@@ -1,24 +1,24 @@
 {
-  "updated_at": "2026-12-31 15:00",
-  "date_key": "20261231",
-  "total_count": 35,
+  "updated_at": "2027-01-01 06:15",
+  "date_key": "20270101",
+  "total_count": 41,
   "market_indicators": [
     {
       "symbol": "BTC",
-      "price": "68,944,000원",
-      "change": "▲2.52%",
-      "is_up": true
+      "price": "66,613,000원",
+      "change": "▼0.94%",
+      "is_up": false
     },
     {
       "symbol": "XRP",
-      "price": "1,030원",
-      "change": "▲1.18%",
-      "is_up": true
+      "price": "1,002원",
+      "change": "▼1.57%",
+      "is_up": false
     },
     {
       "symbol": "ETH",
-      "price": "2,218,000원",
-      "change": "▲3.40%",
+      "price": "2,146,000원",
+      "change": "▲0.05%",
       "is_up": true
     }
   ],
@@ -61,16 +61,16 @@
   ],
   "items": [
     {
-      "id": "20261231_politics_11",
+      "id": "20270101_politics_11",
       "category": "politics",
       "sub_tag": "정부·정책브리핑(공식)",
       "source_type": "정부·국정발표",
       "copyright_tier": "free",
-      "title": "영농부산물 안전처리 현장 점검 - 포토 | 멀티미디어",
-      "summary": "• [정부·국정발표 · 정부·정책브리핑(공식)] 주요 현안 팩트: 영농부산물 안전처리 현장 점검 - 포토 | 멀티미디어\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
+      "title": "새해 내 생활을 바꿀 정책 350건…일자리부터 결혼·육아·노후까지 - 정책뉴스 | 뉴스",
+      "summary": "• [정부·국정발표 · 정부·정책브리핑(공식)] 주요 현안 팩트: 새해 내 생활을 바꿀 정책 350건…일자리부터 결혼·육아·노후까지 - 정책뉴스 | 뉴스\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
       "editorial_angle": "🎯 [취재 각도] 대한민국 정부·부처 공식 정책브리핑 원문 기반 국정 로드맵 및 민생 파급력 분석 (공공·정부·공인기관 1차 원문 자료 — 저작권 제약 없이 자유 인용·심층 해설 가능)",
       "source": "[정부·국정발표] 대한민국 정책브리핑",
-      "url": "https://m.korea.kr/multi/policyPhotoView.do?bbsKey=74595&pWise=mSub&pWiseSub=I1",
+      "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148979056&pWise=main&pWiseMain=R1",
       "time_badge": "오늘의 톱뉴스 ★",
       "tags": [
         "정부·국정발표",
@@ -80,35 +80,16 @@
       ]
     },
     {
-      "id": "20261231_politics_12",
+      "id": "20270101_politics_12",
       "category": "politics",
       "sub_tag": "정부·정책브리핑(공식)",
       "source_type": "정부·국정발표",
       "copyright_tier": "free",
-      "title": "대한민국 경제의 글로벌 경쟁력을 높이기 위한 주요 정책 - 카드/한컷 | 멀티미디어",
-      "summary": "• [정부·국정발표 · 정부·정책브리핑(공식)] 주요 현안 팩트: 대한민국 경제의 글로벌 경쟁력을 높이기 위한 주요 정책 - 카드/한컷 | 멀티미디어\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
+      "title": "제57회 임시국무회의 결과 브리핑(*회의 종료 직후, 시작 시간 유동적)",
+      "summary": "• [정부·국정발표 · 정부·정책브리핑(공식)] 주요 현안 팩트: 제57회 임시국무회의 결과 브리핑(*회의 종료 직후, 시작 시간 유동적)\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
       "editorial_angle": "🎯 [취재 각도] 대한민국 정부·부처 공식 정책브리핑 원문 기반 국정 로드맵 및 민생 파급력 분석 (공공·정부·공인기관 1차 원문 자료 — 저작권 제약 없이 자유 인용·심층 해설 가능)",
       "source": "[정부·국정발표] 대한민국 정책브리핑",
-      "url": "https://m.korea.kr/multi/visualNewsView.do?newsId=148979036&pWise=mSub&pWiseSub=C2",
-      "time_badge": "5시간 전 포착",
-      "tags": [
-        "정부·국정발표",
-        "정부·정책브리핑(공식)",
-        "POLITICS",
-        "당일신규원석"
-      ]
-    },
-    {
-      "id": "20261231_politics_13",
-      "category": "politics",
-      "sub_tag": "정부·정책브리핑(공식)",
-      "source_type": "정부·국정발표",
-      "copyright_tier": "free",
-      "title": "「2025년 기준 중소기업실태조사」 결과 발표",
-      "summary": "• [정부·국정발표 · 정부·정책브리핑(공식)] 주요 현안 팩트: 「2025년 기준 중소기업실태조사」 결과 발표\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
-      "editorial_angle": "🎯 [취재 각도] 대한민국 정부·부처 공식 정책브리핑 원문 기반 국정 로드맵 및 민생 파급력 분석 (공공·정부·공인기관 1차 원문 자료 — 저작권 제약 없이 자유 인용·심층 해설 가능)",
-      "source": "[정부·국정발표] 대한민국 정책브리핑",
-      "url": "https://m.korea.kr/news/pressReleaseView.do?newsId=156796162&pWise=mSub&pWiseSub=C5",
+      "url": "https://www.korea.kr/briefing/stateCouncilView.do?newsId=156796293&pWise=main&pWiseMain=L1",
       "time_badge": "6시간 전 포착",
       "tags": [
         "정부·국정발표",
@@ -118,17 +99,17 @@
       ]
     },
     {
-      "id": "20261231_politics_14",
+      "id": "20270101_politics_13",
       "category": "politics",
       "sub_tag": "정부·정책브리핑(공식)",
       "source_type": "정부·국정발표",
       "copyright_tier": "free",
-      "title": "나는 청년 정책 수혜자",
-      "summary": "• [정부·국정발표 · 정부·정책브리핑(공식)] 나는 청년 정책 수혜자\n• 1차 원문 팩트 확인 및 앤트뉴스 보도기사화 후보.",
+      "title": "매일 만나지만 차마 하지 못했던 이야기 - 영상 | 멀티미디어",
+      "summary": "• [정부·국정발표 · 정부·정책브리핑(공식)] 주요 현안 팩트: 매일 만나지만 차마 하지 못했던 이야기 - 영상 | 멀티미디어\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
       "editorial_angle": "🎯 [취재 각도] 대한민국 정부·부처 공식 정책브리핑 원문 기반 국정 로드맵 및 민생 파급력 분석 (공공·정부·공인기관 1차 원문 자료 — 저작권 제약 없이 자유 인용·심층 해설 가능)",
-      "source": "[정부·국정발표] K-공감",
-      "url": "https://gonggam.korea.kr/newsContentView.es?mid=a12501000000&section_id=NCCD_POLICY_TOTAL&content=&code_cd=&nPage=2&b_list=9&news_id=f2c46df2-d580-47e3-866a-9c32050f2bec",
-      "time_badge": "6시간 전 포착",
+      "source": "[정부·국정발표] 대한민국 정책브리핑",
+      "url": "https://www.korea.kr/multi/mediaNewsView.do?newsId=148979137&pWise=main&pWiseMain=L4",
+      "time_badge": "9시간 전 포착",
       "tags": [
         "정부·국정발표",
         "정부·정책브리핑(공식)",
@@ -137,17 +118,36 @@
       ]
     },
     {
-      "id": "20261231_politics_15",
+      "id": "20270101_politics_14",
+      "category": "politics",
+      "sub_tag": "정부·정책브리핑(공식)",
+      "source_type": "정부·국정발표",
+      "copyright_tier": "free",
+      "title": "스포츠·공연 복합형 돔구장 건립 후보지, 부산·인천 선정",
+      "summary": "• [정부·국정발표 · 정부·정책브리핑(공식)] 주요 현안 팩트: 스포츠·공연 복합형 돔구장 건립 후보지, 부산·인천 선정\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
+      "editorial_angle": "🎯 [취재 각도] 대한민국 정부·부처 공식 정책브리핑 원문 기반 국정 로드맵 및 민생 파급력 분석 (공공·정부·공인기관 1차 원문 자료 — 저작권 제약 없이 자유 인용·심층 해설 가능)",
+      "source": "[정부·국정발표] 대한민국 정책브리핑",
+      "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148979126&pWise=main&pWiseMain=A5",
+      "time_badge": "9시간 전 포착",
+      "tags": [
+        "정부·국정발표",
+        "정부·정책브리핑(공식)",
+        "POLITICS",
+        "당일신규원석"
+      ]
+    },
+    {
+      "id": "20270101_politics_15",
       "category": "politics",
       "sub_tag": "입법·법제·제도개선",
       "source_type": "공인기관",
       "copyright_tier": "free",
-      "title": "해양수산부, 모든 어항에서 낚시가 가능하도록 「어촌어항법」 개정한다",
-      "summary": "• [공인기관 · 입법·법제·제도개선] 주요 현안 팩트: 해양수산부, 모든 어항에서 낚시가 가능하도록 「어촌어항법」 개정한다\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
+      "title": "정부, 2차 140개 이전 공공기관 고시…34곳 기관은 법 개정 후",
+      "summary": "• [공인기관 · 입법·법제·제도개선] 주요 현안 팩트: 정부, 2차 140개 이전 공공기관 고시…34곳 기관은 법 개정 후\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
       "editorial_angle": "🎯 [취재 각도] 국회·법제처·정부 공식 입법·제도 공표 원문 기반 국가 법치 및 민생 파급 진단 (공공·정부·공인기관 1차 원문 자료 — 저작권 제약 없이 자유 인용·심층 해설 가능)",
       "source": "[공인기관] 대한민국 정책브리핑",
-      "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156796144&pWise=sub&pWiseSub=C1",
-      "time_badge": "17시간 전 포착",
+      "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148979123&pWise=main&pWiseMain=L2",
+      "time_badge": "13시간 전 포착",
       "tags": [
         "공인기관",
         "입법·법제·제도개선",
@@ -156,283 +156,397 @@
       ]
     },
     {
-      "id": "20261231_politics_16",
+      "id": "20270101_politics_16",
       "category": "politics",
       "sub_tag": "입법·법제·제도개선",
       "source_type": "공인기관",
       "copyright_tier": "free",
-      "title": "담합 조사 개시 후 1순위로 자진 신고해도 과징금 25% 내야",
-      "summary": "• [공인기관 · 입법·법제·제도개선] 주요 현안 팩트: 담합 조사 개시 후 1순위로 자진 신고해도 과징금 25% 내야\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
+      "title": "내년 6~12세 돌봄 정부지원 비율 최대 10%p 상향…양육 부담 완화",
+      "summary": "• [공인기관 · 입법·법제·제도개선] 주요 현안 팩트: 내년 6~12세 돌봄 정부지원 비율 최대 10%p 상향…양육 부담 완화\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
       "editorial_angle": "🎯 [취재 각도] 국회·법제처·정부 공식 입법·제도 공표 원문 기반 국가 법치 및 민생 파급 진단 (공공·정부·공인기관 1차 원문 자료 — 저작권 제약 없이 자유 인용·심층 해설 가능)",
       "source": "[공인기관] 대한민국 정책브리핑",
-      "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148978957",
+      "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148979027",
+      "time_badge": "30시간 전 포착",
+      "tags": [
+        "공인기관",
+        "입법·법제·제도개선",
+        "POLITICS",
+        "당일신규원석"
+      ]
+    },
+    {
+      "id": "20270101_politics_17",
+      "category": "politics",
+      "sub_tag": "입법·법제·제도개선",
+      "source_type": "공인기관",
+      "copyright_tier": "free",
+      "title": "66세 이상 의료급여 수급권자 건강검진 확대…건보 가입자와 동일",
+      "summary": "• [공인기관 · 입법·법제·제도개선] 주요 현안 팩트: 66세 이상 의료급여 수급권자 건강검진 확대…건보 가입자와 동일\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
+      "editorial_angle": "🎯 [취재 각도] 국회·법제처·정부 공식 입법·제도 공표 원문 기반 국가 법치 및 민생 파급 진단 (공공·정부·공인기관 1차 원문 자료 — 저작권 제약 없이 자유 인용·심층 해설 가능)",
+      "source": "[공인기관] 대한민국 정책브리핑",
+      "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148979041",
+      "time_badge": "34시간 전 포착",
+      "tags": [
+        "공인기관",
+        "입법·법제·제도개선",
+        "POLITICS",
+        "당일신규원석"
+      ]
+    },
+    {
+      "id": "20270101_politics_18",
+      "category": "politics",
+      "sub_tag": "국책정책연구(KDI)",
+      "source_type": "국책연구원",
+      "copyright_tier": "free",
+      "title": "산림에 대한 국민의식 조사",
+      "summary": "• [국책연구원 · 국책정책연구(KDI)] 주요 현안 팩트: 산림에 대한 국민의식 조사\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
+      "editorial_angle": "🎯 [취재 각도] 국책연구기관 공식 연구보고서 기반 중장기 국가 정책·노동·산업 구조 심층 해설 (공공·정부·공인기관 1차 원문 자료 — 저작권 제약 없이 자유 인용·심층 해설 가능)",
+      "source": "[국책연구원] KDI 경제교육정보센터",
+      "url": "https://eiec.kdi.re.kr/policy/domesticView.do?ac=0000208691",
+      "time_badge": "21시간 전 포착",
+      "tags": [
+        "국책연구원",
+        "국책정책연구(KDI)",
+        "POLITICS",
+        "당일신규원석"
+      ]
+    },
+    {
+      "id": "20270101_politics_19",
+      "category": "politics",
+      "sub_tag": "국책정책연구(KDI)",
+      "source_type": "국책연구원",
+      "copyright_tier": "free",
+      "title": "단기 국고채 도입 필요성과 정책과제",
+      "summary": "• [국책연구원 · 국책정책연구(KDI)] 주요 현안 팩트: 단기 국고채 도입 필요성과 정책과제\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
+      "editorial_angle": "🎯 [취재 각도] 국책연구기관 공식 연구보고서 기반 중장기 국가 정책·노동·산업 구조 심층 해설 (공공·정부·공인기관 1차 원문 자료 — 저작권 제약 없이 자유 인용·심층 해설 가능)",
+      "source": "[국책연구원] KDI 경제교육정보센터",
+      "url": "https://eiec.kdi.re.kr/policy/domesticView.do?ac=0000208742",
+      "time_badge": "7시간 전 포착",
+      "tags": [
+        "국책연구원",
+        "국책정책연구(KDI)",
+        "POLITICS",
+        "당일신규원석"
+      ]
+    },
+    {
+      "id": "20270101_politics_20",
+      "category": "politics",
+      "sub_tag": "국정·정치 이슈레이더",
+      "source_type": "이슈레이더(국내)",
+      "copyright_tier": "radar",
+      "title": "탄핵소추만으로 '직무정지'...22대 국회서 772일이 멈췄다",
+      "summary": "• [이슈 레이더 · 국정·정치 이슈레이더] 포착 주제: 탄핵소추만으로 '직무정지'...22대 국회서 772일이 멈췄다\n• ⚠️ 저작권 원천 보호: 언론사 본문 인용 금지 — 1차 공식자료(정부·공시·기관) 확인 후 독자 집필 대상.",
+      "editorial_angle": "🎯 [취재 각도] 정치권 핵심 동향 포착용 레이더 — 1차 공식 발표·회의록 확인 후 독자 집필 (언론사 문장·논조 인용 전면 금지 — 1차 공식 원문 확인 후 순수 독자 서술)",
+      "source": "[이슈레이더(국내)] 한국일보",
+      "url": "https://www.hankookilbo.com/news/article/amp/A2026123014080001142",
+      "time_badge": "1시간 전 포착",
+      "tags": [
+        "이슈레이더(국내)",
+        "국정·정치 이슈레이더",
+        "POLITICS",
+        "당일신규원석"
+      ]
+    },
+    {
+      "id": "20270101_world_21",
+      "category": "world",
+      "sub_tag": "외교부·통상교섭(공식)",
+      "source_type": "정부·국정발표",
+      "copyright_tier": "free",
+      "title": "’26년 1분기 중소기업 수출, 역대 최고치 달성",
+      "summary": "• [정부·국정발표 · 외교부·통상교섭(공식)] 주요 현안 팩트: ’26년 1분기 중소기업 수출, 역대 최고치 달성\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
+      "editorial_angle": "🎯 [취재 각도] 대한민국 외교부·통상당국 공식 발표 원문 기반 국익·수출·외교 전략 분석 (공공·정부·공인기관 1차 원문 자료 — 저작권 제약 없이 자유 인용·심층 해설 가능)",
+      "source": "[정부·국정발표] 비즈니스포커스",
+      "url": "https://www.korea.kr/common/download.do?fileId=198445875&tblKey=GMN",
+      "time_badge": "오늘의 톱뉴스 ★",
+      "tags": [
+        "정부·국정발표",
+        "외교부·통상교섭(공식)",
+        "WORLD",
+        "당일신규원석"
+      ]
+    },
+    {
+      "id": "20270101_world_22",
+      "category": "world",
+      "sub_tag": "외교부·통상교섭(공식)",
+      "source_type": "정부·국정발표",
+      "copyright_tier": "free",
+      "title": "이종욱 관세청장, K-뷰티 수출 현장 방문... 지역 협업 기반 「모두의 수출」 성과 창출 총력",
+      "summary": "• [정부·국정발표 · 외교부·통상교섭(공식)] 주요 현안 팩트: 이종욱 관세청장, K-뷰티 수출 현장 방문... 지역 협업 기반 「모두의 수출」 성과 창출 총력\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
+      "editorial_angle": "🎯 [취재 각도] 대한민국 외교부·통상당국 공식 발표 원문 기반 국익·수출·외교 전략 분석 (공공·정부·공인기관 1차 원문 자료 — 저작권 제약 없이 자유 인용·심층 해설 가능)",
+      "source": "[정부·국정발표] 대한민국 정책브리핑",
+      "url": "https://m.korea.kr/news/pressReleaseView.do?newsId=156794305&pWise=mSub&pWiseSub=C1",
+      "time_badge": "22시간 전 포착",
+      "tags": [
+        "정부·국정발표",
+        "외교부·통상교섭(공식)",
+        "WORLD",
+        "당일신규원석"
+      ]
+    },
+    {
+      "id": "20270101_world_23",
+      "category": "world",
+      "sub_tag": "외교부·통상교섭(공식)",
+      "source_type": "정부·국정발표",
+      "copyright_tier": "free",
+      "title": "조문 속 낯선 무역 규칙, 현장의 언어로 풀다…12월 'CPTPP 릴레이 세미나' 동행기",
+      "summary": "• [정부·국정발표 · 외교부·통상교섭(공식)] 주요 현안 팩트: 조문 속 낯선 무역 규칙, 현장의 언어로 풀다…12월 'CPTPP 릴레이 세미나' 동행기\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
+      "editorial_angle": "🎯 [취재 각도] 대한민국 외교부·통상당국 공식 발표 원문 기반 국익·수출·외교 전략 분석 (공공·정부·공인기관 1차 원문 자료 — 저작권 제약 없이 자유 인용·심층 해설 가능)",
+      "source": "[정부·국정발표] 대한민국 정책브리핑",
+      "url": "https://m.korea.kr/news/reporterView.do?newsId=148977961&pWise=mSub&pWiseSub=C1",
+      "time_badge": "9시간 전 포착",
+      "tags": [
+        "정부·국정발표",
+        "외교부·통상교섭(공식)",
+        "WORLD",
+        "당일신규원석"
+      ]
+    },
+    {
+      "id": "20270101_world_24",
+      "category": "world",
+      "sub_tag": "글로벌 1차 외교·안보기관",
+      "source_type": "공인기관",
+      "copyright_tier": "free",
+      "title": "UN chief lays wreath in honour of fallen UN personnel and bids farewell to staff at the close of his tenure",
+      "summary": "• [공인기관 · 글로벌 1차 외교·안보기관] 주요 현안 팩트: UN chief lays wreath in honour of fallen UN personnel and bids farewell to staff at the close of his tenure\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
+      "editorial_angle": "🎯 [취재 각도] 미국 국무부·USTR·상무부·UN·NATO 1차 공식 성명 원문 기반 글로벌 지정학 분석 (공공·정부·공인기관 1차 원문 자료 — 저작권 제약 없이 자유 인용·심층 해설 가능)",
+      "source": "[공인기관] UN News",
+      "url": "https://news.un.org/en/story/2026/12/1169091",
+      "time_badge": "19시간 전 포착",
+      "tags": [
+        "공인기관",
+        "글로벌 1차 외교·안보기관",
+        "WORLD",
+        "당일신규원석"
+      ]
+    },
+    {
+      "id": "20270101_world_25",
+      "category": "world",
+      "sub_tag": "글로벌 1차 외교·안보기관",
+      "source_type": "공인기관",
+      "copyright_tier": "free",
+      "title": "UN upholds commitment to Lebanon as peacekeeping force prepares to withdraw",
+      "summary": "• [공인기관 · 글로벌 1차 외교·안보기관] 주요 현안 팩트: UN upholds commitment to Lebanon as peacekeeping force prepares to withdraw\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
+      "editorial_angle": "🎯 [취재 각도] 미국 국무부·USTR·상무부·UN·NATO 1차 공식 성명 원문 기반 글로벌 지정학 분석 (공공·정부·공인기관 1차 원문 자료 — 저작권 제약 없이 자유 인용·심층 해설 가능)",
+      "source": "[공인기관] UN News",
+      "url": "https://news.un.org/en/story/2026/12/1169088",
       "time_badge": "33시간 전 포착",
       "tags": [
         "공인기관",
-        "입법·법제·제도개선",
-        "POLITICS",
-        "당일신규원석"
-      ]
-    },
-    {
-      "id": "20261231_politics_17",
-      "category": "politics",
-      "sub_tag": "입법·법제·제도개선",
-      "source_type": "공인기관",
-      "copyright_tier": "free",
-      "title": "14년 만의 인증제 전면 개편 후 혁신형 제약기업 10개 사 신규인증, 총 57개 사로 확대",
-      "summary": "• [공인기관 · 입법·법제·제도개선] 주요 현안 팩트: 14년 만의 인증제 전면 개편 후 혁신형 제약기업 10개 사 신규인증, 총 57개 사로 확대\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
-      "editorial_angle": "🎯 [취재 각도] 국회·법제처·정부 공식 입법·제도 공표 원문 기반 국가 법치 및 민생 파급 진단 (공공·정부·공인기관 1차 원문 자료 — 저작권 제약 없이 자유 인용·심층 해설 가능)",
-      "source": "[공인기관] 대한민국 정책브리핑",
-      "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156795324",
-      "time_badge": "35시간 전 포착",
-      "tags": [
-        "공인기관",
-        "입법·법제·제도개선",
-        "POLITICS",
-        "당일신규원석"
-      ]
-    },
-    {
-      "id": "20261231_world_18",
-      "category": "world",
-      "sub_tag": "외교부·통상교섭(공식)",
-      "source_type": "정부·국정발표",
-      "copyright_tier": "free",
-      "title": "메모리반도체 수급 개선",
-      "summary": "• [정부·국정발표 · 외교부·통상교섭(공식)] 메모리반도체 수급 개선\n• 1차 원문 팩트 확인 및 앤트뉴스 보도기사화 후보.",
-      "editorial_angle": "🎯 [취재 각도] 대한민국 외교부·통상당국 공식 발표 원문 기반 국익·수출·외교 전략 분석 (공공·정부·공인기관 1차 원문 자료 — 저작권 제약 없이 자유 인용·심층 해설 가능)",
-      "source": "[정부·국정발표] 산업통상부",
-      "url": "https://www.korea.kr/common/download.do?fileId=183956383&tblKey=GMN",
-      "time_badge": "오늘의 톱뉴스 ★",
-      "tags": [
-        "정부·국정발표",
-        "외교부·통상교섭(공식)",
+        "글로벌 1차 외교·안보기관",
         "WORLD",
         "당일신규원석"
       ]
     },
     {
-      "id": "20261231_world_19",
+      "id": "20270101_world_26",
       "category": "world",
-      "sub_tag": "외교부·통상교섭(공식)",
+      "sub_tag": "글로벌 1차 외교·안보기관",
+      "source_type": "공인기관",
+      "copyright_tier": "free",
+      "title": "Ebola outbreak surpasses 14,000 cases and 7,000 deaths in DR Congo",
+      "summary": "• [공인기관 · 글로벌 1차 외교·안보기관] 주요 현안 팩트: Ebola outbreak surpasses 14,000 cases and 7,000 deaths in DR Congo\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
+      "editorial_angle": "🎯 [취재 각도] 미국 국무부·USTR·상무부·UN·NATO 1차 공식 성명 원문 기반 글로벌 지정학 분석 (공공·정부·공인기관 1차 원문 자료 — 저작권 제약 없이 자유 인용·심층 해설 가능)",
+      "source": "[공인기관] UN News",
+      "url": "https://news.un.org/en/story/2026/12/1169090",
+      "time_badge": "30시간 전 포착",
+      "tags": [
+        "공인기관",
+        "글로벌 1차 외교·안보기관",
+        "WORLD",
+        "당일신규원석"
+      ]
+    },
+    {
+      "id": "20270101_world_27",
+      "category": "world",
+      "sub_tag": "글로벌 1차 외교·안보기관",
+      "source_type": "공인기관",
+      "copyright_tier": "free",
+      "title": "Papers Relating to the Foreign Relations of the United States, Japan, 1931–1941, Volume II",
+      "summary": "• [공인기관 · 글로벌 1차 외교·안보기관] 주요 현안 팩트: Papers Relating to the Foreign Relations of the United States, Japan, 1931–1941, Volume II\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
+      "editorial_angle": "🎯 [취재 각도] 미국 국무부·USTR·상무부·UN·NATO 1차 공식 성명 원문 기반 글로벌 지정학 분석 (공공·정부·공인기관 1차 원문 자료 — 저작권 제약 없이 자유 인용·심층 해설 가능)",
+      "source": "[공인기관] Office of the Historian (.gov)",
+      "url": "https://history.state.gov/historicaldocuments/frus1931-41v02/pg477",
+      "time_badge": "16시간 전 포착",
+      "tags": [
+        "공인기관",
+        "글로벌 1차 외교·안보기관",
+        "WORLD",
+        "당일신규원석"
+      ]
+    },
+    {
+      "id": "20270101_world_28",
+      "category": "world",
+      "sub_tag": "대외경제·통상연구(KIEP)",
+      "source_type": "국책연구원",
+      "copyright_tier": "free",
+      "title": "[중화권] 中 리튬배터리 수출 첫 1000억달러 돌파",
+      "summary": "• [국책연구원 · 대외경제·통상연구(KIEP)] 주요 현안 팩트: [중화권] 中 리튬배터리 수출 첫 1000억달러 돌파\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
+      "editorial_angle": "🎯 [취재 각도] 대외경제정책연구원(KIEP) 공식 보고서 기반 글로벌 통상·관세·공급망 심층 해설 (공공·정부·공인기관 1차 원문 자료 — 저작권 제약 없이 자유 인용·심층 해설 가능)",
+      "source": "[국책연구원] CSF 중국전문가포럼",
+      "url": "https://csf.kiep.go.kr/newsView.es?article_id=61413&mid=a20100000000",
+      "time_badge": "33시간 전 포착",
+      "tags": [
+        "국책연구원",
+        "대외경제·통상연구(KIEP)",
+        "WORLD",
+        "당일신규원석"
+      ]
+    },
+    {
+      "id": "20270101_world_29",
+      "category": "world",
+      "sub_tag": "대외경제·통상연구(KIEP)",
+      "source_type": "국책연구원",
+      "copyright_tier": "free",
+      "title": "[정책 분석] 中 정부, 2027년판 ‘양신’ 정책 발표",
+      "summary": "• [국책연구원 · 대외경제·통상연구(KIEP)] 주요 현안 팩트: [정책 분석] 中 정부, 2027년판 ‘양신’ 정책 발표\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
+      "editorial_angle": "🎯 [취재 각도] 대외경제정책연구원(KIEP) 공식 보고서 기반 글로벌 통상·관세·공급망 심층 해설 (공공·정부·공인기관 1차 원문 자료 — 저작권 제약 없이 자유 인용·심층 해설 가능)",
+      "source": "[국책연구원] CSF 중국전문가포럼",
+      "url": "https://csf.kiep.go.kr/newsView.es?article_id=61411&mid=a20100000000",
+      "time_badge": "33시간 전 포착",
+      "tags": [
+        "국책연구원",
+        "대외경제·통상연구(KIEP)",
+        "WORLD",
+        "당일신규원석"
+      ]
+    },
+    {
+      "id": "20270101_world_30",
+      "category": "world",
+      "sub_tag": "글로벌 외신 이슈레이더",
+      "source_type": "이슈레이더(외신)",
+      "copyright_tier": "radar",
+      "title": "China Set to Start With Measured Retaliation Over US Chip Curbs",
+      "summary": "• [이슈 레이더 · 글로벌 외신 이슈레이더] 포착 주제: China Set to Start With Measured Retaliation Over US Chip Curbs\n• ⚠️ 저작권 원천 보호: 언론사 본문 인용 금지 — 1차 공식자료(정부·공시·기관) 확인 후 독자 집필 대상.",
+      "editorial_angle": "🎯 [취재 각도] 글로벌 핵심 사건 포착용 레이더 — 각국 정부·국제기구 1차 원문 교차확인 후 독자 서술 (언론사 문장·논조 인용 전면 금지 — 1차 공식 원문 확인 후 순수 독자 서술)",
+      "source": "[이슈레이더(외신)] Bloomberg",
+      "url": "https://www.bloomberg.com/news/articles/2026-12-30/china-set-to-start-with-measured-retaliation-over-us-chip-curbs",
+      "time_badge": "11시간 전 포착",
+      "tags": [
+        "이슈레이더(외신)",
+        "글로벌 외신 이슈레이더",
+        "WORLD",
+        "당일신규원석"
+      ]
+    },
+    {
+      "id": "20270101_world_31",
+      "category": "world",
+      "sub_tag": "글로벌 외신 이슈레이더",
+      "source_type": "이슈레이더(외신)",
+      "copyright_tier": "radar",
+      "title": "From solar power to alleged spying: Trump strikes threaten China-Cuba ties",
+      "summary": "• [이슈 레이더 · 글로벌 외신 이슈레이더] 포착 주제: From solar power to alleged spying: Trump strikes threaten China-Cuba ties\n• ⚠️ 저작권 원천 보호: 언론사 본문 인용 금지 — 1차 공식자료(정부·공시·기관) 확인 후 독자 집필 대상.",
+      "editorial_angle": "🎯 [취재 각도] 글로벌 핵심 사건 포착용 레이더 — 각국 정부·국제기구 1차 원문 교차확인 후 독자 서술 (언론사 문장·논조 인용 전면 금지 — 1차 공식 원문 확인 후 순수 독자 서술)",
+      "source": "[이슈레이더(외신)] Reuters",
+      "url": "https://www.reuters.com/world/china/solar-power-alleged-spying-trump-strikes-threaten-china-cuba-ties-2026-12-31/",
+      "time_badge": "1시간 전 포착",
+      "tags": [
+        "이슈레이더(외신)",
+        "글로벌 외신 이슈레이더",
+        "WORLD",
+        "당일신규원석"
+      ]
+    },
+    {
+      "id": "20270101_tech_32",
+      "category": "tech",
+      "sub_tag": "정부·산업부처 테크발표",
       "source_type": "정부·국정발표",
       "copyright_tier": "free",
-      "title": "'기업성장정책실' 신설 등 중기부 조직 개편안, 국무회의 의결",
-      "summary": "• [정부·국정발표 · 외교부·통상교섭(공식)] 주요 현안 팩트: '기업성장정책실' 신설 등 중기부 조직 개편안, 국무회의 의결\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
-      "editorial_angle": "🎯 [취재 각도] 대한민국 외교부·통상당국 공식 발표 원문 기반 국익·수출·외교 전략 분석 (공공·정부·공인기관 1차 원문 자료 — 저작권 제약 없이 자유 인용·심층 해설 가능)",
+      "title": "AI가 목표 직업까지 가는 길 알려줘…고용24 '잡케어+' 개시",
+      "summary": "• [정부·국정발표 · 정부·산업부처 테크발표] 주요 현안 팩트: AI가 목표 직업까지 가는 길 알려줘…고용24 '잡케어+' 개시\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
+      "editorial_angle": "🎯 [취재 각도] 산업부·과기정통부 등 정부 공식 보도자료 기반 국가 전략기술 지원책 분석 (공공·정부·공인기관 1차 원문 자료 — 저작권 제약 없이 자유 인용·심층 해설 가능)",
       "source": "[정부·국정발표] 대한민국 정책브리핑",
-      "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156795785",
+      "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148979116&pWise=sub&pWiseSub=R2",
+      "time_badge": "오늘의 톱뉴스 ★",
+      "tags": [
+        "정부·국정발표",
+        "정부·산업부처 테크발표",
+        "TECH",
+        "당일신규원석"
+      ]
+    },
+    {
+      "id": "20270101_tech_33",
+      "category": "tech",
+      "sub_tag": "정부·산업부처 테크발표",
+      "source_type": "정부·국정발표",
+      "copyright_tier": "free",
+      "title": "초·중·고등학교를 위한 생성형 AI 안전하고 올바르게 활용해요! - 전체 | 카드/한컷 | 멀티미디어",
+      "summary": "• [정부·국정발표 · 정부·산업부처 테크발표] 주요 현안 팩트: 초·중·고등학교를 위한 생성형 AI 안전하고 올바르게 활용해요! - 전체 | 카드/한컷 | 멀티미디어\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
+      "editorial_angle": "🎯 [취재 각도] 산업부·과기정통부 등 정부 공식 보도자료 기반 국가 전략기술 지원책 분석 (공공·정부·공인기관 1차 원문 자료 — 저작권 제약 없이 자유 인용·심층 해설 가능)",
+      "source": "[정부·국정발표] 대한민국 정책브리핑",
+      "url": "https://www.korea.kr/multi/visualNewsView.do?newsId=148979074&pWise=sub&pWiseSub=C5",
+      "time_badge": "18시간 전 포착",
+      "tags": [
+        "정부·국정발표",
+        "정부·산업부처 테크발표",
+        "TECH",
+        "당일신규원석"
+      ]
+    },
+    {
+      "id": "20270101_tech_34",
+      "category": "tech",
+      "sub_tag": "정부·산업부처 테크발표",
+      "source_type": "정부·국정발표",
+      "copyright_tier": "free",
+      "title": "[동정] 과기정통부, 어르신 대상 '모두의 AI' 교육 현장 참관",
+      "summary": "• [정부·국정발표 · 정부·산업부처 테크발표] 주요 현안 팩트: [동정] 과기정통부, 어르신 대상 '모두의 AI' 교육 현장 참관\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
+      "editorial_angle": "🎯 [취재 각도] 산업부·과기정통부 등 정부 공식 보도자료 기반 국가 전략기술 지원책 분석 (공공·정부·공인기관 1차 원문 자료 — 저작권 제약 없이 자유 인용·심층 해설 가능)",
+      "source": "[정부·국정발표] 대한민국 정책브리핑",
+      "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156796194&pWise=sub&pWiseSub=C5",
       "time_badge": "20시간 전 포착",
       "tags": [
         "정부·국정발표",
-        "외교부·통상교섭(공식)",
-        "WORLD",
-        "당일신규원석"
-      ]
-    },
-    {
-      "id": "20261231_world_20",
-      "category": "world",
-      "sub_tag": "외교부·통상교섭(공식)",
-      "source_type": "정부·국정발표",
-      "copyright_tier": "free",
-      "title": "제품안전으로 지키는 오늘, 안심으로 여는 내일",
-      "summary": "• [정부·국정발표 · 외교부·통상교섭(공식)] 주요 현안 팩트: 제품안전으로 지키는 오늘, 안심으로 여는 내일\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
-      "editorial_angle": "🎯 [취재 각도] 대한민국 외교부·통상당국 공식 발표 원문 기반 국익·수출·외교 전략 분석 (공공·정부·공인기관 1차 원문 자료 — 저작권 제약 없이 자유 인용·심층 해설 가능)",
-      "source": "[정부·국정발표] 대한민국 정책브리핑",
-      "url": "https://m.korea.kr/briefing/pressReleaseView.do?newsId=156789551&repCode=A00015&pWiseMinistry=ministryNews&repCodeType=%EC%A0%95%EB%B6%80%EB%B6%80%EC%B2%98",
-      "time_badge": "35시간 전 포착",
-      "tags": [
-        "정부·국정발표",
-        "외교부·통상교섭(공식)",
-        "WORLD",
-        "당일신규원석"
-      ]
-    },
-    {
-      "id": "20261231_world_21",
-      "category": "world",
-      "sub_tag": "글로벌 1차 외교·안보기관",
-      "source_type": "공인기관",
-      "copyright_tier": "free",
-      "title": "UN Secretary-General's last day at Headquarters…",
-      "summary": "• [공인기관 · 글로벌 1차 외교·안보기관] 주요 현안 팩트: UN Secretary-General's last day at Headquarters…\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
-      "editorial_angle": "🎯 [취재 각도] 미국 국무부·USTR·상무부·UN·NATO 1차 공식 성명 원문 기반 글로벌 지정학 분석 (공공·정부·공인기관 1차 원문 자료 — 저작권 제약 없이 자유 인용·심층 해설 가능)",
-      "source": "[공인기관] UN Web TV",
-      "url": "https://webtv.un.org/en/asset/k14/k144pht5az",
-      "time_badge": "18시간 전 포착",
-      "tags": [
-        "공인기관",
-        "글로벌 1차 외교·안보기관",
-        "WORLD",
-        "당일신규원석"
-      ]
-    },
-    {
-      "id": "20261231_world_22",
-      "category": "world",
-      "sub_tag": "글로벌 1차 외교·안보기관",
-      "source_type": "공인기관",
-      "copyright_tier": "free",
-      "title": "Fifth Committee, 15th Meeting (resumed) (PM) 30 December 2026",
-      "summary": "• [공인기관 · 글로벌 1차 외교·안보기관] 주요 현안 팩트: Fifth Committee, 15th Meeting (resumed) (PM) 30 December 2026\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
-      "editorial_angle": "🎯 [취재 각도] 미국 국무부·USTR·상무부·UN·NATO 1차 공식 성명 원문 기반 글로벌 지정학 분석 (공공·정부·공인기관 1차 원문 자료 — 저작권 제약 없이 자유 인용·심층 해설 가능)",
-      "source": "[공인기관] UN Meetings Coverage and Press Releases",
-      "url": "https://press.un.org/en/blog/gaab4530",
-      "time_badge": "18시간 전 포착",
-      "tags": [
-        "공인기관",
-        "글로벌 1차 외교·안보기관",
-        "WORLD",
-        "당일신규원석"
-      ]
-    },
-    {
-      "id": "20261231_world_23",
-      "category": "world",
-      "sub_tag": "글로벌 1차 외교·안보기관",
-      "source_type": "공인기관",
-      "copyright_tier": "free",
-      "title": "General Assembly: Resumed 54th plenary meeting, 81st session",
-      "summary": "• [공인기관 · 글로벌 1차 외교·안보기관] 주요 현안 팩트: General Assembly: Resumed 54th plenary meeting, 81st session\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
-      "editorial_angle": "🎯 [취재 각도] 미국 국무부·USTR·상무부·UN·NATO 1차 공식 성명 원문 기반 글로벌 지정학 분석 (공공·정부·공인기관 1차 원문 자료 — 저작권 제약 없이 자유 인용·심층 해설 가능)",
-      "source": "[공인기관] UN Web TV",
-      "url": "https://webtv.un.org/en/asset/k11/k11gdqo4tu",
-      "time_badge": "18시간 전 포착",
-      "tags": [
-        "공인기관",
-        "글로벌 1차 외교·안보기관",
-        "WORLD",
-        "당일신규원석"
-      ]
-    },
-    {
-      "id": "20261231_world_24",
-      "category": "world",
-      "sub_tag": "글로벌 1차 외교·안보기관",
-      "source_type": "공인기관",
-      "copyright_tier": "free",
-      "title": "Foreign Service Institute (FSI) - State Department",
-      "summary": "• [공인기관 · 글로벌 1차 외교·안보기관] 주요 현안 팩트: Foreign Service Institute (FSI) - State Department\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
-      "editorial_angle": "🎯 [취재 각도] 미국 국무부·USTR·상무부·UN·NATO 1차 공식 성명 원문 기반 글로벌 지정학 분석 (공공·정부·공인기관 1차 원문 자료 — 저작권 제약 없이 자유 인용·심층 해설 가능)",
-      "source": "[공인기관] U.S. Department of State (.gov)",
-      "url": "https://sis.fsi.state.gov/MySISWeb/s/coursesearch",
-      "time_badge": "7시간 전 포착",
-      "tags": [
-        "공인기관",
-        "글로벌 1차 외교·안보기관",
-        "WORLD",
-        "당일신규원석"
-      ]
-    },
-    {
-      "id": "20261231_world_25",
-      "category": "world",
-      "sub_tag": "대외경제·통상연구(KIEP)",
-      "source_type": "국책연구원",
-      "copyright_tier": "free",
-      "title": "경제인문사회연 협동과제 「국가미래전략 연구: 외교안보」 일환 현지 조사 수행 | 해외연수/출장보고 | 연구원소식",
-      "summary": "• [국책연구원 · 대외경제·통상연구(KIEP)] 주요 현안 팩트: 경제인문사회연 협동과제 「국가미래전략 연구: 외교안보」 일환 현지 조사 수행 | 해외연수/출장보고 | 연구원소식\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
-      "editorial_angle": "🎯 [취재 각도] 대외경제정책연구원(KIEP) 공식 보고서 기반 글로벌 통상·관세·공급망 심층 해설 (공공·정부·공인기관 1차 원문 자료 — 저작권 제약 없이 자유 인용·심층 해설 가능)",
-      "source": "[국책연구원] 대외경제정책연구원",
-      "url": "https://www.kiep.go.kr/board.es?mid=a10505000000&bid=0030&act=view&list_no=27348&tag=&nPage=1",
-      "time_badge": "28시간 전 포착",
-      "tags": [
-        "국책연구원",
-        "대외경제·통상연구(KIEP)",
-        "WORLD",
-        "당일신규원석"
-      ]
-    },
-    {
-      "id": "20261231_world_26",
-      "category": "world",
-      "sub_tag": "대외경제·통상연구(KIEP)",
-      "source_type": "국책연구원",
-      "copyright_tier": "free",
-      "title": "中 창장삼각주, BCI 상용화 속 지역별 산업 육성 추진",
-      "summary": "• [국책연구원 · 대외경제·통상연구(KIEP)] 주요 현안 팩트: 中 창장삼각주, BCI 상용화 속 지역별 산업 육성 추진\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
-      "editorial_angle": "🎯 [취재 각도] 대외경제정책연구원(KIEP) 공식 보고서 기반 글로벌 통상·관세·공급망 심층 해설 (공공·정부·공인기관 1차 원문 자료 — 저작권 제약 없이 자유 인용·심층 해설 가능)",
-      "source": "[국책연구원] CSF 중국전문가포럼",
-      "url": "https://csf.kiep.go.kr/newsView.es?article_id=61412&mid=a20100000000",
-      "time_badge": "18시간 전 포착",
-      "tags": [
-        "국책연구원",
-        "대외경제·통상연구(KIEP)",
-        "WORLD",
-        "당일신규원석"
-      ]
-    },
-    {
-      "id": "20261231_tech_27",
-      "category": "tech",
-      "sub_tag": "정부·산업부처 테크발표",
-      "source_type": "정부·국정발표",
-      "copyright_tier": "free",
-      "title": "글로벌 AI 경쟁 속 '모두의 AI'가 필요한 이유 - 오피니언 | 뉴스",
-      "summary": "• [정부·국정발표 · 정부·산업부처 테크발표] 주요 현안 팩트: 글로벌 AI 경쟁 속 '모두의 AI'가 필요한 이유 - 오피니언 | 뉴스\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
-      "editorial_angle": "🎯 [취재 각도] 산업부·과기정통부 등 정부 공식 보도자료 기반 국가 전략기술 지원책 분석 (공공·정부·공인기관 1차 원문 자료 — 저작권 제약 없이 자유 인용·심층 해설 가능)",
-      "source": "[정부·국정발표] 대한민국 정책브리핑",
-      "url": "https://www.korea.kr/news/contributePolicyView.do?newsId=148978976&pWise=sub&pWiseSub=R1",
-      "time_badge": "오늘의 톱뉴스 ★",
-      "tags": [
-        "정부·국정발표",
         "정부·산업부처 테크발표",
         "TECH",
         "당일신규원석"
       ]
     },
     {
-      "id": "20261231_tech_28",
+      "id": "20270101_tech_35",
       "category": "tech",
-      "sub_tag": "정부·산업부처 테크발표",
-      "source_type": "정부·국정발표",
-      "copyright_tier": "free",
-      "title": "청년 AI 인재 채용 땐 인건비 등 지원…참여 희망 기업, 1월 21일까지 신청 외",
-      "summary": "• [정부·국정발표 · 정부·산업부처 테크발표] 주요 현안 팩트: 청년 AI 인재 채용 땐 인건비 등 지원…참여 희망 기업, 1월 21일까지 신청 외\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
-      "editorial_angle": "🎯 [취재 각도] 산업부·과기정통부 등 정부 공식 보도자료 기반 국가 전략기술 지원책 분석 (공공·정부·공인기관 1차 원문 자료 — 저작권 제약 없이 자유 인용·심층 해설 가능)",
-      "source": "[정부·국정발표] K-공감",
-      "url": "https://gonggam.korea.kr/newsContentView.es?mid=a12501000000&section_id=NCCD_POLICY_TOTAL&content=&code_cd=&nPage=1&b_list=9&news_id=91c8b7b3-7c5b-41e1-9233-e398b7edc521",
-      "time_badge": "12시간 전 포착",
+      "sub_tag": "국내 선도기업 1차 뉴스룸",
+      "source_type": "기업공식",
+      "copyright_tier": "primary",
+      "title": "엘라스틴 수티컬즈, 첫 올영 라이브 성료…프리미엄 헤어케어 신흥 강자 부상",
+      "summary": "• [기업공식 · 국내 선도기업 1차 뉴스룸] 주요 현안 팩트: 엘라스틴 수티컬즈, 첫 올영 라이브 성료…프리미엄 헤어케어 신흥 강자 부상\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
+      "editorial_angle": "🎯 [취재 각도] 국내 5대 전략테크 선도기업 공식 뉴스룸 1차 발표 기반 신기술·투자 팩트 분석 (기업 1차 공식 뉴스룸 발표 — 공식 팩트·수치 확인 후 앤트뉴스 독자 시각으로 해설)",
+      "source": "[기업공식] (주)LG",
+      "url": "https://www.lg.co.kr/media/release/30949",
+      "time_badge": "30시간 전 포착",
       "tags": [
-        "정부·국정발표",
-        "정부·산업부처 테크발표",
+        "기업공식",
+        "국내 선도기업 1차 뉴스룸",
         "TECH",
         "당일신규원석"
       ]
     },
     {
-      "id": "20261231_tech_29",
-      "category": "tech",
-      "sub_tag": "정부·산업부처 테크발표",
-      "source_type": "정부·국정발표",
-      "copyright_tier": "free",
-      "title": "글로벌 최상위 AI 개발부터 R&D 성과 창출까지, '대체불가 대한민국' 실현에 속도",
-      "summary": "• [정부·국정발표 · 정부·산업부처 테크발표] 주요 현안 팩트: 글로벌 최상위 AI 개발부터 R&D 성과 창출까지, '대체불가 대한민국' 실현에 속도\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
-      "editorial_angle": "🎯 [취재 각도] 산업부·과기정통부 등 정부 공식 보도자료 기반 국가 전략기술 지원책 분석 (공공·정부·공인기관 1차 원문 자료 — 저작권 제약 없이 자유 인용·심층 해설 가능)",
-      "source": "[정부·국정발표] 대한민국 정책브리핑",
-      "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156796076&pWise=main&pWiseMain=L2",
-      "time_badge": "23시간 전 포착",
-      "tags": [
-        "정부·국정발표",
-        "정부·산업부처 테크발표",
-        "TECH",
-        "당일신규원석"
-      ]
-    },
-    {
-      "id": "20261231_tech_30",
+      "id": "20270101_tech_36",
       "category": "tech",
       "sub_tag": "글로벌 빅테크 1차 뉴스룸",
       "source_type": "기업공식",
       "copyright_tier": "primary",
-      "title": "Support for ChatGPT and Codex usage on personal plans",
-      "summary": "• [기업공식 · 글로벌 빅테크 1차 뉴스룸] 주요 현안 팩트: Support for ChatGPT and Codex usage on personal plans\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
+      "title": "Moving to the new ChatGPT desktop app | OpenAI Help Center",
+      "summary": "• [기업공식 · 글로벌 빅테크 1차 뉴스룸] 주요 현안 팩트: Moving to the new ChatGPT desktop app | OpenAI Help Center\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
       "editorial_angle": "🎯 [취재 각도] 글로벌 AI·반도체 선도기업 공식 블로그/뉴스룸 1차 발표 원문 기반 기술 패권 분석 (기업 1차 공식 뉴스룸 발표 — 공식 팩트·수치 확인 후 앤트뉴스 독자 시각으로 해설)",
       "source": "[기업공식] OpenAI Help Center",
-      "url": "https://help.openai.com/en/articles/20001730-support-for-chatgpt-and-codex-usage-on-personal-plans",
-      "time_badge": "38시간 전 포착",
+      "url": "https://help.openai.com/en/articles/20001276-moving-to-the-new-chatgpt-desktop-app",
+      "time_badge": "1시간 전 포착",
       "tags": [
         "기업공식",
         "글로벌 빅테크 1차 뉴스룸",
@@ -441,17 +555,17 @@
       ]
     },
     {
-      "id": "20261231_tech_31",
+      "id": "20270101_tech_37",
       "category": "tech",
       "sub_tag": "글로벌 빅테크 1차 뉴스룸",
       "source_type": "기업공식",
       "copyright_tier": "primary",
-      "title": "Custom GPT retirement and migration FAQ | OpenAI Help Center",
-      "summary": "• [기업공식 · 글로벌 빅테크 1차 뉴스룸] 주요 현안 팩트: Custom GPT retirement and migration FAQ | OpenAI Help Center\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
+      "title": "Advanced Account Security | OpenAI Help Center",
+      "summary": "• [기업공식 · 글로벌 빅테크 1차 뉴스룸] 주요 현안 팩트: Advanced Account Security | OpenAI Help Center\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
       "editorial_angle": "🎯 [취재 각도] 글로벌 AI·반도체 선도기업 공식 블로그/뉴스룸 1차 발표 원문 기반 기술 패권 분석 (기업 1차 공식 뉴스룸 발표 — 공식 팩트·수치 확인 후 앤트뉴스 독자 시각으로 해설)",
       "source": "[기업공식] OpenAI Help Center",
-      "url": "https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq",
-      "time_badge": "35시간 전 포착",
+      "url": "https://help.openai.com/en/articles/20001221-advanced-account-security",
+      "time_badge": "25시간 전 포착",
       "tags": [
         "기업공식",
         "글로벌 빅테크 1차 뉴스룸",
@@ -460,17 +574,17 @@
       ]
     },
     {
-      "id": "20261231_tech_32",
+      "id": "20270101_tech_38",
       "category": "tech",
       "sub_tag": "글로벌 빅테크 1차 뉴스룸",
       "source_type": "기업공식",
       "copyright_tier": "primary",
-      "title": "How to apply to OpenWorks and follow up on your application | OpenAI Help Center",
-      "summary": "• [기업공식 · 글로벌 빅테크 1차 뉴스룸] 주요 현안 팩트: How to apply to OpenWorks and follow up on your application | OpenAI Help Center\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
+      "title": "Additional safety checks for biological and cybersecurity requests in ChatGPT, Codex, and the API | OpenAI Help Center",
+      "summary": "• [기업공식 · 글로벌 빅테크 1차 뉴스룸] 주요 현안 팩트: Additional safety checks for biological and cybersecurity requests in ChatGPT, Codex, and the API | OpenAI Help Center\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
       "editorial_angle": "🎯 [취재 각도] 글로벌 AI·반도체 선도기업 공식 블로그/뉴스룸 1차 발표 원문 기반 기술 패권 분석 (기업 1차 공식 뉴스룸 발표 — 공식 팩트·수치 확인 후 앤트뉴스 독자 시각으로 해설)",
       "source": "[기업공식] OpenAI Help Center",
-      "url": "https://help.openai.com/en/articles/20001724-how-to-apply-to-openworks-and-follow-up-on-your-application",
-      "time_badge": "3시간 전 포착",
+      "url": "https://help.openai.com/en/articles/20001326-additional-safety-checks-for-biological-and-cybersecurity-requests-in-chatgpt-codex-and-the-api",
+      "time_badge": "27시간 전 포착",
       "tags": [
         "기업공식",
         "글로벌 빅테크 1차 뉴스룸",
@@ -479,17 +593,17 @@
       ]
     },
     {
-      "id": "20261231_tech_33",
+      "id": "20270101_tech_39",
       "category": "tech",
       "sub_tag": "글로벌 테크 이슈레이더",
       "source_type": "이슈레이더(외신)",
       "copyright_tier": "radar",
-      "title": "Microsoft AI chief predicts major rogue AI incident, medical breakthroughs in 2027",
-      "summary": "• [이슈 레이더 · 글로벌 테크 이슈레이더] 포착 주제: Microsoft AI chief predicts major rogue AI incident, medical breakthroughs in 2027\n• ⚠️ 저작권 원천 보호: 언론사 본문 인용 금지 — 1차 공식자료(정부·공시·기관) 확인 후 독자 집필 대상.",
+      "title": "'Devastating' cyber attack may cause recession in 2027, investor says",
+      "summary": "• [이슈 레이더 · 글로벌 테크 이슈레이더] 포착 주제: 'Devastating' cyber attack may cause recession in 2027, investor says\n• ⚠️ 저작권 원천 보호: 언론사 본문 인용 금지 — 1차 공식자료(정부·공시·기관) 확인 후 독자 집필 대상.",
       "editorial_angle": "🎯 [취재 각도] 글로벌 테크 시장 동향 포착용 레이더 — 기업 공식 IR·공시 확인 후 독자 집필 (언론사 문장·논조 인용 전면 금지 — 1차 공식 원문 확인 후 순수 독자 서술)",
       "source": "[이슈레이더(외신)] Reuters",
-      "url": "https://www.reuters.com/legal/litigation/microsoft-ai-chief-predicts-major-rogue-ai-incident-medical-breakthroughs-2027-2026-12-30/",
-      "time_badge": "9시간 전 포착",
+      "url": "https://mobile.reuters.com/video/watch/idRW851531122026RP1/?chan=business",
+      "time_badge": "방금 전 실시간 포착",
       "tags": [
         "이슈레이더(외신)",
         "글로벌 테크 이슈레이더",
@@ -498,16 +612,16 @@
       ]
     },
     {
-      "id": "20261231_economy_34",
+      "id": "20270101_economy_40",
       "category": "economy",
       "sub_tag": "국내 공인기관(한은·기재부·금융위)",
       "source_type": "공인기관",
       "copyright_tier": "free",
-      "title": "[Vol.32 No.4] Generational Welfare Effects of Public Debt with Population Aging: An Analysis of Transition Dynamics",
-      "summary": "• [공인기관 · 국내 공인기관(한은·기재부·금융위)] 주요 현안 팩트: [Vol.32 No.4] Generational Welfare Effects of Public Debt with Population Aging: An Analysis of Transition Dynamics\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
+      "title": "(2026년 12월호)대구경북지역 주요경제지표(통계) | 지역경제통계(상세) | 지역연구자료 | 조사연구",
+      "summary": "• [공인기관 · 국내 공인기관(한은·기재부·금융위)] 주요 현안 팩트: (2026년 12월호)대구경북지역 주요경제지표(통계) | 지역경제통계(상세) | 지역연구자료 | 조사연구\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
       "editorial_angle": "🎯 [취재 각도] 한국은행·기재부·금융위·금감원·통계청 공식 통계 및 보도자료 원문 기반 거시경제 진단 (공공·정부·공인기관 1차 원문 자료 — 저작권 제약 없이 자유 인용·심층 해설 가능)",
       "source": "[공인기관] bok.or.kr",
-      "url": "https://www.bok.or.kr/imerEng/bbs/E0002726/view.do?menuNo=400218&nttId=11068324&programType=rsrchrDataEng&relate=Y&depth=400218",
+      "url": "https://www.bok.or.kr/portal/bbs/P0000797/view.do?menuNo=200559&nttId=11068369",
       "time_badge": "오늘의 톱뉴스 ★",
       "tags": [
         "공인기관",
@@ -517,17 +631,17 @@
       ]
     },
     {
-      "id": "20261231_economy_35",
+      "id": "20270101_economy_41",
       "category": "economy",
       "sub_tag": "국내 공인기관(한은·기재부·금융위)",
       "source_type": "공인기관",
       "copyright_tier": "free",
-      "title": "한국 1인당 지역내총생산의 추세 성장률 추정",
-      "summary": "• [공인기관 · 국내 공인기관(한은·기재부·금융위)] 주요 현안 팩트: 한국 1인당 지역내총생산의 추세 성장률 추정\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
+      "title": "일일 금융외환시장 동향(12.31일)",
+      "summary": "• [공인기관 · 국내 공인기관(한은·기재부·금융위)] 주요 현안 팩트: 일일 금융외환시장 동향(12.31일)\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
       "editorial_angle": "🎯 [취재 각도] 한국은행·기재부·금융위·금감원·통계청 공식 통계 및 보도자료 원문 기반 거시경제 진단 (공공·정부·공인기관 1차 원문 자료 — 저작권 제약 없이 자유 인용·심층 해설 가능)",
       "source": "[공인기관] bok.or.kr",
-      "url": "https://www.bok.or.kr/imer/bbs/P0000556/view.do?menuNo=500783&nttId=11068320&programType=rsrchrData&relate=Y&depth=500783",
-      "time_badge": "1시간 전 포착",
+      "url": "https://www.bok.or.kr/portal/bbs/B0000348/view.do?nttId=11068440&menuNo=201109",
+      "time_badge": "6시간 전 포착",
       "tags": [
         "공인기관",
         "국내 공인기관(한은·기재부·금융위)",
@@ -536,17 +650,17 @@
       ]
     },
     {
-      "id": "20261231_economy_36",
+      "id": "20270101_economy_42",
       "category": "economy",
       "sub_tag": "국내 공인기관(한은·기재부·금융위)",
       "source_type": "공인기관",
       "copyright_tier": "free",
-      "title": "한미 장기금리 동조화의 원인과 파급경로 | 경제분석(상세) | 주요조사연구 | 조사연구",
-      "summary": "• [공인기관 · 국내 공인기관(한은·기재부·금융위)] 주요 현안 팩트: 한미 장기금리 동조화의 원인과 파급경로 | 경제분석(상세) | 주요조사연구 | 조사연구\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
+      "title": "외환당국 순거래(2026년 3분기)",
+      "summary": "• [공인기관 · 국내 공인기관(한은·기재부·금융위)] 주요 현안 팩트: 외환당국 순거래(2026년 3분기)\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
       "editorial_angle": "🎯 [취재 각도] 한국은행·기재부·금융위·금감원·통계청 공식 통계 및 보도자료 원문 기반 거시경제 진단 (공공·정부·공인기관 1차 원문 자료 — 저작권 제약 없이 자유 인용·심층 해설 가능)",
       "source": "[공인기관] bok.or.kr",
-      "url": "https://www.bok.or.kr/portal/bbs/P0000556/view.do?nttId=11068322&menuNo=200440",
-      "time_badge": "2시간 전 포착",
+      "url": "https://www.bok.or.kr/portal/bbs/B0000299/view.do?nttId=11068048&searchCnd=1&searchKwd=&depth2=201157&depth3=201241&depth4=200994&date=&sdate=&edate=&sort=1&pageUnit=10&depth=200994&pageIndex=1&programType=newsData&menuNo=200994&oldMenuNo=200994",
+      "time_badge": "12시간 전 포착",
       "tags": [
         "공인기관",
         "국내 공인기관(한은·기재부·금융위)",
@@ -555,17 +669,17 @@
       ]
     },
     {
-      "id": "20261231_economy_37",
+      "id": "20270101_economy_43",
       "category": "economy",
       "sub_tag": "국내 공인기관(한은·기재부·금융위)",
       "source_type": "공인기관",
       "copyright_tier": "free",
-      "title": "인구고령화에 따른 국가채무 조정의 세대별 후생 효과: 이행경로 분석",
-      "summary": "• [공인기관 · 국내 공인기관(한은·기재부·금융위)] 주요 현안 팩트: 인구고령화에 따른 국가채무 조정의 세대별 후생 효과: 이행경로 분석\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
+      "title": "Regular MSB Fixed Rate Tender Issuance Announcement",
+      "summary": "• [공인기관 · 국내 공인기관(한은·기재부·금융위)] 주요 현안 팩트: Regular MSB Fixed Rate Tender Issuance Announcement\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
       "editorial_angle": "🎯 [취재 각도] 한국은행·기재부·금융위·금감원·통계청 공식 통계 및 보도자료 원문 기반 거시경제 진단 (공공·정부·공인기관 1차 원문 자료 — 저작권 제약 없이 자유 인용·심층 해설 가능)",
       "source": "[공인기관] bok.or.kr",
-      "url": "https://www.bok.or.kr/portal/bbs/P0000556/view.do?nttId=11068321&menuNo=200440",
-      "time_badge": "2시간 전 포착",
+      "url": "https://www.bok.or.kr/portal/bbs/B0000349/view.do?menuNo=400077&nttId=11064101",
+      "time_badge": "15시간 전 포착",
       "tags": [
         "공인기관",
         "국내 공인기관(한은·기재부·금융위)",
@@ -574,17 +688,17 @@
       ]
     },
     {
-      "id": "20261231_economy_38",
+      "id": "20270101_economy_44",
       "category": "economy",
       "sub_tag": "글로벌 공인기관(Fed·IMF·BIS·OECD)",
       "source_type": "공인기관",
       "copyright_tier": "free",
-      "title": "Minutes of the Federal Open Market Committee, December 8-9, 2026",
-      "summary": "• [공인기관 · 글로벌 공인기관(Fed·IMF·BIS·OECD)] 주요 현안 팩트: Minutes of the Federal Open Market Committee, December 8-9, 2026\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
+      "title": "FOMC Minutes, December 8-9, 2026",
+      "summary": "• [공인기관 · 글로벌 공인기관(Fed·IMF·BIS·OECD)] 주요 현안 팩트: FOMC Minutes, December 8-9, 2026\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
       "editorial_angle": "🎯 [취재 각도] 연준(Fed)·ECB·IMF·BIS·OECD·IEA 등 국제 공인기구 1차 공식 보고서·성명 원문 분석 (공공·정부·공인기관 1차 원문 자료 — 저작권 제약 없이 자유 인용·심층 해설 가능)",
       "source": "[공인기관] Federal Reserve (.gov)",
-      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOOWR4MDlEWVNSdlo4MDJrV2hTWXNlU2JrMHlOQmdZZnFuVWxmY0VidXNxSWtOVFRuZEJCb1ZISkJaalVYN0ZJUC14djAtbVd4NHRwbG1LUDFtNzNXTFM4VEU2RjdjQU5pc1JSa1Y4NVMydEFaSUFjRk5kZmd5eXVGRFVOOA?oc=5",
-      "time_badge": "10시간 전 포착",
+      "url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20261209.htm",
+      "time_badge": "25시간 전 포착",
       "tags": [
         "공인기관",
         "글로벌 공인기관(Fed·IMF·BIS·OECD)",
@@ -593,35 +707,16 @@
       ]
     },
     {
-      "id": "20261231_economy_39",
+      "id": "20270101_economy_45",
       "category": "economy",
       "sub_tag": "글로벌 공인기관(Fed·IMF·BIS·OECD)",
       "source_type": "공인기관",
       "copyright_tier": "free",
-      "title": "Monetary developments in the euro area: November 2026",
-      "summary": "• [공인기관 · 글로벌 공인기관(Fed·IMF·BIS·OECD)] 주요 현안 팩트: Monetary developments in the euro area: November 2026\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
+      "title": "The Fed - From steady buyers to amplifiers: Long-term investors and sovereign-bond stress",
+      "summary": "• [공인기관 · 글로벌 공인기관(Fed·IMF·BIS·OECD)] 주요 현안 팩트: The Fed - From steady buyers to amplifiers: Long-term investors and sovereign-bond stress\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
       "editorial_angle": "🎯 [취재 각도] 연준(Fed)·ECB·IMF·BIS·OECD·IEA 등 국제 공인기구 1차 공식 보고서·성명 원문 분석 (공공·정부·공인기관 1차 원문 자료 — 저작권 제약 없이 자유 인용·심층 해설 가능)",
-      "source": "[공인기관] European Central Bank",
-      "url": "https://www.ecb.europa.eu/press/stats/md/html/ecb.md2611~4939064c48.en.html",
-      "time_badge": "20시간 전 포착",
-      "tags": [
-        "공인기관",
-        "글로벌 공인기관(Fed·IMF·BIS·OECD)",
-        "ECONOMY",
-        "당일신규원석"
-      ]
-    },
-    {
-      "id": "20261231_economy_40",
-      "category": "economy",
-      "sub_tag": "글로벌 공인기관(Fed·IMF·BIS·OECD)",
-      "source_type": "공인기관",
-      "copyright_tier": "free",
-      "title": "Ireland (EN)",
-      "summary": "• [공인기관 · 글로벌 공인기관(Fed·IMF·BIS·OECD)] Ireland (EN)\n• 1차 원문 팩트 확인 및 앤트뉴스 보도기사화 후보.",
-      "editorial_angle": "🎯 [취재 각도] 연준(Fed)·ECB·IMF·BIS·OECD·IEA 등 국제 공인기구 1차 공식 보고서·성명 원문 분석 (공공·정부·공인기관 1차 원문 자료 — 저작권 제약 없이 자유 인용·심층 해설 가능)",
-      "source": "[공인기관] OECD",
-      "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2026/12/job-creation-and-local-economic-development-2026-country-notes_8a2724d6/ireland_101fea01/2d18d7bc-en.pdf",
+      "source": "[공인기관] Federal Reserve (.gov)",
+      "url": "https://www.federalreserve.gov/econres/notes/feds-notes/from-steady-buyers-to-amplifiers-long-term-investors-and-sovereign-bond-stress-20261230.html",
       "time_badge": "24시간 전 포착",
       "tags": [
         "공인기관",
@@ -631,17 +726,36 @@
       ]
     },
     {
-      "id": "20261231_economy_41",
+      "id": "20270101_economy_46",
+      "category": "economy",
+      "sub_tag": "글로벌 공인기관(Fed·IMF·BIS·OECD)",
+      "source_type": "공인기관",
+      "copyright_tier": "free",
+      "title": "Regulatory perspectives on agentic banking, commerce and the new payments stack",
+      "summary": "• [공인기관 · 글로벌 공인기관(Fed·IMF·BIS·OECD)] 주요 현안 팩트: Regulatory perspectives on agentic banking, commerce and the new payments stack\n• 1차 원문 확인 및 앤트뉴스 독자 해설 대상.",
+      "editorial_angle": "🎯 [취재 각도] 연준(Fed)·ECB·IMF·BIS·OECD·IEA 등 국제 공인기구 1차 공식 보고서·성명 원문 분석 (공공·정부·공인기관 1차 원문 자료 — 저작권 제약 없이 자유 인용·심층 해설 가능)",
+      "source": "[공인기관] Bank for International Settlements",
+      "url": "https://www.bis.org/speeches/20261231-regulatory-perspectives-agentic-banking-commerce-and-new-payments-stack",
+      "time_badge": "11시간 전 포착",
+      "tags": [
+        "공인기관",
+        "글로벌 공인기관(Fed·IMF·BIS·OECD)",
+        "ECONOMY",
+        "당일신규원석"
+      ]
+    },
+    {
+      "id": "20270101_economy_47",
       "category": "economy",
       "sub_tag": "국내 금융시장 이슈레이더",
       "source_type": "이슈레이더(국내)",
       "copyright_tier": "radar",
-      "title": "2027 머니무브 대예측…금리·증시 변곡점 뚫을 ‘황금 포트폴리오’는",
-      "summary": "• [이슈 레이더 · 국내 금융시장 이슈레이더] 포착 주제: 2027 머니무브 대예측…금리·증시 변곡점 뚫을 ‘황금 포트폴리오’는\n• ⚠️ 저작권 원천 보호: 언론사 본문 인용 금지 — 1차 공식자료(정부·공시·기관) 확인 후 독자 집필 대상.",
+      "title": "[2027 신년기획] (3)고금리·변동성 파고 뚫는 ‘자본의 재편’…위기 속 돈의 길목",
+      "summary": "• [이슈 레이더 · 국내 금융시장 이슈레이더] 포착 주제: [2027 신년기획] (3)고금리·변동성 파고 뚫는 ‘자본의 재편’…위기 속 돈의 길목\n• ⚠️ 저작권 원천 보호: 언론사 본문 인용 금지 — 1차 공식자료(정부·공시·기관) 확인 후 독자 집필 대상.",
       "editorial_angle": "🎯 [취재 각도] 국내 증시·환율 시장 분위기 포착용 레이더 — 한국은행·KRX 공식 수치 확인 후 독자 집필 (언론사 문장·논조 인용 전면 금지 — 1차 공식 원문 확인 후 순수 독자 서술)",
-      "source": "[이슈레이더(국내)] 매일일보",
-      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE54bFh2MXNnLW9WTk5SNWsySHY4TVJEdXhrTFowSlJmSWpBZVpzcDNuOHhwZGF0S0N2SHFkb2RCSk1SQndJaWtUd1pOZWgzZWtKRVI5MnI0bzlkT1RmcUhfWTdCSFY?oc=5",
-      "time_badge": "2시간 전 포착",
+      "source": "[이슈레이더(국내)] 파이낸셜포스트",
+      "url": "https://www.financialpost.co.kr/news/articleView.html?idxno=309797",
+      "time_badge": "방금 전 실시간 포착",
       "tags": [
         "이슈레이더(국내)",
         "국내 금융시장 이슈레이더",
@@ -650,11 +764,11 @@
       ]
     },
     {
-      "id": "20261231_car_01",
+      "id": "20270101_car_01",
       "category": "cartoons",
       "sub_tag": "만평 01 · 국정·정치",
-      "title": "🎨 [세상만평 #1] 정쟁의 확성기와 ‘영농부산물 안전처리 현장 점검 -’의 현주소",
-      "summary": "• [풍자 모티브]: 오늘 국정 현안 — '영농부산물 안전처리 현장 점검 - 포토 | 멀티미디어'\n• [시각적 구도]: 당일 긴급 현안인 '영농부산물 안전처리 현장 점검 - 포토 | 멀티미디어'을 둘러싸고 마이크 볼륨만 키우는 여의도 의사당 앞, 차분하게 장바구니 영수증을 맞춰보는 서민들의 서늘한 침묵.\n• [결정적 한 방 말풍선]: “확성기 소리는 요란한데, 서민들 손에 쥐어지는 해결책은 어디에 있습니까?”",
+      "title": "🎨 [세상만평 #1] 정쟁의 확성기와 ‘새해 내 생활을 바꿀 정책 350’의 현주소",
+      "summary": "• [풍자 모티브]: 오늘 국정 현안 — '새해 내 생활을 바꿀 정책 350건…일자리부터 결혼·육아·노후까지 - 정책뉴스 | 뉴스'\n• [시각적 구도]: 당일 긴급 현안인 '새해 내 생활을 바꿀 정책 350건…일자리부터 결혼·육아·노후까지 - 정책뉴스 | 뉴스'을 둘러싸고 마이크 볼륨만 키우는 여의도 의사당 앞, 차분하게 장바구니 영수증을 맞춰보는 서민들의 서늘한 침묵.\n• [결정적 한 방 말풍선]: “확성기 소리는 요란한데, 서민들 손에 쥐어지는 해결책은 어디에 있습니까?”",
       "editorial_angle": "📚 [출판·만평 포인트] 단행본 〈정치의 소음, 국민의 심판〉 수록 후보. 한컴 HWPX 표준 만평 기사 및 640px 풍자화 즉시 제작 연동.",
       "source": "앤트뉴스 만평 연구실 (파이튼 출판 컬렉션)",
       "url": "#",
@@ -667,11 +781,11 @@
       ]
     },
     {
-      "id": "20261231_car_02",
+      "id": "20270101_car_02",
       "category": "cartoons",
       "sub_tag": "만평 02 · 글로벌외교",
-      "title": "🎨 [세상만평 #2] 글로벌 패권의 격랑과 ‘메모리반도체 수급 개선’",
-      "summary": "• [풍자 모티브]: 오늘 국제 정세 — '메모리반도체 수급 개선'\n• [시각적 구도]: 급변하는 국제 질서 속에서 '메모리반도체 수급 개선' 이슈를 둘러싸고 주판알을 튕기는 강대국 정상들과 그 사이에서 줄타기하는 글로벌 공급망의 위태로운 항해.\n• [결정적 한 방 말풍선]: “동맹의 악수 뒤편에 숨겨진 청구서 금액을 확인하십시오.”",
+      "title": "🎨 [세상만평 #2] 글로벌 패권의 격랑과 ‘’26년 1분기 중소기업 수출, ’",
+      "summary": "• [풍자 모티브]: 오늘 국제 정세 — '’26년 1분기 중소기업 수출, 역대 최고치 달성'\n• [시각적 구도]: 급변하는 국제 질서 속에서 '’26년 1분기 중소기업 수출, 역대 최고치 달성' 이슈를 둘러싸고 주판알을 튕기는 강대국 정상들과 그 사이에서 줄타기하는 글로벌 공급망의 위태로운 항해.\n• [결정적 한 방 말풍선]: “동맹의 악수 뒤편에 숨겨진 청구서 금액을 확인하십시오.”",
       "editorial_angle": "📚 [출판·만평 포인트] 단행본 〈글로벌 정글의 생존법칙〉 수록 후보. 글로벌 지정학 패권의 이면을 통찰하는 단행본 챕터.",
       "source": "앤트뉴스 만평 연구실 (파이튼 출판 컬렉션)",
       "url": "#",
@@ -684,11 +798,11 @@
       ]
     },
     {
-      "id": "20261231_car_03",
+      "id": "20270101_car_03",
       "category": "cartoons",
       "sub_tag": "만평 03 · 초지능·로봇",
-      "title": "🎨 [세상만평 #3] 테크 혁신의 질주와 ‘글로벌 AI 경쟁 속 '모두의 A’의 명암",
-      "summary": "• [풍자 모티브]: 오늘 5대 테크 현안 — '글로벌 AI 경쟁 속 '모두의 AI'가 필요한 이유 - 오피니언 | 뉴스'\n• [시각적 구도]: '글로벌 AI 경쟁 속 '모두의 AI'가 필요한 이유 - 오피니언 | 뉴스' 기술 드라이브로 화려하게 빛나는 테크 기업 본사 유리창과, 그 기술 변화의 속도를 따라잡지 못해 숨이 가쁜 사회적 인프라의 간극.\n• [결정적 한 방 말풍선]: “속도만 앞세우는 기술 앞에 인간의 삶과 제도는 어디쯤 서 있습니까?”",
+      "title": "🎨 [세상만평 #3] 테크 혁신의 질주와 ‘AI가 목표 직업까지 가는 길 알’의 명암",
+      "summary": "• [풍자 모티브]: 오늘 5대 테크 현안 — 'AI가 목표 직업까지 가는 길 알려줘…고용24 '잡케어+' 개시'\n• [시각적 구도]: 'AI가 목표 직업까지 가는 길 알려줘…고용24 '잡케어+' 개시' 기술 드라이브로 화려하게 빛나는 테크 기업 본사 유리창과, 그 기술 변화의 속도를 따라잡지 못해 숨이 가쁜 사회적 인프라의 간극.\n• [결정적 한 방 말풍선]: “속도만 앞세우는 기술 앞에 인간의 삶과 제도는 어디쯤 서 있습니까?”",
       "editorial_angle": "📚 [출판·만평 포인트] 단행본 〈초격차 기술의 명암〉 수록 후보. 초지능(SI)과 반도체 산업의 현실을 조명하는 만평.",
       "source": "앤트뉴스 만평 연구실 (파이튼 출판 컬렉션)",
       "url": "#",
@@ -701,11 +815,11 @@
       ]
     },
     {
-      "id": "20261231_car_04",
+      "id": "20270101_car_04",
       "category": "cartoons",
       "sub_tag": "만평 04 · 증시·자산",
-      "title": "🎨 [세상만평 #4] 시장의 요동과 ‘[Vol.32 No.4] Gene’의 통찰",
-      "summary": "• [풍자 모티브]: 오늘 거시경제 현황 — '[Vol.32 No.4] Generational Welfare Effects of Public Debt with Population Aging: An Analysis of Transition Dynamics'\n• [시각적 구도]: 거시경제 지표 변동에 일희일비하며 매도·매수 버튼을 누르느라 넋이 나간 개미 투자자들과, 거시 사이클의 큰 지도를 펼쳐놓고 길을 찾는 현자의 대비.\n• [결정적 한 방 말풍선]: “시장의 파도에 휩쓸리지 마십시오. 나침반을 가진 자만이 목적지에 도달합니다.”",
+      "title": "🎨 [세상만평 #4] 시장의 요동과 ‘(2026년 12월호)대구경북지역’의 통찰",
+      "summary": "• [풍자 모티브]: 오늘 거시경제 현황 — '(2026년 12월호)대구경북지역 주요경제지표(통계) | 지역경제통계(상세) | 지역연구자료 | 조사연구'\n• [시각적 구도]: 거시경제 지표 변동에 일희일비하며 매도·매수 버튼을 누르느라 넋이 나간 개미 투자자들과, 거시 사이클의 큰 지도를 펼쳐놓고 길을 찾는 현자의 대비.\n• [결정적 한 방 말풍선]: “시장의 파도에 휩쓸리지 마십시오. 나침반을 가진 자만이 목적지에 도달합니다.”",
       "editorial_angle": "📚 [출판·만평 포인트] 단행본 〈시장의 소음을 뚫는 부의 안목〉 수록 후보. 금융 위기와 변동성을 꿰뚫는 가치투자 혜안.",
       "source": "앤트뉴스 만평 연구실 (파이튼 출판 컬렉션)",
       "url": "#",
