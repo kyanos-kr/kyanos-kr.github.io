@@ -1,7 +1,7 @@
 window.__ANTVISION_EXTERNAL_FEED__ = {
   "schemaVersion": "2.2.0",
   "revision": {
-    "updatedAt": "2026-12-31T18:09:37+09:00",
+    "updatedAt": "2026-12-31T18:10:35+09:00",
     "ttlSeconds": 60,
     "source": "antnews_auto"
   },
@@ -126,12 +126,12 @@ window.__ANTVISION_EXTERNAL_FEED__ = {
   "articles": [
     {
       "id": "antnews-601372",
-      "section": "매일뉴스",
-      "subcategory": "환경",
-      "genre": "매일뉴스 · 환경",
+      "section": "인문/문학",
+      "subcategory": "시",
+      "genre": "인문/문학 · 시",
       "title": "그대함께 있다면",
       "summary": "Robert Burns , (1759~1796)",
-      "byline": "[2026.12.31 | 앤트비전 · 문화/환경]",
+      "byline": "[2026.12.31 | 앤트비전 · 문학]",
       "date": "2026-12-31",
       "image": "assets/images/antvision/antnews_601372.png",
       "url": "https://www.antnews.org/news/601372",
