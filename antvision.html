@@ -3053,7 +3053,7 @@
         byline: "[2026.12.14 | 앤트비전 · 漫評]",
         date: "2026-12-14",
         image: "assets/images/antvision/antnews_579798.jpg",
-        url: "https://www.antnews.org/news/579798",
+        url: "articles/antnews-579798.html",
         body: "김민석씨가 조희대씨를 압박하려든다 . 앞으로는 명함에 호칭생략해라 . 깜도 안되는 권력의 시녀들 .",
         paragraphs: [
           "김민석씨가 조희대씨를 압박하려든다 . 앞으로는 명함에 호칭생략해라 . 깜도 안되는 권력의 시녀들 ."
@@ -3304,6 +3304,13 @@
       }
 
       function openReader(article) {
+        if (article && article.id) {
+          const safeId = String(article.id).replace(/[^A-Za-z0-9._-]/g, "_").replace(/^_+|_+$/g, "");
+          if (safeId) {
+            window.open("articles/" + encodeURIComponent(safeId) + ".html", "_blank", "noopener,noreferrer");
+            return;
+          }
+        }
         const isCartoon = article.section === "만평" || article.subcategory === "만평세상";
         el.readerGenre.textContent = article.genre || article.category || "ANTVISION JOURNAL";
         el.readerTitle.textContent = article.title;
@@ -3329,17 +3336,11 @@
           p.textContent = para;
           el.readerBody.appendChild(p);
         });
-        if (article.url && !isCartoon) {
+        if (article.url && !isCartoon && !/^https?:\/\/(?:www\.)?antnews\.org/i.test(article.url)) {
           el.readerSourceLink.href = article.url;
-          if (/^https?:\/\//i.test(article.url)) {
-            el.readerSourceLink.target = "_blank";
-            el.readerSourceLink.rel = "noopener noreferrer";
-            el.readerSourceLink.textContent = "앤트뉴스 원문 보기 \u2197";
-          } else {
-            el.readerSourceLink.removeAttribute("target");
-            el.readerSourceLink.removeAttribute("rel");
-            el.readerSourceLink.textContent = "일일 브리핑 정본으로 이동 \u2192";
-          }
+          el.readerSourceLink.target = "_blank";
+          el.readerSourceLink.rel = "noopener noreferrer";
+          el.readerSourceLink.textContent = "기사 정본 페이지 열기 \u2197";
           el.readerSourceLink.style.display = "inline-flex";
         } else {
           el.readerSourceLink.style.display = "none";
@@ -4602,7 +4603,7 @@
       });
 
       const SECTION_DESCRIPTIONS = {
-        "매일뉴스": "앤트뉴스(antnews.org) 5대 뉴스 섹션(정치 · 경제 · 사회 · 국제 · 환경)과 실시간 연동되는 일일 종합 보도입니다.",
+        "매일뉴스": "정치 · 경제 · 사회 · 국제 · 환경 등 5대 핵심 분야를 심층 취재해 전하는 앤트비전 일일 종합 보도입니다.",
         "시사저널": "비전사설, 마이클 스나이더 국제저널, 논단(손영일 컬럼 등), 1컷 풍자 만평세상까지 깊이 있는 통찰과 비평을 담은 정론 저널입니다.",
         "SI/과학": "초지능(SI)·물리 AI·반도체·에너지와 자연·기초과학을 아우르는 미래 문명 과학 기술 섹션입니다.",
         "문화컬럼": "음악과 시대의 팝스토리, 서사의 스토리텔링, 짧은 철학·사유 컬럼 문화단상, 동양 고전의 성어세상, 삶의 경구 격언·명언 컬럼입니다.",

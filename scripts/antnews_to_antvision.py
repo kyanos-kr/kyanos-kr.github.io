@@ -812,8 +812,8 @@ def sync(
                     "byline": byline,
                     "date": pub_iso,
                     "image": img_rel,
-                    "url": link,
-                    "paragraphs": paragraphs[:20] if paragraphs else [summary],
+                    "url": f"articles/{art_id}.html",
+                    "paragraphs": paragraphs if paragraphs else [summary],
                 }
 
         # 13일 보존 정예 기사 및 수동 지정 문화단상 기사 유지
@@ -909,6 +909,13 @@ def sync(
         with open(FEED_PATH, "w", encoding="utf-8") as f:
             json.dump(feed, f, ensure_ascii=False, indent=2)
         write_feed_js(feed)
+
+        try:
+            from build_antvision_articles import build_all as build_article_pages
+            built_count = build_article_pages()
+            print(f"ARTICLE_PAGES_BUILT: {built_count}")
+        except Exception as exc:
+            print(f"[WARN] article page generation failed: {exc}")
 
         print(
             f"SYNC_DONE: synced={len(synced_list)}, new={added_count}, total_stored={len(feed['articles'])}"

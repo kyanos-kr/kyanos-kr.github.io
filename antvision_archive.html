@@ -943,6 +943,13 @@
       }
 
       function openReader(item) {
+        if (item && item.id) {
+          const safeId = String(item.id).replace(/[^A-Za-z0-9._-]/g, "_").replace(/^_+|_+$/g, "");
+          if (safeId) {
+            window.open("articles/" + encodeURIComponent(safeId) + ".html", "_blank", "noopener,noreferrer");
+            return;
+          }
+        }
         const isCartoon = item.section === "만평" || item.subcategory === "만평세상";
         el.readerGenre.textContent = item.genre || "ANTVISION ARCHIVE";
         el.readerTitle.textContent = item.title || "";
