@@ -202,7 +202,17 @@ def extract_article_detail(url: str) -> Tuple[str, str, str, str, str, List[str]
 
     end = page.find("<!--기사 배너", start)
     raw_body_html = page[start:end] if end != -1 else page[start : start + 80000]
-    if not og_image or "noimg" in og_image.lower() or "logo" in og_image.lower():
+    photo_matches: List[Tuple[str, int]] = []
+    seen_photos = set()
+    for pm in re.finditer(r'class=["\']photo["\'][^>]+id=["\'](https://img\.ehom\.kr/news/[^"\']+)["\']', raw_body_html, flags=re.I):
+        pu = pm.group(1).strip()
+        if pu and pu not in seen_photos:
+            seen_photos.add(pu)
+            photo_matches.append((pu, pm.start()))
+
+    if photo_matches:
+        og_image = photo_matches[0][0]
+    elif not og_image or "noimg" in og_image.lower() or "logo" in og_image.lower():
         for m_img in re.finditer(r'<img[^>]+src=["\']([^"\']+)["\']', raw_body_html, flags=re.I):
             cand = m_img.group(1).strip()
             low = cand.lower()
@@ -222,7 +232,30 @@ def extract_article_detail(url: str) -> Tuple[str, str, str, str, str, List[str]
             continue
         paragraphs.append(text)
 
-    return title, section, pub_iso, pub_dot, og_image, paragraphs
+    inline_refs: List[Dict] = []
+    if len(photo_matches) >= 2 and paragraphs:
+        def _norm_match(s: str) -> str:
+            return re.sub(r"[\s\u00a0“”‘’\"\'.,!?·:;()\[\]-]+", "", s or "").lower()
+        for k, (img_url, pos) in enumerate(photo_matches[1:], start=2):
+            snippet = raw_body_html[max(0, pos - 2200) : pos]
+            snippet = clean_text(snippet)
+            tail = _norm_match(snippet)[-60:]
+            para_idx = -1
+            for sub_len in (30, 20, 14):
+                if len(tail) >= sub_len:
+                    sub = tail[-sub_len:]
+                    for pi, pv in enumerate(paragraphs):
+                        if sub in _norm_match(pv):
+                            para_idx = pi
+                            break
+                if para_idx >= 0:
+                    break
+            if para_idx < 0:
+                ratio = (k - 1) / len(photo_matches)
+                para_idx = max(0, min(len(paragraphs) - 1, int(len(paragraphs) * ratio)))
+            inline_refs.append({"k": k, "url": img_url, "afterParagraph": para_idx})
+
+    return title, section, pub_iso, pub_dot, og_image, paragraphs, inline_refs
 
 
 def _extract_uid_num(art_id: str) -> int:
@@ -728,16 +761,18 @@ def sync(
 
                 cached = existing_by_id.get(art_id)
                 is_live_cartoon = kind == "cartoon" and idx < 3
+                inline_images: List[Dict] = []
                 if cached and not refresh and not is_live_cartoon and cached.get("paragraphs"):
                     title = cached.get("title", "")
                     paragraphs = cached.get("paragraphs", [])
                     pub_iso = cached.get("date", datetime.now().strftime("%Y-%m-%d"))
                     pub_dot = pub_iso.replace("-", ".")
                     img_rel = cached.get("image", "")
+                    inline_images = list(cached.get("inlineImages") or [])
                     raw_sec = board_name
                 else:
                     try:
-                        title, raw_sec, pub_iso, pub_dot, og_image, paragraphs = extract_article_detail(link)
+                        title, raw_sec, pub_iso, pub_dot, og_image, paragraphs, inline_refs = extract_article_detail(link)
                         if not title:
                             if cached and cached.get("paragraphs"):
                                 title = cached.get("title", "")
@@ -745,11 +780,20 @@ def sync(
                                 pub_iso = cached.get("date", datetime.now().strftime("%Y-%m-%d"))
                                 pub_dot = pub_iso.replace("-", ".")
                                 img_rel = cached.get("image", "")
+                                inline_images = list(cached.get("inlineImages") or [])
                                 raw_sec = board_name
                             else:
                                 continue
                         else:
                             img_rel = download_image(og_image, uid, force_update=is_live_cartoon or refresh)
+                            for ref in inline_refs:
+                                rel_sub = download_image(ref["url"], f"{uid}_{ref['k']}", force_update=refresh)
+                                if rel_sub:
+                                    inline_images.append({
+                                        "afterParagraph": ref["afterParagraph"],
+                                        "src": rel_sub,
+                                        "alt": title,
+                                    })
                             raw_sec = raw_sec or board_name
                     except Exception as exc:
                         print(f"[WARN] article fetch failed ({uid}): {exc}")
@@ -759,6 +803,7 @@ def sync(
                             pub_iso = cached.get("date", datetime.now().strftime("%Y-%m-%d"))
                             pub_dot = pub_iso.replace("-", ".")
                             img_rel = cached.get("image", "")
+                            inline_images = list(cached.get("inlineImages") or [])
                             raw_sec = board_name
                         else:
                             continue
@@ -802,7 +847,7 @@ def sync(
                     added_count += 1
                     print(f"[NEW] {art_id} | {genre} | {clean_title}")
 
-                synced_by_id[art_id] = {
+                synced_entry = {
                     "id": art_id,
                     "section": section,
                     "subcategory": subcat,
@@ -815,6 +860,9 @@ def sync(
                     "url": f"articles/{art_id}.html",
                     "paragraphs": paragraphs if paragraphs else [summary],
                 }
+                if inline_images:
+                    synced_entry["inlineImages"] = inline_images
+                synced_by_id[art_id] = synced_entry
 
         # 13일 보존 정예 기사 및 수동 지정 문화단상 기사 유지
         for a in existing_articles:

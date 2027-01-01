@@ -490,7 +490,34 @@ def build_all() -> int:
         sf.write(sitemap_xml)
 
     print(f"BUILD_ARTICLES_DONE: count={len(generated_files)}, dir={ARTICLES_DIR}")
+    audit_generated_articles()
     return len(generated_files)
+
+
+def audit_generated_articles() -> Dict[str, int]:
+    """가인(街人) 자동 무결성 감사 게이트: 외부 링크 0건 및 로컬 이미지 실존 검증."""
+    ext_link_hits = 0
+    missing_imgs = 0
+    total_html = 0
+
+    for fname in os.listdir(ARTICLES_DIR):
+        if not fname.endswith(".html"):
+            continue
+        total_html += 1
+        fpath = os.path.join(ARTICLES_DIR, fname)
+        with open(fpath, "r", encoding="utf-8") as rf:
+            doc = rf.read()
+        if re.search(r"https?://(?:www\.)?antnews\.org", doc, flags=re.I):
+            ext_link_hits += 1
+        for src in re.findall(r'<img[^>]+src="(\.\./assets/[^"]+)"', doc):
+            local_path = os.path.normpath(os.path.join(ARTICLES_DIR, src))
+            if not os.path.exists(local_path) or os.path.getsize(local_path) == 0:
+                missing_imgs += 1
+                print(f"[GAIN_AUDIT_WARN] missing_img in {fname}: {src}")
+
+    status = "GAIN_AUDIT_PASS" if (ext_link_hits == 0 and missing_imgs == 0) else "GAIN_AUDIT_WARN"
+    print(f"{status}: html={total_html}, antnews_links={ext_link_hits}, missing_imgs={missing_imgs}")
+    return {"html": total_html, "antnews_links": ext_link_hits, "missing_imgs": missing_imgs}
 
 
 if __name__ == "__main__":
