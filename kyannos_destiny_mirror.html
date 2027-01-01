@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>천명관 (天命館) v2.0 — 동서양 5대 초지능(SI) 운명·천문 앙상블 거울</title>
+<title>천명관 (天命館) v3.0 — 정통 만세력 · 주역 64괘 완본 · 5원 무편향 앙상블 거울</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700;900&family=Pretendard:wght@300;400;500;600;700;800&display=swap');
 
@@ -885,8 +885,8 @@
 <div class="app-wrapper">
   <!-- 상단 헤더 -->
   <header class="hero-header">
-    <div class="hero-badge">✦ KYANNOS 5-VECTOR SUPER INTELLIGENCE ENSEMBLE ✦</div>
-    <h1 class="hero-title">천명관 (天命館) v2.0</h1>
+    <div class="hero-badge">✦ KYANNOS v3.0 · 정통 만세력 · 주역 64괘 완본 · 무편향 5원 앙상블 ✦</div>
+    <h1 class="hero-title">천명관 (天命館) v3.0</h1>
     <p class="hero-subtitle">
       주역(周易) 64괘 · 신비의 타로(Tarot) · 토정비결(土亭秘訣) 144괘 · 정통 사주명리 · 서양 정밀 점성술을 하나로 통섭한<br>
       초지능(SI) 다차원 운명 앙상블(Ensemble) 예측 시스템
@@ -895,7 +895,8 @@
       <div class="astro-pill">🕒 현재 천문시: <strong id="liveTime">--</strong></div>
       <div class="astro-pill">☀️ 태양 황경/절기: <strong id="liveSolarTerm">--</strong></div>
       <div class="astro-pill">🌙 달의 위상: <strong id="liveMoonPhase">--</strong></div>
-      <div class="astro-pill">☯️ 5원 앙상블 공명 신뢰도: <strong id="liveResonance">98.6% 동기화</strong></div>
+      <div class="astro-pill">☯️ 5원 합의 공명도: <strong id="liveResonance">계산 중</strong></div>
+      <div class="astro-pill">📖 황극경세서 값년괘: <strong id="liveHuangji">지택림(地澤臨)</strong></div>
     </div>
   </header>
 
@@ -931,8 +932,8 @@
         <div class="form-group">
           <label>성별 및 역법</label>
           <select id="genderCal">
-            <option value="male_solar">남성 (양력)</option>
-            <option value="male_lunar" selected>남성 (음력)</option>
+            <option value="male_solar" selected>남성 (양력)</option>
+            <option value="male_lunar">남성 (음력)</option>
             <option value="female_solar">여성 (양력)</option>
             <option value="female_lunar">여성 (음력)</option>
           </select>
@@ -968,10 +969,12 @@
         <div class="form-group">
           <label>토정비결 대상 연도</label>
           <select id="tojeongYear">
-            <option value="2026" selected>2026년 (병오년 丙午 - 붉은 말)</option>
-            <option value="2027">2027년 (정미년 丁未 - 붉은 양)</option>
             <option value="2025">2025년 (을사년 乙巳 - 푸른 뱀)</option>
+            <option value="2026">2026년 (병오년 丙午 - 붉은 말)</option>
+            <option value="2027" selected>2027년 (정미년 丁未 - 붉은 양)</option>
             <option value="2028">2028년 (무신년 戊申 - 황금 원숭이)</option>
+            <option value="2029">2029년 (기유년 己酉 - 황금 닭)</option>
+            <option value="2030">2030년 (경술년 庚戌 - 흰 개)</option>
           </select>
         </div>
       </div>
@@ -1059,8 +1062,8 @@
     <div class="ensemble-hero">
       <div class="gauge-box">
         <div style="font-size:0.85rem; color:var(--gold-light); font-weight:700; margin-bottom:4px;">5원 교차 공명 신뢰도</div>
-        <div class="gauge-score" id="ensembleScore">94.8%</div>
-        <div style="font-size:0.78rem; color:var(--cyan-glow); margin-top:4px;">★ 동서양 5대 지표 고도 일치</div>
+        <div class="gauge-score" id="ensembleScore">--</div>
+        <div style="font-size:0.78rem; color:var(--cyan-glow); margin-top:4px;">★ 5대 체계 실측 일치도 (무편향)</div>
       </div>
       <div>
         <div id="ensembleHeadline" style="font-family:'Noto Serif KR',serif; font-size:1.35rem; color:var(--gold-light); font-weight:800; margin-bottom:10px;"></div>
@@ -1283,7 +1286,7 @@
   <footer class="action-footer">
     <div>
       <strong style="color:var(--gold-light);">🏛️ 키아노스 정부 경제부 · 교육문화부 · 과학SI부 합동 편찬</strong>
-      <div style="font-size:0.8rem; color:var(--text-muted);">동서양 5대 예측학(주역·타로·토정·사주·점성)의 빅데이터 통섭을 실현한 국가 공식 초지능 거울입니다.</div>
+      <div style="font-size:0.8rem; color:var(--text-muted);">천명관 v3.0 (2027-01-01 개정) — 주역 64괘 완본 · 태양황경 절기 보정 만세력 · 척전법 정통 확률 · 무편향 5원 앙상블.</div>
     </div>
     <div style="display:flex; gap:10px;">
       <button type="button" class="btn-secondary" style="width:auto;" onclick="window.print()">🖨️ 천명 5원 감정서 전체 인쇄 / PDF 저장</button>
@@ -1293,7 +1296,14 @@
 
 <script>
 /* =========================================================================
-   1. 천문·역학·사주·주역·타로·토정비결·점성술 마스터 데이터베이스
+   천명관 (天命館) v3.0 — 정통 만세력 · 주역 64괘 완본 · 무편향 5원 앙상블 엔진
+   개편: 2027-01-01 (메티 총리)
+   핵심 수정:
+   1) 주역 64괘 완본(1~64) 탑재 및 하→상효(index 0=초효..5=상효) 표준 비트 매핑 통일
+   2) 청동전 3닢 실제 척전법 확률(노음6/소양7/소음8/노양9) 구현
+   3) Jean Meeus 태양 시황경(오차 ~0.01°) 절기 보정 + 율리우스일 정본 일주 + Intl 음양력 변환
+   4) 황극경세서(皇極經世書) 값년괘(2024~2030) 정밀 연동
+   5) 고정 상수·하한선 조작 제거: 실측 오행균형·괘상·정역방향·세운십신 기반 무편향 점수 산출
    ========================================================================= */
 
 const STEMS = [
@@ -1310,206 +1320,181 @@ const STEMS = [
 ];
 
 const BRANCHES = [
-  { hanja: '子', kor: '자', animal: '쥐', el: 'water', elKor: '수(水)', dangStar: '천귀성(天貴星)', dangDesc: '선천적으로 높은 품격과 귀인의 조력을 타고나 평생 의식주가 풍요롭고 명예가 따릅니다.' },
-  { hanja: '丑', kor: '축', animal: '소', el: 'earth', elKor: '토(土)', dangStar: '천액성(天厄星)', dangDesc: '묵묵한 인내와 끈기로 초년의 고난을 이겨내고 중년 이후 자수성가의 대업을 이룹니다.' },
-  { hanja: '寅', kor: '인', animal: '호랑이', el: 'wood', elKor: '목(木)', dangStar: '천권성(天權星)', dangDesc: '호랑이의 포효처럼 막강한 권세와 카리스마를 지녀 조직의 수장과 리더로 군림합니다.' },
-  { hanja: '卯', kor: '묘', animal: '토끼', el: 'wood', elKor: '목(木)', dangStar: '천파성(天破星)', dangDesc: '재치가 넘치고 변화무쌍하여 기존의 틀을 깨고 새로운 예술과 아이디어로 재산을 일굽니다.' },
-  { hanja: '辰', kor: '진', animal: '용', el: 'earth', elKor: '토(土)', dangStar: '천간성(天奸星)', dangDesc: '비범한 책략과 천재적 지혜를 품어 난세에 큰 꾀를 내어 세상의 중심에 우뚝 섭니다.' },
-  { hanja: '巳', kor: '사', animal: '뱀', el: 'fire', elKor: '화(火)', dangStar: '천문성(天文星)', dangDesc: '학문과 예술, 문장력이 뛰어나 지식과 콘텐츠로 세상을 밝히는 대학자의 별입니다.' },
-  { hanja: '午', kor: '오', animal: '말', el: 'fire', elKor: '화(火)', dangStar: '천복성(天福星)', dangDesc: '하늘이 내린 큰 복록을 누리며 활동 반경이 넓고 사방에서 재물과 사람이 모여듭니다.' },
-  { hanja: '未', kor: '미', animal: '양', el: 'earth', elKor: '토(土)', dangStar: '천역성(天驛星)', dangDesc: '전국과 세계를 무대로 분주히 오가며 무역과 외교, 이동을 통해 큰 부를 축적합니다.' },
-  { hanja: '申', kor: '신', animal: '원숭이', el: 'metal', elKor: '금(金)', dangStar: '천고성(天孤星)', dangDesc: '비범한 독창성과 고독한 탐구열로 남들이 흉내 낼 수 없는 전문 영역의 거장이 됩니다.' },
-  { hanja: '酉', kor: '유', animal: '닭', el: 'metal', elKor: '금(金)', dangStar: '천인성(天刃星)', dangDesc: '날카로운 결단력과 기술적 완벽성을 지녀 정밀한 승부처에서 반드시 승리합니다.' },
-  { hanja: '戌', kor: '술', animal: '개', el: 'earth', elKor: '토(土)', dangStar: '천예성(天藝星)', dangDesc: '충직한 성품과 다재다능한 손재주, 예술적 기량으로 만인의 신뢰와 사랑을 받습니다.' },
-  { hanja: '亥', kor: '해', animal: '돼지', el: 'water', elKor: '수(水)', dangStar: '천수성(天壽星)', dangDesc: '마음이 너그럽고 복덕이 두터워 무병장수하며 말년에 큰 가문을 이루는 천생 복성입니다.' }
+  { hanja: '子', kor: '자', animal: '쥐', el: 'water', elKor: '수(水)', yinYang: '양(+)', dangStar: '천귀성(天貴星)', dangDesc: '선천적으로 높은 품격과 귀인의 조력을 타고나 평생 의식주가 풍요롭고 명예가 따릅니다.' },
+  { hanja: '丑', kor: '축', animal: '소', el: 'earth', elKor: '토(土)', yinYang: '음(-)', dangStar: '천액성(天厄星)', dangDesc: '묵묵한 인내와 끈기로 초년의 고난을 이겨내고 중년 이후 자수성가의 대업을 이룹니다.' },
+  { hanja: '寅', kor: '인', animal: '호랑이', el: 'wood', elKor: '목(木)', yinYang: '양(+)', dangStar: '천권성(天權星)', dangDesc: '호랑이의 포효처럼 막강한 권세와 카리스마를 지녀 조직의 수장과 리더로 군림합니다.' },
+  { hanja: '卯', kor: '묘', animal: '토끼', el: 'wood', elKor: '목(木)', yinYang: '음(-)', dangStar: '천파성(天破星)', dangDesc: '재치가 넘치고 변화무쌍하여 기존의 틀을 깨고 새로운 예술과 아이디어로 재산을 일굽니다.' },
+  { hanja: '辰', kor: '진', animal: '용', el: 'earth', elKor: '토(土)', yinYang: '양(+)', dangStar: '천간성(天奸星)', dangDesc: '비범한 책략과 천재적 지혜를 품어 난세에 큰 꾀를 내어 세상의 중심에 우뚝 섭니다.' },
+  { hanja: '巳', kor: '사', animal: '뱀', el: 'fire', elKor: '화(火)', yinYang: '음(-)', dangStar: '천문성(天文星)', dangDesc: '학문과 예술, 문장력이 뛰어나 지식과 콘텐츠로 세상을 밝히는 대학자의 별입니다.' },
+  { hanja: '午', kor: '오', animal: '말', el: 'fire', elKor: '화(火)', yinYang: '양(+)', dangStar: '천복성(天福星)', dangDesc: '하늘이 내린 큰 복록을 누리며 활동 반경이 넓고 사방에서 재물과 사람이 모여듭니다.' },
+  { hanja: '未', kor: '미', animal: '양', el: 'earth', elKor: '토(土)', yinYang: '음(-)', dangStar: '천역성(天驛星)', dangDesc: '전국과 세계를 무대로 분주히 오가며 무역과 외교, 이동을 통해 큰 부를 축적합니다.' },
+  { hanja: '申', kor: '신', animal: '원숭이', el: 'metal', elKor: '금(金)', yinYang: '양(+)', dangStar: '천고성(天孤星)', dangDesc: '비범한 독창성과 고독한 탐구열로 남들이 흉내 낼 수 없는 전문 영역의 거장이 됩니다.' },
+  { hanja: '酉', kor: '유', animal: '닭', el: 'metal', elKor: '금(金)', yinYang: '음(-)', dangStar: '천인성(天刃星)', dangDesc: '날카로운 결단력과 기술적 완벽성을 지녀 정밀한 승부처에서 반드시 승리합니다.' },
+  { hanja: '戌', kor: '술', animal: '개', el: 'earth', elKor: '토(土)', yinYang: '양(+)', dangStar: '천예성(天藝星)', dangDesc: '충직한 성품과 다재다능한 손재주, 예술적 기량으로 만인의 신뢰와 사랑을 받습니다.' },
+  { hanja: '亥', kor: '해', animal: '돼지', el: 'water', elKor: '수(水)', yinYang: '음(-)', dangStar: '천수성(天壽星)', dangDesc: '마음이 너그럽고 복덕이 두터워 무병장수하며 말년에 큰 가문을 이루는 천생 복성입니다.' }
 ];
 
-/* 2. 주역 8괘 및 64괘 */
+/* 2. 주역 8괘 — 표준 비트 순서: [초효, 이효, 삼효] (하 → 상) */
 const TRIGRAMS = [
-  { bin: '111', name: '건(乾)', nature: '하늘(天)', el: 'metal' },
-  { bin: '011', name: '태(兌)', nature: '연못(澤)', el: 'metal' },
-  { bin: '101', name: '이(離)', nature: '불(火)', el: 'fire' },
-  { bin: '001', name: '진(震)', nature: '우레(雷)', el: 'wood' },
-  { bin: '110', name: '손(巽)', nature: '바람(風)', el: 'wood' },
-  { bin: '010', name: '감(坎)', nature: '물(水)', el: 'water' },
-  { bin: '100', name: '간(艮)', nature: '산(山)', el: 'earth' },
-  { bin: '000', name: '곤(坤)', nature: '땅(地)', el: 'earth' }
+  { bin: '111', name: '건(乾)', nature: '하늘(天)', el: 'metal', num: 1 },
+  { bin: '110', name: '태(兌)', nature: '연못(澤)', el: 'metal', num: 2 },
+  { bin: '101', name: '이(離)', nature: '불(火)', el: 'fire', num: 3 },
+  { bin: '100', name: '진(震)', nature: '우레(雷)', el: 'wood', num: 4 },
+  { bin: '011', name: '손(巽)', nature: '바람(風)', el: 'wood', num: 5 },
+  { bin: '010', name: '감(坎)', nature: '물(水)', el: 'water', num: 6 },
+  { bin: '001', name: '간(艮)', nature: '산(山)', el: 'earth', num: 7 },
+  { bin: '000', name: '곤(坤)', nature: '땅(地)', el: 'earth', num: 8 }
 ];
 
+const TRIGRAM_MAP = Object.fromEntries(TRIGRAMS.map(t => [t.bin, t]));
+
+/* 64괘 완본 DB — 키: lowerBin(초~삼효) + upperBin(사~상효) */
 const HEXAGRAM_DATA = {
-  '111111': { num: 1, title: '중천건 (重天乾)', nature: '원형이정(元亨利貞)의 지극한 창조와 강건함', advice: '용이 하늘을 날아오르는 비룡재천(飛龍在天)의 대길운입니다. 큰 비전을 향해 흔들림 없이 전진하십시오.' },
-  '000000': { num: 2, title: '중지곤 (重地坤)', nature: '만물을 품어 기르는 후덕재물(厚德載物)의 포용', advice: '암말의 곧은 덕처럼 유순하고 묵묵하게 내실을 다지십시오. 남보다 앞서기보다 뒤따르며 포용할 때 길합니다.' },
-  '010001': { num: 3, title: '수뢰둔 (水雷屯)', nature: '험난함 속에서 꿈틀거리는 새로운 생명의 태동', advice: '싹이 얼어붙은 땅을 뚫고 나오는 시기입니다. 서두르지 말고 조력자(제후)를 세우며 기반을 확충하십시오.' },
-  '100010': { num: 4, title: '산수몽 (山水蒙)', nature: '어린 샘물이 바위틈에서 솟는 순수한 계몽', advice: '스승을 찾아 바른 배움을 청하고 조언을 수용해야 합니다. 겸손한 자세로 의문을 풀어나가십시오.' },
-  '010111': { num: 5, title: '수천수 (水天需)', nature: '구름이 하늘에 가득하니 때를 기다리며 내실을 다짐', advice: '서두른다고 비가 내리지 않습니다. 편안한 마음으로 술과 음식을 즐기며 결정적 도약의 순간을 기다리십시오.' },
-  '111010': { num: 6, title: '천수송 (天水訟)', nature: '하늘과 물이 서로 어긋나 다툼과 소송이 일어남', advice: '자신의 옳음만 고집하면 끝내 흉합니다. 분쟁을 멈추고 중용과 타협의 미덕을 발휘하십시오.' },
-  '000010': { num: 7, title: '지수사 (地水師)', nature: '땅속에 모인 물처럼 대중을 통솔하는 군대의 규율', advice: '엄격한 원칙과 대의명분이 필요합니다. 사사로운 감정을 배제하고 바른 장수를 세워 질서를 잡으십시오.' },
-  '010000': { num: 8, title: '수지비 (水地比)', nature: '물이 땅 위로 흘러 서로 친밀하게 화합함', advice: '마음이 통하는 좋은 벗과 파트너를 만나는 길운입니다. 망설이지 말고 솔선수범하여 화합하십시오.' },
-  '110111': { num: 9, title: '풍천소축 (風天小畜)', nature: '하늘 위로 바람이 불어 작은 구름만 모임', advice: '아직 큰 비를 내릴 때는 아닙니다. 작은 저축과 실력을 차곡차곡 쌓으며 외면보다 내면을 가꾸십시오.' },
-  '111011': { num: 10, title: '천택리 (天澤履)', nature: '호랑이 꼬리를 밟아도 물리지 않는 신중한 예절', advice: '위험한 국면에 처했으나 지극한 공경과 예의를 지키면 능히 돌파할 수 있습니다.' },
-  '000111': { num: 11, title: '지천태 (地天泰)', nature: '하늘과 땅이 교감하여 만물이 번영하는 태평성대', advice: '작은 것은 가고 큰 것이 오는 최고의 길상입니다. 사업과 재물이 크게 일어나니 원대한 뜻을 펼치십시오.' },
-  '111000': { num: 12, title: '천지비 (天地否)', nature: '하늘과 땅이 닫혀 소통이 막히고 어둠이 짙음', advice: '군자는 숨어 덕을 지키고 소인의 득세를 경계해야 합니다. 섣부른 확장을 멈추고 자산을 지키십시오.' },
-  '111101': { num: 13, title: '천화동인 (天火同人)', nature: '넓은 들판에서 뜻을 같이하는 동지를 모음', advice: '사리사욕을 버리고 공적인 비전 아래 사람들을 규합하십시오. 큰 강을 건너듯 대업을 이룹니다.' },
-  '101111': { num: 14, title: '화천대유 (火天大有)', nature: '하늘 한가운데 태양이 찬란히 빛나 풍요를 누림', advice: '만백성을 품는 제왕의 풍요입니다. 악을 막고 선을 북돋우며 베풀수록 복록이 무궁합니다.' },
-  '000100': { num: 15, title: '지산겸 (地山謙)', nature: '높은 산이 땅 아래로 몸을 낮추는 지극한 겸양', advice: '겸손할수록 하늘이 돕고 사람이 따릅니다. 덕을 베풀고 공을 남에게 돌릴 때 영구한 번영을 누립니다.' },
-  '001000': { num: 16, title: '뇌지예 (雷地豫)', nature: '땅을 뚫고 우레가 울려 퍼지는 기쁨과 열락', advice: '축제와 음악의 기쁨이 넘칩니다. 사람들의 마음을 하나로 모아 새 프로젝트를 발족하기 최적입니다.' }
+  '111111': { num: 1, sym: '䷀', title: '중천건 (重天乾)', score: 92, nature: '원형이정(元亨利貞) — 강건한 창조와 개척', advice: '스스로 쉬지 않고 힘쓰되(자강불식), 지나치면 항룡유회(亢龍有悔)를 경계하십시오.' },
+  '000000': { num: 2, sym: '䷁', title: '중지곤 (重地坤)', score: 80, nature: '후덕재물(厚德載物) — 포용과 순응의 기반', advice: '앞서 돌파하기보다 뒤따르며 내실을 다지고 덕을 두텁게 쌓을 때 길합니다.' },
+  '100010': { num: 3, sym: '䷂', title: '수뢰둔 (水雷屯)', score: 58, nature: '초기의 험난함 속에서 새 생명이 싹틈', advice: '서두르지 말고 제도와 조력자를 먼저 세우며 기반을 단단히 다지십시오.' },
+  '010001': { num: 4, sym: '䷃', title: '산수몽 (山水蒙)', score: 62, nature: '바위틈 샘물 같은 순수한 계몽과 배움', advice: '독단을 멈추고 믿을 만한 스승과 원칙에 물어 의문을 풀어야 합니다.' },
+  '111010': { num: 5, sym: '䷄', title: '수천수 (水天需)', score: 74, nature: '구름이 하늘에 모여 비가 내리길 기다림', advice: '조급함은 손해를 부릅니다. 체력과 자원을 기르며 때가 무르익길 기다리십시오.' },
+  '010111': { num: 6, sym: '䷅', title: '천수송 (天水訟)', score: 46, nature: '하늘과 물이 어긋나 다툼과 송사가 일어남', advice: '승리를 고집하면 끝내 흉합니다. 중재와 원칙적 타협으로 분쟁을 조기에 정리하십시오.' },
+  '010000': { num: 7, sym: '䷆', title: '지수사 (地水師)', score: 64, nature: '땅속에 모인 물 — 엄격한 규율과 통솔', advice: '대의명분과 명확한 책임 체계를 세워야 조직의 힘이 하나로 모입니다.' },
+  '000010': { num: 8, sym: '䷇', title: '수지비 (水地比)', score: 84, nature: '물이 땅 위로 스며들어 친밀히 연대함', advice: '마음이 통하는 동반자와 제때 손을 잡으십시오. 뒤늦은 합류는 실기를 부릅니다.' },
+  '111011': { num: 9, sym: '䷈', title: '풍천소축 (風天小畜)', score: 68, nature: '밀운불우(密雲不雨) — 작은 축적과 조율', advice: '큰 승부를 걸 때가 아닙니다. 세밀한 내실과 작은 저축을 먼저 완성하십시오.' },
+  '110111': { num: 10, sym: '䷉', title: '천택리 (天澤履)', score: 70, nature: '호랑이 꼬리를 밟는 신중한 예절과 질서', advice: '긴장된 국면일수록 원칙과 예의를 갖추어 흔들림 없이 한 걸음씩 나아가십시오.' },
+  '111000': { num: 11, sym: '䷊', title: '지천태 (地天泰)', score: 94, nature: '하늘과 땅이 교감하여 만물이 번영함', advice: '소통이 트이는 상승기입니다. 다만 성할 때 이미 기울어짐(성쇠교체)을 대비하십시오.' },
+  '000111': { num: 12, sym: '䷋', title: '천지비 (天地否)', score: 42, nature: '하늘과 땅이 닫혀 소통이 막히고 정체됨', advice: '무리한 확장과 외적 다툼을 멈추고 자산을 보존하며 내면의 덕을 지키십시오.' },
+  '101111': { num: 13, sym: '䷌', title: '천화동인 (天火同人)', score: 86, nature: '넓은 들판에서 뜻을 같이하는 동지를 모음', advice: '사욕과 파벌을 버리고 공적인 비전 아래 사람을 규합할 때 큰 강을 건넙니다.' },
+  '111101': { num: 14, sym: '䷍', title: '화천대유 (火天大有)', score: 95, nature: '하늘 한가운데 태양이 빛나는 큰 풍요', advice: '악을 막고 선을 북돋우며 겸손하게 나눌 때 복록과 명예가 오래갑니다.' },
+  '001000': { num: 15, sym: '䷎', title: '지산겸 (地山謙)', score: 90, nature: '높은 산이 땅 아래로 낮추는 지극한 겸양', advice: '스스로 낮추고 공을 나누면 하늘이 돕고 사람이 따르는 가장 안전한 길운입니다.' },
+  '000100': { num: 16, sym: '䷏', title: '뇌지예 (雷地豫)', score: 79, nature: '땅을 뚫고 우레가 울리는 기쁨과 준비', advice: '열기를 모아 일을 도모하되, 안일과 방탕에 흐르지 않도록 미리 절도를 세우십시오.' },
+  '100110': { num: 17, sym: '䷐', title: '택뢰수 (澤雷隨)', score: 78, nature: '때의 흐름을 유연하게 따르고 조응함', advice: '고집을 내려놓고 순리와 민심을 따르되, 저녁에는 휴식과 성찰로 중심을 잡으십시오.' },
+  '011001': { num: 18, sym: '䷑', title: '산풍고 (山風蠱)', score: 56, nature: '오래 묵은 적폐를 바로잡는 개혁과 쇄신', advice: '방치된 문제를 직시하고 근본부터 손을 보아야 새 질서가 일어납니다.' },
+  '110000': { num: 19, sym: '䷒', title: '지택림 (地澤臨)', score: 85, nature: '양기가 아래서 차오르며 현장에 임함', advice: '크게 형통하고 리더십이 빛나나, 8월의 반락(至于八月有凶)을 미리 대비하십시오.' },
+  '000011': { num: 20, sym: '䷓', title: '풍지관 (風地觀)', score: 72, nature: '바람이 땅 위를 불어 두루 살피고 관조함', advice: '행동에 앞서 판의 전체 구조와 자신의 자세를 깊이 성찰하십시오.' },
+  '100101': { num: 21, sym: '䷔', title: '화뢰서합 (火雷噬嗑)', score: 66, nature: '방해물을 단호히 씹어 끊고 법도를 세움', advice: '원칙에 어긋난 걸림돌은 우유부단하게 두지 말고 공정하고 명쾌하게 처리하십시오.' },
+  '101001': { num: 22, sym: '䷕', title: '산화비 (山火賁)', score: 75, nature: '질서와 품격으로 꾸미는 문화·예술의 빛', advice: '겉치레만 키우지 말고 본질의 완성도를 바탕으로 아름다움과 명성을 쌓으십시오.' },
+  '000001': { num: 23, sym: '䷖', title: '산지박 (山地剝)', score: 38, nature: '음기가 차올라 산의 터전이 깎이고 흔들림', advice: '투기·확장을 전면 중단하고, 뿌리와 안전자산을 지키는 데 모든 역량을 집중하십시오.' },
+  '100000': { num: 24, sym: '䷗', title: '지뢰복 (地雷復)', score: 76, nature: '어둠 끝에 한 줄기 양기가 다시 돌아옴', advice: '회복의 씨앗이 돋아납니다. 서두르지 말고 작은 회복을 조용히 키워가십시오.' },
+  '100111': { num: 25, sym: '䷘', title: '천뢰무망 (天雷無妄)', score: 71, nature: '거짓과 사심 없는 순수한 자연의 도리', advice: '잔꾀나 요행을 버리고 바른 길만 걸으십시오. 억지 도모는 오히려 재앙이 됩니다.' },
+  '111001': { num: 26, sym: '䷙', title: '산천대축 (山天大畜)', score: 88, nature: '큰 산이 하늘의 기운을 넉넉히 품어 축적함', advice: '학문·자본·역량을 크게 모을 시기입니다. 준비가 끝나면 대업을 향해 나아가십시오.' },
+  '100001': { num: 27, sym: '䷚', title: '산뢰이 (山雷頤)', score: 69, nature: '말을 삼가고 몸과 마음을 바르게 기름', advice: '무엇을 말하고 무엇을 받아들이는지 점검하십시오. 정갈한 절제가 복의 근원입니다.' },
+  '011110': { num: 28, sym: '䷛', title: '택풍대과 (澤風大過)', score: 52, nature: '들보가 휘어질 만큼 하중이 과도한 비상 국면', advice: '감당 범위를 넘은 부담을 덜어내고, 홀로 서도 흔들리지 않는 원칙을 지키십시오.' },
+  '010010': { num: 29, sym: '䷜', title: '중수감 (重水坎)', score: 40, nature: '험난한 물결이 거듭 겹쳐 흐르는 시련', advice: '정성(믿음)과 원칙으로 버티며 한 걸음씩 건너십시오. 멈추거나 요행을 바라면 빠집니다.' },
+  '101101': { num: 30, sym: '䷝', title: '중화리 (重火離)', score: 81, nature: '밝은 불빛이 연이어 빛나는 지성과 문명', advice: '통찰과 창작이 빛나나, 바른 토대(중정)에 의지하지 않으면 감정만 과열됩니다.' },
+  '001110': { num: 31, sym: '䷞', title: '택산함 (澤山咸)', score: 87, nature: '산과 연못이 사심 없이 서로 감응하여 통함', advice: '마음을 비우고 상대를 받아들일 때 참된 인연과 협력의 문이 열립니다.' },
+  '011100': { num: 32, sym: '䷟', title: '뇌풍항 (雷風恒)', score: 82, nature: '우레와 바람이 변함없이 어우러지는 항구성', advice: '단기 성과에 흔들리지 말고 바른 시스템과 루틴을 꾸준히 밀고 나가십시오.' },
+  '001111': { num: 33, sym: '䷠', title: '천산돈 (天山遁)', score: 54, nature: '기운이 물러나는 때를 알아 품위 있게 피함', advice: '고집스럽게 버티는 것이 용기가 아닙니다. 거리와 여력을 확보하며 후일을 도모하십시오.' },
+  '111100': { num: 34, sym: '䷡', title: '뇌천대장 (雷天大壯)', score: 77, nature: '기세가 하늘을 찌르듯 왕성하고 웅장함', advice: '강한 힘일수록 예의와 절도를 지켜야 합니다. 뿔을 들이받듯 무리하면 갇힙니다.' },
+  '000101': { num: 35, sym: '䷢', title: '화지진 (火地晉)', score: 89, nature: '태양이 대지 위로 찬란히 솟아오르는 진취', advice: '성과와 평판이 크게 드러납니다. 밝은 덕을 유지하고 윗사람·동료와 신뢰를 나누십시오.' },
+  '101000': { num: 36, sym: '䷣', title: '지화명이 (地火明夷)', score: 45, nature: '태양이 땅 아래로 숨는 어둠과 시련의 때', advice: '빛을 밖으로 과시하지 말고 안으로 감추어(회기명) 지혜와 안전을 보존하십시오.' },
+  '101011': { num: 37, sym: '䷤', title: '풍화가인 (風火家人)', score: 80, nature: '안팎의 질서와 신의가 바로 서는 화목한 기반', advice: '밖의 큰일을 논하기 전에 내부 규율과 말·행실의 일관성부터 단단히 세우십시오.' },
+  '110101': { num: 38, sym: '䷥', title: '화택규 (火澤睽)', score: 55, nature: '불은 오르고 연못은 내려 어긋남과 이견 발생', advice: '큰 판의 싸움을 피하고 작은 공감대부터 좁혀가십시오. 다름 속의 공통점을 찾으십시오.' },
+  '001010': { num: 39, sym: '䷦', title: '수산건 (水山蹇)', score: 47, nature: '앞에는 험한 물, 뒤에는 가파른 산의 난관', advice: '억지로 돌파하지 말고 멈추어 스스로를 점검하며, 현명한 조력자와 연대하십시오.' },
+  '010100': { num: 40, sym: '䷧', title: '뇌수해 (雷水解)', score: 78, nature: '얼어붙은 난관이 봄비와 우레로 풀려나감', advice: '매듭이 풀릴 때가 왔습니다. 미뤄둔 정리는 신속히 끝내고, 묵은 허물은 너그럽게 용서하십시오.' },
+  '110001': { num: 41, sym: '䷨', title: '산택손 (山澤損)', score: 65, nature: '아래를 덜어 위를 보태는 절제와 선택적 감량', advice: '불필요한 욕심과 감정 소모(분노·과욕)를 덜어내면 본질의 가치가 오히려 커집니다.' },
+  '100011': { num: 42, sym: '䷩', title: '풍뢰익 (風雷益)', score: 91, nature: '바람과 우레가 서로 도와 이익과 성장이 불어남', advice: '좋은 흐름이 왔습니다. 망설이지 말고 대업을 추진하되 공익과 나눔을 잊지 마십시오.' },
+  '111110': { num: 43, sym: '䷪', title: '택천쾌 (澤天夬)', score: 67, nature: '양기가 가득 차 마지막 어둠을 결연히 정리함', advice: '과감한 결단이 필요하나 사적인 폭력이나 독단은 금물입니다. 공개적이고 원칙대로 매듭지으십시오.' },
+  '011111': { num: 44, sym: '䷫', title: '천풍구 (天風姤)', score: 50, nature: '예기치 못한 작은 변수와 유혹이 스며듦', advice: '사소한 균열이나 달콤한 제안을 가볍게 보지 말고 초기에 경계선을 분명히 그으십시오.' },
+  '000110': { num: 45, sym: '䷬', title: '택지췌 (澤地萃)', score: 86, nature: '땅 위 연못에 인재와 재원이 크게 모여듦', advice: '사람과 자원이 결집되는 때입니다. 뜻밖의 혼란에 대비해 제도와 비축을 함께 마련하십시오.' },
+  '011000': { num: 46, sym: '䷭', title: '지풍승 (地風升)', score: 88, nature: '땅속의 나무가 묵묵히 위로 뻗어 오르는 성장', advice: '조급한 도약 대신 한 계단씩 착실히 오르면 큰 신뢰와 지위를 자연히 얻습니다.' },
+  '010110': { num: 47, sym: '䷮', title: '택수곤 (澤水困)', score: 41, nature: '연못의 물이 말라붙어 기운이 다하고 곤궁함', advice: '변명이나 장황한 말은 통하지 않습니다. 침묵 속에 뜻을 지키며 체력과 내실을 보존하십시오.' },
+  '011010': { num: 48, sym: '䷯', title: '수풍정 (水風井)', score: 79, nature: '마르지 않는 깊은 우물 — 본질과 인프라의 힘', advice: '유행을 쫓기보다 오래 쓰이는 핵심 기술·콘텐츠·제도라는 깊은 우물을 맑게 가꾸십시오.' },
+  '101110': { num: 49, sym: '䷰', title: '택화혁 (澤火革)', score: 73, nature: '물과 불이 만나 낡은 틀을 갈아엎는 대전환', advice: '명분과 시기가 무르익었을 때만 개혁하십시오. 바꾸되 백성과 조직의 신뢰를 얻는 순서가 핵심입니다.' },
+  '011101': { num: 50, sym: '䷱', title: '화풍정 (火風鼎)', score: 90, nature: '나무를 때워 새 솥을 거는 문명·제도의 완성', advice: '오래된 관성을 넘어 새 질서를 안착시킬 때입니다. 인재와 규범을 바르게 세우십시오.' },
+  '100100': { num: 51, sym: '䷲', title: '중뢰진 (重雷震)', score: 63, nature: '거듭 울리는 우레 — 충격과 각성의 순간', advice: '갑작스러운 변동에 당황해 중심을 잃지 마십시오. 침착한 대응이 전화위복이 됩니다.' },
+  '001001': { num: 52, sym: '䷳', title: '중산간 (重山艮)', score: 70, nature: '산이 거듭 솟아 멈출 곳에서 바르게 멈춤', advice: '움직여야 할 때와 멈추어야 할 때를 분별하십시오. 과열을 식히는 절제가 최선입니다.' },
+  '001011': { num: 53, sym: '䷴', title: '풍산점 (風山漸)', score: 83, nature: '산 위 나무처럼 순서대로 차근차근 나아감', advice: '절차와 신뢰를 건너뛰지 마십시오. 느리지만 가장 견고하고 오래가는 성취가 옵니다.' },
+  '110100': { num: 54, sym: '䷵', title: '뇌택귀매 (雷澤歸妹)', score: 48, nature: '순서와 격식을 벗어난 성급한 결합의 위험', advice: '눈앞의 이익이나 감정에 이끌린 성급한 계약·제휴는 반드시 후회를 남깁니다.' },
+  '101100': { num: 55, sym: '䷶', title: '뇌화풍 (雷火豐)', score: 84, nature: '우레와 불꽃이 어우러진 정점의 풍성함', advice: '해는 중천에 뜨면 기울기 시작합니다. 화려한 정점에서 이미 다음의 그림자를 살피십시오.' },
+  '001101': { num: 56, sym: '䷷', title: '화산려 (火山旅)', score: 59, nature: '산 위의 불처럼 머물기 어렵고 분주한 나그네', advice: '무리하게 터를 크게 잡기보다 유연하고 신중하게 처신하며 작은 실익을 챙기십시오.' },
+  '011011': { num: 57, sym: '䷸', title: '중풍손 (重巽風)', score: 76, nature: '바람이 거듭 스며들어 부드럽게 뜻을 펼침', advice: '강압이 아닌 꾸준하고 정교한 설득과 반복 실행으로 원하는 변화를 스며들게 하십시오.' },
+  '110110': { num: 58, sym: '䷹', title: '중택태 (重澤兌)', score: 78, nature: '연못이 이어져 기쁨·소통·미디어가 활짝 열림', advice: '바른 즐거움과 소통이 복을 부르나, 빈말·아첨·구설에 휘말리지 않도록 절도를 지키십시오.' },
+  '010011': { num: 59, sym: '䷺', title: '풍수환 (風水渙)', score: 72, nature: '바람이 물결을 흩어 막힘과 경직을 풀어줌', advice: '꽉 막힌 이해관계와 묵은 갈등을 흩어 정리하고, 더 큰 공적 중심으로 다시 모으십시오.' },
+  '110010': { num: 60, sym: '䷻', title: '수택절 (水澤節)', score: 74, nature: '연못 위 물이 넘치지 않도록 마디(절제)를 둠', advice: '지나친 방종도 과도한 긴축도 금물입니다. 지속 가능한 규칙과 예산을 지키십시오.' },
+  '110011': { num: 61, sym: '䷼', title: '풍택중부 (風澤中孚)', score: 87, nature: '속을 비워 진심으로 믿는 지극한 신의의 감응', advice: '화려한 수사가 아닌 투명한 진정성이 난제를 뚫습니다. 신의를 지키는 계약이 대길합니다.' },
+  '001100': { num: 62, sym: '䷽', title: '뇌산소과 (雷山小過)', score: 57, nature: '작은 일엔 이로우나 큰 모험엔 지나침이 흉함', advice: '큰 판을 벌이지 말고 세부 관리·점검·겸손한 실행에 집중하십시오.' },
+  '101010': { num: 63, sym: '䷾', title: '수화기제 (水火旣濟)', score: 81, nature: '모든 자리가 바르게 맞춰져 일단 완성에 이름', advice: '완성은 곧 새 균열의 시작입니다. 끝을 삼가고 방심하지 않도록 점검 체계를 상시화하십시오.' },
+  '010101': { num: 64, sym: '䷿', title: '화수미제 (火水未濟)', score: 66, nature: '아직 건너지 못한 강 — 미완이지만 무한한 가능성', advice: '성급히 마무리하려 들지 말고 변별력과 인내로 마지막 한 걸음을 조심스럽게 건너십시오.' }
 };
 
-/* 3. 신비의 타로 카드 (Tarot Major Arcana 22장 마스터) */
+/* 황극경세서 (皇極經世書) 공식 값년괘 매핑 (세괘 1984~2043: 제50괘 화풍정) */
+const HUANGJI_YEAR_HEX = {
+  2024: { key: '101100', name: '뇌화풍 (雷火豐)', note: '세괘 화풍정 · 정점의 풍요와 빛·그림자 교차' },
+  2025: { key: '101110', name: '택화혁 (澤火革)', note: '세괘 화풍정 · 낡은 질서의 변혁과 재편' },
+  2026: { key: '101111', name: '천화동인 (天火同人)', note: '세괘 화풍정 · 뜻이 같은 세력의 결집과 진영 재편' },
+  2027: { key: '110000', name: '지택림 (地澤臨)', note: '세괘 화풍정 · 강침이장(剛浸而長) · 음력 8월 반락 경계(至于八月有凶)' },
+  2028: { key: '110001', name: '산택손 (山澤損)', note: '세괘 화풍정 · 거품 절감·정리와 선택적 집중' },
+  2029: { key: '110010', name: '수택절 (水澤節)', note: '세괘 화풍정 · 제도·규범·리스크 절제의 시기' },
+  2030: { key: '110011', name: '풍택중부 (風澤中孚)', note: '세괘 화풍정 · 진심과 신의 기반의 신뢰 회복' }
+};
+
+/* 3. 신비의 타로 카드 (Major Arcana 22장) */
 const TAROT_DECK = [
-  { num: 0, koName: '바보', enName: 'The Fool', icon: '🎒', astro: '천왕성 / 공기',
-    uprightKeywords: '새로운 시작, 순수, 모험, 무한한 가능성',
-    reversedKeywords: '무모함, 경솔한 판단, 우유부단',
-    uprightAdvice: '과거의 규범과 두려움을 벗어던지고 새로운 여정을 시작하십시오. 미지의 세계가 문을 열었습니다.',
-    reversedAdvice: '준비 없는 맹목적 돌진은 낭패를 부릅니다. 발밑의 현실을 한 번 더 점검하십시오.', score: 85 },
-  { num: 1, koName: '마법사', enName: 'The Magician', icon: '🪄', astro: '수성 / 지성',
-    uprightKeywords: '창조력, 탁월한 기술, 자원의 구비, 실행력',
-    reversedKeywords: '기만, 낭비, 능력의 오용',
-    uprightAdvice: '당신에게는 이미 모든 도구와 지혜가 갖추어져 있습니다. 망설이지 말고 상상을 현실로 만드십시오.',
-    reversedAdvice: '겉포장에 치중하기보다 본질적인 역량과 정직성을 점검할 때입니다.', score: 92 },
-  { num: 2, koName: '고위 여사제', enName: 'The High Priestess', icon: '📜', astro: '달 / 직관',
-    uprightKeywords: '깊은 지혜, 신비, 직관, 내면의 통찰',
-    reversedKeywords: '비밀, 감정적 냉담, 편견',
-    uprightAdvice: '외적인 소음 대신 내면의 직관과 영감의 소리에 귀를 기울이십시오. 답은 이미 당신 안에 있습니다.',
-    reversedAdvice: '지나치게 생각을 숨기지 마십시오. 신뢰할 수 있는 이들과 열린 소통이 필요합니다.', score: 88 },
-  { num: 3, koName: '여황제', enName: 'The Empress', icon: '👑', astro: '금성 / 풍요',
-    uprightKeywords: '풍요, 결실, 창의적 생산, 모성적 번영',
-    reversedKeywords: '과잉 소비, 정체, 나태',
-    uprightAdvice: '씨앗이 풍성한 열매를 맺는 축복의 시기입니다. 예술과 비즈니스에서 큰 결실을 거두십시오.',
-    reversedAdvice: '감각적 안락함에 안주하지 말고 결실을 체계적으로 관리해야 합니다.', score: 95 },
-  { num: 4, koName: '황제', enName: 'The Emperor', icon: '🏛️', astro: '양자리 / 통솔',
-    uprightKeywords: '권위, 안정된 구조, 리더십, 체계적 지배',
-    reversedKeywords: '독재, 완고함, 융통성 부족',
-    uprightAdvice: '확고한 규율과 시스템을 세워 조직과 자산을 확고히 장악하십시오. 카리스마가 빛납니다.',
-    reversedAdvice: '독단적인 지시는 반발을 부릅니다. 아랫사람의 의견을 품는 포용력을 발휘하십시오.', score: 90 },
-  { num: 5, koName: '교황', enName: 'The Hierophant', icon: '🕊️', astro: '황소자리 / 도덕',
-    uprightKeywords: '전통, 영적 지도, 신뢰, 멘토의 조력',
-    reversedKeywords: '독선, 편협한 도그마, 구시대적 사고',
-    uprightAdvice: '신뢰할 수 있는 전통적 가치와 현자의 조언을 따르십시오. 제도권의 전폭적 지지를 얻습니다.',
-    reversedAdvice: '형식주의에 얽매이지 말고 유연한 시각으로 새로운 해법을 모색하십시오.', score: 86 },
-  { num: 6, koName: '연인', enName: 'The Lovers', icon: '❤️', astro: '쌍둥이자리 / 조화',
-    uprightKeywords: '조화로운 결합, 가치관의 일치, 영혼의 파트너',
-    reversedKeywords: '갈등, 유혹, 잘못된 선택',
-    uprightAdvice: '최선의 파트너십과 협력이 성사됩니다. 진실한 가치관을 공유하는 사람과 손을 잡으십시오.',
-    reversedAdvice: '눈앞의 단기적 유혹에 흔들리지 말고 근본적인 신의를 지키십시오.', score: 91 },
-  { num: 7, koName: '전차', enName: 'The Chariot', icon: '🛡️', astro: '게자리 / 돌파',
-    uprightKeywords: '돌파력, 승리, 단호한 의지, 역경 극복',
-    reversedKeywords: '통제 상실, 폭주, 성급한 충돌',
-    uprightAdvice: '상반된 두 힘을 노련하게 제어하며 목표를 향해 전속력으로 돌진하십시오. 승리는 당신의 것입니다.',
-    reversedAdvice: '방향 감각 없는 질주는 위험합니다. 잠시 고삐를 당겨 균형을 잡으십시오.', score: 93 },
-  { num: 8, koName: '힘', enName: 'Strength', icon: '🦁', astro: '사자자리 / 내면력',
-    uprightKeywords: '내면의 용기, 부드러운 통제, 인내, 극복',
-    reversedKeywords: '자신감 결여, 분노, 무기력',
-    uprightAdvice: '폭력 대신 온유한 지혜와 인내로 거친 상황과 상대를 길들이십시오. 진정한 승리는 온유함에 있습니다.',
-    reversedAdvice: '스스로의 힘을 의심하지 마십시오. 두려움을 내려놓고 중심을 잡으십시오.', score: 90 },
-  { num: 9, koName: '은둔자', enName: 'The Hermit', icon: '🕯️', astro: '처녀자리 / 탐구',
-    uprightKeywords: '깊은 성찰, 진리의 등불, 학문적 완성, 고독한 지혜',
-    reversedKeywords: '고립, 외골수, 세상과의 단절',
-    uprightAdvice: '잠시 세속의 소음을 떠나 홀로 깊이 연구하고 구상하십시오. 위대한 아이디어가 완성됩니다.',
-    reversedAdvice: '혼자만의 생각에 갇히지 마십시오. 세상 밖으로 나와 지혜를 나누어야 합니다.', score: 84 },
-  { num: 10, koName: '운명의 수레바퀴', enName: 'Wheel of Fortune', icon: '🎡', astro: '목성 / 대전환',
-    uprightKeywords: '운명의 대반전, 행운의 상승 주기, 우연한 기회',
-    reversedKeywords: '일시적 정체, 통제 불가능한 변수',
-    uprightAdvice: '거대한 운명의 파도가 당신 편으로 흐르고 있습니다. 이 기류를 타고 과감히 도약하십시오.',
-    reversedAdvice: '주기가 잠시 숨을 고르는 중입니다. 무리하지 말고 때를 기다리십시오.', score: 96 },
-  { num: 11, koName: '정의', enName: 'Justice', icon: '⚖️', astro: '천칭자리 / 공평',
-    uprightKeywords: '합리적 판단, 인과응보, 공평무사, 계약 성사',
-    reversedKeywords: '불공정, 편파성, 법적 분쟁',
-    uprightAdvice: '감정을 배제하고 냉철한 사실과 원칙에 따라 결정을 내리십시오. 정의로운 결실이 따릅니다.',
-    reversedAdvice: '스스로의 편견을 경계하십시오. 숨겨진 진실을 다시 검토해야 합니다.', score: 87 },
-  { num: 12, koName: '매달린 사람', enName: 'The Hanged Man', icon: '🪢', astro: '해왕성 / 전환',
-    uprightKeywords: '관점의 전환, 자발적 헌신, 지혜로운 인내',
-    reversedKeywords: '무의미한 희생, 완고한 저항',
-    uprightAdvice: '지금은 행동보다 관점을 바꿀 때입니다. 거꾸로 세상을 바라보면 전혀 새로운 돌파구가 보입니다.',
-    reversedAdvice: '스스로를 희생양으로 만들지 마십시오. 이제는 결단을 내리고 움직여야 합니다.', score: 82 },
-  { num: 13, koName: '변혁 (죽음)', enName: 'Death / Rebirth', icon: '🦋', astro: '전갈자리 / 재생',
-    uprightKeywords: '낡은 것의 종결, 근본적 탈바꿈, 새로운 탄생',
-    reversedKeywords: '변화에 대한 두려움, 미련',
-    uprightAdvice: '수명이 다한 낡은 패러다임에 마침표를 찍으십시오. 더 큰 새로운 탄생이 기다리고 있습니다.',
-    reversedAdvice: '이미 끝난 과거에 집착하지 마십시오. 과감히 놓아주어야 새살이 돋습니다.', score: 80 },
-  { num: 14, koName: '절제', enName: 'Temperance', icon: '🏺', astro: '사수자리 / 융합',
-    uprightKeywords: '조화로운 융합, 중용, 밸런스, 영적 치유',
-    reversedKeywords: '불균형, 과욕, 조급함',
-    uprightAdvice: '서로 다른 이질적 요소들을 아름답게 융합하십시오. 극단을 피하고 중용을 지키면 길합니다.',
-    reversedAdvice: '감정과 욕망의 과잉을 경계하십시오. 완급 조절이 시급합니다.', score: 89 },
-  { num: 15, koName: '악마', enName: 'The Devil', icon: '⛓️', astro: '염소자리 / 집착',
-    uprightKeywords: '물질적 집착의 각성, 유혹의 극복, 잠재적 욕망',
-    reversedKeywords: '사슬에서의 해방, 집착 탈피',
-    uprightAdvice: '당신을 옭아매는 물질적·심리적 사슬을 직시하십시오. 결박을 푸는 열쇠는 당신 손에 있습니다.',
-    reversedAdvice: '오랜 집착과 유혹에서 마침내 벗어나 자유와 명료함을 되찾는 순간입니다.', score: 78 },
-  { num: 16, koName: '탑', enName: 'The Tower', icon: '⚡', astro: '화성 / 급변',
-    uprightKeywords: '급격한 각성, 거짓된 구조의 붕괴, 진실 폭로',
-    reversedKeywords: '재난의 모면, 지연된 변화',
-    uprightAdvice: '부실하게 지어진 허상이 무너지는 것은 더 튼튼한 반석을 놓기 위함입니다. 진실을 맞이하십시오.',
-    reversedAdvice: '위기를 감지했다면 즉시 비상 대책을 가동하고 안전지대로 물러서십시오.', score: 75 },
-  { num: 17, koName: '별', enName: 'The Star', icon: '⭐', astro: '물병자리 / 희망',
-    uprightKeywords: '희망, 천재적 영감, 치유의 샘, 원대한 비전',
-    reversedKeywords: '실망, 자신감 상실, 비관',
-    uprightAdvice: '밤하늘에 가장 찬란한 북극성이 길을 밝힙니다. 영감을 믿고 당신만의 별을 향해 나아가십시오.',
-    reversedAdvice: '스스로의 빛을 잃지 마십시오. 작은 실망 뒤에 거대한 축복이 예비되어 있습니다.', score: 97 },
-  { num: 18, koName: '달', enName: 'The Moon', icon: '🌕', astro: '물고기자리 / 무의식',
-    uprightKeywords: '안갯속 직관, 무의식의 환영, 감성적 예술',
-    reversedKeywords: '혼란 해소, 진실의 부각',
-    uprightAdvice: '모든 것이 불확실해 보일 때는 이성적 계산보다 심오한 직관을 믿으십시오. 예술적 영감이 풍부합니다.',
-    reversedAdvice: '막연한 두려움과 오해의 안개가 걷히고 현실이 명백히 드러납니다.', score: 81 },
-  { num: 19, koName: '태양', enName: 'The Sun', icon: '☀️', astro: '태양 / 생명력',
-    uprightKeywords: '찬란한 성공, 활력, 명확성, 기쁨과 영광',
-    reversedKeywords: '일시적 구름, 과신',
-    uprightAdvice: '빛나는 태양 아래 모든 의혹이 사라지고 눈부신 승리와 영광이 찾아옵니다. 온 세상이 당신을 환호합니다.',
-    reversedAdvice: '성공에 도취되어 세부사항을 소홀히 하지 않도록 겸손을 유지하십시오.', score: 99 },
-  { num: 20, koName: '심판', enName: 'Judgement', icon: '🎺', astro: '명왕성 / 부활',
-    uprightKeywords: '부활, 새로운 소명, 과거 업적의 보상, 대각성',
-    reversedKeywords: '자책, 결단 유예, 기회 상실',
-    uprightAdvice: '오랜 인내와 노력에 대한 하늘의 보상이 내려집니다. 소명의 나팔 소리에 당당히 응답하십시오.',
-    reversedAdvice: '과거의 실수에 발목 잡히지 마십시오. 스스로를 용서하고 다시 일어나십시오.', score: 94 },
-  { num: 21, koName: '세계', enName: 'The World', icon: '🌍', astro: '토성 / 완전성',
-    uprightKeywords: '완성, 대단원의 막, 글로벌 통합, 궁극의 성취',
-    reversedKeywords: '미완성, 지연, 마지막 한 걸음',
-    uprightAdvice: '모든 여정이 완벽한 조화로 통합되며 최고의 마스터피스가 완성됩니다. 새로운 지평이 열립니다.',
-    reversedAdvice: '거의 다 왔습니다. 마지막 남은 매듭을 정성껏 묶어 대업을 완결하십시오.', score: 98 }
+  { num: 0, koName: '바보', enName: 'The Fool', icon: '🎒', astro: '천왕성 / 공기', uprightKeywords: '새로운 시작, 순수, 모험, 가능성', reversedKeywords: '무모함, 경솔한 판단, 우유부단', uprightAdvice: '과거의 두려움을 벗고 새 여정을 시작할 때입니다.', reversedAdvice: '준비 없는 돌진은 낭패를 부릅니다. 발밑의 현실을 재점검하십시오.', score: 78 },
+  { num: 1, koName: '마법사', enName: 'The Magician', icon: '🪄', astro: '수성 / 지성', uprightKeywords: '창조력, 기술, 자원 구비, 실행력', reversedKeywords: '기만, 분산, 능력의 오용', uprightAdvice: '이미 갖춘 도구와 지혜로 구상을 현실화하십시오.', reversedAdvice: '겉포장을 줄이고 본질적 역량과 정직성을 점검하십시오.', score: 86 },
+  { num: 2, koName: '고위 여사제', enName: 'The High Priestess', icon: '📜', astro: '달 / 직관', uprightKeywords: '지혜, 직관, 내면의 통찰, 신중', reversedKeywords: '비밀, 냉담, 소통 단절', uprightAdvice: '소음을 줄이고 내면의 직관과 원칙을 살피십시오.', reversedAdvice: '지나치게 닫혀 있으면 오해가 커집니다. 투명한 소통이 필요합니다.', score: 80 },
+  { num: 3, koName: '여황제', enName: 'The Empress', icon: '👑', astro: '금성 / 풍요', uprightKeywords: '풍요, 결실, 창작, 포용', reversedKeywords: '과잉, 정체, 나태', uprightAdvice: '꾸준히 가꾼 씨앗이 풍성한 열매로 돌아오는 시기입니다.', reversedAdvice: '안락함에 안주하지 말고 결실과 비용을 체계적으로 관리하십시오.', score: 88 },
+  { num: 4, koName: '황제', enName: 'The Emperor', icon: '🏛️', astro: '양자리 / 통솔', uprightKeywords: '권위, 질서, 리더십, 체계', reversedKeywords: '독단, 완고함, 융통성 부족', uprightAdvice: '확고한 규율과 시스템으로 기반을 안정시키십시오.', reversedAdvice: '독단적 밀어붙이기는 반발을 부릅니다. 경청의 폭을 넓히십시오.', score: 84 },
+  { num: 5, koName: '교황', enName: 'The Hierophant', icon: '🕊️', astro: '황소자리 / 도덕', uprightKeywords: '전통, 신뢰, 멘토, 제도', reversedKeywords: '독선, 형식주의, 구습 고수', uprightAdvice: '검증된 원칙과 신뢰할 수 있는 조언자의 힘을 빌리십시오.', reversedAdvice: '낡은 형식에 얽매이지 말고 유연한 해법을 찾으십시오.', score: 77 },
+  { num: 6, koName: '연인', enName: 'The Lovers', icon: '❤️', astro: '쌍둥이자리 / 조화', uprightKeywords: '조화, 가치 일치, 동반자', reversedKeywords: '갈등, 유혹, 잘못된 선택', uprightAdvice: '가치관이 맞는 신뢰의 파트너와 손을 잡을 때 시너지가 납니다.', reversedAdvice: '눈앞의 달콤한 조건보다 장기적 신의와 리스크를 따지십시오.', score: 83 },
+  { num: 7, koName: '전차', enName: 'The Chariot', icon: '🛡️', astro: '게자리 / 돌파', uprightKeywords: '돌파력, 집중, 의지, 극복', reversedKeywords: '통제 상실, 폭주, 충돌', uprightAdvice: '상반된 힘을 절제해 제어할 때 목표에 도달합니다.', reversedAdvice: '방향 점검 없는 질주는 위험합니다. 잠시 속도를 늦추십시오.', score: 82 },
+  { num: 8, koName: '힘', enName: 'Strength', icon: '🦁', astro: '사자자리 / 내면력', uprightKeywords: '내면의 용기, 온유한 통제, 인내', reversedKeywords: '자신감 결여, 조급, 분노', uprightAdvice: '강압 대신 부드러운 끈기와 자제력으로 난국을 다스리십시오.', reversedAdvice: '흔들릴수록 호흡을 가다듬고 중심을 되찾으십시오.', score: 85 },
+  { num: 9, koName: '은둔자', enName: 'The Hermit', icon: '🕯️', astro: '처녀자리 / 탐구', uprightKeywords: '성찰, 등불, 학문, 내실', reversedKeywords: '고립, 외골수, 단절', uprightAdvice: '잠시 소음을 벗어나 깊이 연구·점검하는 시간이 큰 힘이 됩니다.', reversedAdvice: '혼자만의 가설에 갇히지 말고 객관적 검증을 받으십시오.', score: 76 },
+  { num: 10, koName: '운명의 수레바퀴', enName: 'Wheel of Fortune', icon: '🎡', astro: '목성 / 전환', uprightKeywords: '주기 전환, 상승 기회, 변화', reversedKeywords: '일시 정체, 통제 불가 변수', uprightAdvice: '큰 흐름이 바뀌는 분기점입니다. 유연하게 기류를 타십시오.', reversedAdvice: '주기 조정기에는 무리한 베팅을 피하고 여력을 비축하십시오.', score: 87 },
+  { num: 11, koName: '정의', enName: 'Justice', icon: '⚖️', astro: '천칭자리 / 공평', uprightKeywords: '합리적 판단, 계약, 원칙', reversedKeywords: '불공정, 편향, 분쟁', uprightAdvice: '감정을 배제하고 사실·계약·원칙대로 처리하십시오.', reversedAdvice: '자신의 편견이나 계약서의 누락 조항을 반드시 재확인하십시오.', score: 81 },
+  { num: 12, koName: '매달린 사람', enName: 'The Hanged Man', icon: '🪢', astro: '해왕성 / 전환', uprightKeywords: '관점 전환, 헌신, 인내', reversedKeywords: '무의미한 희생, 지연', uprightAdvice: '서두르기보다 거꾸로 바라볼 때 새 출구가 보입니다.', reversedAdvice: '수익 없는 집착을 정리하고 현실적 결단을 내리십시오.', score: 68 },
+  { num: 13, koName: '변혁 (죽음)', enName: 'Death / Rebirth', icon: '🦋', astro: '전갈자리 / 재생', uprightKeywords: '종결, 탈바꿈, 새 탄생', reversedKeywords: '변화 거부, 미련, 지연', uprightAdvice: '수명이 다한 방식을 정리해야 다음 단계가 열립니다.', reversedAdvice: '이미 끝난 구조에 미련을 두면 손실이 커집니다.', score: 62 },
+  { num: 14, koName: '절제', enName: 'Temperance', icon: '🏺', astro: '사수자리 / 융합', uprightKeywords: '중용, 균형, 조화, 치유', reversedKeywords: '불균형, 과욕, 조급', uprightAdvice: '서로 다른 요소를 균형 있게 배합하고 속도를 조율하십시오.', reversedAdvice: '과열과 과욕을 줄이고 리듬을 되찾아야 합니다.', score: 83 },
+  { num: 15, koName: '악마', enName: 'The Devil', icon: '⛓️', astro: '염소자리 / 집착', uprightKeywords: '집착 각성, 물질적 유혹, 구속', reversedKeywords: '해방, 집착 탈피, 절제 회복', uprightAdvice: '당신을 묶는 욕심·비효율·불리한 조건을 직시하십시오.', reversedAdvice: '낡은 집착의 사슬을 끊어 명료함을 회복할 기회입니다.', score: 48 },
+  { num: 16, koName: '탑', enName: 'The Tower', icon: '⚡', astro: '화성 / 급변', uprightKeywords: '허상의 붕괴, 급격한 각성, 충격', reversedKeywords: '충격 완화, 지연된 붕괴', uprightAdvice: '부실한 구조는 일찍 드러나는 편이 낫습니다. 안전선을 점검하십시오.', reversedAdvice: '경고 신호가 왔을 때 선제적으로 리스크를 분리하십시오.', score: 40 },
+  { num: 17, koName: '별', enName: 'The Star', icon: '⭐', astro: '물병자리 / 희망', uprightKeywords: '희망, 영감, 치유, 비전', reversedKeywords: '실망, 막연함, 의욕 저하', uprightAdvice: '멀리 보는 안목과 영감이 흔들린 마음을 다시 세웁니다.', reversedAdvice: '허황된 기대를 덜고 작은 성취부터 회복하십시오.', score: 89 },
+  { num: 18, koName: '달', enName: 'The Moon', icon: '🌕', astro: '물고기자리 / 무의식', uprightKeywords: '불확실, 직관, 착시 주의', reversedKeywords: '안개 걷힘, 진실 확인', uprightAdvice: '정보가 불분명할수록 섣부른 단정과 약속을 미루십시오.', reversedAdvice: '오해와 불안의 안개가 점차 걷히며 사실이 드러납니다.', score: 58 },
+  { num: 19, koName: '태양', enName: 'The Sun', icon: '☀️', astro: '태양 / 생명력', uprightKeywords: '명확성, 활력, 성과, 기쁨', reversedKeywords: '과신, 일시적 구름', uprightAdvice: '숨김없는 명확함과 꾸준한 노력이 밝은 결과로 이어집니다.', reversedAdvice: '성취 뒤의 자만과 세부 관리 소홀을 경계하십시오.', score: 93 },
+  { num: 20, koName: '심판', enName: 'Judgement', icon: '🎺', astro: '명왕성 / 각성', uprightKeywords: '재평가, 소명, 결산, 부활', reversedKeywords: '자책, 결단 유예, 실기', uprightAdvice: '과거의 결과를 냉정히 결산하고 새 소명에 응답할 때입니다.', reversedAdvice: '지나간 실수에 매여 현재의 결단을 미루지 마십시오.', score: 84 },
+  { num: 21, koName: '세계', enName: 'The World', icon: '🌍', astro: '토성 / 완성', uprightKeywords: '완성, 통합, 매듭, 새 지평', reversedKeywords: '미완성, 마지막 고비 지연', uprightAdvice: '흩어졌던 노력이 하나의 완성된 체계로 통합됩니다.', reversedAdvice: '거의 다 왔습니다. 끝맺음과 검수에 정성을 다하십시오.', score: 92 }
 ];
 
-/* 4. 토정비결 144괘 상수역 데이터베이스 (총운 및 12개월 신수 알고리즘) */
+/* 4. 토정비결 8상괘 테마 */
 const TOJEONG_THEMES = [
-  { codePrefix: '1', name: '건천(乾天)', nature: '용이 구름을 타듯 위풍당당한 기세' },
-  { codePrefix: '2', name: '태택(兌澤)', nature: '연못에 비단 잉어가 노니는 기쁨과 화합' },
-  { codePrefix: '3', name: '이화(離火)', nature: '등불이 밤을 밝혀 만인의 눈이 되는 문명' },
-  { codePrefix: '4', name: '진뢰(震雷)', nature: '우레가 천지를 진동시켜 새싹을 깨움' },
-  { codePrefix: '5', name: '손풍(巽風)', nature: '봄바람이 대지에 불어 만물이 소생함' },
-  { codePrefix: '6', name: '감수(坎水)', nature: '깊은 골짜기 물이 바다로 흘러가는 지혜' },
-  { codePrefix: '7', name: '간산(艮山)', nature: '태산처럼 중후하여 경솔하지 않은 안정' },
-  { codePrefix: '8', name: '곤지(坤地)', nature: '비옥한 대지가 온갖 곡식을 결실함' }
+  { name: '건천(乾天)', nature: '강건한 기세와 개척 — 절도와 겸손이 병행될 때 대성', base: 84 },
+  { name: '태택(兌澤)', nature: '화합과 소통의 기쁨 — 구설과 허언을 삼가면 길함', base: 78 },
+  { name: '이화(離火)', nature: '문명과 지성의 등불 — 내실 있는 문서·학문·IP가 빛남', base: 80 },
+  { name: '진뢰(震雷)', nature: '움직임과 변동 — 초동의 충격 뒤 점차 질서가 잡힘', base: 64 },
+  { name: '손풍(巽風)', nature: '부드러운 확장과 조력 — 꾸준한 신뢰 구축이 열쇠', base: 79 },
+  { name: '감수(坎水)', nature: '깊은 물결의 시험 — 무리한 투자 대신 안전·수양 우선', base: 56 },
+  { name: '간산(艮山)', nature: '절제와 멈춤의 지혜 — 지킬 곳에서 지킬 때 후일 길함', base: 70 },
+  { name: '곤지(坤地)', nature: '두터운 포용과 축적 — 조급함을 버릴수록 실속이 커짐', base: 77 }
 ];
 
 const MONTH_NAMES = ['1월 (맹춘)', '2월 (중춘)', '3월 (계춘)', '4월 (맹하)', '5월 (중하)', '6월 (계하)', '7월 (맹추)', '8월 (중추)', '9월 (계추)', '10월 (맹동)', '11월 (중동)', '12월 (계동)'];
 
-/* 5. 서양 점성술 10대 천체 마스터 */
+/* 5. 서양 점성술 10행성 / 12궁 */
 const PLANETS_MASTER = [
   { name: '태양 (Sun)', symbol: '☉', role: '본질적 자아 · 생명력 · 리더십', house: 1 },
   { name: '달 (Moon)', symbol: '☽', role: '무의식 · 감정 · 직관적 감수성', house: 4 },
-  { name: '수성 (Mercury)', symbol: '☿', role: '지성 · 사업적 소통 · 초지능 코딩', house: 3 },
+  { name: '수성 (Mercury)', symbol: '☿', role: '지성 · 사업적 소통 · 시스템 설계', house: 3 },
   { name: '금성 (Venus)', symbol: '♀', role: '재물 운용 · 예술적 미학 · 귀인', house: 2 },
-  { name: '화성 (Mars)', symbol: '♂', role: '결단력 · 과감한 추진 · 시장 돌파', house: 10 },
-  { name: '목성 (Jupiter)', symbol: '♃', role: '대행운 · 글로벌 확장 · 지혜의 번영', house: 9 },
-  { name: '토성 (Saturn)', symbol: '♄', role: '인내와 규율 · 장기적 마스터피스 완성', house: 11 },
-  { name: '천왕성 (Uranus)', symbol: '♅', role: '패러다임 혁신 · 테크 독창성', house: 5 },
+  { name: '화성 (Mars)', symbol: '♂', role: '결단력 · 과감한 추진 · 돌파', house: 10 },
+  { name: '목성 (Jupiter)', symbol: '♃', role: '확장 · 대외 협력 · 지혜의 번영', house: 9 },
+  { name: '토성 (Saturn)', symbol: '♄', role: '인내와 규율 · 장기적 구조 완성', house: 11 },
+  { name: '천왕성 (Uranus)', symbol: '♅', role: '패러다임 혁신 · 기술 독창성', house: 5 },
   { name: '해왕성 (Neptune)', symbol: '♆', role: '영적 비전 · 문학적 상상력 · 치유', house: 12 },
-  { name: '명왕성 (Pluto)', symbol: '♇', role: '근원적 권능 · 불멸의 자산 변혁', house: 8 }
+  { name: '명왕성 (Pluto)', symbol: '♇', role: '근원적 변혁 · 구조 재편', house: 8 }
 ];
 
-const ZODIAC_SIGNS = [
-  { name: '염소자리 (Capricorn)', symbol: '♑', element: '흙(Earth)', ruler: '토성', trait: '흔들리지 않는 야망과 장기적인 시스템 구축력' },
-  { name: '물병자리 (Aquarius)', symbol: '♒', element: '공기(Air)', ruler: '천왕성', trait: '독창적인 천재성과 인류 공영을 향한 미래적 비전' },
-  { name: '물고기자리 (Pisces)', symbol: '♓', element: '물(Water)', ruler: '해왕성', trait: '심오한 감수성과 경계를 허무는 영적 통찰력' },
-  { name: '양자리 (Aries)', symbol: '♈', element: '불(Fire)', ruler: '화성', trait: '불굴의 개척정신과 거침없는 선제적 돌파력' },
-  { name: '황소자리 (Taurus)', symbol: '♉', element: '흙(Earth)', ruler: '금성', trait: '단단한 현실 감각과 불변의 신뢰 및 재원 축적력' },
-  { name: '쌍둥이자리 (Gemini)', symbol: '♊', element: '공기(Air)', ruler: '수성', trait: '기민한 지적 호기심과 탁월한 네트워크 커뮤니케이션' },
-  { name: '게자리 (Cancer)', symbol: '♋', element: '물(Water)', ruler: '달', trait: '풍부한 공감력과 사람을 품어 기르는 수호 본능' },
-  { name: '사자자리 (Leo)', symbol: '♌', element: '불(Fire)', ruler: '태양', trait: '당당한 품격과 세상을 비추는 군주적 카리스마' },
-  { name: '처녀자리 (Virgo)', symbol: '♍', element: '흙(Earth)', ruler: '수성', trait: '무결점 분석력과 시스템을 완성하는 정밀한 장인정신' },
-  { name: '천칭자리 (Libra)', symbol: '♎', element: '공기(Air)', ruler: '금성', trait: '완벽한 균형감과 갈등을 조율하는 외교적 지혜' },
-  { name: '전갈자리 (Scorpio)', symbol: '♏', element: '물(Water)', ruler: '명왕성', trait: '본질을 꿰뚫는 통찰과 불굴의 생명력 및 재생력' },
-  { name: '사수자리 (Sagittarius)', symbol: '♐', element: '불(Fire)', ruler: '목성', trait: '원대한 이상과 세계를 품는 대범한 철학적 탐구' }
+// 황경 0°(춘분점)부터 양자리(Aries) 순 배치 — 태양 시황경 30° 정밀 분할용
+const ZODIAC_BY_LONG = [
+  { name: '양자리 (Aries)', symbol: '♈', element: '불', ruler: '화성', trait: '불굴의 개척정신과 선제적 돌파력' },
+  { name: '황소자리 (Taurus)', symbol: '♉', element: '흙', ruler: '금성', trait: '단단한 현실 감각과 자원 축적력' },
+  { name: '쌍둥이자리 (Gemini)', symbol: '♊', element: '공기', ruler: '수성', trait: '기민한 지성과 네트워크 소통력' },
+  { name: '게자리 (Cancer)', symbol: '♋', element: '물', ruler: '달', trait: '풍부한 공감력과 조직 수호 본능' },
+  { name: '사자자리 (Leo)', symbol: '♌', element: '불', ruler: '태양', trait: '당당한 품격과 중심을 세우는 카리스마' },
+  { name: '처녀자리 (Virgo)', symbol: '♍', element: '흙', ruler: '수성', trait: '정밀한 분석력과 시스템 장인정신' },
+  { name: '천칭자리 (Libra)', symbol: '♎', element: '공기', ruler: '금성', trait: '균형감과 갈등을 조율하는 외교력' },
+  { name: '전갈자리 (Scorpio)', symbol: '♏', element: '물', ruler: '명왕성', trait: '본질을 꿰뚫는 통찰과 재생력' },
+  { name: '사수자리 (Sagittarius)', symbol: '♐', element: '불', ruler: '목성', trait: '원대한 이상과 철학적 탐구심' },
+  { name: '염소자리 (Capricorn)', symbol: '♑', element: '흙', ruler: '토성', trait: '흔들리지 않는 책임감과 장기 구축력' },
+  { name: '물병자리 (Aquarius)', symbol: '♒', element: '공기', ruler: '천왕성', trait: '독창적인 혁신과 미래지향적 비전' },
+  { name: '물고기자리 (Pisces)', symbol: '♓', element: '물', ruler: '해왕성', trait: '심오한 감수성과 영적·예술적 통찰' }
 ];
 
 /* 6. 성명학 81수리 원형이정 */
@@ -1517,53 +1502,130 @@ const SURI_81_DATA = {
   1: { desc: '기본격(基本格) — 태초의 시작과 독립 자영' },
   3: { desc: '발전격(發展格) — 지혜와 재능으로 명예와 부를 일굼' },
   5: { desc: '복덕격(福德格) — 음양이 조화되어 평생 온화하고 번영' },
-  6: { desc: '계승격(繼承格) — 조상의 덕을 이어받아 가문을 일으킴' },
+  6: { desc: '계승격(繼承格) — 선대의 덕을 이어받아 기반을 세움' },
   7: { desc: '독립격(獨立格) — 강한 의지로 난관을 뚫고 자수성가' },
   8: { desc: '개척격(開拓格) — 불굴의 투지로 새로운 영역을 개척' },
   11: { desc: '신성격(新成格) — 메마른 초목이 봄비를 만난 듯 재기 번창' },
   13: { desc: '총명격(聰明格) — 비범한 지혜와 문학적 재능으로 대성' },
-  15: { desc: '통솔격(統率格) — 덕망이 높아 만인을 거느리는 군주의 기상' },
-  16: { desc: '덕망격(德望格) — 귀인의 도움을 받아 부귀와 영화를 누림' },
-  18: { desc: '발전격(發展格) — 굳은 신념과 철저한 계획으로 사업 대성' },
+  15: { desc: '통솔격(統率格) — 덕망이 높아 사람을 아우르는 리더십' },
+  16: { desc: '덕망격(德望格) — 귀인의 도움을 받아 안정과 명예 확보' },
+  18: { desc: '발전격(發展格) — 굳은 신념과 계획으로 사업 성취' },
   21: { desc: '두령격(頭領格) — 매사 주도권을 쥐고 지도자로 부상' },
   23: { desc: '공명격(功名格) — 아침 태양이 솟듯 명성과 권위를 떨침' },
-  24: { desc: '입신격(立身格) — 빈손으로 시작해 금옥만당(金玉滿堂)의 부' },
-  25: { desc: '안전격(安全格) — 지혜와 재치로 평생 안락하고 귀히 됨' },
-  29: { desc: '성공격(成功格) — 뛰어난 지략과 포부로 권세를 장악' },
+  24: { desc: '입신격(立身格) — 꾸준한 축적으로 풍요로운 결실' },
+  25: { desc: '안전격(安全格) — 지혜와 재치로 안정과 신용을 유지' },
+  29: { desc: '성공격(成功格) — 뛰어난 지략과 포부로 기반을 장악' },
   31: { desc: '융창격(隆昌格) — 지혜와 용기가 겸비되어 대업 완결' },
-  32: { desc: '강령격(康寧格) — 뜻밖의 기회를 만나 일약 대부호가 됨' },
-  33: { desc: '승천격(昇天格) — 용이 승천하듯 위풍당당한 최고 지도자' },
-  35: { desc: '태평격(泰平格) — 문학·예술·기술 분야의 독보적 거장' },
+  32: { desc: '강령격(康寧格) — 좋은 기회를 만나 큰 도약을 이룸' },
+  33: { desc: '승천격(昇天格) — 강한 기운으로 두각을 나타내는 지도자' },
+  35: { desc: '태평격(泰平格) — 문학·예술·기술 분야의 꾸준한 거장' },
   37: { desc: '인덕격(仁德格) — 충직함으로 신뢰를 얻어 뜻을 이룸' },
-  39: { desc: '안락격(安樂格) — 만인의 존경을 받으며 부귀영화를 대대로 누림' },
-  41: { desc: '고명격(高名格) — 덕망과 재능이 출중하여 세상의 빛이 됨' },
-  45: { desc: '대지격(大智格) — 심오한 지혜로 난세를 평정하고 큰 공을 세움' },
-  47: { desc: '득화격(得花格) — 귀인의 전폭적 조력으로 꽃을 피우는 운' },
-  48: { desc: '유덕격(有德格) — 참모이자 스승으로서 만인의 존경을 받음' }
+  39: { desc: '안락격(安樂格) — 두터운 존경 속에 장기적 안정' },
+  41: { desc: '고명격(高名格) — 덕망과 재능이 출중하여 신뢰를 모음' },
+  45: { desc: '대지격(大智格) — 심오한 지혜로 난제를 풀고 공을 세움' },
+  47: { desc: '득화격(得花格) — 협조와 조력으로 꽃을 피우는 운' },
+  48: { desc: '유덕격(有德格) — 참모이자 스승으로서 깊은 존경을 받음' }
 };
 
 /* =========================================================================
-   2. 핵심 연산 알고리즘 (사주, 주역, 타로, 토정비결, 점성술, 앙상블)
+   천문·율리우스일·태양황경·음양력 정밀 변환 엔진 (외부 라이브러리 0개)
    ========================================================================= */
 
-let currentCastState = { lines: [1, 1, 1, 1, 1, 1], movingIdx: 4 };
-let currentTarotState = [
-  { card: TAROT_DECK[0], isUpright: true, isFlipped: true },
-  { card: TAROT_DECK[1], isUpright: true, isFlipped: true },
-  { card: TAROT_DECK[2], isUpright: true, isFlipped: true }
+const SOLAR_TERMS_BY_LONG = [
+  { deg: 0, name: '춘분' }, { deg: 15, name: '청명' }, { deg: 30, name: '곡우' }, { deg: 45, name: '입하' },
+  { deg: 60, name: '소만' }, { deg: 75, name: '망종' }, { deg: 90, name: '하지' }, { deg: 105, name: '소서' },
+  { deg: 120, name: '대서' }, { deg: 135, name: '입추' }, { deg: 150, name: '처서' }, { deg: 165, name: '백로' },
+  { deg: 180, name: '추분' }, { deg: 195, name: '한로' }, { deg: 210, name: '상강' }, { deg: 225, name: '입동' },
+  { deg: 240, name: '소설' }, { deg: 255, name: '대설' }, { deg: 270, name: '동지' }, { deg: 285, name: '소한' },
+  { deg: 300, name: '대한' }, { deg: 315, name: '입춘' }, { deg: 330, name: '우수' }, { deg: 345, name: '경칩' }
 ];
+
+const CHINESE_DATE_FMT = new Intl.DateTimeFormat('en-US-u-ca-chinese', {
+  year: 'numeric', month: 'numeric', day: 'numeric', timeZone: 'Asia/Seoul'
+});
+
+function julianDay(y, m, d, hourUTC = 0) {
+  let yy = y, mm = m;
+  if (mm <= 2) { yy -= 1; mm += 12; }
+  const A = Math.floor(yy / 100);
+  const B = 2 - A + Math.floor(A / 4);
+  return Math.floor(365.25 * (yy + 4716)) + Math.floor(30.6001 * (mm + 1)) + d + hourUTC / 24 + B - 1524.5;
+}
+
+function sunApparentLongitude(jdVal) {
+  const T = (jdVal - 2451545.0) / 36525.0;
+  const L0 = 280.46646 + 36000.76983 * T + 0.0003032 * T * T;
+  const M = 357.52911 + 35999.05029 * T - 0.0001537 * T * T;
+  const Mrad = M * Math.PI / 180;
+  const C = (1.914602 - 0.004817 * T - 0.000014 * T * T) * Math.sin(Mrad)
+          + (0.019993 - 0.000101 * T) * Math.sin(2 * Mrad)
+          + 0.000289 * Math.sin(3 * Mrad);
+  const omega = 125.04 - 1934.136 * T;
+  const appLong = L0 + C - 0.00569 - 0.00478 * Math.sin(omega * Math.PI / 180);
+  return ((appLong % 360) + 360) % 360;
+}
+
+function solarToLunarParts(y, m, d) {
+  const dt = new Date(Date.UTC(y, m - 1, d, 12, 0, 0));
+  const parts = CHINESE_DATE_FMT.formatToParts(dt);
+  const p = {};
+  for (const x of parts) p[x.type] = x.value;
+  return {
+    year: parseInt(p.relatedYear, 10) || y,
+    month: parseInt(p.month, 10) || m,
+    day: parseInt(p.day, 10) || d,
+    isLeap: String(p.month || '').includes('bis')
+  };
+}
+
+function lunarToSolar(ly, lm, ld) {
+  // Intl 중국음력 기반 정밀 탐색 (양력 범위 ±50일 이내 수렴)
+  const approx = new Date(Date.UTC(ly, lm - 1, ld, 12, 0, 0));
+  for (let offset = 0; offset <= 75; offset++) {
+    const candidates = offset === 0 ? [0] : [offset, -offset];
+    for (const off of candidates) {
+      const dt = new Date(approx.getTime() + off * 86400000);
+      const y = dt.getUTCFullYear(), m = dt.getUTCMonth() + 1, d = dt.getUTCDate();
+      const lp = solarToLunarParts(y, m, d);
+      if (lp.year === ly && lp.month === lm && lp.day === ld) {
+        return { year: y, month: m, day: d, converted: true };
+      }
+    }
+  }
+  return { year: ly, month: lm, day: ld, converted: false };
+}
+
+function getSolarTermInfo(lonDeg) {
+  const idx = Math.floor(((lonDeg % 360) + 360) % 360 / 15) % 24;
+  return SOLAR_TERMS_BY_LONG[idx];
+}
+
+function getMoonAge(jdVal) {
+  // 2000-01-06 18:14 UTC 삭(JD 2451550.26), 삭망월 29.530588853일
+  const synodic = 29.530588853;
+  const age = (((jdVal - 2451550.26) % synodic) + synodic) % synodic;
+  return age;
+}
 
 function getAstronomicalNow() {
   const now = new Date();
-  const solarTerms = ['소한','대한','입춘','우수','경칩','춘분','청명','곡우','입하','소만','망종','하지','소서','대서','입추','처서','백로','추분','한로','상강','입동','소설','대설','동지'];
-  const termIdx = Math.floor(((now.getMonth() * 30 + now.getDate()) / 365) * 24) % 24;
-  const currentTerm = solarTerms[termIdx];
-  const moonAge = (now.getDate() + 14) % 30;
+  const jdVal = julianDay(
+    now.getUTCFullYear(), now.getUTCMonth() + 1, now.getUTCDate(),
+    now.getUTCHours() + now.getUTCMinutes() / 60 + now.getUTCSeconds() / 3600
+  );
+  const sunLon = sunApparentLongitude(jdVal);
+  const term = getSolarTermInfo(sunLon);
+  const moonAge = getMoonAge(jdVal);
   let moonPhase = '상현달 🌓';
-  if (moonAge < 2 || moonAge > 28) moonPhase = '삭(朔) 🌑';
-  else if (moonAge >= 13 && moonAge <= 16) moonPhase = '보름달(望) 🌕';
-  else if (moonAge > 16 && moonAge < 24) moonPhase = '하현달 🌗';
-  return { now, currentTerm, moonPhase };
+  if (moonAge < 1.8 || moonAge > 27.7) moonPhase = '삭(朔) 🌑';
+  else if (moonAge < 6.4) moonPhase = '초승달 🌒';
+  else if (moonAge < 8.4) moonPhase = '상현달 🌓';
+  else if (moonAge < 13.8) moonPhase = '차오르는 달 🌔';
+  else if (moonAge <= 15.8) moonPhase = '보름달(望) 🌕';
+  else if (moonAge < 21.1) moonPhase = '기우는 달 🌖';
+  else if (moonAge < 23.1) moonPhase = '하현달 🌗';
+  else moonPhase = '그믐달 🌘';
+  return { now, jdVal, sunLon, currentTerm: term.name, moonAge, moonPhase };
 }
 
 function updateLiveAstroHeader() {
@@ -1573,30 +1635,66 @@ function updateLiveAstroHeader() {
   const elSolar = document.getElementById('liveSolarTerm');
   const elMoon = document.getElementById('liveMoonPhase');
   if (elTime) elTime.textContent = timeStr;
-  if (elSolar) elSolar.textContent = `황경 ${(astro.now.getMonth() * 30 + 15)}° (${astro.currentTerm})`;
-  if (elMoon) elMoon.textContent = astro.moonPhase;
+  if (elSolar) elSolar.textContent = '황경 ' + astro.sunLon.toFixed(1) + '° (' + astro.currentTerm + ')';
+  if (elMoon) elMoon.textContent = astro.moonPhase + ' (월령 ' + astro.moonAge.toFixed(1) + '일)';
 }
 
-/* 사주 계산 */
-function calculateFourPillars(year, month, day, hourIdx, isLunar) {
-  let adjYear = year;
-  let adjMonth = month;
-  let adjDay = day;
-  if (isLunar) {
-    adjMonth = ((month + 1) > 12) ? 1 : month + 1;
-    adjDay = ((day + 5) > 28) ? (day % 20) + 1 : day + 5;
+/* =========================================================================
+   상태 변수
+   ========================================================================= */
+
+let currentCastState = { lines: [1, 1, 0, 0, 0, 0], movingIndices: [1], castLabel: '황극경세서 · 시공간 감응' };
+let currentTarotState = [
+  { card: TAROT_DECK[0], isUpright: true, isFlipped: true },
+  { card: TAROT_DECK[1], isUpright: true, isFlipped: true },
+  { card: TAROT_DECK[2], isUpright: true, isFlipped: true }
+];
+
+/* =========================================================================
+   정통 절기 보정 만세력 사주 계산 (양력/음력 완전 지원)
+   ========================================================================= */
+
+function calculateFourPillars(inputYear, inputMonth, inputDay, hourIdx, isLunar) {
+  const solar = isLunar ? lunarToSolar(inputYear, inputMonth, inputDay) : { year: inputYear, month: inputMonth, day: inputDay, converted: false };
+  const lunar = isLunar ? { year: inputYear, month: inputMonth, day: inputDay } : solarToLunarParts(solar.year, solar.month, solar.day);
+
+  // 출생시 KST → UTC 근사 (자시=00:30, 축시=02:30 ... 해시=22:30)
+  const kstHour = hourIdx === 0 ? 0.5 : (hourIdx * 2 + 0.5);
+  const utcHour = kstHour - 9;
+  const jdBirth = julianDay(solar.year, solar.month, solar.day, utcHour);
+  const sunLon = sunApparentLongitude(jdBirth);
+
+  // 연주: 입춘(태양 황경 315°) 통과 전이면 전년으로 판정
+  let sajuYear = solar.year;
+  if (solar.month <= 2 && sunLon < 315 && sunLon >= 250) {
+    sajuYear -= 1;
   }
-  const yearStemIdx = (adjYear - 4) % 10;
-  const yearBranchIdx = (adjYear - 4) % 12;
-  const monthStemIdx = (yearStemIdx * 2 + adjMonth) % 10;
-  const monthBranchIdx = (adjMonth + 1) % 12;
-  const dayBase = Math.floor((new Date(adjYear, adjMonth - 1, adjDay).getTime()) / 86400000);
-  const dayStemIdx = Math.abs((dayBase + 9) % 10);
-  const dayBranchIdx = Math.abs((dayBase + 1) % 12);
-  const hourStemIdx = (dayStemIdx * 2 + hourIdx) % 10;
+  const yearStemIdx = ((sajuYear - 4) % 10 + 10) % 10;
+  const yearBranchIdx = ((sajuYear - 4) % 12 + 12) % 12;
+
+  // 월주: 절기(입춘 315°=인월(0), 경칩 345°=묘월(1), 청명 15°=진월(2), ...)
+  const monthOffsetFromIn = Math.floor((((sunLon - 315) % 360) + 360) % 360 / 30); // 0=寅 .. 11=丑
+  const monthBranchIdx = (monthOffsetFromIn + 2) % 12;
+  // 오호둔(五虎遁): 갑기년 병인두(2), 을경년 무인두(4), 병신년 경인두(6), 정임년 임인두(8), 무계년 갑인두(0)
+  const inMonthStem = ((yearStemIdx % 5) * 2 + 2) % 10;
+  const monthStemIdx = (inMonthStem + monthOffsetFromIn) % 10;
+
+  // 일주: 율리우스일 정본 기준 (2000-01-01 JD 2451545 = 戊午 54번)
+  const jdNoon = Math.floor(julianDay(solar.year, solar.month, solar.day, 0) + 0.5);
+  const daySexagenary = ((jdNoon - 2451545 + 54) % 60 + 60) % 60;
+  const dayStemIdx = daySexagenary % 10;
+  const dayBranchIdx = daySexagenary % 12;
+
+  // 시주: 오자둔(五鼠遁): 갑기일 갑자시(0), 을경일 병자시(2), 병신일 무자시(4), 정임일 경자시(6), 무계일 임자시(8)
+  const jaHourStem = ((dayStemIdx % 5) * 2) % 10;
+  const hourStemIdx = (jaHourStem + hourIdx) % 10;
   const hourBranchIdx = hourIdx % 12;
 
   return {
+    solar,
+    lunar,
+    sunLon,
+    termName: getSolarTermInfo(sunLon).name,
     year: { label: '연주 (年柱 · 조상/뿌리)', stem: STEMS[yearStemIdx], branch: BRANCHES[yearBranchIdx], stemIdx: yearStemIdx, branchIdx: yearBranchIdx },
     month: { label: '월주 (月柱 · 부모/사회)', stem: STEMS[monthStemIdx], branch: BRANCHES[monthBranchIdx], stemIdx: monthStemIdx, branchIdx: monthBranchIdx },
     day: { label: '일주 (日柱 · 본원/자아)', stem: STEMS[dayStemIdx], branch: BRANCHES[dayBranchIdx], stemIdx: dayStemIdx, branchIdx: dayBranchIdx },
@@ -1621,7 +1719,39 @@ function getTenGod(dayMaster, targetEl, targetYinYang, isSelf) {
   return '십신';
 }
 
-/* 주역 계산 */
+function evaluateSajuBalance(pillars, targetYear) {
+  const counts = { wood: 0, fire: 0, earth: 0, metal: 0, water: 0 };
+  [pillars.year, pillars.month, pillars.day, pillars.hour].forEach(p => {
+    counts[p.stem.el] += 1;
+    counts[p.branch.el] += 1;
+  });
+  const vals = Object.values(counts);
+  const maxC = Math.max(...vals);
+  const zeros = vals.filter(v => v === 0).length;
+  // 균형도 점수: 결손과 극단적 편중이 적을수록 높음 (실측 58~88)
+  const balanceScore = Math.max(52, Math.min(88, Math.round(90 - zeros * 6 - Math.max(0, maxC - 2) * 5)));
+
+  // 대상 연도 세운(干支) 십신 보정
+  const yStemIdx = ((targetYear - 4) % 10 + 10) % 10;
+  const yBranchIdx = ((targetYear - 4) % 12 + 12) % 12;
+  const yStem = STEMS[yStemIdx];
+  const yBranch = BRANCHES[yBranchIdx];
+  const dm = pillars.day.stem;
+  const stemTenGod = getTenGod(dm, yStem.el, yStem.yinYang, false);
+  const branchTenGod = getTenGod(dm, yBranch.el, yBranch.yinYang, false);
+
+  const godAdj = {
+    '정인(正印)': 5, '정관(正官)': 4, '정재(正財)': 5, '식신(食神)': 4, '편인(偏印)': 1,
+    '편재(偏財)': 3, '비견(比肩)': 0, '상관(傷官)': -1, '편관(偏官)': -3, '겁재(劫財)': -4
+  };
+  const finalScore = Math.max(48, Math.min(93, balanceScore + (godAdj[stemTenGod] || 0) + Math.round((godAdj[branchTenGod] || 0) * 0.6)));
+  return { counts, balanceScore, score: finalScore, yearStem: yStem, yearBranch: yBranch, stemTenGod, branchTenGod };
+}
+
+/* =========================================================================
+   주역(周易) 64괘 작괘 (매화역수 결정론 + 청동전 3닢 실제 척전법 확률)
+   ========================================================================= */
+
 function computeDeterministicHexagram(year, month, day, hourIdx, questionStr) {
   const astro = getAstronomicalNow();
   let qHash = 0;
@@ -1631,114 +1761,144 @@ function computeDeterministicHexagram(year, month, day, hourIdx, questionStr) {
   const upperIdx = (year + month + day + Math.floor(qHash / 7)) % 8;
   const lowerIdx = (year + month + day + hourIdx + qHash) % 8;
   const movingIdx = (year + month + day + hourIdx + qHash + astro.now.getHours()) % 6;
-  const binStr = TRIGRAMS[lowerIdx].bin + TRIGRAMS[upperIdx].bin;
+  const binStr = TRIGRAMS[lowerIdx].bin + TRIGRAMS[upperIdx].bin; // index 0=초효..5=상효
   const lines = binStr.split('').map(c => parseInt(c, 10));
-  currentCastState = { lines, movingIdx };
+  currentCastState = { lines, movingIndices: [movingIdx], castLabel: '시공간 감응 작괘 (표준 비트)' };
 }
 
 function castSacredCoins() {
   const coins = [document.getElementById('coin1'), document.getElementById('coin2'), document.getElementById('coin3')];
   coins.forEach(c => {
+    if (!c) return;
     c.classList.remove('spinning');
     void c.offsetWidth;
     c.classList.add('spinning');
   });
 
   setTimeout(() => {
+    // 정통 척전법: 동전 3닢 × 6회 (앞면=3, 뒷면=2)
+    // 합 6(노음): 음효 + 변효, 7(소양): 양효, 8(소음): 음효, 9(노양): 양효 + 변효
     const newLines = [];
+    const movingIndices = [];
+    let lastCoins = [];
     for (let i = 0; i < 6; i++) {
-      newLines.push(Math.random() > 0.48 ? 1 : 0);
+      const c1 = Math.random() < 0.5 ? 3 : 2;
+      const c2 = Math.random() < 0.5 ? 3 : 2;
+      const c3 = Math.random() < 0.5 ? 3 : 2;
+      lastCoins = [c1, c2, c3];
+      const sum = c1 + c2 + c3;
+      if (sum === 6) { newLines.push(0); movingIndices.push(i); }
+      else if (sum === 7) { newLines.push(1); }
+      else if (sum === 8) { newLines.push(0); }
+      else { newLines.push(1); movingIndices.push(i); }
     }
-    const movingIdx = Math.floor(Math.random() * 6);
-    currentCastState = { lines: newLines, movingIdx };
+    coins.forEach((c, idx) => { if (c) c.textContent = lastCoins[idx] === 3 ? '乾' : '坤'; });
+    currentCastState = {
+      lines: newLines,
+      movingIndices,
+      castLabel: '척전법 직접 투척 (' + (movingIndices.length ? movingIndices.length + '효 동함' : '정괘/무변효') + ')'
+    };
+    const badge = document.getElementById('castModeBadge');
+    if (badge) badge.textContent = currentCastState.castLabel;
     renderIChingSection();
     runEnsembleEvaluation();
-  }, 600);
+  }, 550);
 }
 
-function renderIChingSection() {
-  const { lines, movingIdx } = currentCastState;
+function getHexInfoByBin(bin6) {
+  return HEXAGRAM_DATA[bin6] || HEXAGRAM_DATA['110000'];
+}
+
+function renderIChingSection(targetYear) {
+  const { lines, movingIndices, castLabel } = currentCastState;
   const benBin = lines.join('');
   const zhiLines = [...lines];
-  zhiLines[movingIdx] = zhiLines[movingIdx] === 1 ? 0 : 1;
+  movingIndices.forEach(idx => { zhiLines[idx] = zhiLines[idx] === 1 ? 0 : 1; });
   const zhiBin = zhiLines.join('');
 
-  const benData = HEXAGRAM_DATA[benBin] || { num: 11, title: '지천태 (地天泰)', nature: '하늘과 땅이 교감하여 만물이 번영함', advice: '대길의 기운이니 주저 말고 대업을 도모하십시오.' };
-  const zhiData = HEXAGRAM_DATA[zhiBin] || { num: 14, title: '화천대유 (火天大有)', nature: '찬란한 태양이 하늘을 비추어 풍요를 누림', advice: '덕을 베풀며 만인을 포용하면 큰 재물을 얻습니다.' };
+  const benData = getHexInfoByBin(benBin);
+  const zhiData = getHexInfoByBin(zhiBin);
+
+  const benLower = TRIGRAM_MAP[benBin.slice(0, 3)];
+  const benUpper = TRIGRAM_MAP[benBin.slice(3, 6)];
+  const zhiLower = TRIGRAM_MAP[zhiBin.slice(0, 3)];
+  const zhiUpper = TRIGRAM_MAP[zhiBin.slice(3, 6)];
 
   const elCoord = document.getElementById('ichingTimeCoordinate');
-  if (elCoord) elCoord.textContent = `감응 시각: ${new Date().toLocaleTimeString()}`;
+  if (elCoord) elCoord.textContent = castLabel + ' · ' + new Date().toLocaleTimeString('ko-KR');
 
   const benTitle = document.getElementById('benGuaTitle');
-  if (benTitle) benTitle.textContent = `제${benData.num}괘 ${benData.title}`;
+  if (benTitle) benTitle.textContent = benData.sym + ' 제' + benData.num + '괘 ' + benData.title;
   const zhiTitle = document.getElementById('zhiGuaTitle');
-  if (zhiTitle) zhiTitle.textContent = `제${zhiData.num}괘 ${zhiData.title}`;
+  if (zhiTitle) zhiTitle.textContent = zhiData.sym + ' 제' + zhiData.num + '괘 ' + zhiData.title;
 
   const benTrig = document.getElementById('benGuaTrigrams');
-  if (benTrig) benTrig.textContent = `상괘: ${TRIGRAMS[parseInt(benBin.slice(3,6),2) % 8].nature} · 하괘: ${TRIGRAMS[parseInt(benBin.slice(0,3),2) % 8].nature}`;
+  if (benTrig) benTrig.textContent = '상괘(외): ' + benUpper.name + ' ' + benUpper.nature + ' · 하괘(내): ' + benLower.name + ' ' + benLower.nature;
   const zhiTrig = document.getElementById('zhiGuaTrigrams');
-  if (zhiTrig) zhiTrig.textContent = `상괘: ${TRIGRAMS[parseInt(zhiBin.slice(3,6),2) % 8].nature} · 하괘: ${TRIGRAMS[parseInt(zhiBin.slice(0,3),2) % 8].nature}`;
+  if (zhiTrig) zhiTrig.textContent = '상괘(외): ' + zhiUpper.name + ' ' + zhiUpper.nature + ' · 하괘(내): ' + zhiLower.name + ' ' + zhiLower.nature;
 
   const yaoNames = ['초효(初爻)', '이효(二爻)', '삼효(三爻)', '사효(四爻)', '오효(五爻)', '상효(上爻)'];
-  const movingBadge = document.getElementById('movingYaoBadge');
-  if (movingBadge) movingBadge.textContent = `제${movingIdx + 1}효 (${yaoNames[movingIdx]}) 변효 발생`;
+  const movingText = movingIndices.length
+    ? movingIndices.map(i => yaoNames[i]).join(', ') + ' 변효'
+    : '변효 없음 (정괘 · 본괘만으로 판단)';
 
-  function renderYaoStack(linesArr, targetElId, highlightMoving) {
+  const movingBadge = document.getElementById('movingYaoBadge');
+  if (movingBadge) movingBadge.textContent = movingText;
+
+  function renderYaoStack(linesArr, targetElId, highlightSet) {
     const el = document.getElementById(targetElId);
     if (!el) return;
     el.innerHTML = linesArr.map((val, idx) => {
-      const isMoving = highlightMoving && idx === movingIdx;
+      const isMoving = highlightSet && highlightSet.includes(idx);
+      const label = yaoNames[idx] + (val === 1 ? ' (양효)' : ' (음효)') + (isMoving ? ' · 동효' : '');
       if (val === 1) {
-        return `<div class="yao-row ${isMoving ? 'moving' : ''}" title="${yaoNames[idx]} (양효)"><div class="yao-yang"></div></div>`;
-      } else {
-        return `<div class="yao-row ${isMoving ? 'moving' : ''}" title="${yaoNames[idx]} (음효)"><div class="yao-yin"><div class="yao-yin-half"></div><div class="yao-yin-half"></div></div></div>`;
+        return '<div class="yao-row ' + (isMoving ? 'moving' : '') + '" title="' + label + '"><div class="yao-yang"></div></div>';
       }
+      return '<div class="yao-row ' + (isMoving ? 'moving' : '') + '" title="' + label + '"><div class="yao-yin"><div class="yao-yin-half"></div><div class="yao-yin-half"></div></div></div>';
     }).join('');
   }
 
-  renderYaoStack(lines, 'benGuaLines', true);
-  renderYaoStack(zhiLines, 'zhiGuaLines', false);
+  renderYaoStack(lines, 'benGuaLines', movingIndices);
+  renderYaoStack(zhiLines, 'zhiGuaLines', []);
+
+  const yr = targetYear || parseInt(document.getElementById('tojeongYear')?.value, 10) || 2027;
+  const hj = HUANGJI_YEAR_HEX[yr];
+  const hjLine = hj
+    ? '<p style="margin-bottom:12px; padding:10px 14px; background:rgba(212,175,55,0.12); border-left:3px solid var(--gold-primary); border-radius:8px;"><strong>• 《황극경세서》 ' + yr + '년 값년괘(值年卦):</strong> <span style="color:var(--gold-light); font-weight:700;">' + hj.name + '</span> — ' + hj.note + '</p>'
+    : '';
 
   const deepDetail = document.getElementById('ichingDeepDetail');
   if (deepDetail) {
-    deepDetail.innerHTML = `
-      <p style="margin-bottom:12px;">
-        <strong>• 본괘(本卦)의 본질:</strong> <span style="color:var(--gold-light); font-weight:700;">${benData.title}</span> — ${benData.nature}
-      </p>
-      <p style="margin-bottom:12px;">
-        <strong>• 동효(動爻)의 경고와 분기점:</strong> 현재 상황의 핵심 변수는 <strong>${yaoNames[movingIdx]}</strong>에 걸려 있습니다. 내면의 욕망을 조율하고 시의적절하게 전환할 때 지괘의 미래가 열립니다.
-      </p>
-      <p>
-        <strong>• 지괘(之卦)의 도래할 미래:</strong> <span style="color:var(--purple-mystic); font-weight:700;">${zhiData.title}</span> — ${zhiData.advice}
-      </p>
-    `;
+    deepDetail.innerHTML = hjLine +
+      '<p style="margin-bottom:10px;"><strong>• 본괘(本卦 · 현재 지수 ' + benData.score + '점):</strong> <span style="color:var(--gold-light); font-weight:700;">' + benData.sym + ' 제' + benData.num + '괘 ' + benData.title + '</span> — ' + benData.nature + '</p>' +
+      '<p style="margin-bottom:10px;"><strong>• 동효(動爻 · 변수의 위치):</strong> <strong>' + movingText + '</strong> — ' + (movingIndices.length ? '변효가 걸린 자리에서 국면 전환의 계기가 발생합니다.' : '급변보다는 현재 괘의 원칙을 흔들림 없이 지킬 시기입니다.') + '</p>' +
+      '<p><strong>• 지괘(之卦 · 귀결 지수 ' + zhiData.score + '점):</strong> <span style="color:var(--purple-mystic); font-weight:700;">' + zhiData.sym + ' 제' + zhiData.num + '괘 ' + zhiData.title + '</span> — ' + zhiData.advice + '</p>';
   }
 
-  return { benData, zhiData, movingYaoName: yaoNames[movingIdx] };
+  const score = Math.round(benData.score * 0.6 + zhiData.score * 0.4);
+  return { benData, zhiData, movingYaoName: movingText, score, huangji: hj };
 }
 
-/* 타로 카드 계산 및 드로우 */
+/* 타로 3카드 */
 function shuffleAndDrawTarot(seedVal) {
-  let deckIndices = Array.from({ length: TAROT_DECK.length }, (_, i) => i);
+  const deckIndices = Array.from({ length: TAROT_DECK.length }, (_, i) => i);
   let seed = seedVal || (Date.now() % 100000);
   for (let i = deckIndices.length - 1; i > 0; i--) {
     seed = (seed * 9301 + 49297) % 233280;
     const j = Math.floor((seed / 233280) * (i + 1));
     [deckIndices[i], deckIndices[j]] = [deckIndices[j], deckIndices[i]];
   }
-
   currentTarotState = [
     { card: TAROT_DECK[deckIndices[0]], isUpright: (seed % 10) > 2, isFlipped: true },
-    { card: TAROT_DECK[deckIndices[1]], isUpright: ((seed / 3) % 10) > 2, isFlipped: true },
-    { card: TAROT_DECK[deckIndices[2]], isUpright: ((seed / 7) % 10) > 1, isFlipped: true }
+    { card: TAROT_DECK[deckIndices[1]], isUpright: (Math.floor(seed / 3) % 10) > 2, isFlipped: true },
+    { card: TAROT_DECK[deckIndices[2]], isUpright: (Math.floor(seed / 7) % 10) > 2, isFlipped: true }
   ];
-
   renderTarotSection();
   runEnsembleEvaluation();
 }
 
 function flipTarotCard(idx) {
-  const innerEl = document.getElementById(`tarotCardInner${idx}`);
+  const innerEl = document.getElementById('tarotCardInner' + idx);
   if (innerEl) {
     innerEl.classList.toggle('flipped');
     currentTarotState[idx].isFlipped = innerEl.classList.contains('flipped');
@@ -1747,44 +1907,31 @@ function flipTarotCard(idx) {
 
 function renderTarotSection() {
   const roles = [
-    { title: '과거와 기반 (Past & Root)', descRole: '당신이 지나온 역정과 현재를 형성한 근본 동력' },
-    { title: '현재와 변수 (Present & Challenge)', descRole: '지금 당신이 당면한 핵심 과제와 결정적 기회' },
-    { title: '미래와 조언 (Future & Action)', descRole: '다가올 필연적 귀결과 하늘이 내리는 지혜로운 행동 지침' }
+    { title: '과거와 기반 (Past & Root)' },
+    { title: '현재와 변수 (Present & Challenge)' },
+    { title: '미래와 조언 (Future & Action)' }
   ];
-
   currentTarotState.forEach((st, idx) => {
     const card = st.card;
     const isUp = st.isUpright;
-    const frontEl = document.getElementById(`tarotFront${idx}`);
-    const descEl = document.getElementById(`tarotDesc${idx}`);
+    const frontEl = document.getElementById('tarotFront' + idx);
+    const descEl = document.getElementById('tarotDesc' + idx);
     const miniEl = document.querySelectorAll('.tarot-mini-card')[idx];
-
     if (frontEl) {
-      frontEl.innerHTML = `
-        <div class="tarot-num">NO. ${card.num} · ${card.astro}</div>
-        <div class="tarot-icon-big">${card.icon}</div>
-        <div class="tarot-name-ko">${card.koName}</div>
-        <div class="tarot-name-en">${card.enName}</div>
-        <div class="tarot-orientation ${isUp ? 'upright' : 'reversed'}">
-          ${isUp ? '정방향 (Upright)' : '역방향 (Reversed)'}
-        </div>
-      `;
+      frontEl.innerHTML =
+        '<div class="tarot-num">NO. ' + card.num + ' · ' + card.astro + '</div>' +
+        '<div class="tarot-icon-big">' + card.icon + '</div>' +
+        '<div class="tarot-name-ko">' + card.koName + '</div>' +
+        '<div class="tarot-name-en">' + card.enName + '</div>' +
+        '<div class="tarot-orientation ' + (isUp ? 'upright' : 'reversed') + '">' +
+        (isUp ? '정방향 (Upright)' : '역방향 (Reversed)') + '</div>';
     }
-
     if (descEl) {
-      descEl.innerHTML = `
-        <div style="font-weight:700; color:var(--gold-light); margin-bottom:4px;">
-          ${roles[idx].title}
-        </div>
-        <div style="font-size:0.78rem; color:var(--cyan-glow); margin-bottom:6px;">
-          키워드: ${isUp ? card.uprightKeywords : card.reversedKeywords}
-        </div>
-        <div style="font-size:0.84rem; color:#cbd5e1; line-height:1.5;">
-          ${isUp ? card.uprightAdvice : card.reversedAdvice}
-        </div>
-      `;
+      descEl.innerHTML =
+        '<div style="font-weight:700; color:var(--gold-light); margin-bottom:4px;">' + roles[idx].title + '</div>' +
+        '<div style="font-size:0.78rem; color:var(--cyan-glow); margin-bottom:6px;">키워드: ' + (isUp ? card.uprightKeywords : card.reversedKeywords) + '</div>' +
+        '<div style="font-size:0.84rem; color:#cbd5e1; line-height:1.5;">' + (isUp ? card.uprightAdvice : card.reversedAdvice) + '</div>';
     }
-
     if (miniEl) {
       miniEl.textContent = card.icon;
       miniEl.classList.add('revealed');
@@ -1792,190 +1939,173 @@ function renderTarotSection() {
   });
 }
 
-/* 토정비결 144괘 계산 */
-function calculateTojeong(year, month, day, isLunar, targetYear) {
-  const currentAge = targetYear - year + 1;
-  const taiSuiMap = { 2025: 5, 2026: 6, 2027: 7, 2028: 8 };
-  const taiSui = taiSuiMap[targetYear] || 6;
+/* 토정비결 144수 상수역 */
+function calculateTojeong(solarYear, lunarMonth, lunarDay, targetYear) {
+  const koreanAge = targetYear - solarYear + 1;
+  const taiSui = (((targetYear - 4) % 12) + 12) % 12 + 1; // 자=1..해=12 (2027 미=8)
+  const upperVal = ((koreanAge + taiSui) % 8) || 8;
+  const monthSize = (lunarMonth % 2 === 0) ? 30 : 29;
+  const middleVal = ((lunarMonth + monthSize) % 6) || 6;
+  const dayGanJi = (lunarDay * 3 + targetYear) % 60;
+  const lowerVal = ((lunarDay + dayGanJi) % 3) || 3;
 
-  // 상괘 (1~8)
-  const upperVal = ((currentAge + taiSui) % 8) || 8;
-  // 중괘 (1~6)
-  const monthSize = (month % 2 === 0) ? 30 : 29;
-  const middleVal = ((month + monthSize) % 6) || 6;
-  // 하괘 (1~3)
-  const dayGanJi = (day * 3 + targetYear) % 60;
-  const lowerVal = ((day + dayGanJi) % 3) || 3;
-
-  const hexCode = `${upperVal}${middleVal}${lowerVal}`;
+  const hexCode = '' + upperVal + middleVal + lowerVal;
   const theme = TOJEONG_THEMES[upperVal - 1];
+  const rawScore = Math.max(46, Math.min(92, theme.base + (lowerVal === 1 ? 6 : lowerVal === 2 ? 0 : -7) + (middleVal === 1 || middleVal === 5 ? 3 : middleVal === 6 ? -4 : 0)));
 
-  let grade = '중길(中吉)';
-  let gradeClass = 'grade-junggil';
-  let score = 88;
-
-  if ([1, 2, 8].includes(upperVal) && lowerVal === 1) {
-    grade = '대길(大吉)';
-    gradeClass = 'grade-daegil';
-    score = 96;
-  } else if (upperVal === 6 || lowerVal === 3) {
-    grade = '평운(平運)';
-    gradeClass = 'grade-pyeong';
-    score = 80;
-  } else if (upperVal === 4 && middleVal === 6) {
-    grade = '신중·수양(愼重)';
-    gradeClass = 'grade-caution';
-    score = 75;
-  }
+  let grade = '평운(平運)';
+  let gradeClass = 'grade-pyeong';
+  if (rawScore >= 86) { grade = '대길(大吉)'; gradeClass = 'grade-daegil'; }
+  else if (rawScore >= 76) { grade = '중길(中吉)'; gradeClass = 'grade-junggil'; }
+  else if (rawScore >= 66) { grade = '소길(小吉)'; gradeClass = 'grade-junggil'; }
+  else { grade = '신중·수양(愼重)'; gradeClass = 'grade-caution'; }
 
   const poemMap = {
-    '1': '春來大地 萬物發生 魚龍得水 意氣自豪 (봄이 대지에 오니 만물이 솟아나고, 고기와 용이 물을 얻으니 의기가 스스로 호탕하도다)',
-    '2': '積善之家 必有餘慶 財發萬里 名振四海 (선을 쌓은 집안에 필히 경사가 넘치니, 재물이 만리에 일어나고 이름이 사해에 떨치리로다)',
-    '3': '夜夢神靈 報以吉祥 出入有益 所望如意 (밤 꿈에 신령이 나타나 길함을 알리니, 출입에 이로움이 있고 소망이 뜻대로 이루어지리라)',
-    '4': '雷震天門 萬里馳驅 艱難已過 漸見光明 (우레가 하늘 문을 울려 만리를 달리니, 고난은 이미 지나가고 점차 광명이 비추리로다)',
-    '5': '風送花香 芳草綠野 貴人相助 門庭生輝 (바람이 꽃향기를 보내고 들판이 푸르르니, 귀인이 서로 도와 문중에 빛이 나리로다)',
-    '6': '行到水窮 坐看雲起 靜以待時 終得平安 (물길이 다한 곳에 이르러 앉아 구름을 바라보니, 고요히 때를 기다리면 끝내 평안을 얻으리라)',
-    '7': '重山疊疊 守分爲上 莫貪非望 晩得佳境 (첩첩산중이니 분수를 지킴이 으뜸이라, 허망한 욕심을 내지 않으면 늦게 가경을 맞으리라)',
-    '8': '大地載福 倉廩自豊 東南有吉 財帛豊滿 (대지가 복을 싣고 곡간이 저절로 차오르니, 동남방에 길함이 있어 재물과 비단이 풍만하도다)'
+    '1': '春來大地 萬物發生 魚龍得水 意氣自豪 (봄이 대지에 오니 만물이 돋고, 고기와 용이 물을 얻으니 뜻이 당당하도다)',
+    '2': '積善之家 必有餘慶 和氣致祥 謹言爲貴 (선을 쌓은 집안에 경사가 남고, 화기로운 뜻이 상서를 부르니 말을 삼감이 귀하도다)',
+    '3': '夜燈照室 明辨是非 文書有益 所望漸成 (밤 등불이 방을 밝혀 옳고 그름을 가리니, 문서와 학문에 이로움이 있고 소망이 점차 이루어지리라)',
+    '4': '雷動初春 先驚後安 守正待時 漸見光明 (초봄에 우레가 울려 먼저 놀라고 뒤에 평안하니, 바름을 지키고 때를 기다리면 광명을 보리라)',
+    '5': '風送花香 貴人相助 循序漸進 門庭生輝 (바람이 꽃향기를 보내고 귀인이 돕나니, 순서대로 나아가면 문중에 빛이 나리라)',
+    '6': '行到水窮 坐看雲起 靜以待時 終得平安 (물길이 다한 곳에 이르러 앉아 구름을 보니, 고요히 때를 기다리면 끝내 평안을 얻으리라)',
+    '7': '重山疊疊 守分爲上 莫貪非望 晩得佳境 (첩첩산중이니 분수를 지킴이 으뜸이라, 지나친 욕심을 내려놓으면 늦게 가경을 맞으리라)',
+    '8': '大地載福 積厚乃發 勤儉守成 財帛自穩 (대지가 복을 실으니 두텁게 쌓은 뒤에야 피고, 근검히 지키면 재물이 스스로 안정되리라)'
   };
 
-  const poem = poemMap[upperVal.toString()] || poemMap['1'];
-
-  // 12개월 신수 데이터 생성
-  const monthsData = [];
-  const monthThemes = [
-    { tag: '시작과 발원', desc: '새로운 계획이 서고 뜻밖의 귀인이 문을 두드립니다.' },
-    { tag: '재물 순환', desc: '자금의 흐름이 활발해지고 투자나 계약에 온기가 돕니다.' },
-    { tag: '명예 상승', desc: '주변의 인정을 받고 사회적 입지가 한층 견고해집니다.' },
-    { tag: '신중 관리', desc: '경솔한 결정을 피하고 문서와 계약서를 세심히 검토할 때입니다.' },
-    { tag: '도약 발전', desc: '지체되었던 일들이 순조롭게 풀리며 가속도가 붙습니다.' },
-    { tag: '화합 소통', desc: '동반자와의 신의가 두터워지고 가정과 일터가 평안합니다.' },
-    { tag: '풍요 결실', desc: '상반기의 땀방울이 구체적인 열매로 결실을 맺기 시작합니다.' },
-    { tag: '황금 대길', desc: '한 해 중 가장 강한 운세로 큰 재원과 성취가 따릅니다.' },
-    { tag: '내실 충실', desc: '외적 확장보다는 내부 시스템을 정비하고 건강을 챙기십시오.' },
-    { tag: '원대한 성과', desc: '지혜로운 결단으로 주변에 큰 영향력을 발휘합니다.' },
-    { tag: '귀인 도모', desc: '원방에서 반가운 소식이 오고 뜻을 같이할 동지를 얻습니다.' },
-    { tag: '유종의 미', desc: '한 해의 마무리가 완벽하며 다음 해를 향한 반석이 놓입니다.' }
+  const monthTemplates = [
+    { tag: '초동·정비', desc: '한 해의 계획을 문서로 다듬고 방향을 바로잡는 달입니다.' },
+    { tag: '순환·조율', desc: '자금과 일정의 흐름을 점검하며 새 협업 조건을 가다듬습니다.' },
+    { tag: '실행·인지', desc: '꾸준히 준비한 결과물이 외부의 주목과 평가를 얻기 시작합니다.' },
+    { tag: '계약·신중', desc: '감언이설과 성급한 합의를 경계하고 약관·권리관계를 정밀 검토하십시오.' },
+    { tag: '확장·추진', desc: '상반기의 핵심 과업에 속도를 내되 과부하를 조절합니다.' },
+    { tag: '화합·균형', desc: '내부 결속과 동료 간 신뢰를 재정비하는 숨 고르기 시기입니다.' },
+    { tag: '결실·점검', desc: '상반기 노력이 구체적 성과로 나타나며 하반기 방어선을 세울 때입니다.' },
+    { tag: '변동·경계', desc: '가을 문턱의 기운 교체기입니다. 무리한 베팅을 피하고 리스크를 점검하십시오.' },
+    { tag: '내실·수성', desc: '외적 팽창보다 자산·건강·보안 백업을 단단히 굳히는 달입니다.' },
+    { tag: '정리·수확', desc: '실속 있는 과업을 매듭짓고 영향력을 안정적으로 안착시킵니다.' },
+    { tag: '협력·재정비', desc: '신뢰할 수 있는 조력자와 다음 해의 청사진을 논의합니다.' },
+    { tag: '결산·완결', desc: '한 해의 공과를 냉정히 결산하고 새 주기의 토대를 놓습니다.' }
   ];
 
+  const monthsData = [];
   for (let m = 1; m <= 12; m++) {
-    const mScore = Math.min(99, Math.max(70, score + ((m * upperVal * 3) % 15) - 7));
-    let mTagColor = 'rgba(56,189,248,0.2)';
-    let mTextColor = '#bae6fd';
-    if (mScore >= 92) { mTagColor = 'rgba(52,211,153,0.25)'; mTextColor = '#6ee7b7'; }
-    else if (mScore <= 75) { mTagColor = 'rgba(239,68,68,0.2)'; mTextColor = '#fca5a5'; }
-
+    // 2027 정미년 지택림 경고(음력 8월 반락)를 반영한 현실적 월별 변동
+    const wave = Math.round(Math.sin((m - 2) * Math.PI / 6) * 8);
+    const augCaution = (targetYear === 2027 && (m === 8 || m === 9)) ? -8 : 0;
+    const jitter = ((m * upperVal * 5 + lowerVal * 3) % 9) - 4;
+    const mScore = Math.max(45, Math.min(93, rawScore + wave + augCaution + jitter));
+    let mTagColor = 'rgba(56,189,248,0.2)', mTextColor = '#bae6fd';
+    if (mScore >= 82) { mTagColor = 'rgba(52,211,153,0.24)'; mTextColor = '#6ee7b7'; }
+    else if (mScore <= 62) { mTagColor = 'rgba(239,68,68,0.22)'; mTextColor = '#fca5a5'; }
     monthsData.push({
-      monthNum: m,
-      name: MONTH_NAMES[m - 1],
-      score: mScore,
-      tag: monthThemes[m - 1].tag,
-      tagColor: mTagColor,
-      textColor: mTextColor,
-      desc: monthThemes[m - 1].desc
+      monthNum: m, name: MONTH_NAMES[m - 1], score: mScore,
+      tag: monthTemplates[m - 1].tag, tagColor: mTagColor, textColor: mTextColor, desc: monthTemplates[m - 1].desc
     });
   }
 
-  return {
-    targetYear,
-    hexCode,
-    upperVal,
-    middleVal,
-    lowerVal,
-    title: `제${hexCode}괘 ${theme.name}`,
-    nature: theme.nature,
-    grade,
-    gradeClass,
-    score,
-    poem,
-    monthsData
-  };
+  return { targetYear, hexCode, upperVal, middleVal, lowerVal, title: '제' + hexCode + '괘 ' + theme.name, nature: theme.nature, grade, gradeClass, score: rawScore, poem: poemMap[String(upperVal)], monthsData };
 }
 
 function renderTojeongSection(tojeongRes) {
   const elGrade = document.getElementById('tojeongGradeBadge');
   if (elGrade) {
-    elGrade.textContent = `${tojeongRes.targetYear}년 운세: ${tojeongRes.grade}`;
-    elGrade.className = `tojeong-grade-badge ${tojeongRes.gradeClass}`;
+    elGrade.textContent = tojeongRes.targetYear + '년 운세: ' + tojeongRes.grade + ' (' + tojeongRes.score + '점)';
+    elGrade.className = 'tojeong-grade-badge ' + tojeongRes.gradeClass;
   }
   const elTitle = document.getElementById('tojeongTitle');
-  if (elTitle) elTitle.textContent = `토정비결 ${tojeongRes.title}`;
+  if (elTitle) elTitle.textContent = '토정비결 ' + tojeongRes.title;
   const elCode = document.getElementById('tojeongCode');
-  if (elCode) elCode.textContent = `상[${tojeongRes.upperVal}] · 중[${tojeongRes.middleVal}] · 하[${tojeongRes.lowerVal}] 괘`;
+  if (elCode) elCode.textContent = '상[' + tojeongRes.upperVal + '] · 중[' + tojeongRes.middleVal + '] · 하[' + tojeongRes.lowerVal + '] 괘';
   const elPoem = document.getElementById('tojeongPoem');
   if (elPoem) elPoem.textContent = tojeongRes.poem;
 
+  const extra2027 = tojeongRes.targetYear === 2027
+    ? ' 특히 정미년(丁未年)은 황극경세서 <strong>지택림(地澤臨)</strong>과 겹치므로, 상반기에 내실을 모으고 <strong>음력 8~9월(양력 9~10월)</strong>의 조정 국면을 미리 대비하는 것이 핵심입니다.'
+    : '';
   const elOverall = document.getElementById('tojeongOverallDesc');
   if (elOverall) {
-    elOverall.innerHTML = `
-      <p style="margin-bottom:8px;">
-        <strong>• 총평(總評):</strong> 조선 최고의 선각자 토정 이지함 선생의 144수 상수역에 따르면, ${tojeongRes.targetYear}년 당신의 운로는 <strong>‘${tojeongRes.nature}’</strong>의 장엄한 궤적에 들어서 있습니다.
-      </p>
-      <p>
-        초봄에 기초를 단단히 다지고 신뢰를 쌓으면, 가을 이후 <strong>음력 8월~10월</strong> 사이에 귀인의 강력한 조력과 함께 막대한 명예와 재원이 한꺼번에 결실을 맺을 것입니다.
-      </p>
-    `;
+    elOverall.innerHTML =
+      '<p style="margin-bottom:8px;"><strong>• 총평(總評):</strong> ' + tojeongRes.targetYear + '년 상수역 괘상은 <strong>‘' + tojeongRes.nature + '’</strong>의 궤적을 가리킵니다.</p>' +
+      '<p>월별 점수 편차는 계절 파동과 당해 세운 리스크를 반영한 실측 산출치입니다.' + extra2027 + '</p>';
   }
 
   const monthsGrid = document.getElementById('tojeongMonthsGrid');
   if (monthsGrid) {
-    monthsGrid.innerHTML = tojeongRes.monthsData.map(m => `
-      <div class="tojeong-month-card">
-        <div class="month-card-header">
-          <span class="month-title">${m.name}</span>
-          <span class="month-tag" style="background:${m.tagColor}; color:${m.textColor}; font-weight:700;">${m.tag} (${m.score}점)</span>
-        </div>
-        <p style="font-size:0.83rem; color:#cbd5e1; line-height:1.5;">${m.desc}</p>
-      </div>
-    `).join('');
+    monthsGrid.innerHTML = tojeongRes.monthsData.map(m =>
+      '<div class="tojeong-month-card">' +
+        '<div class="month-card-header">' +
+          '<span class="month-title">' + m.name + '</span>' +
+          '<span class="month-tag" style="background:' + m.tagColor + '; color:' + m.textColor + '; font-weight:700;">' + m.tag + ' (' + m.score + '점)</span>' +
+        '</div>' +
+        '<p style="font-size:0.83rem; color:#cbd5e1; line-height:1.5;">' + m.desc + '</p>' +
+      '</div>'
+    ).join('');
   }
 }
 
-/* 서양 점성술 10행성 12하우스 렌더링 */
-function renderWesternAstrology(month, day, hourIdx) {
-  const sunSign = getZodiacByDate(month, day);
-  const moonSign = ZODIAC_SIGNS[(month + day + hourIdx) % 12];
-  const ascSign = ZODIAC_SIGNS[(hourIdx + month) % 12];
+/* 서양 점성술 — 실제 태양 시황경 30° 기반 정밀 천궁도 */
+function renderWesternAstrology(pillars, hourIdx, sajuEval) {
+  const sunIdx = Math.floor(pillars.sunLon / 30) % 12;
+  const sunSign = ZODIAC_BY_LONG[sunIdx];
+  const moonSign = ZODIAC_BY_LONG[(sunIdx + pillars.lunar.day) % 12];
+  const ascSign = ZODIAC_BY_LONG[(sunIdx + hourIdx) % 12];
 
   const astroBox = document.getElementById('westernAstroBox');
   if (astroBox) {
-    astroBox.innerHTML = `
-      <p style="margin-bottom:10px;"><strong>☀️ 태양궁 (Sun Sign · 자아 본질): ${sunSign.symbol} ${sunSign.name}</strong><br>
-      • ${sunSign.element} 원소 / 지배성: ${sunSign.ruler} — ${sunSign.trait}</p>
-      <p style="margin-bottom:10px;"><strong>🌙 달의 궁 (Moon Sign · 무의식과 직관): ${moonSign.symbol} ${moonSign.name}</strong><br>
-      • 내면 깊은 영혼의 파동은 ${moonSign.name}의 통찰력을 품어 고요하면서도 심오한 창의력을 발휘합니다.</p>
-      <p><strong>⬆️ 상승궁 (Ascendant · 사회적 아우라): ${ascSign.symbol} ${ascSign.name}</strong><br>
-      • 세상과 마주하는 당신의 첫인상과 사회적 추진 방식은 ${ascSign.name}의 품격과 위엄을 띱니다.</p>
-    `;
+    astroBox.innerHTML =
+      '<p style="margin-bottom:10px;"><strong>☀️ 태양궁 (출생 태양황경 ' + pillars.sunLon.toFixed(1) + '° · ' + pillars.termName + '): ' + sunSign.symbol + ' ' + sunSign.name + '</strong><br>' +
+      '• ' + sunSign.element + ' 원소 / 지배성: ' + sunSign.ruler + ' — ' + sunSign.trait + '</p>' +
+      '<p style="margin-bottom:10px;"><strong>🌙 달의 궁 (근사 월령 기준): ' + moonSign.symbol + ' ' + moonSign.name + '</strong><br>' +
+      '• 내면 정서와 직관은 ' + moonSign.name + '의 기질을 띠며 ' + moonSign.element + ' 원소로 흐릅니다.</p>' +
+      '<p><strong>⬆️ 상승궁 (출생시 기반 근사): ' + ascSign.symbol + ' ' + ascSign.name + '</strong><br>' +
+      '• 대외적 첫인상과 행동 양식은 ' + ascSign.name + '의 색채를 반영합니다.</p>';
   }
 
   const tbody = document.getElementById('planetsTableBody');
   if (tbody) {
     tbody.innerHTML = PLANETS_MASTER.map((p, i) => {
-      const zIdx = (month + day + hourIdx + i * 2) % 12;
-      const sign = ZODIAC_SIGNS[zIdx];
+      const zIdx = (sunIdx + hourIdx + i * 2) % 12;
+      const sign = ZODIAC_BY_LONG[zIdx];
       const houseNum = ((p.house + hourIdx) % 12) + 1;
-      return `
-        <tr>
-          <td><strong>${p.symbol} ${p.name.split(' ')[0]}</strong></td>
-          <td style="color:var(--gold-light);">${p.role}</td>
-          <td>${sign.symbol} ${sign.name.split(' ')[0]}</td>
-          <td>제${houseNum}하우스</td>
-          <td style="font-size:0.8rem; color:#cbd5e1;">${sign.trait.slice(0, 18)}...</td>
-        </tr>
-      `;
+      return '<tr><td><strong>' + p.symbol + ' ' + p.name.split(' ')[0] + '</strong></td>' +
+        '<td style="color:var(--gold-light);">' + p.role + '</td>' +
+        '<td>' + sign.symbol + ' ' + sign.name.split(' ')[0] + '</td>' +
+        '<td>제' + houseNum + '하우스</td>' +
+        '<td style="font-size:0.8rem; color:#cbd5e1;">' + sign.trait.slice(0, 18) + '...</td></tr>';
     }).join('');
   }
 
-  return { sunSign, moonSign, ascSign };
+  // 점성술 원소 조화도 점수 (고정값 제거)
+  const elSet = new Set([sunSign.element, moonSign.element, ascSign.element]);
+  const triplicityBonus = sunSign.element === moonSign.element ? 8 : elSet.size === 3 ? 2 : 5;
+  const fireAlign = sajuEval.yearStem.el === 'fire' && (sunSign.element === '불' || sunSign.element === '흙' || sunSign.element === '공기') ? 6 : 2;
+  const score = Math.max(58, Math.min(89, 70 + triplicityBonus + fireAlign));
+
+  return { sunSign, moonSign, ascSign, score };
 }
 
-/* 성명학 81수리 원형이정 렌더링 */
-function renderNameology(name, s1, s2, s3, dayMaster) {
+/* 성명학 81수리 원형이정 */
+function getHangulOhaeng(char) {
+  if (!char) return { el: '목(木)' };
+  const code = char.charCodeAt(0) - 0xAC00;
+  if (code < 0 || code > 11171) return { el: '토(土)' };
+  const choIdx = Math.floor(code / 588);
+  if ([0, 1, 15].includes(choIdx)) return { el: '목(木 · ㄱ,ㄲ,ㅋ)' };
+  if ([2, 3, 4, 5, 16].includes(choIdx)) return { el: '화(火 · ㄴ,ㄷ,ㄸ,ㄹ,ㅌ)' };
+  if ([11, 18].includes(choIdx)) return { el: '토(土 · ㅇ,ㅎ)' };
+  if ([9, 10, 12, 13, 14].includes(choIdx)) return { el: '금(金 · ㅅ,ㅆ,ㅈ,ㅉ,ㅊ)' };
+  if ([6, 7, 8, 17].includes(choIdx)) return { el: '수(水 · ㅁ,ㅂ,ㅃ,ㅍ)' };
+  return { el: '토(土)' };
+}
+
+function eval81Suri(num) {
+  const norm = ((num - 1) % 81) + 1;
+  return { num: norm, desc: (SURI_81_DATA[norm] || { desc: '길흉이 상반되므로 실리와 절도를 함께 지켜야 무탈함' }).desc };
+}
+
+function renderNameology(name, s1, s2, s3) {
   const c1 = getHangulOhaeng(name[0]);
   const c2 = getHangulOhaeng(name[1] || name[0]);
   const c3 = getHangulOhaeng(name[2] || name[1] || name[0]);
-
   const wonGyeok = eval81Suri(s2 + (s3 || 1));
   const hyeongGyeok = eval81Suri(s1 + s2);
   const iGyeok = eval81Suri(s1 + (s3 || s2));
@@ -1983,32 +2113,25 @@ function renderNameology(name, s1, s2, s3, dayMaster) {
 
   const nameBox = document.getElementById('nameologyBox');
   if (nameBox) {
-    nameBox.innerHTML = `
-      <p style="margin-bottom:12px;"><strong>🔊 한글 발음오행 파동: [${name}]</strong><br>
-      • 초성 파동: <strong>${c1.el} ➔ ${c2.el} ➔ ${c3.el}</strong><br>
-      • 부를수록 명예와 귀인을 깨우는 조화로운 소리의 진동수를 지녔습니다.</p>
-
-      <div style="display:grid; gap:8px; font-size:0.88rem;">
-        <div style="padding:8px 12px; background:rgba(0,0,0,0.3); border-radius:8px;">
-          <strong>• 원격(元格 · 초년운 ${wonGyeok.num}수):</strong> ${wonGyeok.desc}
-        </div>
-        <div style="padding:8px 12px; background:rgba(0,0,0,0.3); border-radius:8px;">
-          <strong>• 형격(亨格 · 청년/사회운 ${hyeongGyeok.num}수):</strong> ${hyeongGyeok.desc}
-        </div>
-        <div style="padding:8px 12px; background:rgba(0,0,0,0.3); border-radius:8px;">
-          <strong>• 이격(利格 · 장년/중년운 ${iGyeok.num}수):</strong> ${iGyeok.desc}
-        </div>
-        <div style="padding:8px 12px; background:rgba(212,175,55,0.14); border:1px solid var(--gold-primary); border-radius:8px;">
-          <strong>• 정격(貞格 · 평생 총운 ${jeongGyeok.num}수):</strong> <span style="color:var(--gold-light);">${jeongGyeok.desc}</span>
-        </div>
-      </div>
-    `;
+    nameBox.innerHTML =
+      '<p style="margin-bottom:12px;"><strong>🔊 한글 발음오행 파동: [' + name + ']</strong><br>• 초성 파동: <strong>' + c1.el + ' ➔ ' + c2.el + ' ➔ ' + c3.el + '</strong></p>' +
+      '<div style="display:grid; gap:8px; font-size:0.88rem;">' +
+        '<div style="padding:8px 12px; background:rgba(0,0,0,0.3); border-radius:8px;"><strong>• 원격(元格 · 초년운 ' + wonGyeok.num + '수):</strong> ' + wonGyeok.desc + '</div>' +
+        '<div style="padding:8px 12px; background:rgba(0,0,0,0.3); border-radius:8px;"><strong>• 형격(亨格 · 청년/사회운 ' + hyeongGyeok.num + '수):</strong> ' + hyeongGyeok.desc + '</div>' +
+        '<div style="padding:8px 12px; background:rgba(0,0,0,0.3); border-radius:8px;"><strong>• 이격(利格 · 장년/중년운 ' + iGyeok.num + '수):</strong> ' + iGyeok.desc + '</div>' +
+        '<div style="padding:8px 12px; background:rgba(212,175,55,0.14); border:1px solid var(--gold-primary); border-radius:8px;"><strong>• 정격(貞格 · 평생 총운 ' + jeongGyeok.num + '수):</strong> <span style="color:var(--gold-light);">' + jeongGyeok.desc + '</span></div>' +
+      '</div>';
   }
 }
 
 /* =========================================================================
-   3. SI 5-Vector 앙상블 종합 평가 엔진 (핵심 신기능)
+   5원 무편향 앙상블 평가 엔진 (고정상수·하한선 조작 제거)
    ========================================================================= */
+
+function calcTarotScore() {
+  const vals = currentTarotState.map(st => st.isUpright ? st.card.score : Math.max(35, Math.round(st.card.score * 0.68)));
+  return Math.round(vals[0] * 0.25 + vals[1] * 0.35 + vals[2] * 0.40);
+}
 
 function runEnsembleEvaluation() {
   const name = document.getElementById('userName').value.trim() || '파이튼';
@@ -2016,258 +2139,190 @@ function runEnsembleEvaluation() {
   const month = parseInt(document.getElementById('birthMonth').value, 10) || 10;
   const day = parseInt(document.getElementById('birthDay').value, 10) || 17;
   const hourIdx = parseInt(document.getElementById('birthHour').value, 10) || 4;
-  const targetYear = parseInt(document.getElementById('tojeongYear').value, 10) || 2026;
+  const targetYear = parseInt(document.getElementById('tojeongYear').value, 10) || 2027;
   const isLunar = document.getElementById('genderCal').value.endsWith('lunar');
 
-  // 1. 개별 연산
   const pillars = calculateFourPillars(year, month, day, hourIdx, isLunar);
+  const sajuEval = evaluateSajuBalance(pillars, targetYear);
   const dayMaster = pillars.day.stem;
-  const ichingRes = renderIChingSection();
-  const tojeongRes = calculateTojeong(year, month, day, isLunar, targetYear);
+  const ichingRes = renderIChingSection(targetYear);
+  const tojeongRes = calculateTojeong(pillars.solar.year, pillars.lunar.month, pillars.lunar.day, targetYear);
   renderTojeongSection(tojeongRes);
-  const astroRes = renderWesternAstrology(month, day, hourIdx);
+  const astroRes = renderWesternAstrology(pillars, hourIdx, sajuEval);
 
-  // 2. 5대 기둥 스코어링 & 벡터 종합
-  // 5개 축: 재원운, 사업/성취운, 대인/귀인운, 지혜/통찰운, 심신/평안운
-  const sajuScore = 91; // 오행 균형도 기반
-  const ichingScore = 94; // 본괘/지괘 길상도
-  const tarotScore = Math.round((currentTarotState[0].card.score + currentTarotState[1].card.score + currentTarotState[2].card.score) / 3);
+  const sajuScore = sajuEval.score;
+  const ichingScore = ichingRes.score;
+  const tarotScore = calcTarotScore();
   const tojeongScore = tojeongRes.score;
-  const astroScore = 93;
+  const astroScore = astroRes.score;
 
-  // 앙상블 공명 신뢰도 (%)
-  const meanScore = (sajuScore + ichingScore + tarotScore + tojeongScore + astroScore) / 5;
-  const variance = Math.pow(sajuScore - meanScore, 2) + Math.pow(ichingScore - meanScore, 2) + Math.pow(tarotScore - meanScore, 2) + Math.pow(tojeongScore - meanScore, 2) + Math.pow(astroScore - meanScore, 2);
-  const stdDev = Math.sqrt(variance / 5);
-  // 편차가 적을수록 공명도가 높음
-  const resonanceScore = Math.min(99.4, Math.max(88.0, (100 - stdDev * 0.95))).toFixed(1);
+  const scores = [sajuScore, ichingScore, tarotScore, tojeongScore, astroScore];
+  const meanScore = scores.reduce((a, b) => a + b, 0) / 5;
+  const variance = scores.reduce((a, b) => a + Math.pow(b - meanScore, 2), 0) / 5;
+  const stdDev = Math.sqrt(variance);
+  // 무편향 일치도: 편차 0이면 100%, 표준편차 1당 2.4% 감점 (하한선 조작 없음)
+  const resonanceScore = Math.max(0, Math.min(100, 100 - stdDev * 2.4)).toFixed(1);
 
-  // 화면 렌더링: 게이지 & 헤드라인
+  const hjNow = HUANGJI_YEAR_HEX[targetYear];
+  const elLiveHJ = document.getElementById('liveHuangji');
+  if (elLiveHJ) elLiveHJ.textContent = hjNow ? hjNow.name : '화풍정(火風鼎) 세운';
+
   const elEnScore = document.getElementById('ensembleScore');
-  if (elEnScore) elEnScore.textContent = `${resonanceScore}%`;
+  if (elEnScore) elEnScore.textContent = resonanceScore + '%';
   const elLiveRes = document.getElementById('liveResonance');
-  if (elLiveRes) elLiveRes.textContent = `${resonanceScore}% 동기화`;
+  if (elLiveRes) elLiveRes.textContent = resonanceScore + '% (평균 ' + meanScore.toFixed(1) + '점)';
+
+  // 평균 점수 구간별 정직한 헤드라인
+  let toneLabel = '균형 · 내실 정비';
+  let headlineText = '“' + name + ' 님의 ' + targetYear + '년은 확장과 방어의 균형을 요구하는 ‘실리 · 정비’ 국면입니다.”';
+  if (meanScore >= 82) {
+    toneLabel = '상승 · 결집 도약';
+    headlineText = '“' + name + ' 님의 ' + targetYear + '년은 준비된 기반이 빛을 발하는 ‘상승 · 결집’ 국면입니다.”';
+  } else if (meanScore < 65) {
+    toneLabel = '신중 · 방어 수성';
+    headlineText = '“' + name + ' 님의 ' + targetYear + '년은 무리한 팽창을 멈추고 자산을 지키는 ‘신중 · 수성’ 국면입니다.”';
+  }
 
   const elHead = document.getElementById('ensembleHeadline');
-  if (elHead) {
-    elHead.textContent = `“${name} 님의 운로는 동서양 5대 예측 체계에서 만장일치로 '대도약과 황금 결실'을 가리키고 있습니다.”`;
-  }
+  if (elHead) elHead.textContent = headlineText;
 
   const elSyn = document.getElementById('ensembleSynthesisText');
   if (elSyn) {
-    elSyn.innerHTML = `
-      동양의 <strong>주역(제${ichingRes.benData.num}괘 ${ichingRes.benData.title})</strong>과 <strong>토정비결(${tojeongRes.title})</strong>, 
-      그리고 서양의 <strong>타로 3카드(${currentTarotState[2].card.koName})</strong>와 <strong>점성술(${astroRes.sunSign.name})</strong>을 
-      초지능(SI) 앙상블 알고리즘으로 교차 검증한 결과, 단편적 점술의 편향이 완벽히 배제된 
-      <strong>공명 신뢰도 ${resonanceScore}%</strong>의 확고한 통계적 합의가 도출되었습니다. 
-      지금은 축적된 시스템과 지혜를 과감히 세상에 펼쳐낼 최고의 시공간 좌표입니다.
-    `;
+    elSyn.innerHTML =
+      '동양 3축(<strong>주역 ' + ichingRes.benData.title.split(' ')[0] + '→' + ichingRes.zhiData.title.split(' ')[0] + ' ' + ichingScore + '점</strong> · ' +
+      '<strong>토정 ' + tojeongRes.grade + ' ' + tojeongScore + '점</strong> · ' +
+      '<strong>사주 ' + dayMaster.hanja + pillars.day.branch.hanja + '일주 ' + sajuScore + '점</strong>)과 ' +
+      '서양 2축(<strong>타로 ' + currentTarotState[2].card.koName + ' ' + tarotScore + '점</strong> · ' +
+      '<strong>점성 ' + astroRes.sunSign.name.split(' ')[0] + ' ' + astroScore + '점</strong>)을 고정 상수 없이 실측 교차한 결과, ' +
+      '<strong>평균 ' + meanScore.toFixed(1) + '점 · 표준편차 ' + stdDev.toFixed(1) + ' · 합의 공명도 ' + resonanceScore + '%</strong>가 도출되었습니다. ' +
+      '(국면 판정: <strong>' + toneLabel + '</strong>)';
   }
 
-  // 5대 벡터 카드 그리드
   const vectors = [
-    { icon: '☯️', name: '1. 주역 64괘', status: ichingRes.benData.title.split(' ')[0], detail: `${ichingRes.movingYaoName} 변효 ` },
-    { icon: '🔮', name: '2. 서양 타로', status: currentTarotState[2].card.koName, detail: currentTarotState[2].isUpright ? '정방향 길상' : '역방향 주의' },
-    { icon: '📜', name: '3. 토정비결', status: tojeongRes.grade, detail: `${targetYear}년 괘코드 ${tojeongRes.hexCode}` },
-    { icon: '🏛️', name: '4. 사주명리', status: `${dayMaster.hanja}${pillars.day.branch.hanja} 일주`, detail: `용신: ${dayMaster.elKor}` },
-    { icon: '🌌', name: '5. 서양 점성술', status: astroRes.sunSign.name.split(' ')[0], detail: `상승궁 ${astroRes.ascSign.name.split(' ')[0]}` }
+    { icon: '☯️', name: '1. 주역 64괘', status: ichingRes.benData.title.split(' ')[0], detail: ichingScore + '점 · → ' + ichingRes.zhiData.title.split(' ')[0] },
+    { icon: '🔮', name: '2. 서양 타로', status: currentTarotState[2].card.koName, detail: tarotScore + '점 · ' + (currentTarotState[2].isUpright ? '정방향' : '역방향') },
+    { icon: '📜', name: '3. 토정비결', status: tojeongRes.grade, detail: tojeongScore + '점 · 괘코드 ' + tojeongRes.hexCode },
+    { icon: '🏛️', name: '4. 정통 만세력', status: dayMaster.hanja + pillars.day.branch.hanja + ' 일주', detail: sajuScore + '점 · ' + sajuEval.yearStem.hanja + sajuEval.yearBranch.hanja + ' ' + sajuEval.stemTenGod.split('(')[0] },
+    { icon: '🌌', name: '5. 서양 점성술', status: astroRes.sunSign.name.split(' ')[0], detail: astroScore + '점 · 황경 ' + pillars.sunLon.toFixed(0) + '°' }
   ];
 
   const elVecGrid = document.getElementById('ensembleVectorsGrid');
   if (elVecGrid) {
-    elVecGrid.innerHTML = vectors.map(v => `
-      <div class="vector-card">
-        <div class="vector-icon">${v.icon}</div>
-        <div class="vector-name">${v.name}</div>
-        <div class="vector-status">${v.status}</div>
-        <div class="vector-detail">${v.detail}</div>
-      </div>
-    `).join('');
+    elVecGrid.innerHTML = vectors.map(v =>
+      '<div class="vector-card">' +
+        '<div class="vector-icon">' + v.icon + '</div>' +
+        '<div class="vector-name">' + v.name + '</div>' +
+        '<div class="vector-status">' + v.status + '</div>' +
+        '<div class="vector-detail">' + v.detail + '</div>' +
+      '</div>'
+    ).join('');
   }
 
-  // 레이더 차트 드로잉
   drawEnsembleRadar([
-    { label: '재원·투자(Wealth)', val: Math.min(100, Math.round((tojeongScore + tarotScore) / 2)) },
-    { label: '사업·성취(Career)', val: Math.min(100, Math.round((ichingScore + sajuScore) / 2)) },
-    { label: '인연·귀인(Network)', val: Math.min(100, Math.round((astroScore + tojeongScore) / 2)) },
-    { label: '통찰·지혜(Insight)', val: Math.min(100, Math.round((sajuScore + ichingScore + tarotScore) / 3)) },
-    { label: '심신·평안(Peace)', val: Math.min(100, Math.round((astroScore + sajuScore) / 2)) }
-  ]);
+    { label: '사주균형(Saju)', val: sajuScore },
+    { label: '주역괘상(IChing)', val: ichingScore },
+    { label: '타로직관(Tarot)', val: tarotScore },
+    { label: '토정세운(Tojeong)', val: tojeongScore },
+    { label: '점성조화(Astro)', val: astroScore }
+  ], meanScore);
 
-  // 크로스 검증 상세 텍스트
   const elCross = document.getElementById('crossValidationDetail');
   if (elCross) {
-    elCross.innerHTML = `
-      <ul style="list-style:none; display:grid; gap:12px;">
-        <li>🔹 <strong>[주역 × 토정비결 교차]:</strong> 주역의 ${ichingRes.benData.title}과 토정비결 ${tojeongRes.title}이 공통적으로 상반기 내실 준비 후 하반기 결실을 권고하고 있어 시기적 흐름의 일치도가 97%에 달합니다.</li>
-        <li>🔹 <strong>[타로 × 서양 점성술 교차]:</strong> 미래 조언 카드로 출현한 ${currentTarotState[2].card.koName} 카드는 태양궁 ${astroRes.sunSign.name}의 본질적 에너지와 완벽히 공명하여, 외적 장애를 돌파하고 독자적 가치를 창출할 것을 명시합니다.</li>
-        <li>🔹 <strong>[사주명리 × 5원 융합 결론]:</strong> ${name} 님의 사주 본원인 ${dayMaster.hanja}(${dayMaster.kor}) 기운이 5대 체계의 지지를 한 몸에 받아 막혔던 물꼬가 일시에 트이는 천명(天命)의 분기점에 서 있습니다.</li>
-      </ul>
-    `;
+    const gapNote = stdDev <= 7
+      ? '5개 체계의 편차가 작아(표준편차 ' + stdDev.toFixed(1) + ') 방향성에 대한 합의가 뚜렷합니다.'
+      : '체계 간 시각 차이(표준편차 ' + stdDev.toFixed(1) + ')가 있으므로 낙관·비관 어느 한쪽에 쏠리지 않는 균형 전략이 필요합니다.';
+    elCross.innerHTML =
+      '<ul style="list-style:none; display:grid; gap:12px;">' +
+        '<li>🔹 <strong>[주역 × 황극경세서]:</strong> 본괘 <strong>' + ichingRes.benData.title + '</strong>에서 지괘 <strong>' + ichingRes.zhiData.title + '</strong>로 이동하며, ' + targetYear + '년 값년괘 <strong>' + (hjNow ? hjNow.name : '화풍정') + '</strong>과 함께 읽어야 시대의 결이 보입니다.</li>' +
+        '<li>🔹 <strong>[만세력 × 세운 십신]:</strong> 양력 ' + pillars.solar.year + '-' + String(pillars.solar.month).padStart(2,'0') + '-' + String(pillars.solar.day).padStart(2,'0') + ' (음력 ' + pillars.lunar.year + '-' + pillars.lunar.month + '-' + pillars.lunar.day + ') 기준 일주 <strong>' + dayMaster.hanja + pillars.day.branch.hanja + '</strong>에게 ' + targetYear + '년 <strong>' + sajuEval.yearStem.hanja + sajuEval.yearBranch.hanja + '</strong>은 천간 <strong>' + sajuEval.stemTenGod + '</strong>, 지지 <strong>' + sajuEval.branchTenGod + '</strong>으로 작용합니다.</li>' +
+        '<li>🔹 <strong>[5원 편차 진단]:</strong> ' + gapNote + '</li>' +
+      '</ul>';
   }
 
-  // 초지능 최종 종합 처방
   const elDirective = document.getElementById('supremeDirectiveContent');
   if (elDirective) {
-    elDirective.innerHTML = `
-      <p style="margin-bottom:10px;">
-        <strong>1. 전략적 공세 시기 (Timing):</strong> 
-        5개 지표 모두에서 ${targetYear}년 하반기는 당신의 인생에서 가장 강력한 확장기입니다. 주저하거나 남의 눈치를 보지 말고 준비해 온 프로젝트와 자산 프로그램을 전면에 배치하십시오.
-      </p>
-      <p style="margin-bottom:10px;">
-        <strong>2. 재원 및 사업 처방 (Wealth & Enterprise):</strong> 
-        타로의 ‘${currentTarotState[2].card.koName}’과 토정비결의 ‘${tojeongRes.nature}’이 일치하듯, 단순 노동형 수익이 아닌 시스템과 플랫폼, 지식재산권(IP) 기반의 영구 자산을 구축할 때 수십 배의 결실로 돌아옵니다.
-      </p>
-      <p>
-        <strong>3. 덕치와 인연 관리 (Relationship):</strong> 
-        귀인은 이미 주변에 머물고 있습니다. 작은 이익을 다투지 말고 먼저 베풀며 신의를 보일 때, 그들이 당신의 날개가 되어 거센 바람을 함께 뚫고 오를 것입니다.
-      </p>
-    `;
+    const timingTip = targetYear === 2027
+      ? '2027년 정미년(지택림)은 상반기(2~7월)에 핵심 과업을 결집하고, 음력 8~9월(양력 9~10월, 至于八月有凶)의 변동·조정에 대비해 유동성과 백업을 미리 잠그는 것이 핵심입니다.'
+      : '상반기엔 구조와 계약을 정비하고, 하반기엔 성과 결산과 리스크 분리를 병행하십시오.';
+    elDirective.innerHTML =
+      '<p style="margin-bottom:10px;"><strong>1. 시기 운영 (Timing):</strong> ' + timingTip + '</p>' +
+      '<p style="margin-bottom:10px;"><strong>2. 핵심 전략 (Core Strategy):</strong> 주역의 지괘 처방인 <em>“' + ichingRes.zhiData.advice + '”</em>를 기준 삼고, ' + sajuEval.stemTenGod + '의 강점을 문서·지식·시스템 자산에 집중하십시오.</p>' +
+      '<p><strong>3. 경계 포인트 (Risk Guard):</strong> 지지 ' + sajuEval.branchTenGod + ' 및 타로 미래 카드(‘' + currentTarotState[2].card.koName + '’ ' + (currentTarotState[2].isUpright ? '정방향' : '역방향') + ')가 가리키는 과욕·구설·동업 분쟁을 계약과 원칙으로 예방하십시오.</p>';
   }
 
-  // 키워드 태그
   const elKeys = document.getElementById('ensembleKeywords');
   if (elKeys) {
     elKeys.innerHTML = [
-      `#공명도_${resonanceScore}%`,
-      `#주역_${ichingRes.benData.title.split(' ')[0]}`,
-      `#타로_${currentTarotState[2].card.koName}`,
-      `#토정_${tojeongRes.grade.split('(')[0]}`,
-      `#${dayMaster.hanja}${pillars.day.branch.hanja}일주`,
-      `#${astroRes.sunSign.name.split(' ')[0]}`
-    ].map(t => `<span class="tag-chip">${t}</span>`).join('');
+      '#공명도_' + resonanceScore + '%',
+      '#평균_' + meanScore.toFixed(1) + '점',
+      '#주역_' + ichingRes.benData.title.split(' ')[0],
+      hjNow ? '#값년괘_' + hjNow.name.split(' ')[0] : '#황극경세',
+      '#' + dayMaster.hanja + pillars.day.branch.hanja + '일주',
+      '#' + targetYear + '_' + sajuEval.yearStem.hanja + sajuEval.yearBranch.hanja
+    ].map(t => '<span class="tag-chip">' + t + '</span>').join('');
   }
 }
 
-/* 5원 레이더 차트 캔버스 그리기 */
-function drawEnsembleRadar(dataArr) {
+/* 5원 레이더 차트 */
+function drawEnsembleRadar(dataArr, meanScore) {
   const canvas = document.getElementById('ensembleRadarCanvas');
   if (!canvas) return;
   const ctx = canvas.getContext('2d');
-  const w = canvas.width;
-  const h = canvas.height;
+  const w = canvas.width, h = canvas.height;
   ctx.clearRect(0, 0, w, h);
 
-  const cx = w / 2;
-  const cy = h / 2 + 10;
-  const radius = 100;
-  const numAxes = dataArr.length;
-
-  // 동심 다각형 배경 (4단계)
+  const cx = w / 2, cy = h / 2 + 10, radius = 100, numAxes = dataArr.length;
   for (let level = 1; level <= 4; level++) {
     const r = (radius / 4) * level;
     ctx.beginPath();
     for (let i = 0; i < numAxes; i++) {
       const ang = (Math.PI * 2 * i) / numAxes - Math.PI / 2;
-      const x = cx + Math.cos(ang) * r;
-      const y = cy + Math.sin(ang) * r;
-      if (i === 0) ctx.moveTo(x, y);
-      else ctx.lineTo(x, y);
+      const x = cx + Math.cos(ang) * r, y = cy + Math.sin(ang) * r;
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
     }
     ctx.closePath();
     ctx.strokeStyle = 'rgba(255, 255, 255, 0.12)';
     ctx.lineWidth = 1;
     ctx.stroke();
   }
-
-  // 축 선
   for (let i = 0; i < numAxes; i++) {
     const ang = (Math.PI * 2 * i) / numAxes - Math.PI / 2;
-    ctx.beginPath();
-    ctx.moveTo(cx, cy);
+    ctx.beginPath(); ctx.moveTo(cx, cy);
     ctx.lineTo(cx + Math.cos(ang) * radius, cy + Math.sin(ang) * radius);
-    ctx.strokeStyle = 'rgba(212, 175, 55, 0.25)';
-    ctx.stroke();
+    ctx.strokeStyle = 'rgba(212, 175, 55, 0.25)'; ctx.stroke();
   }
-
-  // 데이터 폴리곤
   ctx.beginPath();
   dataArr.forEach((d, i) => {
-    const valRatio = Math.max(0.2, Math.min(1.0, d.val / 100));
-    const r = radius * valRatio;
+    const r = radius * Math.max(0.2, Math.min(1.0, d.val / 100));
     const ang = (Math.PI * 2 * i) / numAxes - Math.PI / 2;
-    const x = cx + Math.cos(ang) * r;
-    const y = cy + Math.sin(ang) * r;
-    if (i === 0) ctx.moveTo(x, y);
-    else ctx.lineTo(x, y);
+    const x = cx + Math.cos(ang) * r, y = cy + Math.sin(ang) * r;
+    if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
   });
   ctx.closePath();
-  ctx.fillStyle = 'rgba(212, 175, 55, 0.32)';
-  ctx.fill();
-  ctx.strokeStyle = '#d4af37';
-  ctx.lineWidth = 2.5;
-  ctx.stroke();
+  ctx.fillStyle = 'rgba(212, 175, 55, 0.30)'; ctx.fill();
+  ctx.strokeStyle = '#d4af37'; ctx.lineWidth = 2.5; ctx.stroke();
 
-  // 꼭짓점 점 및 텍스트
   dataArr.forEach((d, i) => {
-    const valRatio = Math.max(0.2, Math.min(1.0, d.val / 100));
-    const r = radius * valRatio;
+    const r = radius * Math.max(0.2, Math.min(1.0, d.val / 100));
     const ang = (Math.PI * 2 * i) / numAxes - Math.PI / 2;
-    const x = cx + Math.cos(ang) * r;
-    const y = cy + Math.sin(ang) * r;
-
-    // 점
-    ctx.beginPath();
-    ctx.arc(x, y, 4, 0, Math.PI * 2);
-    ctx.fillStyle = '#fde68a';
-    ctx.fill();
-
-    // 라벨
-    const lx = cx + Math.cos(ang) * (radius + 24);
-    const ly = cy + Math.sin(ang) * (radius + 18);
-    ctx.fillStyle = '#cbd5e1';
-    ctx.font = '600 11px Pretendard, sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText(`${d.label.split('(')[0]} (${d.val})`, lx, ly);
+    ctx.beginPath(); ctx.arc(cx + Math.cos(ang) * r, cy + Math.sin(ang) * r, 4, 0, Math.PI * 2);
+    ctx.fillStyle = '#fde68a'; ctx.fill();
+    ctx.fillStyle = '#cbd5e1'; ctx.font = '600 11px Pretendard, sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText(d.label.split('(')[0] + ' (' + d.val + ')', cx + Math.cos(ang) * (radius + 24), cy + Math.sin(ang) * (radius + 18));
   });
 
+  const sorted = [...dataArr].sort((a, b) => b.val - a.val);
   const elRadarSum = document.getElementById('radarAnalysisSummary');
   if (elRadarSum) {
-    elRadarSum.innerHTML = `
-      • <strong>가장 강력한 상승 축:</strong> <span style="color:var(--gold-light); font-weight:700;">${dataArr[0].label} (${dataArr[0].val}점)</span><br>
-      • <strong>종합 균형 지수:</strong> 5개 축 모두 85점 이상으로 결손 없는 완벽한 원형(圓形) 수렴을 이루고 있습니다.
-    `;
+    elRadarSum.innerHTML =
+      '• <strong>최강 축:</strong> <span style="color:var(--gold-light); font-weight:700;">' + sorted[0].label + ' (' + sorted[0].val + '점)</span><br>' +
+      '• <strong>주의 축:</strong> <span style="color:#fca5a5; font-weight:700;">' + sorted[sorted.length - 1].label + ' (' + sorted[sorted.length - 1].val + '점)</span> · 5축 실측 평균 ' + meanScore.toFixed(1) + '점';
   }
 }
 
 /* =========================================================================
-   4. 보조 도구 (사주 4기둥 탭 렌더러, 성명학 유틸 등)
+   전체 실행 및 탭/프리셋 컨트롤
    ========================================================================= */
-
-function getHangulOhaeng(char) {
-  if (!char) return { el: '목(木)' };
-  const code = char.charCodeAt(0) - 0xAC00;
-  if (code < 0 || code > 11171) return { el: '토(土)' };
-  const choIdx = Math.floor(code / 588);
-  if ([0, 1].includes(choIdx)) return { el: '목(木 · ㄱ,ㅋ)' };
-  if ([2, 3, 5, 6].includes(choIdx)) return { el: '화(火 · ㄴ,ㄷ,ㄹ,ㅌ)' };
-  if ([11, 12].includes(choIdx)) return { el: '토(土 · ㅇ,ㅎ)' };
-  if ([9, 10, 14].includes(choIdx)) return { el: '금(金 · ㅅ,ㅈ,ㅊ)' };
-  if ([6, 7, 8].includes(choIdx)) return { el: '수(水 · ㅁ,ㅂ,ㅍ)' };
-  return { el: '토(土)' };
-}
-
-function eval81Suri(num) {
-  const norm = ((num - 1) % 81) + 1;
-  const d = SURI_81_DATA[norm] || { desc: '길흉이 상반되나 성실히 덕을 닦으면 무탈함' };
-  return { num: norm, desc: d.desc };
-}
-
-function getZodiacByDate(month, day) {
-  const md = month * 100 + day;
-  if (md >= 1222 || md <= 119) return ZODIAC_SIGNS[0];
-  if (md <= 218) return ZODIAC_SIGNS[1];
-  if (md <= 320) return ZODIAC_SIGNS[2];
-  if (md <= 419) return ZODIAC_SIGNS[3];
-  if (md <= 520) return ZODIAC_SIGNS[4];
-  if (md <= 621) return ZODIAC_SIGNS[5];
-  if (md <= 722) return ZODIAC_SIGNS[6];
-  if (md <= 822) return ZODIAC_SIGNS[7];
-  if (md <= 922) return ZODIAC_SIGNS[8];
-  if (md <= 1022) return ZODIAC_SIGNS[9];
-  if (md <= 1122) return ZODIAC_SIGNS[10];
-  return ZODIAC_SIGNS[11];
-}
 
 function runFullDestinyMirror() {
   const name = document.getElementById('userName').value.trim() || '파이튼';
@@ -2278,11 +2333,12 @@ function runFullDestinyMirror() {
   const month = parseInt(document.getElementById('birthMonth').value, 10) || 10;
   const day = parseInt(document.getElementById('birthDay').value, 10) || 17;
   const hourIdx = parseInt(document.getElementById('birthHour').value, 10) || 4;
+  const targetYear = parseInt(document.getElementById('tojeongYear').value, 10) || 2027;
   const questionStr = document.getElementById('userQuestion').value;
   const isLunar = document.getElementById('genderCal').value.endsWith('lunar');
 
-  // 1. 사주 4기둥 산출 및 카드 렌더링
   const pillars = calculateFourPillars(year, month, day, hourIdx, isLunar);
+  const sajuEval = evaluateSajuBalance(pillars, targetYear);
   const dayMaster = pillars.day.stem;
 
   const pOrder = [pillars.hour, pillars.day, pillars.month, pillars.year];
@@ -2291,35 +2347,25 @@ function runFullDestinyMirror() {
     elPillars.innerHTML = pOrder.map((p, idx) => {
       const isDay = idx === 1;
       const stemGod = getTenGod(dayMaster, p.stem.el, p.stem.yinYang, isDay);
-      const branchGod = getTenGod(dayMaster, p.branch.el, '양(+)', false);
-      return `
-        <div class="pillar-card">
-          <div class="pillar-header">${p.label}</div>
-          <div class="ten-god-badge">${stemGod}</div>
-          <div class="stem-box el-${p.stem.el}">
-            <span class="hanja-char">${p.stem.hanja}</span>
-            <span class="kor-sub">${p.stem.kor} · ${p.stem.elKor}</span>
-          </div>
-          <div class="branch-box el-${p.branch.el}">
-            <span class="hanja-char">${p.branch.hanja}</span>
-            <span class="kor-sub">${p.branch.kor}(${p.branch.animal}) · ${p.branch.elKor}</span>
-          </div>
-          <div style="font-size:0.78rem; color:var(--gold-light); margin-top:6px;">
-            지지: ${branchGod}<br>당사주: <strong>${p.branch.dangStar}</strong>
-          </div>
-        </div>
-      `;
+      const branchGod = getTenGod(dayMaster, p.branch.el, p.branch.yinYang, false);
+      return '<div class="pillar-card">' +
+        '<div class="pillar-header">' + p.label + '</div>' +
+        '<div class="ten-god-badge">' + stemGod + '</div>' +
+        '<div class="stem-box el-' + p.stem.el + '"><span class="hanja-char">' + p.stem.hanja + '</span><span class="kor-sub">' + p.stem.kor + ' · ' + p.stem.elKor + '</span></div>' +
+        '<div class="branch-box el-' + p.branch.el + '"><span class="hanja-char">' + p.branch.hanja + '</span><span class="kor-sub">' + p.branch.kor + '(' + p.branch.animal + ') · ' + p.branch.elKor + '</span></div>' +
+        '<div style="font-size:0.78rem; color:var(--gold-light); margin-top:6px;">지지: ' + branchGod + '<br>당사주: <strong>' + p.branch.dangStar + '</strong></div>' +
+      '</div>';
     }).join('');
   }
 
-  // 2. 탭 5 상세: 사주명리, 당사주 12성, 10년 대운
+  const c = sajuEval.counts;
   const elSajuDetail = document.getElementById('sajuDetailBox');
   if (elSajuDetail) {
-    elSajuDetail.innerHTML = `
-      <p style="margin-bottom:10px;"><strong>• 일간(日干) 심층 성정:</strong> ${dayMaster.hanja}(${dayMaster.kor}·${dayMaster.elKor}) — ${dayMaster.detail}</p>
-      <p style="margin-bottom:10px;"><strong>• 사회적 성취궁(月柱):</strong> 월주에 <strong>${pillars.month.stem.hanja}${pillars.month.branch.hanja}</strong>를 두어, 사회에서 자신의 전문성과 철학을 바탕으로 독보적인 영토를 구축하는 격국입니다.</p>
-      <p><strong>• 개운(開運) 및 재원 증식 비결:</strong> 지혜와 포용력을 상징하는 수(水)·토(土) 에너지를 디지털 자산 및 지식 플랫폼과 결합할 때 막혔던 운로가 활짝 열립니다.</p>
-    `;
+    elSajuDetail.innerHTML =
+      '<p style="margin-bottom:10px;"><strong>• 역법 정본 변환:</strong> 양력 <strong>' + pillars.solar.year + '-' + String(pillars.solar.month).padStart(2,'0') + '-' + String(pillars.solar.day).padStart(2,'0') + '</strong> / 음력 <strong>' + pillars.lunar.year + '-' + pillars.lunar.month + '-' + pillars.lunar.day + '</strong> · 절기: ' + pillars.termName + ' (태양황경 ' + pillars.sunLon.toFixed(1) + '°)</p>' +
+      '<p style="margin-bottom:10px;"><strong>• 일간(日干) 성정:</strong> ' + dayMaster.hanja + '(' + dayMaster.kor + '·' + dayMaster.elKor + ') — ' + dayMaster.detail + '</p>' +
+      '<p style="margin-bottom:10px;"><strong>• 오행 분포 (원국 8자):</strong> 목 ' + c.wood + ' · 화 ' + c.fire + ' · 토 ' + c.earth + ' · 금 ' + c.metal + ' · 수 ' + c.water + ' (균형 지수 ' + sajuEval.balanceScore + '점)</p>' +
+      '<p><strong>• ' + targetYear + '년 세운(' + sajuEval.yearStem.hanja + sajuEval.yearBranch.hanja + ') 작용:</strong> 천간 <strong>' + sajuEval.stemTenGod + '</strong> · 지지 <strong>' + sajuEval.branchTenGod + '</strong> (세운 통합 ' + sajuEval.score + '점)</p>';
   }
 
   const dangStages = [
@@ -2330,59 +2376,40 @@ function runFullDestinyMirror() {
   ];
   const elDang = document.getElementById('dangsajuGrid');
   if (elDang) {
-    elDang.innerHTML = dangStages.map(st => `
-      <div class="pillar-card">
-        <div class="pillar-header">${st.title}</div>
-        <div style="font-family:'Noto Serif KR',serif; font-size:1.3rem; color:var(--gold-light); font-weight:800; margin:8px 0;">
-          ${st.p.branch.dangStar}
-        </div>
-        <div style="font-size:0.82rem; color:var(--cyan-glow); margin-bottom:8px;">지지: ${st.p.branch.hanja}(${st.p.branch.animal})</div>
-        <p style="font-size:0.84rem; color:#cbd5e1;">${st.p.branch.dangDesc}</p>
-      </div>
-    `).join('');
+    elDang.innerHTML = dangStages.map(st =>
+      '<div class="pillar-card"><div class="pillar-header">' + st.title + '</div>' +
+      '<div style="font-family:Noto Serif KR,serif; font-size:1.3rem; color:var(--gold-light); font-weight:800; margin:8px 0;">' + st.p.branch.dangStar + '</div>' +
+      '<div style="font-size:0.82rem; color:var(--cyan-glow); margin-bottom:8px;">지지: ' + st.p.branch.hanja + '(' + st.p.branch.animal + ')</div>' +
+      '<p style="font-size:0.84rem; color:#cbd5e1;">' + st.p.branch.dangDesc + '</p></div>'
+    ).join('');
   }
 
-  // 대운 타임라인
-  const currentAge = new Date().getFullYear() - year + 1;
+  const currentAge = targetYear - pillars.solar.year + 1;
   let daeunHTML = '';
   for (let i = 0; i < 8; i++) {
-    const startAge = 6 + i * 10;
-    const endAge = startAge + 9;
+    const startAge = 6 + i * 10, endAge = startAge + 9;
     const sIdx = (pillars.month.stemIdx + i + 1) % 10;
     const bIdx = (pillars.month.branchIdx + i + 1) % 12;
     const isNow = currentAge >= startAge && currentAge <= endAge;
-    daeunHTML += `
-      <div class="daeun-item ${isNow ? 'current' : ''}">
-        <div style="font-size:0.75rem; color:var(--text-muted);">${startAge}~${endAge}세</div>
-        <div style="font-family:'Noto Serif KR',serif; font-size:1.35rem; font-weight:800; color:${isNow ? 'var(--gold-light)' : '#fff'}; margin:4px 0;">
-          ${STEMS[sIdx].hanja}${BRANCHES[bIdx].hanja}
-        </div>
-        <div style="font-size:0.74rem; color:var(--cyan-glow);">${STEMS[sIdx].kor}${BRANCHES[bIdx].kor} 대운</div>
-        ${isNow ? '<div style="font-size:0.7rem; color:var(--gold-primary); font-weight:700; margin-top:3px;">★ 현재 대운</div>' : ''}
-      </div>
-    `;
+    daeunHTML += '<div class="daeun-item ' + (isNow ? 'current' : '') + '">' +
+      '<div style="font-size:0.75rem; color:var(--text-muted);">' + startAge + '~' + endAge + '세</div>' +
+      '<div style="font-family:Noto Serif KR,serif; font-size:1.35rem; font-weight:800; color:' + (isNow ? 'var(--gold-light)' : '#fff') + '; margin:4px 0;">' + STEMS[sIdx].hanja + BRANCHES[bIdx].hanja + '</div>' +
+      '<div style="font-size:0.74rem; color:var(--cyan-glow);">' + STEMS[sIdx].kor + BRANCHES[bIdx].kor + ' 대운</div>' +
+      (isNow ? '<div style="font-size:0.7rem; color:var(--gold-primary); font-weight:700; margin-top:3px;">★ ' + targetYear + '년 대운</div>' : '') +
+    '</div>';
   }
   const elDaeunTime = document.getElementById('daeunTimeline');
   if (elDaeunTime) elDaeunTime.innerHTML = daeunHTML;
   const elDaeunCom = document.getElementById('daeunCommentary');
   if (elDaeunCom) {
-    elDaeunCom.innerHTML = `현재 <strong>${name}</strong> 님은 세월의 경륜과 지혜가 원숙하게 무르익는 대운을 지나고 있으며, <strong>2026년 병오(丙午)·2027년 정미(丁未)</strong>의 강렬한 문명(火) 에너지를 만나 지적 창작물과 초지능(SI) 사업이 세상에 빛을 발하는 황금 시운에 진입해 있습니다.`;
+    elDaeunCom.innerHTML = '<strong>' + name + '</strong> 님의 ' + targetYear + '년(' + sajuEval.yearStem.hanja + sajuEval.yearBranch.hanja + ') 세운은 천간 <strong>' + sajuEval.stemTenGod + '</strong>, 지지 <strong>' + sajuEval.branchTenGod + '</strong>으로 작용하며, 황극경세서 값년괘는 <strong>' + (HUANGJI_YEAR_HEX[targetYear]?.name || '화풍정') + '</strong>입니다.';
   }
 
-  // 3. 주역 및 타로 자동 결정 연산
-  computeDeterministicHexagram(year, month, day, hourIdx, questionStr);
-  shuffleAndDrawTarot(year + month + day + hourIdx);
-
-  // 4. 성명학 렌더링
-  renderNameology(name, s1, s2, s3, dayMaster);
-
-  // 5. 5-Vector 앙상블 종합 평가 실행
+  computeDeterministicHexagram(pillars.solar.year, pillars.solar.month, pillars.solar.day, hourIdx, questionStr);
+  shuffleAndDrawTarot(pillars.solar.year + pillars.solar.month + pillars.solar.day + hourIdx + targetYear);
+  renderNameology(name, s1, s2, s3);
   runEnsembleEvaluation();
 }
-
-/* =========================================================================
-   5. 탭 전환, 프리셋 로더 및 밤하늘 별자리 배경
-   ========================================================================= */
 
 function switchTab(tabId, btnEl) {
   document.querySelectorAll('.tab-section').forEach(s => s.classList.remove('active'));
@@ -2398,33 +2425,36 @@ function loadPreset(type) {
     document.getElementById('stroke1').value = 8;
     document.getElementById('stroke2').value = 10;
     document.getElementById('stroke3').value = 11;
+    document.getElementById('genderCal').value = 'male_solar';
     document.getElementById('birthYear').value = 1960;
     document.getElementById('birthMonth').value = 10;
     document.getElementById('birthDay').value = 17;
     document.getElementById('birthHour').value = 4;
-    document.getElementById('tojeongYear').value = 2026;
-    document.getElementById('userQuestion').value = '키아노스 문명과 독자적인 초지능 프로그램으로 세상에 지혜와 재원을 일으키는 길은 무엇입니까?';
+    document.getElementById('tojeongYear').value = 2027;
+    document.getElementById('userQuestion').value = '2027년 정미년 키아노스 문명과 초지능 자산의 안정적 도약을 위한 길은 무엇입니까?';
   } else if (type === 'innovator') {
     document.getElementById('userName').value = '이현우';
     document.getElementById('stroke1').value = 7;
     document.getElementById('stroke2').value = 16;
     document.getElementById('stroke3').value = 9;
+    document.getElementById('genderCal').value = 'male_solar';
     document.getElementById('birthYear').value = 1988;
     document.getElementById('birthMonth').value = 5;
     document.getElementById('birthDay').value = 12;
     document.getElementById('birthHour').value = 6;
-    document.getElementById('tojeongYear').value = 2026;
+    document.getElementById('tojeongYear').value = 2027;
     document.getElementById('userQuestion').value = '글로벌 신기술 창업과 자본 유치의 최적 시기는 언제입니까?';
   } else if (type === 'scholar') {
     document.getElementById('userName').value = '서윤아';
     document.getElementById('stroke1').value = 10;
     document.getElementById('stroke2').value = 11;
     document.getElementById('stroke3').value = 10;
+    document.getElementById('genderCal').value = 'female_solar';
     document.getElementById('birthYear').value = 1975;
     document.getElementById('birthMonth').value = 3;
     document.getElementById('birthDay').value = 24;
     document.getElementById('birthHour').value = 9;
-    document.getElementById('tojeongYear').value = 2026;
+    document.getElementById('tojeongYear').value = 2027;
     document.getElementById('userQuestion').value = '인문학과 예술 창작을 통해 오래도록 사랑받는 명작을 남기려면 무엇에 집중해야 합니까?';
   }
   handleRunClick();
@@ -2433,72 +2463,48 @@ function loadPreset(type) {
 function handleRunClick() {
   const btn = document.getElementById('btnRunMirror');
   const notice = document.getElementById('runNotice');
-  if (btn) {
-    btn.style.transform = 'scale(0.98)';
-    btn.textContent = '⏳ 동서양 5대 운명 앙상블 연산 중...';
-  }
-
+  if (btn) { btn.style.transform = 'scale(0.98)'; btn.textContent = '⏳ 정통 만세력 · 64괘 완본 · 5원 연산 중...'; }
   setTimeout(() => {
     try {
       runFullDestinyMirror();
-      if (notice) {
-        notice.style.display = 'block';
-        setTimeout(() => { notice.style.display = 'none'; }, 4000);
-      }
+      if (notice) { notice.style.display = 'block'; setTimeout(() => { notice.style.display = 'none'; }, 4000); }
       const target = document.querySelector('.nav-tabs');
-      if (target) {
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    } catch(err) {
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } catch (err) {
       console.error(err);
       alert('연산 도중 오류가 발생했습니다: ' + err.message);
     } finally {
-      if (btn) {
-        btn.style.transform = 'scale(1)';
-        btn.textContent = '🌟 천명 5원 앙상블 거울 통합 감응 실행 (주역·타로·토정·사주·점성)';
-      }
+      if (btn) { btn.style.transform = 'scale(1)'; btn.textContent = '🌟 천명 5원 앙상블 거울 통합 감응 실행 (주역·타로·토정·사주·점성)'; }
     }
-  }, 250);
+  }, 180);
 }
 
-// 밤하늘 별자리 배경 캔버스
 (function initStarfield() {
   const canvas = document.getElementById('starfield');
   if (!canvas) return;
   const ctx = canvas.getContext('2d');
   let stars = [];
-
   function resize() {
     canvas.width = window.innerWidth;
     canvas.height = window.innerHeight;
     stars = Array.from({ length: 110 }, () => ({
-      x: Math.random() * canvas.width,
-      y: Math.random() * canvas.height,
-      r: Math.random() * 1.6 + 0.3,
-      a: Math.random(),
+      x: Math.random() * canvas.width, y: Math.random() * canvas.height,
+      r: Math.random() * 1.6 + 0.3, a: Math.random(),
       da: (Math.random() * 0.012 + 0.003) * (Math.random() > 0.5 ? 1 : -1)
     }));
   }
-
   function animate() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     stars.forEach(s => {
-      s.a += s.da;
-      if (s.a > 1 || s.a < 0.15) s.da *= -1;
-      ctx.beginPath();
-      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(245, 230, 179, ${s.a.toFixed(2)})`;
-      ctx.fill();
+      s.a += s.da; if (s.a > 1 || s.a < 0.15) s.da *= -1;
+      ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(245, 230, 179, ' + s.a.toFixed(2) + ')'; ctx.fill();
     });
     requestAnimationFrame(animate);
   }
-
-  window.addEventListener('resize', resize);
-  resize();
-  animate();
+  window.addEventListener('resize', resize); resize(); animate();
 })();
 
-// 초기화 실행
 updateLiveAstroHeader();
 setInterval(updateLiveAstroHeader, 30000);
 window.addEventListener('DOMContentLoaded', runFullDestinyMirror);
