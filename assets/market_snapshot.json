@@ -1,16 +1,16 @@
 {
-  "timestamp": "2027-01-01 16:02:00",
+  "timestamp": "2027-01-01 16:07:12",
   "crypto": [
     {
       "category": "crypto",
       "symbol": "BTC",
       "name": "비트코인",
-      "price": 66726000.0,
-      "price_str": "66,726,000원",
-      "change": -22000.0,
-      "change_str": "-22,000원",
-      "change_rate": -0.032959789999999996,
-      "change_rate_str": "-0.03%",
+      "price": 66747000.0,
+      "price_str": "66,747,000원",
+      "change": -1000.0,
+      "change_str": "-1,000원",
+      "change_rate": -0.0014981699999999998,
+      "change_rate_str": "-0.00%",
       "high_str": "66,945,000원",
       "low_str": "66,372,000원",
       "status": "down"
