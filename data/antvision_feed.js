@@ -1,7 +1,7 @@
 window.__ANTVISION_EXTERNAL_FEED__ = {
   "schemaVersion": "2.2.0",
   "revision": {
-    "updatedAt": "2027-01-01T13:27:06+09:00",
+    "updatedAt": "2027-01-01T13:51:33+09:00",
     "ttlSeconds": 60,
     "source": "antnews_auto"
   },
@@ -476,13 +476,6 @@ window.__ANTVISION_EXTERNAL_FEED__ = {
         "(평생 자식 바라기에 크고 넓은 희생은 황혼에 붉은 태양처럼 밝게 빛나고 있습니다.)",
         "윤 금성 님의 삶에 갈채를 보냅니다.",
         "[2026년 앤트뉴스 문화보도국]"
-      ],
-      "inlineImages": [
-        {
-          "afterParagraph": 205,
-          "src": "assets/images/antvision/antnews_601378_2.jpg",
-          "alt": "새벽 네 시의 푸른 불"
-        }
       ]
     },
     {
