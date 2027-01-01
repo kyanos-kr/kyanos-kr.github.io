@@ -1,16 +1,16 @@
 {
-  "timestamp": "2027-01-01 09:04:02",
+  "timestamp": "2027-01-01 09:05:05",
   "crypto": [
     {
       "category": "crypto",
       "symbol": "BTC",
       "name": "비트코인",
-      "price": 66747000.0,
-      "price_str": "66,747,000원",
-      "change": -1000.0,
-      "change_str": "-1,000원",
-      "change_rate": -0.0014981699999999998,
-      "change_rate_str": "-0.00%",
+      "price": 66723000.0,
+      "price_str": "66,723,000원",
+      "change": -25000.0,
+      "change_str": "-25,000원",
+      "change_rate": -0.03745431,
+      "change_rate_str": "-0.04%",
       "high_str": "66,748,000원",
       "low_str": "66,686,000원",
       "status": "down"
@@ -39,7 +39,7 @@
       "change_str": "+0.00원",
       "change_rate": 0,
       "change_rate_str": "+0.00%",
-      "high_str": "1,001원",
+      "high_str": "1,002원",
       "low_str": "1,000원",
       "status": "flat"
     },
@@ -47,15 +47,15 @@
       "category": "crypto",
       "symbol": "SOL",
       "name": "솔라나",
-      "price": 80850.0,
-      "price_str": "80,850원",
-      "change": 0,
-      "change_str": "+0.00원",
-      "change_rate": 0,
-      "change_rate_str": "+0.00%",
+      "price": 80900.0,
+      "price_str": "80,900원",
+      "change": 50.0,
+      "change_str": "+50.00원",
+      "change_rate": 0.06184292,
+      "change_rate_str": "+0.06%",
       "high_str": "80,900원",
       "low_str": "80,750원",
-      "status": "flat"
+      "status": "up"
     },
     {
       "category": "crypto",
