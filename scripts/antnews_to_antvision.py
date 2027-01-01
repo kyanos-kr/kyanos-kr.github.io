@@ -72,8 +72,8 @@ POEM_ARTICLE_IDS = {
 HUMANITIES_ARTICLE_IDS = {
     "antnews-598668",  # 정치란 (인문단상)
 }
-STORYTELLING_ARTICLE_IDS = {
-    "antnews-602036",  # 밧줄이 목을 바꾸던 정오 (스토리텔링)
+CULTURE_ESSAY_ARTICLE_IDS = {
+    "antnews-602036",  # 밧줄이 목을 바꾸던 정오 (문화단상)
 }
 POEM_KEYWORDS = ("[시]", "시·", "시선", "시집", "詩", "자작시", "현대시", "열반송", "무제", "난초", "심진", "단가행", "한시", "악부시")
 OFFICIAL_LAUNCH_DATE = "2026-12-14"
@@ -771,10 +771,10 @@ def sync(
                     mapped = ("인문/문학", "인문단상")
                     is_diary = False
                     board_name = "인문"
-                elif art_id in STORYTELLING_ARTICLE_IDS:
-                    mapped = ("문화컬럼", "스토리텔링")
+                elif art_id in CULTURE_ESSAY_ARTICLE_IDS:
+                    mapped = ("문화컬럼", "문화단상")
                     is_diary = False
-                    board_name = "스토리텔링"
+                    board_name = "문화단상"
                 elif is_diary:
                     mapped = ("인문/문학", "에세이")
                 else:
@@ -816,18 +816,18 @@ def sync(
                     "paragraphs": paragraphs[:20] if paragraphs else [summary],
                 }
 
-        # 13일 보존 정예 기사 및 수동 지정 스토리텔링 기사 유지
+        # 13일 보존 정예 기사 및 수동 지정 문화단상 기사 유지
         for a in existing_articles:
             aid = a.get("id")
             if aid in PRESERVED_13_IDS and aid not in synced_by_id:
                 synced_by_id[aid] = a
-            elif aid in STORYTELLING_ARTICLE_IDS and aid not in synced_by_id:
+            elif aid in CULTURE_ESSAY_ARTICLE_IDS and aid not in synced_by_id:
                 updated = dict(a)
                 pub_dot = str(updated.get("date", "")).replace("-", ".")
                 updated["section"] = "문화컬럼"
-                updated["subcategory"] = "스토리텔링"
-                updated["genre"] = "문화컬럼 · 스토리텔링"
-                updated["byline"] = f"[{pub_dot} | 앤트비전 · 스토리텔링]"
+                updated["subcategory"] = "문화단상"
+                updated["genre"] = "문화컬럼 · 문화단상"
+                updated["byline"] = f"[{pub_dot} | 앤트비전 · 문화단상]"
                 synced_by_id[aid] = updated
 
         # 매일뉴스 5대 서브카테고리: 그날 해당 카테고리 기사가 없으면 기존 기사 그대로 유지
@@ -841,7 +841,7 @@ def sync(
                     a for a in existing_articles
                     if a.get("section") == "매일뉴스"
                     and a.get("subcategory") == subcat
-                    and a.get("id") not in STORYTELLING_ARTICLE_IDS
+                    and a.get("id") not in CULTURE_ESSAY_ARTICLE_IDS
                 ]
                 fallback_daily.sort(key=lambda x: str(x.get("date", "")), reverse=True)
                 if fallback_daily:
