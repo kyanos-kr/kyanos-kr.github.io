@@ -21,6 +21,7 @@ from typing import Dict, List, Optional, Tuple
 
 ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 FEED_PATH = os.path.join(ROOT_DIR, "data", "antvision_feed.json")
+MANUAL_FEED_PATH = os.path.join(ROOT_DIR, "data", "antvision_manual.json")
 FEED_JS_PATH = os.path.join(ROOT_DIR, "data", "antvision_feed.js")
 IMG_DIR = os.path.join(ROOT_DIR, "assets", "images", "antvision")
 LOCK_PATH = os.path.join(ROOT_DIR, "logs", "antvision_sync.lock")
@@ -70,6 +71,9 @@ POEM_ARTICLE_IDS = {
 }
 HUMANITIES_ARTICLE_IDS = {
     "antnews-598668",  # 정치란 (인문단상)
+}
+STORYTELLING_ARTICLE_IDS = {
+    "antnews-602036",  # 밧줄이 목을 바꾸던 정오 (스토리텔링)
 }
 POEM_KEYWORDS = ("[시]", "시·", "시선", "시집", "詩", "자작시", "현대시", "열반송", "무제", "난초", "심진", "단가행", "한시", "악부시")
 OFFICIAL_LAUNCH_DATE = "2026-12-14"
@@ -339,7 +343,7 @@ def _is_culture_essay(title: str, paragraphs: List[str]) -> bool:
     ):
         return True
     tail_short = " ".join(p.strip() for p in paragraphs[-3:] if p.strip() and len(p.strip()) <= 60)
-    if "문화단상" in tail_short or "문화단상" in title:
+    if any(k in tail_short or k in title for k in ("문화단상", "문화컬럼", "문화칼럼")):
         return True
     return False
 
@@ -404,6 +408,8 @@ def classify_by_board(kind: str, title: str, paragraphs: List[str]) -> Optional[
     if kind == "daily_world":
         return ("매일뉴스", "국제")
     if kind == "daily_env":
+        if _is_culture_essay(title, paragraphs):
+            return ("문화컬럼", "문화단상")
         return ("매일뉴스", "환경")
 
     if kind == "editorial":
@@ -765,6 +771,10 @@ def sync(
                     mapped = ("인문/문학", "인문단상")
                     is_diary = False
                     board_name = "인문"
+                elif art_id in STORYTELLING_ARTICLE_IDS:
+                    mapped = ("문화컬럼", "스토리텔링")
+                    is_diary = False
+                    board_name = "스토리텔링"
                 elif is_diary:
                     mapped = ("인문/문학", "에세이")
                 else:
@@ -806,11 +816,19 @@ def sync(
                     "paragraphs": paragraphs[:20] if paragraphs else [summary],
                 }
 
-        # 13일 보존 정예 기사 중 이번 게시판 상위권에 없던 항목 유지
+        # 13일 보존 정예 기사 및 수동 지정 스토리텔링 기사 유지
         for a in existing_articles:
             aid = a.get("id")
             if aid in PRESERVED_13_IDS and aid not in synced_by_id:
                 synced_by_id[aid] = a
+            elif aid in STORYTELLING_ARTICLE_IDS and aid not in synced_by_id:
+                updated = dict(a)
+                pub_dot = str(updated.get("date", "")).replace("-", ".")
+                updated["section"] = "문화컬럼"
+                updated["subcategory"] = "스토리텔링"
+                updated["genre"] = "문화컬럼 · 스토리텔링"
+                updated["byline"] = f"[{pub_dot} | 앤트비전 · 스토리텔링]"
+                synced_by_id[aid] = updated
 
         # 매일뉴스 5대 서브카테고리: 그날 해당 카테고리 기사가 없으면 기존 기사 그대로 유지
         for subcat in DAILY_SUBCATEGORIES:
@@ -821,7 +839,9 @@ def sync(
             if not has_sub:
                 fallback_daily = [
                     a for a in existing_articles
-                    if a.get("section") == "매일뉴스" and a.get("subcategory") == subcat
+                    if a.get("section") == "매일뉴스"
+                    and a.get("subcategory") == subcat
+                    and a.get("id") not in STORYTELLING_ARTICLE_IDS
                 ]
                 fallback_daily.sort(key=lambda x: str(x.get("date", "")), reverse=True)
                 if fallback_daily:
@@ -829,20 +849,37 @@ def sync(
                     if keep.get("id"):
                         synced_by_id[keep["id"]] = keep
 
-        # 동기화된 정예 기사 + 기존 비-antnews 수동 기사(정식 오픈일 이후만) 병합 후 최신 날짜순 정렬
+        # 동기화된 정예 기사 + 단독 업로드 기사(antvision_manual.json, 상한 제외 영구 보존) + 기존 수동 기사 병합
         synced_list = list(synced_by_id.values())
+        manual_store: List[Dict] = []
+        if os.path.exists(MANUAL_FEED_PATH):
+            try:
+                with open(MANUAL_FEED_PATH, "r", encoding="utf-8") as mf:
+                    loaded_manual = json.load(mf)
+                    if isinstance(loaded_manual, list):
+                        manual_store = [m for m in loaded_manual if isinstance(m, dict) and m.get("id")]
+            except Exception as exc:
+                print(f"[WARN] manual feed load failed ({MANUAL_FEED_PATH}): {exc}")
+
+        manual_store_ids = {m["id"] for m in manual_store}
         manual_legacy = [
             a for a in existing_articles
             if a.get("id") not in synced_by_id
+            and a.get("id") not in manual_store_ids
             and not str(a.get("id", "")).startswith("antnews-")
             and str(a.get("date", "")) >= OFFICIAL_LAUNCH_DATE
         ]
-        merged = synced_list + manual_legacy
+        synced_capped = sorted(
+            synced_list,
+            key=lambda x: (str(x.get("date", "")), _extract_uid_num(str(x.get("id", "")))),
+            reverse=True,
+        )[:max_articles]
+        merged = manual_store + manual_legacy + synced_capped
         merged.sort(
             key=lambda x: (str(x.get("date", "")), _extract_uid_num(str(x.get("id", "")))),
             reverse=True,
         )
-        new_articles = merged[:max_articles]
+        new_articles = merged
 
         featured_block, snyder_block, cartoon_block = build_frontpage_blocks(new_articles)
         frontpage_changed = (
