@@ -1,5 +1,5 @@
 {
-  "timestamp": "2027-01-01 11:44:16",
+  "timestamp": "2027-01-01 11:49:28",
   "crypto": [
     {
       "category": "crypto",
@@ -19,12 +19,12 @@
       "category": "crypto",
       "symbol": "ETH",
       "name": "이더리움",
-      "price": 2157000.0,
-      "price_str": "2,157,000원",
-      "change": -6000.0,
-      "change_str": "-6,000원",
-      "change_rate": -0.27739251,
-      "change_rate_str": "-0.28%",
+      "price": 2154000.0,
+      "price_str": "2,154,000원",
+      "change": -9000.0,
+      "change_str": "-9,000원",
+      "change_rate": -0.41608877,
+      "change_rate_str": "-0.42%",
       "high_str": "2,170,000원",
       "low_str": "2,142,000원",
       "status": "down"
