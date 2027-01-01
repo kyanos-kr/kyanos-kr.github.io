@@ -111,10 +111,28 @@ def render_article_html(
         if p0_clean == sum_clean or paragraphs[0].startswith(summary[:60]):
             show_lead = False
 
-    # 본문 문단 HTML 조립 (장문 전문 수록, 4번째 문단 뒤 인아티클 광고 슬롯 주석 포함)
+    # 본문 문단 HTML 조립 (장문 전문 수록, 인라인 이미지 및 인아티클 광고 슬롯 지원)
+    inline_by_idx: Dict[int, List[Dict]] = {}
+    for im in (article.get("inlineImages") or []):
+        if isinstance(im, dict) and im.get("src") is not None:
+            try:
+                pos = int(im.get("afterParagraph", -1))
+            except (TypeError, ValueError):
+                pos = -1
+            inline_by_idx.setdefault(pos, []).append(im)
+
     body_parts: List[str] = []
     for idx, para in enumerate(paragraphs):
         body_parts.append(f"          <p>{html.escape(para)}</p>")
+        for im in inline_by_idx.get(idx, []):
+            im_src = resolve_rel_asset(str(im.get("src", "")))
+            im_alt = html.escape(str(im.get("alt") or title))
+            if im_src:
+                body_parts.append(
+                    f'          <figure class="article-hero" style="margin: 28px 0;">\n'
+                    f'            <img src="{html.escape(im_src)}" alt="{im_alt}" loading="lazy">\n'
+                    f'          </figure>'
+                )
         if idx == 3 and len(paragraphs) >= 7:
             body_parts.append("          <!-- AD_SLOT: IN_ARTICLE_MID -->")
     body_html = "\n".join(body_parts)
